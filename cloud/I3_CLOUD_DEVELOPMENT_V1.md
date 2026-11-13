@@ -173,6 +173,27 @@ Routes present in that app include:
 
 `musicchain/economics/ithree_engine.py` already records the Cloud Run URL and sets `connected_to_ithree` to false. It states that member events are not sent. Keep that boundary.
 
+For a local integration check, generate a disposable token and start the
+separate lab with loopback binding. Run the following from the MusicChain
+checkout with the isolated test environment installed.
+
+```bash
+export I3_ECONOMICS_LOCAL_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+(
+  cd ~/MusicChain-iThree-lab/i3-economics-intelligence || exit 1
+  PYTHONDONTWRITEBYTECODE=1 exec .venv/bin/python -m uvicorn app.main:app \
+    --host 127.0.0.1 --port 8765 --no-proxy-headers
+) &
+lab_pid=$!
+trap 'kill "$lab_pid" 2>/dev/null; unset I3_ECONOMICS_LOCAL_TOKEN' EXIT
+# Once Uvicorn reports startup complete:
+"${MUSICCHAIN_VENV:-.venv}/bin/python" -m musicchain.economics.intelligence_client --port 8765
+```
+
+The client requests a fixed synthetic fixture using an authenticated GET and
+sends no member or ledger data. The preview is disabled unless the lab has a
+local token configured.
+
 Integration to add later, after approval:
 
 1. Keep the service in its own repository and image.

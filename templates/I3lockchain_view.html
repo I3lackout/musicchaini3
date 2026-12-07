@@ -1,0 +1,815 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}I3lockchain_view{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+{% from "macros/i3_genesis_tx.html" import genesis_tx_list with context %}
+
+<script src="{{ url_for('static', filename='js/I3lockchain_view.js') }}?v=20261028c"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/I3lockchain_view.css') }}?v=20261107a">
+
+<h1 class="Headline-I3lockchain">{{ title | default('MusicChain - 🧊📎 I3lockchain 📎🧊', true) }}</h1>
+
+{% set chain_nav_active = 'i3lockchain' %}
+{% include 'partials/chain_explorer_nav.html' %}
+
+<style>
+.ki-search-integration {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.ki-search-header h3 {
+    color: #00ff88;
+    margin: 0 0 10px 0;
+    font-size: 1.4em;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.ki-search-header p {
+    color: #888;
+    margin: 0 0 15px 0;
+    font-size: 0.9em;
+}
+
+.ki-search-toggle-btn {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+}
+
+.ki-search-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+}
+
+.ki-icon {
+    font-size: 1.2em;
+    margin-right: 8px;
+}
+
+.ki-text {
+    font-size: 1.1em;
+}
+
+.ki-search-toggle-btn small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+.ki-search-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.example-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.example-chip:hover {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .ki-search-examples {
+        gap: 8px;
+    }
+    
+    .example-chip {
+        font-size: 0.75em;
+        padding: 6px 12px;
+    }
+    
+    .ki-search-toggle-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+</style>
+
+<br>
+
+<div class="block">
+    <div class="block-div1">
+    <h3><span data-i18n="I3lockchain_view.musicchain_itc_overview">{{ _('I3lockchain_view.musicchain_itc_overview') }}</span></h3>
+    <ul class="ul-block-div1">
+        <li>🔢 Display: <strong>{{ total_itcs_display }} 🏆✨</strong></li><br>
+        <li>🪙 Total ITCs Minted (Main Blocks): <strong>{{ total_itcs }} 🏆✨</strong></li><br>
+        <li>🎶⛓️ MusicChain Balance ITC: <strong>{{ musicchain_balance_itc }} 🏆✨</strong></li>
+    </ul>
+</div>
+</div>
+
+<br>
+
+<!-- 🚀 Go to Bottom Button + 🔍 Search Bar -->
+<!-- 🎯 Structured Safe Search -->
+<!-- 🎛️ Multi-Search Toolbar -->
+<div id="utility-bar" class="utility-bar">
+  <div class="search-controls">
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-field="block-type"><span data-i18n="I3lockchain_view.block_type">{{ _('I3lockchain_view.block_type') }}</span></button>
+      <button class="filter-btn" data-field="block-id"><span data-i18n="I3lockchain_view.block_id">{{ _('I3lockchain_view.block_id') }}</span></button>
+      <button class="filter-btn" data-field="interaction-type"><span data-i18n="I3lockchain_view.interaction_type">{{ _('I3lockchain_view.interaction_type') }}</span></button>
+      <button class="filter-btn" data-field="username">Username</button>
+      <button class="filter-btn" data-field="user-id"><span data-i18n="I3lockchain_view.user_id">{{ _('I3lockchain_view.user_id') }}</span></button>
+      <button class="filter-btn" data-field="track-id">Track ID</button>
+      <button class="filter-btn" data-field="transactions">Transactions</button>
+    </div>
+
+    <br>
+
+    <form class="search-bar" method="get" action="{{ url_for('I3lockchain_view') }}">
+      <input type="text" id="blockSearch" name="q" value="{{ search_query|default('', true) }}" placeholder="🔍 Enter search term..." />
+      <button id="executeSearch" type="submit"><span data-i18n="I3lockchain_view.search">{{ _('I3lockchain_view.search') }}</span></button>
+      <a id="clearSearch" href="{{ url_for('I3lockchain_view') }}">Clear</a>
+    </form>
+    <p id="blockSearchStatus" class="search-status"{% if not search_query %} hidden{% endif %}>
+      {% if search_query %}
+        {% if total_blocks %}{{ total_blocks }} block(s) in the chain match “{{ search_query }}”.
+        {% else %}No blocks in the chain match “{{ search_query }}”.{% endif %}
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="scroll-buttons">
+    <button id="scrollTopBtn"><span data-i18n="I3lockchain_view.top">{{ _('I3lockchain_view.top') }}</span></button>
+    <button id="scrollBottomBtn"><span data-i18n="I3lockchain_view.bottom">{{ _('I3lockchain_view.bottom') }}</span></button>
+  </div>
+</div>
+
+<br>
+
+<!-- 📄 Pagination Controls -->
+<div class="block" id="pagination-controls">
+    <div class="pagination-info">
+        <h3><span data-i18n="I3lockchain_view.blockchain_navigation">{{ _('I3lockchain_view.blockchain_navigation') }}</span></h3>
+        <p>
+            <strong>Page {{ current_page }} of {{ total_pages }}</strong> | 
+            Showing {{ unified_blocks|length }} blocks ({{ total_blocks }} total) | 
+            {{ blocks_per_page }} blocks per page
+        </p>
+    </div>
+    
+    <div class="pagination-buttons">
+        {% if has_prev %}
+            <a href="{{ url_for('I3lockchain_view', page=1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.first">{{ _('I3lockchain_view.first') }}</span></a>
+            <a href="{{ url_for('I3lockchain_view', page=current_page-1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.previous">{{ _('I3lockchain_view.previous') }}</span></a>
+        {% endif %}
+        
+        {% if current_page > 3 %}
+            <span class="pagination-ellipsis">...</span>
+        {% endif %}
+        
+        {% for p in range(current_page-2 if current_page > 2 else 1, current_page+3 if current_page+3 <= total_pages+1 else total_pages+1) %}
+            {% if p == current_page %}
+                <span class="pagination-btn current">{{ p }}</span>
+            {% else %}
+                <a href="{{ url_for('I3lockchain_view', page=p, q=search_query|default('', true)) }}" class="pagination-btn">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+        
+        {% if current_page < total_pages-2 %}
+            <span class="pagination-ellipsis">...</span>
+        {% endif %}
+        
+        {% if has_next %}
+            <a href="{{ url_for('I3lockchain_view', page=current_page+1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.next">{{ _('I3lockchain_view.next') }}</span></a>
+            <a href="{{ url_for('I3lockchain_view', page=total_pages, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.last">{{ _('I3lockchain_view.last') }}</span></a>
+        {% endif %}
+    </div>
+    
+    <div class="pagination-quick-nav">
+        <form method="GET" action="{{ url_for('I3lockchain_view') }}" class="page-jump-form">
+            <label for="page_jump"></label>
+            <input type="number" id="page-jump" name="page" min="1" max="{{ total_pages }}" value="{{ current_page }}" class="page-input">
+            {% if search_query %}
+            <input type="hidden" name="q" value="{{ search_query }}">
+            {% endif %}
+            <button class="styled-button" type="submit" id="pageJumpSubmit"><span data-i18n="I3lockchain_view.go">{{ _('I3lockchain_view.go') }}</span></button>
+        </form>
+    </div>
+</div>
+
+<br>
+
+<!-- 🧱 Genesis Block -->
+{% if genesis_block %}
+<div class="block genesis" id="block-{{ genesis_block.hash }}" data-block-hash="{{ genesis_block.hash }}">
+    <h2><span data-i18n="I3lockchain_view.genesis_block">{{ _('I3lockchain_view.genesis_block') }}</span> (Index {{ genesis_block.index }})</h2>
+    <p><strong><span data-i18n="I3lockchain_view.hash">{{ _('I3lockchain_view.hash') }}</span>:</strong> <a href="#block-{{ genesis_block.hash }}" class="hash-anchor-link" title="Link into View~Point"><code>{{ genesis_block.hash }}</code> 🔗</a></p>
+    <p><strong><span data-i18n="I3lockchain_view.timestamp">{{ _('I3lockchain_view.timestamp') }}</span></strong> {{ genesis_block.timestamp }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.nonce">{{ _('I3lockchain_view.nonce') }}</span></strong> {{ genesis_block.nonce }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ genesis_block.previous_hash }}</p>
+
+    <h3 class="h3-block1"><span data-i18n="I3lockchain_view.transactions_heading">{{ _('I3lockchain_view.transactions_heading') }}</span> ({{ genesis_block.transactions_rel|length }})</h3>
+    {{ genesis_tx_list(genesis_block.transactions_rel) }}
+</div>
+{% endif %}
+
+<!-- 🌐 Genesis Pentablock -->
+{% if genesis_pentablock %}
+<div class="block genesispentablock" id="block-{{ genesis_pentablock.hash }}" data-block-hash="{{ genesis_pentablock.hash }}">
+    <h2><span data-i18n="I3lockchain_view.genesis_pentablock">{{ _('I3lockchain_view.genesis_pentablock') }}</span> (Index {{ genesis_pentablock.index }})</h2>
+    <p><strong><span data-i18n="I3lockchain_view.hash">{{ _('I3lockchain_view.hash') }}</span>:</strong> <a href="#block-{{ genesis_pentablock.hash }}" class="hash-anchor-link" title="Link into View~Point"><code>{{ genesis_pentablock.hash }}</code> 🔗</a></p>
+    <p><strong><span data-i18n="I3lockchain_view.timestamp">{{ _('I3lockchain_view.timestamp') }}</span></strong> {{ genesis_pentablock.timestamp }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.nonce">{{ _('I3lockchain_view.nonce') }}</span></strong> {{ genesis_pentablock.nonce }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ genesis_pentablock.previous_hash }}</p>
+
+    <h3 class="h3-block2"><span data-i18n="I3lockchain_view.transactions_heading">{{ _('I3lockchain_view.transactions_heading') }}</span> ({{ genesis_pentablock.transactions_rel|length }})</h3>
+    {{ genesis_tx_list(genesis_pentablock.transactions_rel) }}
+</div>
+{% endif %}
+
+<!-- ⚛️ Genesis ITC-block -->
+{% if genesis_itcblock %}
+<div class="block genesis_itcblock" id="block-{{ genesis_itcblock.hash }}" data-block-hash="{{ genesis_itcblock.hash }}">
+    <h2><span data-i18n="I3lockchain_view.genesis_itcblock">{{ _('I3lockchain_view.genesis_itcblock') }}</span> (Index {{ genesis_itcblock.index }})</h2>
+    <p><strong><span data-i18n="I3lockchain_view.hash">{{ _('I3lockchain_view.hash') }}</span>:</strong> <a href="#block-{{ genesis_itcblock.hash }}" class="hash-anchor-link" title="Link into View~Point"><code>{{ genesis_itcblock.hash }}</code> 🔗</a></p>
+    <p><strong><span data-i18n="I3lockchain_view.timestamp">{{ _('I3lockchain_view.timestamp') }}</span></strong> {{ genesis_itcblock.timestamp }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.nonce">{{ _('I3lockchain_view.nonce') }}</span></strong> {{ genesis_itcblock.nonce }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ genesis_itcblock.previous_hash }}</p>
+
+    <h3 class="h3-block3"><span data-i18n="I3lockchain_view.transactions_heading">{{ _('I3lockchain_view.transactions_heading') }}</span> ({{ genesis_itcblock.transactions_rel|length }})</h3>
+    {{ genesis_tx_list(genesis_itcblock.transactions_rel) }}
+</div>
+{% endif %}
+
+<div class="block" id="block-summary">
+    <div class="block-summary-header">
+        <h3 class="category-summary-title">🧭 Categories — Click any category to find everything in the chain:</h3>
+    </div>
+    <div class="category-summary-pills" style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="category-summary-row" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <a href="{{ url_for('I3lockchain_view', q='upload block') }}" class="category-filter-pill upload_block" data-category="upload block" title="Find all Upload Blocks in I3lockchain">🟨 Upload Block</a>
+            <a href="{{ url_for('I3lockchain_view', q='action block') }}" class="category-filter-pill action_block" data-category="action block" title="Find all Action Blocks in I3lockchain">🔵 Action Block</a>
+            <a href="{{ url_for('I3lockchain_view', q='governance block') }}" class="category-filter-pill governance_block" data-category="governance block" title="Find all Governance Blocks in I3lockchain">🟣 Governance Block</a>
+        </div>
+        <div class="category-summary-row" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <a href="{{ url_for('I3lockchain_view', q='tia') }}" class="category-filter-pill pentablock-interactions" data-category="tia" title="Find all TIA Interactions in I3lockchain">💖 TIA Interactions</a>
+            <a href="{{ url_for('I3lockchain_view', q='pia') }}" class="category-filter-pill pentablock-interactions" data-category="pia" title="Find all PIA Interactions in I3lockchain">💥 PIA Interactions</a>
+            <span class="category-divider"></span>
+            <a href="{{ url_for('I3lockchain_view', q='pentablock') }}" class="category-filter-pill pentablock" data-category="pentablock" title="Find all Pentablocks in I3lockchain">🟨 Pentablock</a>
+            <a href="{{ url_for('I3lockchain_view', q='itc subblock') }}" class="category-filter-pill itc_subblock" data-category="itc subblock" title="Find all ITC Subblocks in I3lockchain">🟧 ITC Subblock</a>
+            <a href="{{ url_for('I3lockchain_view', q='itc block') }}" class="category-filter-pill itc_block" data-category="itc block" title="Find all ITC Blocks in I3lockchain">🟥 ITC Block</a>
+            <a href="{{ url_for('I3lockchain_view', q='i3 main block') }}" class="category-filter-pill i3_main_block" id="bg-c-w" data-category="i3 main block" title="Find all I3-Main-Blocks in I3lockchain">🟪 I3-Main-Block</a>
+        </div>
+    </div>
+</div>
+
+<h2><span data-i18n="I3lockchain_view.unified_i3lockchain_all_chains_integrated">{{ _('I3lockchain_view.unified_i3lockchain_all_chains_integrated') }}</span></h2>
+<div id="unified-blockchain-list">
+{% for block in unified_blocks %}
+{% set _bt_lc = (block.block_type or '')|lower|trim %}
+{% if _bt_lc != 'trackblock' and not _bt_lc.startswith('track_') and _bt_lc != 'userblock' and not _bt_lc.startswith('user_') and not _bt_lc.startswith('user-') %}
+{% set block_class =
+    'exchange-block' if _bt_lc.startswith('aia_exchange') else
+    'genesis-block' if block.block_type == 'genesis' else
+    'genesis-block' if block.block_type == 'pentablock-genesis' else
+    'genesis-block' if block.block_type == 'itc-genesis' else
+    'upload-block' if block.block_type in ['upload-block', 'action_upload_track'] else
+    'governance-block' if block.block_type == 'governance-block' else
+    'action-block' if block.block_type == 'action-block' else
+    'pentablock-listenings' if block.block_type == 'listenings' else
+    'pentablock-interactions' if block.block_type == 'interactions' else
+    'pentablock-generation' if block.block_type == 'generation' else
+    'pentablock-daily' if block.block_type == 'daily' else
+    'pentablock-daily_and_generation' if block.block_type == 'daily_and_generation' else
+    'pentablock-trades' if block.block_type == 'trades' else
+    'pentablock-shop' if block.block_type == 'shop' else
+    'live-session-block' if block.block_type and 'LIVE_SESSION' in block.block_type else
+    'live-session-block' if block.block_type == 'LIVE_SESSION_INTERACTION' else
+    'live-session-block' if block.block_type == 'sia_interaction' else
+    'live-session-block' if block.block_type == 'watchtime' else
+    'live-session-block' if block.block_type == 'LIVE_SESSION_SUMMARY' else
+    'live-session-block' if block.block_type and 'LIVE_SESSION' in block.block_type else
+    'advertising-block' if block.block_type == 'advertising' else
+    'claim-block' if block.block_type == 'lia_claim' else
+    'claim-block' if block.block_type and 'claim' in block.block_type else
+    'itc-subblock' if block.block_type == 'itc-subblock' else
+    'i3-block' if block.block_type == 'i3-block' else
+    'main-itc-block' if block.block_type in ('main-itc-block', 'i3-main-block') else
+    'standard-block' %}
+<!-- ✅ Enhanced data-* attributes for safe structured search -->
+<div class="block {{ block_class }}"
+     id="block-{{ block.hash }}"
+     data-block-hash="{{ block.hash }}"
+     data-block-type="{{ block.block_type }}"
+     data-block-id="{{ block.index }}"
+     data-interaction-type="{{ block.interaction_type }}"
+     data-username="{{ block.username }}"
+     data-user-id="{{ block.user_id }}"
+     data-track-id="{{ block.track_id }}"
+     data-search-index="{{ block.search_index | e }}">
+    <h3>
+        {% if block.block_type == 'genesis' %}🌐
+        {% elif block.block_type == 'pentablock-genesis' %}🌐
+        {% elif block.block_type == 'itc-genesis' %}🌐
+        {% elif block.block_type in ['upload-block', 'action_upload_track'] %}🟨
+        {% elif block.block_type == 'governance-block' %}🟣
+        {% elif block.block_type == 'action-block' %}🔵
+        {% elif 'listenings' in _bt_lc %}🎧
+        {% elif 'interactions' in _bt_lc %}
+            {% if 'tia' in (block.interaction_type or '')|lower %}💖
+            {% elif 'pia' in (block.interaction_type or '')|lower %}💥
+            {% else %}🔁{% endif %}
+        {% elif 'generation' in _bt_lc %}🎼
+        {% elif 'daily' in _bt_lc %}🎼
+        {% elif 'daily_and_generation' in _bt_lc %}🎼
+        {% elif 'trades' in _bt_lc %}♻️
+        {% elif 'shop' in _bt_lc %}🛍️
+        {% elif 'live_session' in _bt_lc %}🎥
+        {% elif 'itc-block' in _bt_lc or _bt_lc == 'itc-subblock' %}🟧
+        {% elif 'main-itc-block' in _bt_lc or _bt_lc == 'i3-main-block' %}🟪
+        {% elif block.block_type == 'watchtime' %}⏱️
+        {% elif block.block_type == 'LIVE_SESSION_SUMMARY' %}📊
+        {% elif block.block_type == 'advertising' %}📣
+        {% elif _bt_lc.startswith('aia_exchange') %}🔁
+        {% endif %}
+        {% if block.block_type == 'genesis' %}Genesis Block #{{ block.index }}
+        {% elif block.block_type == 'pentablock-genesis' %}Genesis PentaBlock #{{ block.index }}
+        {% elif block.block_type == 'itc-genesis' %}Genesis ITCBlock #{{ block.index }}
+        {% elif block.block_type in ['upload-block', 'action_upload_track'] %}Upload Block #{{ block.index or block.block_number }}
+        {% elif block.block_type == 'governance-block' %}Governance Block #{{ block.index or block.block_number }}
+        {% elif block.block_type == 'action-block' %}Action Block #{{ block.index or block.block_number }}
+        {% elif block.block_type == 'listenings' %}Listenings PentaBlock #{{ block.index }}
+        {% elif block.block_type == 'interactions' %}
+            {% if block.interaction_type %}
+                PentaBlock ({{ block.interaction_type }}) #{{ block.index }}
+            {% elif 'tia' in (block.search_index or '')|lower or 'tinteraction' in (block.search_index or '')|lower %}
+                PentaBlock (TIA Interaction) #{{ block.index }}
+            {% elif 'pia' in (block.search_index or '')|lower or 'pinteraction' in (block.search_index or '')|lower %}
+                PentaBlock (PIA Interaction) #{{ block.index }}
+            {% else %}
+                Interactions PentaBlock #{{ block.index }}
+            {% endif %}
+        {% elif block.block_type == 'watchtime' %}Watchtime Block #{{ block.index }}
+        {% elif block.block_type == 'LIVE_SESSION_SUMMARY' %}Live Session Summary #{{ block.index }}
+        {% elif block.block_type == 'advertising' %}Advertising Block #{{ block.index }}
+        {% elif _bt_lc.startswith('aia_exchange') %}Exchange PentaBlock #{{ block.index }}
+        {% else %}Block #{{ block.index }}
+        {% endif %}
+        {% if block.is_phantom %} 👻👻👻{% endif %}
+    </h3>
+
+    <p><strong><span data-i18n="I3lockchain_view.type">{{ _('I3lockchain_view.type') }}</span>:</strong>
+        <a href="{{ url_for('I3lockchain_view', q=block.block_type) }}" class="block-type-clickable-badge" title="Find all blocks in this category">
+        {% if _bt_lc.startswith('aia_exchange') %}
+            🔁 Exchange PentaBlock · {% if 'viewer' in _bt_lc %}Viewer{% elif 'creator' in _bt_lc %}Creator{% else %}AIA{% endif %}
+        {% else %}{{ block.block_type or 'unspecified' }}{% endif %}
+        </a>
+    </p>
+    <p><strong><span data-i18n="I3lockchain_view.hash">{{ _('I3lockchain_view.hash') }}</span>:</strong>
+        <a href="#block-{{ block.hash }}" class="hash-anchor-link" title="Link into View~Point"><code>{{ block.hash }}</code> 🔗</a>
+    </p>
+    <p><strong><span data-i18n="I3lockchain_view.timestamp">{{ _('I3lockchain_view.timestamp') }}</span>:</strong> {{ block.timestamp or block.created_at }}</p>
+    {% if block.block_type in ['action-block', 'upload-block', 'governance-block', 'action_upload_track'] %}
+    <p><strong><span data-i18n="I3lockchain_view.action_type">{{ _('I3lockchain_view.action_type') }}</span></strong> {{ block.action_type }}</p>
+    {% if block.actor_user_id %}
+    <p><strong><span data-i18n="I3lockchain_view.actor_user_id">{{ _('I3lockchain_view.actor_user_id') }}</span></strong> {{ block.actor_user_id }}</p>
+    {% endif %}
+    {% if block.target_user_id and block.target_user_id != block.actor_user_id %}
+    <p><strong><span data-i18n="I3lockchain_view.target_user_id">{{ _('I3lockchain_view.target_user_id') }}</span></strong> {{ block.target_user_id }}</p>
+    {% endif %}
+    <p><strong><span data-i18n="I3lockchain_view.block_number">{{ _('I3lockchain_view.block_number') }}</span></strong> {{ block.block_number }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ block.prev_hash }}</p>
+    {% if block.confirmation_hash %}
+    <p><strong><span data-i18n="I3lockchain_view.confirmation_hash">{{ _('I3lockchain_view.confirmation_hash') }}</span></strong> {{ block.confirmation_hash }}</p>
+    {% endif %}
+    {% elif block.block_type in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+    <p><strong><span data-i18n="I3lockchain_view.nonce">{{ _('I3lockchain_view.nonce') }}</span></strong> {{ block.nonce }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ block.previous_hash }}</p>
+    {% else %}
+    <p><strong><span data-i18n="I3lockchain_view.nonce">{{ _('I3lockchain_view.nonce') }}</span></strong> {{ block.nonce }}</p>
+    <p><strong><span data-i18n="I3lockchain_view.previous_hash">{{ _('I3lockchain_view.previous_hash') }}</span></strong> {{ block.previous_hash }}</p>
+    {% endif %}
+
+
+    {# Display transaction count #}
+    <p><strong><span data-i18n="I3lockchain_view.transactions">{{ _('I3lockchain_view.transactions') }}</span></strong>
+        {% if block.block_type in ['action-block', 'upload-block', 'governance-block', 'action_upload_track'] %}
+            {% set tx_count = block.transaction_count | default(0) %}
+            {% set ce_count = block.chain_effects_count | default(0) %}
+            {% if tx_count > 0 %}{{ tx_count }} transaction(s){% endif %}
+            {% if tx_count > 0 and ce_count > 0 %} • {% endif %}
+            {% if ce_count > 0 %}{{ ce_count }} chain effect(s){% endif %}
+            {% if tx_count == 0 and ce_count == 0 %}0 transaction(s) • 0 chain effects{% endif %}
+        {% elif block.block_type in ['i3-block', 'main-itc-block', 'i3-main-block'] and block.transactions_json %}
+            {% set txs = block.transactions_json | from_json %}
+            {{ txs | length }} transaction(s)
+        {% elif block.block_type == 'sia_interaction' and block.data %}
+            {% set transactions = block.data | from_json %}
+            {{ transactions | length }} SIA transaction(s)
+        {% elif block.block_type not in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+            {{ block.transactions_rel | length }} transaction(s)
+        {% endif %}
+    </p>
+
+    {# ActionBlock specific details #}
+    {% if block.block_type in ['action-block', 'upload-block', 'governance-block', 'action_upload_track'] %}
+        {% if block.payload_json is mapping %}
+        <details>
+            <summary>
+                {% if block.block_type in ['upload-block', 'action_upload_track'] %}🟨 Upload Details
+                {% elif block.block_type == 'governance-block' %}🟣 Governance Details
+                {% else %}🔵 Action Details
+                {% endif %}
+            </summary>
+            <ul class="ul-block4">
+                {% if block.payload_json.username %}
+                <li><strong><span data-i18n="I3lockchain_view.username">{{ _('I3lockchain_view.username') }}</span></strong> {{ block.payload_json.username }}</li>
+                {% endif %}
+                {% if block.payload_json.track_title %}
+                <li><strong><span data-i18n="I3lockchain_view.track_title">{{ _('I3lockchain_view.track_title') }}</span></strong> {{ block.payload_json.track_title }}</li>
+                <li><strong><span data-i18n="I3lockchain_view.track_id">{{ _('I3lockchain_view.track_id') }}</span></strong> {{ block.payload_json.track_id }}</li>
+                {% endif %}
+                {% if block.payload_json.tracks_count %}
+                <li><strong><span data-i18n="I3lockchain_view.tracks_affected">{{ _('I3lockchain_view.tracks_affected') }}</span></strong> {{ block.payload_json.tracks_count }}</li>
+                {% endif %}
+                {% if block.payload_json.cost_breakdown is mapping %}
+                <li><strong><span data-i18n="I3lockchain_view.cost_breakdown">{{ _('I3lockchain_view.cost_breakdown') }}</span></strong>
+                    <ul>
+                    {% for cost_type, amount in block.payload_json.cost_breakdown.items() %}
+                        <li>{{ cost_type }}: {{ amount }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+                {% endif %}
+                {% if block.payload_json.balances is mapping %}
+                <li><strong><span data-i18n="I3lockchain_view.balances">{{ _('I3lockchain_view.balances') }}</span></strong>
+                    <ul>
+                    {% for balance_type, amount in block.payload_json.balances.items() %}
+                        <li>{{ balance_type }}: {{ amount }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+                {% endif %}
+                {% if block.payload_json.effects is mapping %}
+                <li><strong><span data-i18n="I3lockchain_view.effects">{{ _('I3lockchain_view.effects') }}</span></strong>
+                    <ul>
+                    {% for effect_type, effect_value in block.payload_json.effects.items() %}
+                        <li>{{ effect_type }}: {{ effect_value }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+                {% endif %}
+                {% if block.payload_json.ip_address %}
+                <li><strong><span data-i18n="I3lockchain_view.ip_address">{{ _('I3lockchain_view.ip_address') }}</span></strong> {{ block.payload_json.ip_address }}</li>
+                {% endif %}
+                {% if block.action_type == 'SEED_NODE_VALIDATED' %}
+                <li><strong><span data-i18n="I3lockchain_view.chain_event">{{ _('I3lockchain_view.chain_event') }}</span></strong> <code>{{ block.payload_json.chain_event or 'network.node_validated' }}</code></li>
+                <li><strong><span data-i18n="I3lockchain_view.invitation_id">{{ _('I3lockchain_view.invitation_id') }}</span></strong> {{ block.payload_json.invitation_id }}</li>
+                <li><strong>Invitee:</strong> {{ block.payload_json.invitee_username }} (user #{{ block.payload_json.invitee_id }})</li>
+                <li><strong>Inviter:</strong> {{ block.payload_json.inviter_username or ('user #' ~ block.payload_json.inviter_id) }} (user #{{ block.payload_json.inviter_id }})</li>
+                {% if block.payload_json.invitee_rewards is mapping %}
+                <li><strong><span data-i18n="I3lockchain_view.invitee_wallet_isystem3_invitee">{{ _('I3lockchain_view.invitee_wallet_isystem3_invitee') }}</span></strong>
+                    <ul>
+                    {% for resource, amount in block.payload_json.invitee_rewards.items() %}
+                        <li>{{ resource | upper }}: +{{ amount }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+                {% endif %}
+                {% if block.payload_json.inviter_rewards is mapping %}
+                <li><strong><span data-i18n="I3lockchain_view.inviter_wallet_isystem3_inviter">{{ _('I3lockchain_view.inviter_wallet_isystem3_inviter') }}</span></strong>
+                    <ul>
+                    {% for resource, amount in (block.payload_json.inviter_rewards or {}).items() %}
+                        <li>{{ resource | upper }}: +{{ amount }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+                {% endif %}
+                {% endif %}
+            </ul>
+        </details>
+        {% endif %}
+        
+        {% if block.chain_effects %}
+        <details>
+            <summary>⛓️ Chain Effects</summary>
+            <ul class="ul-block4">
+                {% for effect in block.chain_effects %}
+                {% if effect is mapping %}
+                {% set details = effect.get('details', {}) if effect.get('details') is mapping else {} %}
+                <li>
+                    <strong>{{ effect.get('type', 'effect') }}:</strong>
+                    {% if effect.get('type') == 'SEED_NODE_REWARD_BREAKDOWN' and details %}
+                        <ul>
+                        <li>Treasury: {{ details.get('treasury') or 'Isystem3' }}</li>
+                        {% if details.get('invitee_username') %}
+                        <li>Invitee <strong>{{ details.invitee_username }}</strong>:
+                            {% set invitee_rewards = details.get('invitee_rewards') %}
+                            {% if invitee_rewards is mapping %}
+                            {% for resource, amount in invitee_rewards.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </li>
+                        {% endif %}
+                        {% if details.get('inviter_username') or details.get('inviter_id') %}
+                        <li>Inviter <strong>{{ details.get('inviter_username') or details.get('inviter_id') }}</strong>:
+                            {% set inviter_rewards = details.get('inviter_rewards') %}
+                            {% if inviter_rewards is mapping %}
+                            {% for resource, amount in inviter_rewards.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </li>
+                        {% endif %}
+                        </ul>
+                    {% elif effect.get('type') == 'ECONOMIC_EVENT' and details and details.get('event_type') == 'seed_node_validated' %}
+                        <ul>
+                        <li>From {{ details.get('treasury') or 'Isystem3' }}</li>
+                        {% if details.get('invitee_rewards') is mapping %}
+                        <li>Invitee:
+                            {% for resource, amount in details.invitee_rewards.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                        </li>
+                        {% endif %}
+                        {% if details.get('inviter_rewards') is mapping %}
+                        <li>Inviter:
+                            {% for resource, amount in details.inviter_rewards.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                        </li>
+                        {% endif %}
+                        </ul>
+                    {% elif effect.get('type') == 'SEED_NODE_VALIDATED' and details.get('invitee_rewards') is mapping %}
+                        <ul>
+                        <li>Invitee {{ details.get('invitee_username', '') }}:
+                            {% for resource, amount in details.invitee_rewards.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                        </li>
+                        <li>Inviter:
+                            {% set inviter_rewards2 = details.get('inviter_rewards') %}
+                            {% if inviter_rewards2 is mapping %}
+                            {% for resource, amount in inviter_rewards2.items() %}
+                            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </li>
+                        </ul>
+                    {% else %}
+                    {% if details.get('transaction_id') %}
+                        Transaction #{{ details.transaction_id }}
+                    {% endif %}
+                    {% if details.get('amount') %}
+                        - Amount: {{ details.amount }}
+                    {% endif %}
+                    {% if details.get('track_count') %}
+                        - {{ details.track_count }} tracks
+                    {% endif %}
+                    {% if details.get('track_id') %}
+                        - Track ID: {{ details.track_id }}
+                    {% endif %}
+                    {% if effect.get('message') %}
+                        - {{ effect.message }}
+                    {% endif %}
+                    {% endif %}
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+        
+        {% if block.transactions_rel and block.block_type not in ['action-block', 'upload-block', 'governance-block', 'action_upload_track'] and not _bt_lc.startswith('aia_exchange') %}
+        <details>
+            <summary>💳 Blockchain Transactions</summary>
+            <ul class="ul-block4">
+                {% for tx in block.transactions_rel %}
+                {% if tx.tx_type not in ['genesis_reward', 'genesis_cost'] or block.block_type in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+                {% set txd = pentablock_tx_display(tx, block.block_type) %}
+                <li>
+                    <strong>{{ tx.tx_type }}:</strong>
+                    {{ txd.from_display }} → {{ txd.to_display }}
+                    ({{ txd.amount_display }})
+                    {% if tx.data is mapping and tx.data.resource %}
+                        - {{ tx.data.resource }}
+                    {% endif %}
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+        
+        {% if block.data and block.block_type == 'sia_interaction' %}
+        <details>
+            <summary>🎯 SIA Transactions</summary>
+            <ul class="ul-block4">
+                {% set transactions = block.data | from_json %}
+                {% for tx in transactions if transactions is iterable %}
+                <li>
+                    {% if tx is mapping %}
+                    <strong>{{ tx.get('tx_type', '') }}:</strong>
+                    {{ tx.get('from_user', '') }} → {{ tx.get('to_user', '') }}
+                    {% if tx.get('amount') %}({{ tx.amount }}){% endif %}
+                    {% set tx_data = tx.get('data') if tx.get('data') is mapping else {} %}
+                    {% else %}
+                    <strong>{{ tx.tx_type }}:</strong>
+                    {{ tx.from_user }} → {{ tx.to_user }}
+                    {% if tx.amount %}({{ tx.amount }}){% endif %}
+                    {% set tx_data = tx.data if tx.data is mapping else {} %}
+                    {% endif %}
+                    {% if tx_data %}
+                        <br>
+                        <strong><span data-i18n="I3lockchain_view.resources">{{ _('I3lockchain_view.resources') }}</span></strong>
+                        MCCC: {{ tx_data.get('viewer_mccc') or tx_data.get('host_mccc') }},
+                        FUEL: {{ tx_data.get('viewer_fuel') or tx_data.get('host_fuel') }},
+                        GAS: {{ tx_data.get('viewer_gas') or tx_data.get('host_gas') }}
+                        {% if tx_data.get('chain_mccc') %}
+                        <br>
+                        <strong><span data-i18n="I3lockchain_view.chain_fees">{{ _('I3lockchain_view.chain_fees') }}</span></strong>
+                        MCCC: {{ tx_data.chain_mccc }},
+                        FUEL: {{ tx_data.chain_fuel }},
+                        GAS: {{ tx_data.chain_gas }}
+                        {% endif %}
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+    {% endif %}
+
+    {# Render +13 ITC for main-itc-block / i3-main-block #}
+{% if block.block_type in ('main-itc-block', 'i3-main-block') %}
+<details>
+    <summary>🟪 I3-Main-Block #{{ block.index }} — {{ block.itc_minted | default(13) }} ITC Minted</summary>
+    <p><strong><span data-i18n="I3lockchain_view.itc_minted">{{ _('I3lockchain_view.itc_minted') }}</span></strong> {{ block.itc_minted | default(13) }}</p>
+    {% if block.source_i3_block_ids %}
+    <p><strong><span data-i18n="I3lockchain_view.source_i3_block_ids">{{ _('I3lockchain_view.source_i3_block_ids') }}</span></strong> {{ block.source_i3_block_ids | join(', ') }}</p>
+    {% endif %}
+</details>
+{% endif %}
+
+{% if block.block_type in ('main-itc-block', 'i3-main-block') and block.transactions_json %}
+<details>
+    <summary>💳 Main Block Transactions</summary>
+    <ul class="ul-block4">
+        {% set main_txs = block.transactions_json | from_json %}
+        {% for tx in main_txs %}
+        <li>
+            {% if tx.tx_type == 'i3_block_include' %}
+            <strong>I3 Block #{{ tx.block_index }}</strong>
+            (id={{ tx.i3_block_id }}, hash={{ tx.hash }})
+            — McCC: {{ tx.mc_used }}, FUEL: {{ tx.fuel_used }}, GAS: {{ tx.gas_used }}, ITC: {{ tx.ITC }}
+            {% if tx.timestamp %}<br><em>{{ tx.timestamp }}</em>{% endif %}
+            {% elif tx.tx_type == 'treasury_credit' %}
+            <strong><span data-i18n="I3lockchain_view.treasury_credit">{{ _('I3lockchain_view.treasury_credit') }}</span></strong>
+            {{ tx.from_user }} → {{ tx.to_user }}
+            (+{{ tx.ITC }} ITC)
+            {% if tx.description %} — {{ tx.description }}{% endif %}
+            {% if tx.timestamp %}<br><em>{{ tx.timestamp }}</em>{% endif %}
+            {% else %}
+            <strong>{{ tx.description | default(tx.tx_type | default('transaction')) }}</strong>
+            {% if tx.ITC %} — ITC: {{ tx.ITC }}{% endif %}
+            {% if tx.mc_used is defined %} — McCC: {{ tx.mc_used }}, FUEL: {{ tx.fuel_used }}, GAS: {{ tx.gas_used }}{% endif %}
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}
+
+
+    {# Live session summary: emoji totals only — hide per-leg reward/burn tx logs #}
+    {% if block.block_type == 'LIVE_SESSION_SUMMARY' %}
+    {% include 'partials/live_session_summary_block.html' %}
+    {% elif block.transactions_rel %}
+    <details>
+        <summary>{% if _bt_lc.startswith('aia_exchange') %}💱 AIA Exchange Transactions{% else %}📄 Transaction Details{% endif %}</summary>
+        <ul class="ul-block4">
+        {% for tx in block.transactions_rel %}
+        {% if block.action_type == 'SEED_NODE_VALIDATED' and tx.tx_type and not (tx.tx_type.startswith('reward_network_node') or tx.tx_type.startswith('listen_')) %}
+        {# skip unrelated txs on seed-node action blocks #}
+        {% elif tx.tx_type not in ['genesis_reward', 'genesis_cost'] or block.block_type in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+            {% set txd = pentablock_tx_display(tx, block.block_type) %}
+            {% if not txd.hidden %}
+            {% include 'partials/pentablock_tx_detail.html' %}
+            {% endif %}
+        {% endif %}
+        {% endfor %}
+        {% if block.action_type == 'SEED_NODE_VALIDATED' and block.payload_json is mapping and block.payload_json.invitee_rewards is mapping %}
+        <li class="li-block-3 pentablock-tx-detail seed-node-tx-summary">
+            <strong><span data-i18n="I3lockchain_view.network_node_validated">{{ _('I3lockchain_view.network_node_validated') }}</span></strong> — Isystem3 treasury payout
+            <br>🌱 Invitee <strong>{{ block.payload_json.invitee_username }}</strong>:
+            {% for resource, amount in block.payload_json.invitee_rewards.items() %}
+            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+            {% endfor %}
+            {% if block.payload_json.inviter_rewards is mapping %}
+            <br>🌳 Inviter <strong>{{ block.payload_json.inviter_username or block.payload_json.inviter_id }}</strong>:
+            {% for resource, amount in block.payload_json.inviter_rewards.items() %}
+            +{{ amount }} {{ resource | upper }}{% if not loop.last %} · {% endif %}
+            {% endfor %}
+            {% endif %}
+        </li>
+        {% endif %}
+        </ul>
+    </details>
+    {% endif %}
+
+    {# Render subblocks #}
+    {% if block.subblocks and block.block_type != 'LIVE_SESSION_SUMMARY' %}
+    <details>
+        <summary>🟧 ITC Subblocks ({{ block.subblocks|length }})</summary>
+        <ul class="ul-block4">
+        {% for sb in block.subblocks %}
+            <li>
+                SubBlock #{{ sb.id }} — McCC: {{ sb.mc_used }}, FUEL: {{ sb.fuel_used }}, GAS: {{ sb.gas_used }}, ITC: 13.00
+            </li>
+        {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+
+{# Render included I3 blocks for i3-main-block / main-itc-block #}
+{% if block.block_type in ('main-itc-block', 'i3-main-block') and block.subblocks %}
+<details>
+    <summary>🔷 Included I3 Blocks ({{ block.subblocks|length }})</summary>
+    <ul class="ul-block4">
+        {% for sb in block.subblocks %}
+        <li class="li-block4">
+            I3 Block #{{ sb.block_index | default(sb.id) }}
+            {% if sb.hash %} ({{ sb.hash }}){% endif %}
+            — McCC: {{ sb.mc_used }}, FUEL: {{ sb.fuel_used }}, GAS: {{ sb.gas_used }}, ITC: {{ sb.minted_itc | default(1) }}
+        </li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}
+
+</div>
+{% endif %}
+{% endfor %}
+</div>
+
+<!-- 📄 Bottom Pagination Controls -->
+<div class="block" id="bottom-pagination-controls">
+    <div class="pagination-info">
+        <h3><span data-i18n="I3lockchain_view.blockchain_navigation_bottom">{{ _('I3lockchain_view.blockchain_navigation_bottom') }}</span></h3>
+        <p>
+            <strong>Page {{ current_page }} of {{ total_pages }}</strong> | 
+            Showing {{ unified_blocks|length }} blocks ({{ total_blocks }} total)
+        </p>
+    </div>
+    
+    <div class="pagination-buttons">
+        {% if has_prev %}
+            <a href="{{ url_for('I3lockchain_view', page=1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.first">{{ _('I3lockchain_view.first') }}</span></a>
+            <a href="{{ url_for('I3lockchain_view', page=current_page-1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.previous">{{ _('I3lockchain_view.previous') }}</span></a>
+        {% endif %}
+        
+        {% if current_page > 3 %}
+            <span class="pagination-ellipsis">...</span>
+        {% endif %}
+        
+        {% for p in range(current_page-2 if current_page > 2 else 1, current_page+3 if current_page+3 <= total_pages+1 else total_pages+1) %}
+            {% if p == current_page %}
+                <span class="pagination-btn current">{{ p }}</span>
+            {% else %}
+                <a href="{{ url_for('I3lockchain_view', page=p, q=search_query|default('', true)) }}" class="pagination-btn">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+        
+        {% if current_page < total_pages-2 %}
+            <span class="pagination-ellipsis">...</span>
+        {% endif %}
+        
+        {% if has_next %}
+            <a href="{{ url_for('I3lockchain_view', page=current_page+1, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.next">{{ _('I3lockchain_view.next') }}</span></a>
+            <a href="{{ url_for('I3lockchain_view', page=total_pages, q=search_query|default('', true)) }}" class="pagination-btn"><span data-i18n="I3lockchain_view.last">{{ _('I3lockchain_view.last') }}</span></a>
+        {% endif %}
+    </div>
+</div>
+
+
+{% endblock %}

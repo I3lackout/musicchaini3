@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}tac{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="agbs"><span data-i18n="tac.agbs">{{ _('tac.agbs') }}</span></h1>
+    </br>
+    {% include 'partials/legal_effective_date.html' %}
+    </br>
+    <p><span data-i18n="tac.welcome_to_musicchain_these_terms_and_conditions_terms_g">{{ _('tac.welcome_to_musicchain_these_terms_and_conditions_terms_g') }}</span></p>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.1_introduction">{{ _('tac.1_introduction') }}</span></h3>
+    <p><span data-i18n="tac.intro_platform">{{ _('tac.intro_platform') }}</span></p>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.2_eligibility">{{ _('tac.2_eligibility') }}</span></h2>
+    <p><span data-i18n="tac.to_use_musicchain_you_must">{{ _('tac.to_use_musicchain_you_must') }}</span></p>
+    <ul>
+        <li><span data-i18n="tac.be_at_least_18_years_old_or_have_reached_the_age_of_majo">{{ _('tac.be_at_least_18_years_old_or_have_reached_the_age_of_majo') }}</span></li>
+        <li><span data-i18n="tac.have_the_legal_capacity_to_agree_to_these_terms">{{ _('tac.have_the_legal_capacity_to_agree_to_these_terms') }}</span></li>
+        <li><span data-i18n="tac.comply_with_all_applicable_laws_and_regulations_in_your">{{ _('tac.comply_with_all_applicable_laws_and_regulations_in_your') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.3_use_of_the_platform">{{ _('tac.3_use_of_the_platform') }}</span></h2>
+    <p><span data-i18n="tac.musicchain_is_provided_for_personal_non_commercial_use_u">{{ _('tac.musicchain_is_provided_for_personal_non_commercial_use_u') }}</span></p>
+    <ul>
+        <li><span data-i18n="tac.use_the_platform_in_compliance_with_these_terms_and_appl">{{ _('tac.use_the_platform_in_compliance_with_these_terms_and_appl') }}</span></li>
+        <li><span data-i18n="tac.not_engage_in_unlawful_activities_such_as_fraud_hacking">{{ _('tac.not_engage_in_unlawful_activities_such_as_fraud_hacking') }}</span></li>
+        <li><span data-i18n="tac.maintain_the_security_of_your_wallet_and_private_keys_as">{{ _('tac.maintain_the_security_of_your_wallet_and_private_keys_as') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.4_wallets_and_blockchain_transactions">{{ _('tac.4_wallets_and_blockchain_transactions') }}</span></h2>
+    <ul>
+        <li><span data-i18n="tac.musicchain_integrates_with_third_party_wallet_providers">{{ _('tac.musicchain_integrates_with_third_party_wallet_providers') }}</span></li>
+        <li><span data-i18n="tac.transactions_on_the_blockchain_are_irreversible_musiccha">{{ _('tac.transactions_on_the_blockchain_are_irreversible_musiccha') }}</span></li>
+        <li><span data-i18n="tac.fees_e_g_gas_fees_associated_with_blockchain_transaction">{{ _('tac.fees_e_g_gas_fees_associated_with_blockchain_transaction') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.5_content_ownership_and_usage">{{ _('tac.5_content_ownership_and_usage') }}</span></h2>
+    <ul>
+        <li><span data-i18n="tac.you_retain_ownership_of_the_content_you_upload_or_share">{{ _('tac.you_retain_ownership_of_the_content_you_upload_or_share') }}</span></li>
+        <li><span data-i18n="tac.by_uploading_content_you_grant_musicchain_a_non_exclusiv">{{ _('tac.by_uploading_content_you_grant_musicchain_a_non_exclusiv') }}</span></li>
+        <li><span data-i18n="tac.you_represent_that_your_content_does_not_violate_the_int">{{ _('tac.you_represent_that_your_content_does_not_violate_the_int') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.6_privacy_and_data">{{ _('tac.6_privacy_and_data') }}</span></h2>
+    <ul>
+        <li>MusicChain respects your privacy. Please refer to our <a href="{{ url_for('dataprivacy.dataprivacy') }}" class="FD-Link underlined p-c-orange"><span data-i18n="tac.dataprivacy">{{ _('tac.dataprivacy') }}</span></a> for details on how we handle your data.</li>
+        <li>Support: <a href="mailto:support@musicchaini3.com"><span data-i18n="tac.support_musicchaini3_com">{{ _('tac.support_musicchaini3_com') }}</span></a>. Optional newsletter: <a href="mailto:newsletter@musicchaini3.com"><span data-i18n="tac.newsletter_musicchaini3_com">{{ _('tac.newsletter_musicchaini3_com') }}</span></a><span data-i18n="tac.opt_in_only">{{ _('tac.opt_in_only') }}</span></li>
+        <li><span data-i18n="tac.due_to_the_nature_of_blockchain_technology_certain_data">{{ _('tac.due_to_the_nature_of_blockchain_technology_certain_data') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.7_prohibited_activities">{{ _('tac.7_prohibited_activities') }}</span></h2>
+    <p><span data-i18n="tac.you_agree_not_to">{{ _('tac.you_agree_not_to') }}</span></p>
+    <ul>
+        <li><span data-i18n="tac.upload_malicious_code_viruses_or_any_content_that_disrup">{{ _('tac.upload_malicious_code_viruses_or_any_content_that_disrup') }}</span></li>
+        <li><span data-i18n="tac.impersonate_others_or_misrepresent_your_identity">{{ _('tac.impersonate_others_or_misrepresent_your_identity') }}</span></li>
+        <li><span data-i18n="tac.use_the_platform_for_illegal_activities_including_money">{{ _('tac.use_the_platform_for_illegal_activities_including_money') }}</span></li>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.8_limitation_of_liability">{{ _('tac.8_limitation_of_liability') }}</span></h2>
+    <ul>
+        <li><span data-i18n="tac.musicchain_is_provided_as_is_without_warranties_of_any_k">{{ _('tac.musicchain_is_provided_as_is_without_warranties_of_any_k') }}</span></li>
+        <li><span data-i18n="tac.musicchain_is_not_responsible_for_losses_or_damages_resu">{{ _('tac.musicchain_is_not_responsible_for_losses_or_damages_resu') }}</span></li>
+        <ul>
+            <li><span data-i18n="tac.blockchain_related_issues_such_as_network_failures_or_tr">{{ _('tac.blockchain_related_issues_such_as_network_failures_or_tr') }}</span></li>
+            <li><span data-i18n="tac.security_breaches_of_your_wallet_or_private_keys">{{ _('tac.security_breaches_of_your_wallet_or_private_keys') }}</span></li>
+            <li><span data-i18n="tac.user_uploaded_content_or_third_party_services">{{ _('tac.user_uploaded_content_or_third_party_services') }}</span></li>
+        </ul>
+    </ul>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.9_indemnification">{{ _('tac.9_indemnification') }}</span></h2>
+    <p><span data-i18n="tac.you_agree_to_indemnify_and_hold_harmless_musicchain_its">{{ _('tac.you_agree_to_indemnify_and_hold_harmless_musicchain_its') }}</span></p>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.10_modifications_to_the_platform">{{ _('tac.10_modifications_to_the_platform') }}</span></h2>
+    <p><span data-i18n="tac.musicchain_reserves_the_right_to_modify_suspend_or_termi">{{ _('tac.musicchain_reserves_the_right_to_modify_suspend_or_termi') }}</span></p>
+    </br>
+    <h3 class="Footer-Heading"><span data-i18n="tac.11_governing_law_and_dispute_resolution">{{ _('tac.11_governing_law_and_dispute_resolution') }}</span></h3>
+    <ul>
+        <li><span data-i18n="tac.these_terms_are_governed_by_the_laws_of_the_fantastic_wo">{{ _('tac.these_terms_are_governed_by_the_laws_of_the_fantastic_wo') }}</span></li>
+    </ul>
+
+</div>
+{% endblock %}

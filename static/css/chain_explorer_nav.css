@@ -1,0 +1,57 @@
+.chain-explorer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem 0.5rem;
+  max-width: 1100px;
+  margin: 0 auto 1.25rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 232, 250, 0.22);
+  background: rgba(8, 14, 22, 0.55);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.chain-nav-link {
+  color: #7ee8fa;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.chain-nav-link:hover {
+  color: #f5d76e;
+  text-decoration: underline;
+}
+
+.chain-nav-link.is-active {
+  color: #f5d76e;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: default;
+}
+
+.chain-nav-sep {
+  color: rgba(255, 255, 255, 0.28);
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .chain-explorer-nav {
+    font-size: 0.85rem;
+    padding: 0.55rem 0.65rem;
+    justify-content: center;
+  }
+
+  .chain-nav-sep {
+    display: none;
+  }
+
+  .chain-nav-link {
+    padding: 0.15rem 0.35rem;
+    flex: 0 1 auto;
+  }
+}

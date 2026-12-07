@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="musicchain_trades.musicchain_trades">{{ _('musicchain_trades.musicchain_trades') }}</span></h2>
+    <p><span data-i18n="musicchain_trades.on_chain_music_trading_and_marketplace_information">{{ _('musicchain_trades.on_chain_music_trading_and_marketplace_information') }}</span></p>
+    
+    <div class="trade-info">
+        <h3><span data-i18n="musicchain_trades.trade_statistics">{{ _('musicchain_trades.trade_statistics') }}</span></h3>
+        <p><span data-i18n="musicchain_trades.24h_trades_89">{{ _('musicchain_trades.24h_trades_89') }}</span></p>
+        <p><span data-i18n="musicchain_trades.total_volume_456_mccc">{{ _('musicchain_trades.total_volume_456_mccc') }}</span></p>
+        <p><span data-i18n="musicchain_trades.active_orders_23">{{ _('musicchain_trades.active_orders_23') }}</span></p>
+    </div>
+    
+    <div class="recent-trades">
+        <h3><span data-i18n="musicchain_trades.recent_trades">{{ _('musicchain_trades.recent_trades') }}</span></h3>
+        <ul>
+            <li><span data-i18n="musicchain_trades.track_12_25_mccc">{{ _('musicchain_trades.track_12_25_mccc') }}</span></li>
+            <li><span data-i18n="musicchain_trades.track_45_18_mccc">{{ _('musicchain_trades.track_45_18_mccc') }}</span></li>
+            <li><span data-i18n="musicchain_trades.track_78_32_mccc">{{ _('musicchain_trades.track_78_32_mccc') }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

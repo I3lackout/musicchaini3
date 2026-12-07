@@ -1,0 +1,501 @@
+{% extends 'me3r_base.html' %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/economics_analytics.css') }}">
+{% endblock %}
+
+{% block me3r_content %}
+<div class="ea-page-wrapper" style="padding-top: 10px;">
+    <!-- Header & Platform Macro Overview -->
+    <div class="ea-header">
+        <div class="ea-title-group">
+            <div>
+                <h2 class="ea-title" style="font-size: 1.45rem;">🌐 Me³r Economics Intelligence &amp; Simulator</h2>
+                <div class="ea-subtitle">
+                    Macro resource liquidity, Revolut fiat reconciliation, network velocity, and Digital Twin Scenario Simulator.
+                </div>
+            </div>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <span class="ea-user-badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    ● Verified Ledger Integrity
+                </span>
+                <a href="{{ url_for('economics_page') }}" class="ea-filter-btn" style="text-decoration: none; padding: 6px 12px; background: rgba(0, 229, 255, 0.12); color: #00e5ff; border-color: rgba(0, 229, 255, 0.3);">
+                    ⚡ User Economics
+                </a>
+            </div>
+        </div>
+
+        <!-- Timeframe Selector -->
+        <div class="ea-timeframe-pills">
+            {% for tf, label in [('7d', '7D'), ('30d', '30D (Default)'), ('90d', '90D'), ('95d', '95D'), ('365d', '1Y'), ('all', 'ALL')] %}
+                <button type="button" 
+                        class="ea-pill-btn {% if timeframe == tf %}active{% endif %}" 
+                        onclick="switchAdminTimeframe('{{ tf }}')">
+                    {{ label }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 1. Macro Circulation Supply Grid -->
+    <div class="ea-resources-grid">
+        <!-- Total McCC -->
+        <div class="ea-card ea-card-cyan">
+            <div class="ea-card-header">
+                <span class="ea-card-name" style="color: #00e5ff;">💎 Circulating McCC</span>
+                <span class="ea-card-icon">💎</span>
+            </div>
+            <div class="ea-card-val">{{ '{:,.2f}'.format(summary.supply.mccc if summary and summary.supply else 0.0) }}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="ea-subtitle" style="font-size: 0.76rem;">Platform Total Balance</span>
+                <span class="ea-card-badge ea-badge-pos">Canonical Ledger</span>
+            </div>
+        </div>
+
+        <!-- Total FUEL -->
+        <div class="ea-card ea-card-highlight">
+            <div class="ea-card-header">
+                <span class="ea-card-name" style="color: #ff8400;">⛽ Circulating FUEL</span>
+                <span class="ea-card-icon">⛽</span>
+            </div>
+            <div class="ea-card-val">{{ '{:,.2f}'.format(summary.supply.fuel if summary and summary.supply else 0.0) }}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="ea-subtitle" style="font-size: 0.76rem;">Upload Reserve Pool</span>
+                <span class="ea-card-badge ea-badge-neutral">Burnable Gas</span>
+            </div>
+        </div>
+
+        <!-- Total GAS -->
+        <div class="ea-card" style="border-color: rgba(244, 63, 94, 0.25);">
+            <div class="ea-card-header">
+                <span class="ea-card-name" style="color: #f43f5e;">🔥 Circulating GAS</span>
+                <span class="ea-card-icon">🔥</span>
+            </div>
+            <div class="ea-card-val">{{ '{:,.2f}'.format(summary.supply.gas if summary and summary.supply else 0.0) }}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="ea-subtitle" style="font-size: 0.76rem;">Interaction Fuel</span>
+                <span class="ea-card-badge ea-badge-neutral">Fee Power</span>
+            </div>
+        </div>
+
+        <!-- Total ITC -->
+        <div class="ea-card ea-card-purple">
+            <div class="ea-card-header">
+                <span class="ea-card-name" style="color: #c084fc;">🛡️ Circulating ITC</span>
+                <span class="ea-card-icon">🛡️</span>
+            </div>
+            <div class="ea-card-val">{{ '{:,.4f}'.format(summary.supply.itc if summary and summary.supply else 0.0) }}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="ea-subtitle" style="font-size: 0.76rem;">Chain Governance Staked</span>
+                <span class="ea-card-badge ea-badge-pos">Consensus Bond</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Fiat Treasury & Revolut Conversion Metrics -->
+    <div class="ea-columns-grid">
+        <!-- Fiat Treasury Card -->
+        <div class="ea-panel">
+            <div class="ea-panel-header">
+                <h3 class="ea-panel-title ea-title-orders">
+                    <span>💶</span> Revolut Fiat Treasury Volume ({{ timeframe|upper }})
+                </h3>
+                <span class="ea-subtitle">External Fiat Inflows</span>
+            </div>
+
+            <div class="ea-orders-summary" style="margin-bottom: 20px;">
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" style="color: #10b981;">
+                        €{{ '{:,.2f}'.format(summary.fiat.gross_volume_eur if summary and summary.fiat else 0.0) }}
+                    </div>
+                    <div class="ea-order-stat-lbl">Gross Revenue ({{ timeframe }})</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val">
+                        {{ summary.fiat.paid_orders_count if summary and summary.fiat else 0 }}
+                    </div>
+                    <div class="ea-order-stat-lbl">Paid Orders</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val">
+                        {{ summary.fiat.conversion_rate_pct if summary and summary.fiat else 0.0 }}%
+                    </div>
+                    <div class="ea-order-stat-lbl">Checkout Conversion</div>
+                </div>
+            </div>
+
+            <div class="ea-flow-row">
+                <span style="color: #94a3b8;">Average Order Size</span>
+                <span style="font-weight: 700; color: #fff;">€{{ '{:,.2f}'.format(summary.fiat.average_order_eur if summary and summary.fiat else 0.0) }}</span>
+            </div>
+            <div class="ea-flow-row">
+                <span style="color: #94a3b8;">Pending Review Orders</span>
+                <span style="font-weight: 700; color: #f59e0b;">{{ summary.fiat.pending_orders_count if summary and summary.fiat else 0 }}</span>
+            </div>
+            <div class="ea-flow-row">
+                <span style="color: #94a3b8;">Reconciled Bank Matches</span>
+                <span style="font-weight: 700; color: #10b981;">{{ summary.participation.reconciled_bank_matches if summary and summary.participation else 0 }}</span>
+            </div>
+        </div>
+
+        <!-- Macro Network & Entitlements Card -->
+        <div class="ea-panel">
+            <div class="ea-panel-header">
+                <h3 class="ea-panel-title ea-title-flow">
+                    <span>👥</span> Network Velocity &amp; Entitlements
+                </h3>
+                <span class="ea-subtitle">Platform Participation</span>
+            </div>
+
+            <div class="ea-orders-summary" style="margin-bottom: 20px;">
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" style="color: #ff8400;">
+                        {{ summary.participation.active_users if summary and summary.participation else 0 }}
+                    </div>
+                    <div class="ea-order-stat-lbl">Active Economic Users</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" style="color: #00e5ff;">
+                        {{ summary.participation.active_upload_passes if summary and summary.participation else 0 }}
+                    </div>
+                    <div class="ea-order-stat-lbl">Active Upload Passes</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" style="color: #cbd5e1;">
+                        {{ summary.participation.consumed_upload_passes if summary and summary.participation else 0 }}
+                    </div>
+                    <div class="ea-order-stat-lbl">Consumed Passes</div>
+                </div>
+            </div>
+
+            <div class="ea-flow-row" style="margin-bottom: 6px;">
+                <span style="color: #94a3b8;">iX3 AMM Swaps</span>
+                <span style="font-weight: 700; color: #c084fc;">{{ summary.participation.total_amm_swaps if summary and summary.participation else 0 }}</span>
+            </div>
+            <div class="ea-flow-row" style="margin-bottom: 6px;">
+                <span style="color: #94a3b8;">iX3 Bridge Ascend / Return</span>
+                <span style="font-weight: 700; color: #38bdf8;">{{ summary.participation.total_bridge_transactions if summary and summary.participation else 0 }}</span>
+            </div>
+            <div class="ea-flow-row" style="margin-bottom: 14px;">
+                <span style="color: #94a3b8;">P2P Peer Trades</span>
+                <span style="font-weight: 700; color: #fbbf24;">{{ summary.participation.total_peer_trades if summary and summary.participation else 0 }}</span>
+            </div>
+
+            <div class="ea-explainer-box" style="border-left-color: #ff8400;">
+                <strong>💡 Multi-Tier Sinks &amp; Minting Balance:</strong>
+                Uploaded tracks burn creator FUEL, while listeners mint McCC rewards based on verified watchtime blocks. Fiat upload pass sales directly feed creator incentives and server hosting reserves.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Digital Twin Scenario Simulator (Interactive Module) -->
+    <div class="ea-simulator-card" id="simulator-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.5rem;">🔮</span>
+                <div>
+                    <h2 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin: 0;">Digital Twin Economic Simulator</h2>
+                    <div class="ea-subtitle">Interactive what-if stress-testing of platform supply trajectories, burn sinks, and treasury revenue.</div>
+                </div>
+            </div>
+            <div class="ea-sim-actions" style="margin-bottom: 0;">
+                <button type="button" class="ea-btn-sim-reset" onclick="resetSimulator()">Reset</button>
+                <button type="button" class="ea-btn-sim-run" id="btn-run-sim" onclick="runSimulation()">
+                    <span id="sim-spinner" style="display: none;">⏳</span>
+                    <span>⚡ Run Scenario Projection</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Simulator Sliders Grid -->
+        <div class="ea-sim-controls-grid">
+            <!-- Uploads Delta -->
+            <div class="ea-slider-box">
+                <div class="ea-slider-head">
+                    <span class="ea-slider-title">Creator Uploads Growth</span>
+                    <span class="ea-slider-val" id="badge-uploads">+0%</span>
+                </div>
+                <input type="range" class="ea-range-input" id="slider-uploads" min="-50" max="200" step="5" value="0" oninput="updateSliderBadge('uploads', this.value, '%')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+                    <span>-50%</span><span>Baseline (0%)</span><span>+200%</span>
+                </div>
+            </div>
+
+            <!-- Listening Delta -->
+            <div class="ea-slider-box">
+                <div class="ea-slider-head">
+                    <span class="ea-slider-title">Listening Stream Volume</span>
+                    <span class="ea-slider-val" id="badge-listening">+0%</span>
+                </div>
+                <input type="range" class="ea-range-input" id="slider-listening" min="-50" max="300" step="5" value="0" oninput="updateSliderBadge('listening', this.value, '%')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+                    <span>-50%</span><span>Baseline (0%)</span><span>+300%</span>
+                </div>
+            </div>
+
+            <!-- FUEL Burn Multiplier -->
+            <div class="ea-slider-box">
+                <div class="ea-slider-head">
+                    <span class="ea-slider-title">FUEL Burn Multiplier</span>
+                    <span class="ea-slider-val" id="badge-fuel">1.00x</span>
+                </div>
+                <input type="range" class="ea-range-input" id="slider-fuel" min="0.2" max="3.0" step="0.1" value="1.0" oninput="updateSliderBadge('fuel', this.value, 'x')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+                    <span>0.2x</span><span>Standard (1.0x)</span><span>3.0x</span>
+                </div>
+            </div>
+
+            <!-- Creator Royalty Multiplier -->
+            <div class="ea-slider-box">
+                <div class="ea-slider-head">
+                    <span class="ea-slider-title">Creator Royalty Rate</span>
+                    <span class="ea-slider-val" id="badge-royalty">1.00x</span>
+                </div>
+                <input type="range" class="ea-range-input" id="slider-royalty" min="0.2" max="2.5" step="0.1" value="1.0" oninput="updateSliderBadge('royalty', this.value, 'x')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+                    <span>0.2x</span><span>Standard (1.0x)</span><span>2.5x</span>
+                </div>
+            </div>
+
+            <!-- Horizon Days -->
+            <div class="ea-slider-box">
+                <div class="ea-slider-head">
+                    <span class="ea-slider-title">Simulation Horizon</span>
+                    <span class="ea-slider-val" id="badge-horizon">60 Days</span>
+                </div>
+                <input type="range" class="ea-range-input" id="slider-horizon" min="15" max="180" step="5" value="60" oninput="updateSliderBadge('horizon', this.value, ' Days')">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+                    <span>15 Days</span><span>60 Days</span><span>180 Days</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulation Results Section -->
+        <div id="sim-results-wrapper">
+            {% set sim = baseline_sim or {} %}
+            <!-- Health State Banner -->
+            <div class="ea-sim-health-banner" id="sim-health-banner" style="border-left: 4px solid {{ sim.health.color if sim.health else '#00e5ff' }};">
+                <div>
+                    <div class="ea-sim-health-status" id="sim-health-status" style="color: {{ sim.health.color if sim.health else '#00e5ff' }};">
+                        <span>●</span>
+                        <span id="sim-health-title">{{ sim.health.status if sim.health else 'Stable Equilibrium' }}</span>
+                    </div>
+                    <div class="ea-sim-health-recom" id="sim-health-recom">
+                        {{ sim.health.recommendation if sim.health else 'Resource flows remain within standard bounds. System operating normally.' }}
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 0.78rem; color: #94a3b8;">
+                    Horizon: <strong style="color: #fff;" id="sim-horizon-echo">{{ sim.scenario.horizon_days if sim.scenario else 60 }} Days</strong>
+                </div>
+            </div>
+
+            <!-- Projected Trajectory KPI Cards -->
+            <div class="ea-sim-kpi-grid">
+                <div class="ea-sim-kpi-card" style="border-color: rgba(0, 229, 255, 0.3);">
+                    <div class="ea-sim-kpi-lbl">Projected Final McCC</div>
+                    <div class="ea-sim-kpi-val" style="color: #00e5ff;" id="sim-val-mccc">
+                        {{ '{:,.2f}'.format(sim.projected_final.mccc if sim.projected_final else 0.0) }}
+                    </div>
+                    <div class="ea-sim-kpi-delta" style="color: #00e5ff;" id="sim-delta-mccc">Baseline: {{ '{:,.2f}'.format(sim.baseline_supply.mccc if sim.baseline_supply else 0.0) }}</div>
+                </div>
+
+                <div class="ea-sim-kpi-card" style="border-color: rgba(255, 132, 0, 0.3);">
+                    <div class="ea-sim-kpi-lbl">Projected Final FUEL</div>
+                    <div class="ea-sim-kpi-val" style="color: #ff8400;" id="sim-val-fuel">
+                        {{ '{:,.2f}'.format(sim.projected_final.fuel if sim.projected_final else 0.0) }}
+                    </div>
+                    <div class="ea-sim-kpi-delta" style="color: #ff8400;" id="sim-delta-fuel">Baseline: {{ '{:,.2f}'.format(sim.baseline_supply.fuel if sim.baseline_supply else 0.0) }}</div>
+                </div>
+
+                <div class="ea-sim-kpi-card" style="border-color: rgba(244, 63, 94, 0.3);">
+                    <div class="ea-sim-kpi-lbl">Projected Final GAS</div>
+                    <div class="ea-sim-kpi-val" style="color: #f43f5e;" id="sim-val-gas">
+                        {{ '{:,.2f}'.format(sim.projected_final.gas if sim.projected_final else 0.0) }}
+                    </div>
+                    <div class="ea-sim-kpi-delta" style="color: #f43f5e;" id="sim-delta-gas">Baseline: {{ '{:,.2f}'.format(sim.baseline_supply.gas if sim.baseline_supply else 0.0) }}</div>
+                </div>
+
+                <div class="ea-sim-kpi-card" style="border-color: rgba(168, 85, 247, 0.3);">
+                    <div class="ea-sim-kpi-lbl">Projected Final ITC</div>
+                    <div class="ea-sim-kpi-val" style="color: #c084fc;" id="sim-val-itc">
+                        {{ '{:,.4f}'.format(sim.projected_final.itc if sim.projected_final else 0.0) }}
+                    </div>
+                    <div class="ea-sim-kpi-delta" style="color: #c084fc;" id="sim-delta-itc">Baseline: {{ '{:,.4f}'.format(sim.baseline_supply.itc if sim.baseline_supply else 0.0) }}</div>
+                </div>
+
+                <div class="ea-sim-kpi-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                    <div class="ea-sim-kpi-lbl">Cumulative EUR Gross</div>
+                    <div class="ea-sim-kpi-val" style="color: #10b981;" id="sim-val-eur">
+                        €{{ '{:,.2f}'.format(sim.projected_final.eur_gross if sim.projected_final else 0.0) }}
+                    </div>
+                    <div class="ea-sim-kpi-delta" style="color: #10b981;">Treasury Inflow</div>
+                </div>
+            </div>
+
+            <!-- Timeline Step Projections Table -->
+            <div class="ea-table-responsive" style="margin-top: 16px;">
+                <table class="ea-ledger-table" id="sim-timeline-table">
+                    <thead>
+                        <tr>
+                            <th class="ea-ledger-th">Day</th>
+                            <th class="ea-ledger-th">Projected McCC</th>
+                            <th class="ea-ledger-th">Projected FUEL</th>
+                            <th class="ea-ledger-th">Projected GAS</th>
+                            <th class="ea-ledger-th">Projected ITC</th>
+                            <th class="ea-ledger-th">Cumulative EUR Fiat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sim-timeline-body">
+                        {% if sim and sim.timeline %}
+                            {% for step in sim.timeline %}
+                            <tr class="ea-ledger-tr">
+                                <td class="ea-ledger-td" style="font-weight: 700; color: #fff;">Day {{ step.day }}</td>
+                                <td class="ea-ledger-td" style="color: #00e5ff; font-variant-numeric: tabular-nums;">{{ '{:,.2f}'.format(step.mccc_projected) }}</td>
+                                <td class="ea-ledger-td" style="color: #ff8400; font-variant-numeric: tabular-nums;">{{ '{:,.2f}'.format(step.fuel_projected) }}</td>
+                                <td class="ea-ledger-td" style="color: #f43f5e; font-variant-numeric: tabular-nums;">{{ '{:,.2f}'.format(step.gas_projected) }}</td>
+                                <td class="ea-ledger-td" style="color: #c084fc; font-variant-numeric: tabular-nums;">{{ '{:,.4f}'.format(step.itc_projected) }}</td>
+                                <td class="ea-ledger-td" style="color: #10b981; font-weight: 700; font-variant-numeric: tabular-nums;">€{{ '{:,.2f}'.format(step.eur_gross_cumulative) }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="ea-ledger-td" style="text-align: center; color: #94a3b8; padding: 20px;">
+                                    Adjust sliders above and click Run Scenario Projection.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchAdminTimeframe(tf) {
+        window.location.href = "{{ url_for('me3r.me3r_economics') }}?range=" + encodeURIComponent(tf);
+    }
+
+    function updateSliderBadge(key, val, unit) {
+        const badge = document.getElementById('badge-' + key);
+        if (!badge) return;
+        if (unit === '%') {
+            const num = parseFloat(val);
+            badge.textContent = (num >= 0 ? '+' : '') + num + '%';
+        } else if (unit === 'x') {
+            badge.textContent = parseFloat(val).toFixed(2) + 'x';
+        } else {
+            badge.textContent = val + unit;
+        }
+    }
+
+    function resetSimulator() {
+        document.getElementById('slider-uploads').value = 0;
+        updateSliderBadge('uploads', 0, '%');
+
+        document.getElementById('slider-listening').value = 0;
+        updateSliderBadge('listening', 0, '%');
+
+        document.getElementById('slider-fuel').value = 1.0;
+        updateSliderBadge('fuel', 1.0, 'x');
+
+        document.getElementById('slider-royalty').value = 1.0;
+        updateSliderBadge('royalty', 1.0, 'x');
+
+        document.getElementById('slider-horizon').value = 60;
+        updateSliderBadge('horizon', 60, ' Days');
+
+        runSimulation();
+    }
+
+    function runSimulation() {
+        const payload = {
+            horizon_days: parseInt(document.getElementById('slider-horizon').value || 60),
+            multipliers: {
+                uploads_delta_pct: parseFloat(document.getElementById('slider-uploads').value || 0),
+                listening_delta_pct: parseFloat(document.getElementById('slider-listening').value || 0),
+                fuel_burn_mult: parseFloat(document.getElementById('slider-fuel').value || 1.0),
+                creator_royalty_mult: parseFloat(document.getElementById('slider-royalty').value || 1.0)
+            }
+        };
+
+        const btn = document.getElementById('btn-run-sim');
+        const spinner = document.getElementById('sim-spinner');
+        btn.classList.add('ea-simulating');
+        if (spinner) spinner.style.display = 'inline';
+
+        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+        const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
+
+        fetch('/api/economics/admin/simulate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            btn.classList.remove('ea-simulating');
+            if (spinner) spinner.style.display = 'none';
+
+            if (!data || !data.simulation) {
+                console.error("Simulation error:", data);
+                return;
+            }
+
+            const sim = data.simulation;
+
+            // 1. Health Banner
+            const banner = document.getElementById('sim-health-banner');
+            banner.style.borderLeftColor = sim.health.color;
+            const statusEl = document.getElementById('sim-health-status');
+            statusEl.style.color = sim.health.color;
+            document.getElementById('sim-health-title').textContent = sim.health.status;
+            document.getElementById('sim-health-recom').textContent = sim.health.recommendation;
+            document.getElementById('sim-horizon-echo').textContent = sim.scenario.horizon_days + ' Days';
+
+            // 2. Projected Final Values
+            document.getElementById('sim-val-mccc').textContent = sim.projected_final.mccc.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('sim-delta-mccc').textContent = 'Baseline: ' + sim.baseline_supply.mccc.toLocaleString('en-US', {minimumFractionDigits: 2});
+
+            document.getElementById('sim-val-fuel').textContent = sim.projected_final.fuel.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('sim-delta-fuel').textContent = 'Baseline: ' + sim.baseline_supply.fuel.toLocaleString('en-US', {minimumFractionDigits: 2});
+
+            document.getElementById('sim-val-gas').textContent = sim.projected_final.gas.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('sim-delta-gas').textContent = 'Baseline: ' + sim.baseline_supply.gas.toLocaleString('en-US', {minimumFractionDigits: 2});
+
+            document.getElementById('sim-val-itc').textContent = sim.projected_final.itc.toLocaleString('en-US', {minimumFractionDigits: 4, maximumFractionDigits: 4});
+            document.getElementById('sim-delta-itc').textContent = 'Baseline: ' + sim.baseline_supply.itc.toLocaleString('en-US', {minimumFractionDigits: 4});
+
+            document.getElementById('sim-val-eur').textContent = '€' + sim.projected_final.eur_gross.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            // 3. Timeline Table
+            const tbody = document.getElementById('sim-timeline-body');
+            if (sim.timeline && sim.timeline.length > 0) {
+                let html = '';
+                sim.timeline.forEach(step => {
+                    html += `
+                        <tr class="ea-ledger-tr">
+                            <td class="ea-ledger-td" style="font-weight: 700; color: #fff;">Day ${step.day}</td>
+                            <td class="ea-ledger-td" style="color: #00e5ff; font-variant-numeric: tabular-nums;">${step.mccc_projected.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                            <td class="ea-ledger-td" style="color: #ff8400; font-variant-numeric: tabular-nums;">${step.fuel_projected.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                            <td class="ea-ledger-td" style="color: #f43f5e; font-variant-numeric: tabular-nums;">${step.gas_projected.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                            <td class="ea-ledger-td" style="color: #c084fc; font-variant-numeric: tabular-nums;">${step.itc_projected.toLocaleString('en-US', {minimumFractionDigits: 4})}</td>
+                            <td class="ea-ledger-td" style="color: #10b981; font-weight: 700; font-variant-numeric: tabular-nums;">€${step.eur_gross_cumulative.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            }
+        })
+        .catch(err => {
+            btn.classList.remove('ea-simulating');
+            if (spinner) spinner.style.display = 'none';
+            console.error("Simulation request failed:", err);
+        });
+    }
+</script>
+{% endblock %}

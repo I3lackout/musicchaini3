@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="exchanges.blockchain_exchanges">{{ _('exchanges.blockchain_exchanges') }}</span></h2>
+    <p><span data-i18n="exchanges.decentralized_exchange_information_and_trading_pairs">{{ _('exchanges.decentralized_exchange_information_and_trading_pairs') }}</span></p>
+    
+    <div class="exchange-info">
+        <h3><span data-i18n="exchanges.available_exchanges">{{ _('exchanges.available_exchanges') }}</span></h3>
+        <ul>
+            <li><span data-i18n="exchanges.musicchain_dex">{{ _('exchanges.musicchain_dex') }}</span></li>
+            <li><span data-i18n="exchanges.itc_exchange">{{ _('exchanges.itc_exchange') }}</span></li>
+            <li><span data-i18n="exchanges.creator_token_exchange">{{ _('exchanges.creator_token_exchange') }}</span></li>
+        </ul>
+    </div>
+    
+    <div class="exchange-stats">
+        <h3><span data-i18n="exchanges.exchange_statistics">{{ _('exchanges.exchange_statistics') }}</span></h3>
+        <p><span data-i18n="exchanges.24h_volume_1_234_mccc">{{ _('exchanges.24h_volume_1_234_mccc') }}</span></p>
+        <p><span data-i18n="exchanges.total_pairs_12">{{ _('exchanges.total_pairs_12') }}</span></p>
+        <p><span data-i18n="exchanges.active_traders_45">{{ _('exchanges.active_traders_45') }}</span></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+  <style>
+    .mc-safety-wrap { max-width: 920px; margin: 18px auto 40px; display: flex; flex-direction: column; gap: 18px; }
+    .mc-safety-card { background: rgba(8, 28, 39, 0.92); border: 1px solid #17495a; border-radius: 14px; padding: 18px 20px; color: #effcff; }
+    .mc-safety-card h2 { margin: 0 0 8px; color: #00ffff; font-size: 18px; }
+    .mc-safety-muted { color: #9fc4cf; font-size: 13px; margin: 0 0 12px; }
+    .mc-safety-list { display: flex; flex-direction: column; gap: 10px; }
+    .mc-safety-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #1b5365; background: #0c2531; }
+    .mc-safety-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #1b5365; color: #9beeff; }
+    .mc-safety-badge.is-active { border-color: #ff7777; color: #ff9c9c; }
+    .mc-safety-badge.is-ok { border-color: #46f07e; color: #46f07e; }
+    .mc-safety-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #00ffff; background: rgba(0, 255, 255, 0.14); color: #effcff; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .mc-safety-btn:hover { background: rgba(0, 255, 255, 0.25); }
+    .mc-safety-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
+    .mc-safety-input, .mc-safety-select, .mc-safety-textarea { background: #0c2531; border: 1px solid #1b5365; border-radius: 8px; color: #effcff; padding: 8px 10px; font-size: 13px; width: 100%; box-sizing: border-box; }
+    .mc-safety-textarea { grid-column: 1 / -1; min-height: 70px; resize: vertical; }
+    .mc-appeal-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; width: 100%; }
+    .mc-appeal-box input { flex: 1 1 220px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+<h1>🛡️ Safety, Moderation &amp; I3 Guardian 🛡️</h1>
+
+{% set settings_index_active = 'safety' %}
+{% include 'partials/settings_index_summary.html' %}
+
+<div class="mc-safety-wrap">
+  <section class="mc-safety-card" aria-labelledby="safetyReportHeading">
+    <h2 id="safetyReportHeading">🚩 Report Abusive Behavior or Content</h2>
+    <p class="mc-safety-muted">
+      Submit a report directly to the <strong>I3 Guardian</strong> security engine. You can also report individual tracks, comments, profiles, or live chat messages inline.
+    </p>
+    <form id="mcDirectReportForm" class="mc-safety-form">
+      <select id="mcDirectTargetType" class="mc-safety-select" aria-label="Target type">
+        <option value="user">Abusive User / Behavior (by User ID)</option>
+        <option value="comment">Track Comment (by Comment ID)</option>
+        <option value="track">Track / Video (by Track ID)</option>
+        <option value="live_session">Live Session (by Session ID)</option>
+        <option value="chat_message">Live Chat Message (by Message ID)</option>
+      </select>
+      <input type="number" id="mcDirectTargetId" class="mc-safety-input" min="1" placeholder="Target ID (e.g. User ID or Comment ID)" required>
+      <select id="mcDirectCategory" class="mc-safety-select" aria-label="Report category">
+        <option value="harassment_hate">Harassment, hate speech, or abusive behavior</option>
+        <option value="nudity_sexual">Nudity or sexual content</option>
+        <option value="graphic_violence">Graphic violence or threats</option>
+        <option value="drugs_weapons">Illegal drugs or weapons</option>
+        <option value="spam_scam">Spam, bots, or scam</option>
+        <option value="copyright">Copyright infringement</option>
+        <option value="other">Other safety issue</option>
+      </select>
+      <textarea id="mcDirectDetails" class="mc-safety-textarea" maxlength="500" placeholder="Describe the abusive behavior or safety concern (max 500 chars)..."></textarea>
+      <div>
+        <button type="submit" class="mc-safety-btn">Submit Report to I3 Guardian</button>
+        <span id="mcDirectReportStatus" class="mc-safety-muted" style="margin-left: 10px;"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="mc-safety-card" aria-labelledby="blockedUsersHeading">
+    <h2 id="blockedUsersHeading">🚫 Blocked Users</h2>
+    <p class="mc-safety-muted">Comments and interactions from blocked users are hidden from your view.</p>
+    <div id="mcBlockedUsersList" class="mc-safety-list">Loading blocked users…</div>
+  </section>
+
+  <section class="mc-safety-card" aria-labelledby="myReportsHeading">
+    <h2 id="myReportsHeading">📋 My Submitted Reports</h2>
+    <p class="mc-safety-muted">Track moderation decisions on reports you submitted.</p>
+    <div id="mcMyReportsList" class="mc-safety-list">Loading reports…</div>
+  </section>
+
+  <section class="mc-safety-card" aria-labelledby="mySanctionsHeading">
+    <h2 id="mySanctionsHeading">🛡️ My I3 Guardian Enforcement &amp; Appeals</h2>
+    <p class="mc-safety-muted">Active or past scope-specific restrictions and appeal status. Balances are never confiscated by I3 Guardian.</p>
+    <div id="mcMySanctionsList" class="mc-safety-list">Loading Guardian status…</div>
+  </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/settings_safety.js') }}?v=20261122safety1" defer></script>
+{% endblock %}

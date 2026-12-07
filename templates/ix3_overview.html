@@ -1,0 +1,265 @@
+{% extends "base3.html" %}
+{% block title %}Bridge Overview | iX3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set rule = ruleset or {} %}
+  {% set metric = metrics or {} %}
+  {% set preview = exchange_preview or {} %}
+  {% set pool = resource_pool or {} %}
+  {% set req = requirements or {} %}
+  {% set sub_req = req.subblock or {} %}
+  {% set i3_req = req.i3_block or {} %}
+  {% set chunks = chunks or {'activist': {'current': 0, 'target': 0}, 'artist': {'current': 0, 'target': 0}, 'musicchain': {'current': 0, 'target': 0}} %}
+{% set user_chunks = user_chunks or {} %}
+{% set show_creator_chunk = (chunk_display or {}).get('show_creator', false) %}
+{% set user_chunk_act = user_chunks.activist or {'current_total':0,'buffer':0,'chunks_completed':0,'target':chunks.activist.target if chunks.activist else 0,'percent':0} %}
+{% set user_chunk_artist = user_chunks.artist or {'current_total':0,'buffer':0,'chunks_completed':0,'target':chunks.artist.target if chunks.artist else 0,'percent':0} %}
+{% set user_chunk_chain = user_chunks.musicchain or {'current_total':0,'buffer':0,'chunks_completed':0,'target':chunks.musicchain.target if chunks.musicchain else 0,'percent':0} %}
+{% set chunk_history = chunk_history or {'activist': [], 'artist': [], 'musicchain': []} %}
+{% set chunk_role_labels = {'activist': 'Activist', 'artist': 'Creator', 'musicchain': 'MusicChain'} %}
+  {% set valuations = valuations or {'mccc':'102.99', 'fuel':'51.00', 'gas':'51.99', 'min_lot':'7'} %}
+  {% set last_exchange = last_exchange or {} %}
+  {% set state = state or {'mccc': "0", 'itc': "0", 'mc': "0", 'fuel': "0", 'gas': "0"} %}
+  {% set logs = logs or [] %}
+  {% set contracts = contracts or [] %}
+  {% set validators = validators or [] %}
+  {% set exchanges = exchanges or [] %}
+  {% set recent_transactions = recent_transactions or [] %}
+  {% set main_block_progress = main_block_progress or {'available': 0, 'required': 13, 'percent': 0} %}
+
+  <input type="hidden" id="ix3-current-user-id" value="{{ current_user_id }}">
+
+  <section id="overview" class="ix3-section">
+
+  <div class="ix3-card-grid">
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.rule_engine">{{ _('ix3_overview.rule_engine') }}</span></h2>
+      <p>α={{ rule.alpha or "0" }} • β={{ rule.beta or "0" }} • γ={{ rule.gamma or "0" }}</p>
+      <p>Mint bonus: ×{{ rule.bonus or "1" }}</p>
+    </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.consensus_health">{{ _('ix3_overview.consensus_health') }}</span></h2>
+      <p>PoW Hashrate: <span id="pow-hashrate">{{ metric.pow_hashrate or 0 }}</span><span data-i18n="ix3_overview.cycles_s">{{ _('ix3_overview.cycles_s') }}</span></p>
+      <p>PoS Stake: <span id="pos-stake">{{ metric.pos_stake or "0" }}</span><span data-i18n="ix3_overview.itc">{{ _('ix3_overview.itc') }}</span></p>
+    </div>
+    <div class="ix3-card bridge-pulse" id="exchange-card">
+      <h2><span data-i18n="ix3_overview.tunnel_exchange">{{ _('ix3_overview.tunnel_exchange') }}</span></h2>
+      <div class="ix3-card-section">
+        <h3><span data-i18n="ix3_overview.forge_ratio">{{ _('ix3_overview.forge_ratio') }}</span></h3>
+        <p>
+          1 ITC = <span id="exchange-valuation-mccc">{{ valuations.mccc }}</span> McCC •
+          <span id="exchange-valuation-fuel">{{ valuations.fuel }}</span> FUEL •
+          <span id="exchange-valuation-gas">{{ valuations.gas }}</span><span data-i18n="ix3_overview.gas">{{ _('ix3_overview.gas') }}</span></p>
+        <p>Internal ratio: 1 ITC = <span id="exchange-valuation-mccc-ratio">{{ valuations.mccc }}</span> McCC</p>
+        <p>Minimum lot: <span id="exchange-min-lot">{{ valuations.min_lot }}</span><span data-i18n="ix3_overview.mccc">{{ _('ix3_overview.mccc') }}</span></p>
+      </div>
+      <div class="ix3-card-section">
+        <h3><span data-i18n="ix3_overview.preview">{{ _('ix3_overview.preview') }}</span></h3>
+        <p><strong><span data-i18n="ix3_overview.input">{{ _('ix3_overview.input') }}</span></strong> <span id="exchange-preview-mccc">{{ preview.mccc_in or "0" }}</span> McCC → <span id="exchange-preview-itc">{{ preview.itc_out or "0" }}</span><span data-i18n="ix3_overview.itc">{{ _('ix3_overview.itc') }}</span></p>
+        <p><strong><span data-i18n="ix3_overview.entry_fee">{{ _('ix3_overview.entry_fee') }}</span></strong> <span id="exchange-preview-fee">{{ preview.entry_fee or "0" }}</span> McCC • <strong><span data-i18n="ix3_overview.pool_push">{{ _('ix3_overview.pool_push') }}</span></strong> <span id="exchange-preview-pool">{{ preview.pool_push.mccc or "0" }}</span><span data-i18n="ix3_overview.mccc">{{ _('ix3_overview.mccc') }}</span></p>
+        <p><strong><span data-i18n="ix3_overview.fuel_req">{{ _('ix3_overview.fuel_req') }}</span></strong> <span id="exchange-preview-fuel">{{ preview.fuel_required or "0" }}</span> • <strong><span data-i18n="ix3_overview.gas_req">{{ _('ix3_overview.gas_req') }}</span></strong> <span id="exchange-preview-gas">{{ preview.gas_required or "0" }}</span></p>
+      </div>
+      <div class="ix3-card-section">
+        <h3><span data-i18n="ix3_overview.last_exchange">{{ _('ix3_overview.last_exchange') }}</span></h3>
+        <p><strong><span data-i18n="ix3_overview.direction">{{ _('ix3_overview.direction') }}</span></strong> <span id="exchange-last-direction">{{ last_exchange.direction or "—" }}</span></p>
+        <p><strong>McCC:</strong> <span id="exchange-last-mccc">{{ last_exchange.amount_mccc or "—" }}</span> • <strong>ITC:</strong> <span id="exchange-last-itc">{{ last_exchange.amount_itc or "—" }}</span></p>
+        <p><strong><span data-i18n="ix3_overview.status">{{ _('ix3_overview.status') }}</span></strong> <span id="exchange-last-status">{{ last_exchange.status or "—" }}</span> • <strong><span data-i18n="ix3_overview.asset">{{ _('ix3_overview.asset') }}</span></strong> <span id="exchange-last-asset">{{ last_exchange.asset or "—" }}</span></p>
+        <p><strong><span data-i18n="ix3_overview.proof">{{ _('ix3_overview.proof') }}</span></strong> <span id="exchange-last-proof">{{ last_exchange.proof_ref or "—" }}</span></p>
+      </div>
+    </div>
+    <div class="ix3-card ix3-phase-card phase-bridge">
+      <h2><span data-i18n="ix3_overview.resource_pool">{{ _('ix3_overview.resource_pool') }}</span></h2>
+      <p>McCC Pool: <span id="pool-mccc">{{ pool.McCC or "0" }}</span></p>
+      <p>FUEL Pool: <span id="pool-fuel">{{ pool.FUEL or "0" }}</span></p>
+      <p>GAS Pool: <span id="pool-gas">{{ pool.GAS or "0" }}</span></p>
+    </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.your_chunk_progress">{{ _('ix3_overview.your_chunk_progress') }}</span></h2>
+      <p>Activist: <span id="chunk-activist-current">{{ chunks.activist.current }}</span> / <span id="chunk-activist-target">{{ chunks.activist.target }}</span></p>
+      <p id="chunk-artist-summary-row" data-chunk-creator-only{% if not show_creator_chunk %} hidden{% endif %}>Creator: <span id="chunk-artist-current">{{ chunks.artist.current }}</span> / <span id="chunk-artist-target">{{ chunks.artist.target }}</span></p>
+    </div>
+
+  <div class="ix3-phase-grid">
+    <article class="ix3-phase-card phase-offchain">
+      <h3><span data-i18n="ix3_overview.off_chain_frontier">{{ _('ix3_overview.off_chain_frontier') }}</span></h3>
+      <p><span data-i18n="ix3_overview.black_ember_gradients_visualize_activists_stacking_mccc">{{ _('ix3_overview.black_ember_gradients_visualize_activists_stacking_mccc') }}</span></p>
+    </article>
+    <article class="ix3-phase-card phase-bridge-core">
+      <h3><span data-i18n="ix3_overview.tunnel_bridge">{{ _('ix3_overview.tunnel_bridge') }}</span></h3>
+      <p><span data-i18n="ix3_overview.green_turquoise_pulses_mark_the_forge_where_lots_are_tax">{{ _('ix3_overview.green_turquoise_pulses_mark_the_forge_where_lots_are_tax') }}</span></p>
+    </article>
+    <article class="ix3-phase-card phase-onchain">
+      <h3><span data-i18n="ix3_overview.on_chain_high_society">{{ _('ix3_overview.on_chain_high_society') }}</span></h3>
+      <p><span data-i18n="ix3_overview.purple_neon_lime_glow_for_the_high_council_vaults_where">{{ _('ix3_overview.purple_neon_lime_glow_for_the_high_council_vaults_where') }}</span></p>
+    </article>
+  </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.your_activist_chunk">{{ _('ix3_overview.your_activist_chunk') }}</span></h2>
+      <p>Total: <span id="chunk-user-activist-total">{{ user_chunk_act.current_total }}</span> / <span id="chunk-user-activist-target">{{ user_chunk_act.target }}</span></p>
+      <p>Buffer: <span id="chunk-user-activist-buffer">{{ user_chunk_act.buffer }}</span> • Completed: <span id="chunk-user-activist-completed">{{ user_chunk_act.chunks_completed }}</span></p>
+      <p>Progress: <span id="chunk-user-activist-percent">{{ user_chunk_act.percent }}</span>% • Event types: <span id="chunk-user-activist-events">{{ user_chunk_act.event_types|length if user_chunk_act.event_types else 0 }}</span></p>
+    </div>
+    <div class="ix3-card" id="chunk-creator-chain-card">
+      <h2><span data-i18n="ix3_overview.creator_chain">{{ _('ix3_overview.creator_chain') }}</span></h2>
+      <div id="chunk-creator-passive-section" data-chunk-creator-only{% if not show_creator_chunk %} hidden{% endif %}>
+        <p>Creator Passive: <span id="chunk-user-artist-total">{{ user_chunk_artist.current_total }}</span> / <span id="chunk-user-artist-target">{{ user_chunk_artist.target }}</span></p>
+        <p>Buffer: <span id="chunk-user-artist-buffer">{{ user_chunk_artist.buffer }}</span> • Completed: <span id="chunk-user-artist-completed">{{ user_chunk_artist.chunks_completed }}</span></p>
+      </div>
+      <p>MusicChain Passive: <span id="chunk-user-musicchain-total">{{ user_chunk_chain.current_total }}</span> / <span id="chunk-user-musicchain-target">{{ user_chunk_chain.target }}</span></p>
+      <p>Chain Buffer: <span id="chunk-user-musicchain-buffer">{{ user_chunk_chain.buffer }}</span> • Completed: <span id="chunk-user-musicchain-completed">{{ user_chunk_chain.chunks_completed }}</span></p>
+    </div>
+    <div class="ix3-card chunk-ledger-card">
+      <h2><span data-i18n="ix3_overview.chunk_ledger_snapshot">{{ _('ix3_overview.chunk_ledger_snapshot') }}</span></h2>
+      <p class="fuel-c">
+        Pending blockchain chunks:
+        <span class="fuel-c-span" id="chunk-backfill-pending">{{ pending_chunk_blocks or 0 }}</span>
+      </p>
+      {% if current_user_is_admin %}
+        <button id="btn-replay-chunks" class="ix3-btn secondary"><span data-i18n="ix3_overview.replay_missing_chunks">{{ _('ix3_overview.replay_missing_chunks') }}</span></button>
+      {% endif %}
+      {% for role, role_label in chunk_role_labels.items() %}
+        <div class="chunk-ledger-role" data-chunk-role="{{ role }}"{% if role == 'artist' and not show_creator_chunk %} data-chunk-creator-only hidden{% endif %}>
+          <h3>{{ role_label }} Chunks</h3>
+          <div class="chunk-ledger-entries" id="chunk-ledger-{{ role }}">
+          {% set role_history = chunk_history.get(role, []) %}
+          {% if role_history %}
+            {% for chunk in role_history %}
+              <div class="chunk-ledger-entry{% if chunk.pending %} chunk-ledger-pending{% endif %}">
+                <div class="chunk-ledger-header">
+                  <strong>{% if chunk.pending %}⏳{% else %}#{% endif %}{{ chunk.chunk_index }}</strong>
+                  <small>{% if chunk.pending %}{{ chunk.progress_label or 'Forging…' }}{% else %}{{ chunk.event_count }} events • {{ chunk.created_at or '—' }}{% endif %}</small>
+                </div>
+                <div class="chunk-ledger-body">
+                  <div class="chunk-ledger-row">
+                    <span>💎 {{ chunk.totals.mccc }} McCC</span>
+                    <span>⛽ {{ chunk.totals.fuel }} Fuel</span>
+                    <span>🛢️ {{ chunk.totals.gas }} Gas</span>
+                  </div>
+                  <div class="chunk-ledger-row ia">
+                    <span>TIA {{ chunk.ia_counts.tia }}</span>
+                    <span>PIA {{ chunk.ia_counts.pia }}</span>
+                    <span>SIA {{ chunk.ia_counts.sia }}</span>
+                    <span>AIA {{ chunk.ia_counts.aia }}</span>
+                    <span>Other {{ chunk.ia_counts.other }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="ix3-muted chunk-ledger-empty"><span data-i18n="ix3_overview.chunk_ledger_empty">{{ _('ix3_overview.chunk_ledger_empty') }}</span></p>
+          {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.requirements">{{ _('ix3_overview.requirements') }}</span></h2>
+      <p>Subblock: <span id="req-sub-mccc">{{ sub_req.mccc or sub_req.McCC or "0" }}</span> McCC •
+        <span id="req-sub-fuel">{{ sub_req.fuel or sub_req.FUEL or "0" }}</span> FUEL •
+        <span id="req-sub-gas">{{ sub_req.gas or sub_req.GAS or "0" }}</span><span data-i18n="ix3_overview.gas">{{ _('ix3_overview.gas') }}</span></p>
+      <p>I3 Block: <span id="req-i3-mccc">{{ i3_req.mccc or i3_req.McCC or "0" }}</span> McCC •
+        <span id="req-i3-fuel">{{ i3_req.fuel or i3_req.FUEL or "0" }}</span> FUEL •
+        <span id="req-i3-gas">{{ i3_req.gas or i3_req.GAS or "0" }}</span><span data-i18n="ix3_overview.gas">{{ _('ix3_overview.gas') }}</span></p>
+      <p>I3 Block needs <span id="req-itc-subblocks">{{ req.itc_subblocks_per_block or 30 }}</span> subblocks</p>
+      <p>Main Block needs <span id="req-main-blocks">{{ req.itc_blocks_per_main or 13 }}</span><span data-i18n="ix3_overview.i3_blocks">{{ _('ix3_overview.i3_blocks') }}</span></p>
+    </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.next_i3_main_block">{{ _('ix3_overview.next_i3_main_block') }}</span></h2>
+      {% set mb = main_block_progress or {'available':0,'required':13,'percent':0,'remaining':13} %}
+      <p>ITC Blocks queued: <span id="mb-available">{{ mb.available }}</span> / <span id="mb-required">{{ mb.required }}</span></p>
+      <p>Progress: <span id="mb-percent">{{ mb.percent }}</span>% — Remaining: <span id="mb-remaining">{{ mb.remaining }}</span></p>
+    </div>
+    <div class="ix3-card">
+      <h2><span data-i18n="ix3_overview.available_itc">{{ _('ix3_overview.available_itc') }}</span></h2>
+      <p>ITC Treasury: <span id="mb-treasury-itc">{{ '%.9f' | format(musicchain_balance_itc|default(0.0)) }}</span></p>
+    </div>
+  </div>
+  <br>
+  <div class="ix3-console">
+    <h1 class="ix3-title"><span data-i18n="ix3_overview.ix3_title">{{ _('ix3_overview.ix3_title') }}</span></h1>
+    <p class="ix3-sub"><span data-i18n="ix3_overview.ix3_sub">{{ _('ix3_overview.ix3_sub') }}</span></p>
+    <div class="ix3-console-help">
+      <p><span data-i18n="ix3_overview.1_use_the_quick_buttons_for_instant_full_balance_swaps_2">{{ _('ix3_overview.1_use_the_quick_buttons_for_instant_full_balance_swaps_2') }}</span></p>
+    </div>
+    <div id="ix3-console-status" class="status-info">Awaiting action…</div>
+
+    <div class="ix3-state">
+      <div class="ix3-state-box">
+        <span class="ix3-label"><span data-i18n="ix3_overview.mccc">{{ _('ix3_overview.mccc') }}</span></span>
+        <span class="ix3-value" id="mccc-value">{{ state.mccc }}</span>
+      </div>
+      <div class="ix3-state-box">
+        <span class="ix3-label"><span data-i18n="ix3_overview.itc">{{ _('ix3_overview.itc') }}</span></span>
+        <span class="ix3-value" id="itc-value">{{ state.itc }}</span>
+      </div>
+      <div class="ix3-state-box">
+        <span class="ix3-label"><span data-i18n="ix3_overview.mc">{{ _('ix3_overview.mc') }}</span></span>
+        <span class="ix3-value" id="mc-value">{{ state.mc }}</span>
+      </div>
+      <div class="ix3-state-box">
+        <span class="ix3-label"><span data-i18n="ix3_overview.fuel">{{ _('ix3_overview.fuel') }}</span></span>
+        <span class="ix3-value" id="fuel-value">{{ state.fuel or "0" }}</span>
+      </div>
+      <div class="ix3-state-box">
+        <span class="ix3-label"><span data-i18n="ix3_overview.gas">{{ _('ix3_overview.gas') }}</span></span>
+        <span class="ix3-value" id="gas-value">{{ state.gas or "0" }}</span>
+      </div>
+    </div>
+
+    <div class="ix3-controls">
+      <button id="btn-convert" class="ix3-btn"><span data-i18n="ix3_overview.ascend_mccc_itc">{{ _('ix3_overview.ascend_mccc_itc') }}</span></button>
+      <button id="btn-return" class="ix3-btn"><span data-i18n="ix3_overview.return_itc_mccc">{{ _('ix3_overview.return_itc_mccc') }}</span></button>
+      <button id="btn-swap" class="ix3-btn"><span data-i18n="ix3_overview.swap_itc_mc">{{ _('ix3_overview.swap_itc_mc') }}</span></button>
+    </div>
+
+    <div class="ix3-form-grid ix3-bridge-forms">
+      <form id="exchange-form" class="ix3-panel">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h3><span data-i18n="ix3_overview.ix3_tunnel_exchange">{{ _('ix3_overview.ix3_tunnel_exchange') }}</span></h3>
+        <label><span data-i18n="ix3_overview.action">{{ _('ix3_overview.action') }}</span></label>
+        <select name="action" id="exchange-action">
+          <option value="convert"><span data-i18n="ix3_overview.ascend_mccc_itc">{{ _('ix3_overview.ascend_mccc_itc') }}</span></option>
+        </select>
+        <label><span data-i18n="ix3_overview.amount">{{ _('ix3_overview.amount') }}</span></label>
+        <input type="number" step="0.0001" name="amount" value="10" required>
+        <label><span data-i18n="ix3_overview.notes">{{ _('ix3_overview.notes') }}</span></label>
+        <textarea name="notes" rows="2" placeholder="Optional instructions"></textarea>
+        <button type="submit" class="ix3-btn secondary"><span data-i18n="ix3_overview.exchange">{{ _('ix3_overview.exchange') }}</span></button>
+      </form>
+
+      <form id="swap-form" class="ix3-panel">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h3><span data-i18n="ix3_overview.mc_swap_desk">{{ _('ix3_overview.mc_swap_desk') }}</span></h3>
+        <label><span data-i18n="ix3_overview.from_token">{{ _('ix3_overview.from_token') }}</span></label>
+        <select name="from">
+          <option value="ITC"><span data-i18n="ix3_overview.itc">{{ _('ix3_overview.itc') }}</span></option>
+          <option value="MC"><span data-i18n="ix3_overview.mc">{{ _('ix3_overview.mc') }}</span></option>
+        </select>
+        <label><span data-i18n="ix3_overview.to_token">{{ _('ix3_overview.to_token') }}</span></label>
+        <select name="to">
+          <option value="MC"><span data-i18n="ix3_overview.mc">{{ _('ix3_overview.mc') }}</span></option>
+          <option value="ITC"><span data-i18n="ix3_overview.itc">{{ _('ix3_overview.itc') }}</span></option>
+        </select>
+        <label><span data-i18n="ix3_overview.amount">{{ _('ix3_overview.amount') }}</span></label>
+        <input type="number" step="0.0001" name="amount" value="5" required>
+        <p class="ix3-swap-note"><span data-i18n="ix3_overview.ix3_swap_note">{{ _('ix3_overview.ix3_swap_note') }}</span></p>
+        <button type="submit" class="ix3-btn" id="btn-return"><span data-i18n="ix3_overview.exchange">{{ _('ix3_overview.exchange') }}</span></button>
+      </form>
+    </div>
+
+    <div class="ix3-log">
+      <h2><span data-i18n="ix3_overview.tunnel_activity_feed">{{ _('ix3_overview.tunnel_activity_feed') }}</span></h2>
+      <ul id="ix3-log-list">
+        {% for entry in logs %}
+          <li class="log-entry">
+            <span class="log-time">{{ entry.timestamp }}</span>
+            <span class="log-event">{{ entry.event }}</span>
+            <span class="log-details">{{ entry.details }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}profilesettings{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.listenings">{{ _('profilesettings.listenings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.followings">{{ _('profilesettings.followings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.likenings">{{ _('profilesettings.likenings') }}</span></a>
+    <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.repostings">{{ _('profilesettings.repostings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.downloadings">{{ _('profilesettings.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilesettings.commentings">{{ _('profilesettings.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="profilesettings.listened">{{ _('profilesettings.listened') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="profilesettings.followed">{{ _('profilesettings.followed') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="profilesettings.liked">{{ _('profilesettings.liked') }}</span></a>
+    <a href="{{ url_for('reposted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="profilesettings.reposted">{{ _('profilesettings.reposted') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="profilesettings.downloaded">{{ _('profilesettings.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="profilesettings.commented">{{ _('profilesettings.commented') }}</span></a>
+</div>
+    </br>
+    </br>
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('upload_profile_picture') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/upload_profile_picture.png') }}" class="Upload-ProfilePicture" alt="Upload-ProfilePicture" title="Upload-ProfilePicture" width="30px" height="28px">
+        </a>
+    </div></div>
+
+{% endblock %}

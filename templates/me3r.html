@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}me3r{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/motorx.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/me3r_nav.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  <header class="me3r-header">
+    <h1><span data-i18n="me3r.me_r_monitoring_amp_musicchain_desk">{{ _('me3r.me_r_monitoring_amp_musicchain_desk') }}</span></h1>
+    <p class="me3r-header__subtitle"><span data-i18n="me3r.me3r_header_subtitle">{{ _('me3r.me3r_header_subtitle') }}</span></p>
+  </header>
+
+  <nav id="SecondaryNavigation" class="me3r-secondary-nav" aria-label="Me³r quick sections">
+    <div class="me3r-secondary-nav__inner">
+      <a href="#panel-me3r" class="me3r-secondary-nav__btn" data-target="panel-me3r" aria-label="Overview">
+        <img src="{{ url_for('static', filename='img/insight.png') }}" alt="Overview">
+      </a>
+      <a href="#panel-stats" class="me3r-secondary-nav__btn" data-target="panel-stats" aria-label="Stats">
+        <img src="{{ url_for('static', filename='img/donut_chart.png') }}" alt="Stats">
+      </a>
+      <a href="#panel-musicchain" class="me3r-secondary-nav__btn" data-target="panel-musicchain" aria-label="MusicChain desk">
+        <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}" alt="MusicChain desk">
+      </a>
+      <a href="#panel-motorx" class="me3r-secondary-nav__btn" data-target="panel-motorx" aria-label="MotorX diagnostics">
+        <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" alt="MotorX diagnostics">
+      </a>
+      <a href="#panel-itc-epoch" class="me3r-secondary-nav__btn" data-target="panel-itc-epoch" aria-label="ITC Epoch governance">
+        <img src="{{ url_for('static', filename='img/itc_epoch_icon.png') }}" alt="ITC Epoch governance">
+      </a>
+    </div>
+  </nav>
+
+  <section id="panel-me3r" data-me3r-panel class="admin-section me3r-panel-view">
+    <div class="me3r-panel-view__header">
+      <h2><span data-i18n="me3r.me_r_view">{{ _('me3r.me_r_view') }}</span></h2>
+      <p><span data-i18n="me3r.landing_space_for_the_most_critical_resource_snapshots_a">{{ _('me3r.landing_space_for_the_most_critical_resource_snapshots_a') }}</span></p>
+    </div>
+
+    <div class="me3r-panel-view__grid">
+      <article class="me3r-panel-view__tile">
+        <span><span data-i18n="me3r.active_sessions">{{ _('me3r.active_sessions') }}</span></span>
+        <strong>{{ stats.active_sessions }}</strong>
+      </article>
+      <article class="me3r-panel-view__tile">
+        <span><span data-i18n="me3r.tracks_in_library">{{ _('me3r.tracks_in_library') }}</span></span>
+        <strong>{{ stats.total_tracks }}</strong>
+      </article>
+      <article class="me3r-panel-view__tile">
+        <span><span data-i18n="me3r.registered_users">{{ _('me3r.registered_users') }}</span></span>
+        <strong>{{ stats.total_users }}</strong>
+      </article>
+      <article class="me3r-panel-view__tile">
+        <span><span data-i18n="me3r.trades_logged">{{ _('me3r.trades_logged') }}</span></span>
+        <strong>{{ stats.total_trades }}</strong>
+      </article>
+    </div>
+
+    <div class="me3r-panel-view__summary">
+      <h3><span data-i18n="me3r.resource_movement_snapshot">{{ _('me3r.resource_movement_snapshot') }}</span></h3>
+      {% if trade_summary %}
+        <ul>
+          {% for resource, total in trade_summary.items() %}
+            <li>
+              <strong>{{ resource|upper }}</strong>
+              <span>{{ "{:,.2f}".format(total or 0) }} recovered</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="me3r.no_trades_processed_yet">{{ _('me3r.no_trades_processed_yet') }}</span></p>
+      {% endif %}
+    </div>
+
+    {% if flashed_messages %}
+        <div class="me3r-panel-view__messages">
+          {% for category, message in flashed_messages %}
+            <p class="me3r-flash me3r-flash--{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+    {% endif %}
+  </section>
+
+  {% include 'me3r_panel_stats.html' %}
+  {% include 'me3r_panel_musicchain.html' %}
+  {% include 'me3r_panel_motorx.html' %}
+  {% include 'me3r_panel_itc_epoch.html' %}
+{% endblock %}
+
+{% block additional_scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/me3r_nav.js') }}"></script>
+  {% if current_user.is_admin %}
+    <script src="{{ url_for('static', filename='js/motorx_diagnostics.js') }}"></script>
+  {% endif %}
+{% endblock %}

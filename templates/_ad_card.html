@@ -1,0 +1,13 @@
+<div class="bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition">
+  <video src="{{ ad.content_url }}" class="w-full aspect-video" controls></video>
+  <div class="p-4">
+    <h2 class="text-lg font-semibold text-white">{{ ad.title }}</h2>
+    <p class="text-sm text-gray-400 mb-2">
+      Reward: 💎 {{ ad.reward_mccc }} MCCC · ⛽ {{ ad.reward_fuel }} FUEL
+    </p>
+    <button onclick="recordAdView({{ ad.id }}, 10)"
+            class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-sm font-medium">
+      🎬 Watch to Earn
+    </button>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title or 'Economic VM Proof Explorer — MusicChain iThree' }}{% endblock %}
+{% block mobile_page_css %}{% endblock %}
+{% block page_body_class %}page-proof-explorer mci3-premium mci3-cyan{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115pe" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/proof_explorer.css') }}?v=20261115a" />
+
+<section class="pe-hub" aria-label="MusicChain Economic VM Proof Explorer">
+  {% set chain_nav_active = 'proof_explorer' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+
+  <nav class="pe-subnav" aria-label="Proof Explorer views">
+    <a href="{{ url_for('proof_explorer.index') }}"
+       class="pe-subnav-link{% if active_pe_tab == 'epochs' %} is-active{% endif %}">
+      <span class="pe-subnav-icon" aria-hidden="true">⛓️</span>
+      <span>Epochs &amp; Proofs</span>
+    </a>
+    <a href="{{ url_for('proof_explorer.cfcm_matrix') }}"
+       class="pe-subnav-link{% if active_pe_tab == 'cfcm' %} is-active{% endif %}">
+      <span class="pe-subnav-icon" aria-hidden="true">🛡️</span>
+      <span>CFCM Fault Matrix</span>
+    </a>
+    <a href="/economic-history/inclusion-proof"
+       class="pe-subnav-link">
+      <span class="pe-subnav-icon" aria-hidden="true">🔐</span>
+      <span>Inclusion Proofs</span>
+    </a>
+  </nav>
+
+  {% block pe_content %}{% endblock %}
+</section>
+
+<div id="pe-toast" class="pe-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="{{ url_for('static', filename='js/proof_explorer/common.js') }}?v=20261115a" defer></script>
+{% block extra_scripts %}{% endblock %}
+{% endblock %}

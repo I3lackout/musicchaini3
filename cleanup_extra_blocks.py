@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""
+Remove the last 3 I3lockchain blocks that don't belong to the original sequence
+"""
+
+import sys
+import os
+sys.path.append('/home/i3lackout/Documents/MusicChainAppiThree/MusicChainDesktopiThree/musicchaini3')
+
+from app import app
+from extensions import db
+from sqlalchemy import text
+
+def cleanup_extra_blocks():
+    """
+    Remove blocks #589, #590, #591, #592 that were created incorrectly
+    """
+    blocks_to_remove = [589, 590, 591, 592]
+    
+    with app.app_context():
+        try:
+            # First remove transactions for these blocks
+            delete_tx = text("""
+                DELETE FROM transactions 
+                WHERE block_id IN :block_ids
+            """)
+            
+            result = db.session.execute(delete_tx, {"block_ids": tuple(blocks_to_remove)})
+            print(f"🗑️ Deleted {result.rowcount} transactions from blocks {blocks_to_remove}")
+            
+            # Then remove the blocks themselves
+            delete_blocks = text("""
+                DELETE FROM blocks 
+                WHERE id IN :block_ids
+            """)
+            
+            result = db.session.execute(delete_blocks, {"block_ids": tuple(blocks_to_remove)})
+            print(f"🗑️ Deleted {result.rowcount} blocks {blocks_to_remove}")
+            
+            db.session.commit()
+            print("✅ Cleanup completed! Only blocks #584-#588 remain.")
+            
+        except Exception as e:
+            print(f"❌ Error during cleanup: {e}")
+            db.session.rollback()
+
+if __name__ == "__main__":
+    cleanup_extra_blocks()

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<script src="{{ url_for('static', filename='js/login-config.js') }}"></script>
+<!-- Flash / AJAX message -->
+<p id="message" class="login-message"></p>
+
+<div>
+    <h2>Login</h2>
+
+    <form id="login-form" method="post">
+        {{ form.hidden_tag() }} <!-- CSRF token -->
+
+        <div>
+            <p>Email, Username or Phone Number</p>
+            <input type="text" name="email" placeholder="Email, Username or Phone (+1234567890)" id="email" required autocomplete="username">
+        </div>
+
+        <div>
+            <p>Password</p>
+            <input type="password" name="password" placeholder="Password" id="password" required>
+        </div>
+
+        <div>
+            <p>2FA (if enabled)</p>
+            <input type="text" name="otp" placeholder="2FA Code" id="otp">
+        </div>
+        <br>
+        <br>
+        <button type="submit" class="btnbtn-success">Login</button>
+    </form>
+
+    <br>
+    <button class="btnbtn-success"><a href="{{ url_for('resend_verification') }}">Resend Verification Email</a></button>
+    <button class="btnbtn-success"><a href="{{ url_for('forgot_password') }}">Forgot your password?</a></button>
+</div>
+<br>
+<!-- Cookie Settings Modal -->
+<div id="cookie-settings" 
+     class="cookie-settings">
+    <h3>Cookie Preferences</h3>
+    <p>Select which cookies you want to allow:</p>
+    
+    <label><input type="checkbox" checked disabled> Strictly Necessary (always active)</label><br>
+    <label><input type="checkbox" id="functional"> Functional / Preferences</label><br>
+    <label><input type="checkbox" id="analytics"> Performance / Analytics</label><br>
+    <label><input type="checkbox" id="social"> Social / Community</label><br>
+    
+    <div style="margin-top: 15px;">
+        <button id="save-cookies" 
+                style="padding: 5px 10px; background: #25d32b; border: 3px solid black; cursor: pointer;">
+            Save Preferences
+        </button>
+        <button id="close-settings" 
+                style="padding: 5px 10px; background: #ccc; border: 3px solid black; cursor: pointer;">
+            Cancel
+        </button>
+    </div>
+</div>
+
+{% endblock %}

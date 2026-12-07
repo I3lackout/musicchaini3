@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dapp{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="DApp">⛓️💻 <span data-i18n="dapp.dapp">{{ _('dapp.dapp') }}</span> 💻⛓️</h1>
+    </br>
+    <p><span data-i18n="dapp.welcome_to_the_musicchain_information_page_here_we_provi">{{ _('dapp.welcome_to_the_musicchain_information_page_here_we_provi') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_what_is">{{ _('dapp.heading_what_is') }}</span></h3>
+    <p><span data-i18n="dapp.body_what_is">{{ _('dapp.body_what_is') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_what_is_dapp">{{ _('dapp.heading_what_is_dapp') }}</span></h3>
+    <p><span data-i18n="dapp.body_what_is_dapp">{{ _('dapp.body_what_is_dapp') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_blockchain">{{ _('dapp.heading_blockchain') }}</span></h3>
+    <p><span data-i18n="dapp.musicchain_leverages_blockchain_technology_to_manage_mus">{{ _('dapp.musicchain_leverages_blockchain_technology_to_manage_mus') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="dapp.uploading_music">{{ _('dapp.uploading_music') }}</span></strong><span data-i18n="dapp.when_an_artist_uploads_music_to_musicchain_the_music_fil">{{ _('dapp.when_an_artist_uploads_music_to_musicchain_the_music_fil') }}</span></li>
+        <li><strong><span data-i18n="dapp.smart_contracts">{{ _('dapp.smart_contracts') }}</span></strong><span data-i18n="dapp.smart_contracts_are_used_to_automate_transactions_on_mus">{{ _('dapp.smart_contracts_are_used_to_automate_transactions_on_mus') }}</span></li>
+        <li><strong><span data-i18n="dapp.wallet_integration">{{ _('dapp.wallet_integration') }}</span></strong><span data-i18n="dapp.users_and_artists_on_musicchain_interact_with_the_platfo">{{ _('dapp.users_and_artists_on_musicchain_interact_with_the_platfo') }}</span></li>
+        <li><strong><span data-i18n="dapp.transactions">{{ _('dapp.transactions') }}</span></strong><span data-i18n="dapp.all_transactions_including_music_plays_likes_comments_an">{{ _('dapp.all_transactions_including_music_plays_likes_comments_an') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_benefits">{{ _('dapp.heading_benefits') }}</span></h3>
+    <p><span data-i18n="dapp.musicchain_as_a_decentralized_application_offers_several">{{ _('dapp.musicchain_as_a_decentralized_application_offers_several') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="dapp.transparency">{{ _('dapp.transparency') }}</span></strong><span data-i18n="dapp.all_actions_and_transactions_are_recorded_on_the_blockch">{{ _('dapp.all_actions_and_transactions_are_recorded_on_the_blockch') }}</span></li>
+        <li><strong><span data-i18n="dapp.ownership_and_control">{{ _('dapp.ownership_and_control') }}</span></strong><span data-i18n="dapp.creators_retain_full_ownership_of_their_content_and_all">{{ _('dapp.creators_retain_full_ownership_of_their_content_and_all') }}</span></li>
+        <li><strong><span data-i18n="dapp.immutability">{{ _('dapp.immutability') }}</span></strong><span data-i18n="dapp.once_a_transaction_is_recorded_on_the_blockchain_it_cann">{{ _('dapp.once_a_transaction_is_recorded_on_the_blockchain_it_cann') }}</span></li>
+        <li><strong><span data-i18n="dapp.security">{{ _('dapp.security') }}</span></strong><span data-i18n="dapp.blockchain_technology_ensures_that_user_data_wallets_and">{{ _('dapp.blockchain_technology_ensures_that_user_data_wallets_and') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_interacting">{{ _('dapp.heading_interacting') }}</span></h3>
+    <p><span data-i18n="dapp.interacting_with_musicchain_is_simple_and_user_friendly">{{ _('dapp.interacting_with_musicchain_is_simple_and_user_friendly') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="dapp.create_an_account">{{ _('dapp.create_an_account') }}</span></strong><span data-i18n="dapp.sign_up_for_a_musicchain_account_and_connect_your_wallet">{{ _('dapp.sign_up_for_a_musicchain_account_and_connect_your_wallet') }}</span></li>
+        <li><strong><span data-i18n="dapp.upload_content">{{ _('dapp.upload_content') }}</span></strong><span data-i18n="dapp.upload_your_music_and_set_relevant_details_such_as_track">{{ _('dapp.upload_your_music_and_set_relevant_details_such_as_track') }}</span></li>
+        <li><strong><span data-i18n="dapp.listen_and_interact">{{ _('dapp.listen_and_interact') }}</span></strong><span data-i18n="dapp.listen_to_music_like_and_comment_on_tracks_and_support_y">{{ _('dapp.listen_to_music_like_and_comment_on_tracks_and_support_y') }}</span></li>
+        <li><strong><span data-i18n="dapp.monitor_your_earnings">{{ _('dapp.monitor_your_earnings') }}</span></strong><span data-i18n="dapp.track_your_earnings_in_real_time_from_plays_likes_and_ot">{{ _('dapp.track_your_earnings_in_real_time_from_plays_likes_and_ot') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_gas_fees">{{ _('dapp.heading_gas_fees') }}</span></h3>
+    <p><span data-i18n="dapp.like_many_blockchain_based_platforms_musicchain_operates">{{ _('dapp.like_many_blockchain_based_platforms_musicchain_operates') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_security">{{ _('dapp.heading_security') }}</span></h3>
+    <p><span data-i18n="dapp.body_security">{{ _('dapp.body_security') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="dapp.heading_future">{{ _('dapp.heading_future') }}</span></h3>
+    <p><span data-i18n="dapp.musicchain_is_constantly_evolving_to_provide_a_better_ex">{{ _('dapp.musicchain_is_constantly_evolving_to_provide_a_better_ex') }}</span></p>
+    </br>
+
+</div>
+{% endblock %}

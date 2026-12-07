@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}me3r_base{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/motorx.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/me3r_nav.css') }}?v=20261123me3r1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/me3r_security.css') }}?v=20261123me3r1">
+{% endblock %}
+
+{% block content %}
+  {% set _pulse = admin_pulse if admin_pulse is defined and admin_pulse else {} %}
+  {% set _cloud = _pulse.get('cloud_guardian', {}) %}
+  {% set _guardian_alert_count = (_pulse.get('review_ideas', 0)|int) + (_pulse.get('pending_appeals', 0)|int) %}
+  {% set _security_alert_count = (_pulse.get('open_reports', 0)|int) + (_pulse.get('unread_security', 0)|int) %}
+
+  <header class="me3r-header">
+    <h1>🛠️ Me³r Monitoring &amp; Admin Command Center</h1>
+    <p class="me3r-header__subtitle">
+      Unified MusicChain Operations Desk · Treasury, MotorX, ITC Epoch, Economics Intelligence, Council Integrity &amp; Cloud I3 Guardian
+    </p>
+    <div class="me3r-header__status-row">
+      <span class="me3r-pill {{ 'me3r-pill--ok' if _cloud.get('wif_configured') else 'me3r-pill--warn' }}">
+        ☁️ Cloud Guardian: {{ 'WIF Simulation Ready' if _cloud.get('wif_configured') else 'Local Mode' }}
+      </span>
+      <span class="me3r-pill {{ 'me3r-pill--warn' if _guardian_alert_count else '' }}">
+        🛡️ Guardian Queue: {{ _guardian_alert_count }}
+      </span>
+      <span class="me3r-pill {{ 'me3r-pill--warn' if _security_alert_count else '' }}">
+        🚩 Security / Reports: {{ _security_alert_count }}
+      </span>
+      <a href="/on_chain/governance" class="me3r-pill" style="text-decoration:none;border-color:rgba(0,229,255,0.45);">
+        ⚖️ Council V0.2 →
+      </a>
+    </div>
+  </header>
+
+  <nav id="SecondaryNavigation" class="me3r-secondary-nav" aria-label="Me³r navigation" data-active-panel="{{ active_panel or 'overview' }}">
+    <div class="me3r-secondary-nav__inner">
+      <a href="{{ url_for('me3r.me3r_overview') }}" class="me3r-secondary-nav__btn" data-panel="overview" aria-label="View overview">
+        <img src="{{ url_for('static', filename='img/insight.png') }}" alt="">
+        <span>Overview</span>
+      </a>
+      <a href="{{ url_for('me3r.me3r_guardian') }}" class="me3r-secondary-nav__btn" data-panel="guardian" aria-label="Guardian & Cloud Council Cockpit">
+        <span class="me3r-secondary-nav__emoji" aria-hidden="true">🛡️</span>
+        <span>Guardian &amp; Cloud</span>
+        {% if _guardian_alert_count %}
+          <span class="me3r-nav-badge">{{ _guardian_alert_count }}</span>
+        {% endif %}
+      </a>
+      <a href="{{ url_for('me3r.me3r_security') }}" class="me3r-secondary-nav__btn" data-panel="security" aria-label="Security events and moderation">
+        <img src="{{ url_for('static', filename='img/notification.png') }}" alt="">
+        <span>Security &amp; Reports</span>
+        {% if _security_alert_count %}
+          <span class="me3r-nav-badge">{{ _security_alert_count }}</span>
+        {% endif %}
+      </a>
+      <a href="{{ url_for('me3r.me3r_economics') }}" class="me3r-secondary-nav__btn" data-panel="economics" aria-label="Economics Intelligence & Simulator">
+        <span class="me3r-secondary-nav__emoji" aria-hidden="true">💱</span>
+        <span>Economics</span>
+      </a>
+      <a href="{{ url_for('itc_epoch.dashboard') }}" class="me3r-secondary-nav__btn" data-panel="itc-epoch" aria-label="ITC Epoch governance">
+        <img src="{{ url_for('static', filename='img/itc_epoch_icon.png') }}" alt="">
+        <span>ITC Epoch</span>
+      </a>
+      <a href="{{ url_for('me3r.me3r_musicchain') }}" class="me3r-secondary-nav__btn" data-panel="musicchain" aria-label="MusicChain desk">
+        <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}" alt="">
+        <span>MusicChain</span>
+      </a>
+      <a href="{{ url_for('me3r.me3r_motorx_console') }}" class="me3r-secondary-nav__btn" data-panel="motorx" aria-label="MotorX diagnostics">
+        <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" alt="">
+        <span>MotorX</span>
+      </a>
+      <a href="{{ url_for('me3r.me3r_stats') }}" class="me3r-secondary-nav__btn" data-panel="stats" aria-label="Stats">
+        <img src="{{ url_for('static', filename='img/donut_chart.png') }}" alt="">
+        <span>Stats</span>
+      </a>
+      <a href="{{ url_for('me3r.me3r_accounts') }}" class="me3r-secondary-nav__btn" data-panel="accounts" aria-label="Me³r accounts">
+        <img src="{{ url_for('static', filename='img/user.png') }}" alt="">
+        <span>Accounts</span>
+      </a>
+      <a href="{{ url_for('me3r.debug_page') }}" class="me3r-secondary-nav__btn" data-panel="debug" aria-label="Debug console">
+        <span class="me3r-secondary-nav__emoji" aria-hidden="true">🧪</span>
+        <span>Debug</span>
+      </a>
+      {% if has_me3r_db_view_ui %}
+      <a href="{{ url_for('me3r.me3r_db_view') }}" class="me3r-secondary-nav__btn" data-panel="db-view" aria-label="Safety DB snapshot" title="Safety user snapshot">
+        <span class="me3r-secondary-nav__emoji" aria-hidden="true">🗄️</span>
+        <span>DB View</span>
+      </a>
+      {% endif %}
+      {% if has_admin_mailbox_ui %}
+      <a href="{{ url_for('admin_mailbox.mailbox_page') }}" class="me3r-secondary-nav__btn" data-panel="mailbox" aria-label="Admin mailbox" title="Mailbox">
+        <span class="me3r-secondary-nav__emoji" aria-hidden="true">📬</span>
+        <span>Mailbox</span>
+      </a>
+      {% endif %}
+      <a href="{{ url_for('me3r.musicchain_viewpoint') }}" class="me3r-secondary-nav__btn" data-panel="musicchain-viewpoint" aria-label="MusicChain ViewPoint">
+        <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}" alt="">
+        <span>ViewPoint</span>
+      </a>
+    </div>
+  </nav>
+
+  {% block me3r_content %}{% endblock %}
+{% endblock %}
+
+{% block additional_scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/me3r_nav.js') }}?v=20261123me3r1"></script>
+  {% block me3r_extra_scripts %}{% endblock %}
+{% endblock %}

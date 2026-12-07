@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}ki_district_home{% endblock %}
+{% block page_body_class %}page-ki-district mci3-premium mci3-cyan{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% include 'partials/insights_subnav.html' %}
+
+<br>
+
+<!-- District Container -->
+<div class="container">
+  <h2><span data-i18n="ki_district_home.ki_musicchain_district">{{ _('ki_district_home.ki_musicchain_district') }}</span></h2>
+  <p><span data-i18n="ki_district_home.kugel_access_rings_deeper_rings_require_higher_membersh">{{ _('ki_district_home.kugel_access_rings_deeper_rings_require_higher_membersh') }}</span></p>
+
+  <div class="district-kugel">
+    {% for r in rings|sort(attribute='depth') %}
+      <div class="ring-card ring-depth-{{ r.depth }} {% if not r.allowed %}ring-locked{% endif %}">
+        <div class="ring-header">
+          <strong>{{ r.name }}</strong>
+          {% if r.allowed %}
+            <span class="tag tag-ok"><span data-i18n="ki_district_home.open">{{ _('ki_district_home.open') }}</span></span>
+          {% else %}
+            <span class="tag tag-lock"><span data-i18n="ki_district_home.locked">{{ _('ki_district_home.locked') }}</span></span>
+          {% endif %}
+        </div>
+        <div class="ring-body">
+          <p>{{ r.description }}</p>
+          {% if r.allowed %}
+            <a class="btn btn-primary" href="{{ r.url }}"><span data-i18n="ki_district_home.take_a_step_deeper">{{ _('ki_district_home.take_a_step_deeper') }}</span></a>
+          {% else %}
+            <button class="btn btn-secondary" disabled><span data-i18n="ki_district_home.btn_btn_secondary_disabled">{{ _('ki_district_home.btn_btn_secondary_disabled') }}</span></button>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Community Listening Pulse & Preferences -->
+  <div class="district-section pulse-card">
+    <div class="section-header">
+      <div class="title-with-badge">
+        <h3>⚡ Community Listening Pulse & Preferences</h3>
+        <span class="badge-pulse">Live District Telemetry</span>
+      </div>
+      <div class="pulse-stats-summary">
+        <span class="stat-pill">🎵 Tracks Analyzed: <strong>{{ community_pulse.analyzed_tracks }} / {{ community_pulse.total_tracks }}</strong></span>
+        <span class="stat-pill">⚡ Ø District Tempo: <strong>{{ community_pulse.avg_bpm }} BPM</strong></span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <!-- Top Genres -->
+      <div class="pulse-column">
+        <h4>🎧 Top Community Genres</h4>
+        {% if community_pulse.top_genres %}
+          <div class="tag-cloud">
+            {% for g in community_pulse.top_genres %}
+              <div class="genre-pill">
+                <span class="genre-name">{{ g.genre }}</span>
+                <span class="genre-count">{{ g.listens }} plays</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted-text">No genre preferences recorded yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Top Moods -->
+      <div class="pulse-column">
+        <h4>✨ Trending Moods</h4>
+        {% if community_pulse.top_moods %}
+          <div class="tag-cloud">
+            {% for m in community_pulse.top_moods %}
+              <div class="mood-pill">
+                <span class="mood-name">{{ m.mood }}</span>
+                <span class="mood-count">{{ m.count }} tracks</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted-text">Awaiting audio intelligence mood classifications.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Highest Valuable Tracks -->
+    <div class="highest-valuable-wrap">
+      <h4>💎 Highest Valuable Tracks</h4>
+      {% if community_pulse.highest_valuable_tracks %}
+        <div class="valuable-tracks-table-wrap">
+          <table class="valuable-tracks-table">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Artist</th>
+                <th>BPM</th>
+                <th>Energy</th>
+                <th>Mood</th>
+                <th>Listens</th>
+                <th>Vault McCC</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in community_pulse.highest_valuable_tracks %}
+                <tr>
+                  <td>
+                    <strong><a href="{{ url_for('track', track_id=t.id, track_title=(t.title|replace(' ', '+') if t.title else 'track')) }}">{{ t.title }}</a></strong>
+                  </td>
+                  <td>{{ t.artistname }}</td>
+                  <td><span class="bpm-badge">{{ t.bpm or '—' }} BPM</span></td>
+                  <td>
+                    {% if t.energy is not none %}
+                      <div class="energy-mini-bar">
+                        <div class="energy-fill" style="width: {{ t.energy }}%;"></div>
+                        <span>{{ t.energy }}%</span>
+                      </div>
+                    {% else %}
+                      —
+                    {% endif %}
+                  </td>
+                  <td><span class="mood-badge">{{ t.mood_tag or '—' }}</span></td>
+                  <td>{{ t.listenings }}</td>
+                  <td><span class="mccc-val">{{ "%.4f"|format(t.stored_mccc or 0.0) if (t.stored_mccc or 0.0) >= 0.01 else "%.6f"|format(t.stored_mccc or 0.0) }} McCC</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted-text">No tracks indexed in district ledger yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <section class="kd-premium" aria-label="Studio Vault and KI-District">
+    <header class="kd-hero">
+      <p class="kd-kicker">KI-District · Creative intelligence hub</p>
+      <h2>Studio Vault, and the intelligence that lives here</h2>
+      <p>Permanent media room for your library, plus the engines that protect it, picture it, clip it, and play it. DJ-I3LACKOUT stays the recognizable voice of the district.</p>
+    </header>
+
+    <article class="kd-vault-offer">
+      <div>
+        <p class="kd-kicker">Permanent upgrade · stackable</p>
+        <h3>Purchase Studio Vault Storage (+5 GB) for 0.2 McCC?</h3>
+        <p>Each purchase adds 5 GB to your personal media quota. Three purchases are +15 GB, and they stay. This is allocated quota for your files, not a private disk of its own.</p>
+      </div>
+      <dl>
+        <div><dt>Product</dt><dd>Studio Vault Storage</dd></div>
+        <div><dt>Entitlement</dt><dd>user_media_storage_quota</dd></div>
+        <div><dt>Backend</dt><dd>Media Storage</dd></div>
+        <div><dt>Economics</dt><dd>Infrastructure &amp; Capacity</dd></div>
+      </dl>
+    </article>
+
+    <div class="kd-split">
+      <article class="kd-card">
+        <h3>Studio Vault</h3>
+        <p class="kd-price">0.2 McCC · +5 GB · permanent</p>
+        <p>The extra room is for the user’s own MusicChain media library.</p>
+        <ul>
+          <li>Uploaded tracks and audio masters</li>
+          <li>Cover artwork, thumbnails, and images</li>
+          <li>Music videos and other media uploads</li>
+          <li>Project files and downloadable media</li>
+        </ul>
+      </article>
+      <article class="kd-card">
+        <h3>Storage Extension</h3>
+        <p class="kd-price">1 McCC · 30 days · temporary</p>
+        <p>The November 5 booster. Extra capacity for a month, priced with membership and the rolling 95-day field. It does not replace the vault.</p>
+        <ul>
+          <li>Version 2 economics booster</li>
+          <li>Configurable temporary capacity</li>
+          <li>Thermodynamic Field Engine pricing</li>
+          <li>Expires when the 30 days end</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="kd-table-wrap">
+      <table class="kd-table">
+        <thead>
+          <tr><th></th><th>Studio Vault</th><th>Storage Extension</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Capacity</th><td>+5 GB, stackable</td><td>Configurable</td></tr>
+          <tr><th>Duration</th><td>Permanent</td><td>30 days</td></tr>
+          <tr><th>Price</th><td>0.2 McCC</td><td>1 McCC</td></tr>
+          <tr><th>Kind</th><td>Permanent upgrade</td><td>Temporary booster</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="kd-card kd-note">
+      <h3>What the 5 GB is for</h3>
+      <p>A purchase has to raise the real upload quota. An inventory token alone does not. MariaDB keeps accounts and transactions. The chain keeps blocks and hashes. GAS runs chain work. FUEL runs uploads and production. Studio Vault is the media those actions land in. More room means more uploads, more FUEL, more GAS, and more circulation, without printing resources.</p>
+    </article>
+
+    <article class="kd-card">
+      <h3>I3 Intelligence Core</h3>
+      <p>Our own intelligence layer: tools, permissions, workflows, and economics. Models stay replaceable. We do not train a foundation model to start.</p>
+      <ul class="kd-engines">
+        <li><strong>I3 Guardian</strong> scans uploads, metadata, bots, and sessions. Security stays included. It is not a paid privilege.</li>
+        <li><strong>I3 Canvas</strong> makes covers, backgrounds, and release artwork.</li>
+        <li><strong>I3 Motion</strong> turns a track into visualizers, scenes, and vertical clips.</li>
+        <li><strong>I3 Audio</strong> reads BPM, sections, energy, and the moments worth keeping.</li>
+        <li><strong>AI-DJ · DJ-I3LACKOUT</strong> selects, transitions, and can carry a set while the other engines package it.</li>
+      </ul>
+    </article>
+
+    <article class="kd-card kd-clip">
+      <p class="kd-kicker">First build · favourite</p>
+      <h3>Automatic Clipping</h3>
+      <p>One upload can come back as a small promo pack: analysis, a cover direction, a vertical clip, and files waiting in Studio Vault. The first version stays deterministic: FFmpeg, energy peaks, 15 / 30 / 60 second candidates, waveform timestamps, then a 9:16 render. AI highlight picking comes after that, so the job stays cheap and repeatable. Rendering runs as a background job, not inside the page request.</p>
+    </article>
+
+    <article class="kd-card">
+      <h3>Media Shield</h3>
+      <p>Playable media can still be captured. Bulk ripping should not be easy. Tickets are short-lived and track-specific. Referer and user-agent are not keys. FFmpeg used by our own clipping workers stays allowed. Range requests from a real player stay allowed. Suspicion raises a score: throttle, then a temporary block, then a ban. Direct <code>/static/uploads/</code> delivery cannot remain a side door around that.</p>
+    </article>
+  </section>
+
+  {% include 'partials/track_spotlight.html' %}
+
+  <!-- I3 Core Intelligence Modules -->
+  <div class="district-section modules-section">
+    <h3>⚛️ I3 Intelligence Core Modules</h3>
+    <p>MusicChain-iThree native AI and signal engines running on local CPU orchestration.</p>
+    <div class="modules-grid">
+      {% for mod in ai_modules %}
+        <div class="module-card">
+          <div class="module-card-header">
+            <span class="module-icon">{{ mod.icon }}</span>
+            <h4>{{ mod.name }}</h4>
+            <span class="module-badge {{ mod.badge|lower|replace(' ', '-') }}">{{ mod.badge }}</span>
+          </div>
+          <p>{{ mod.desc }}</p>
+          {% if mod.id == 'audio' %}
+            <a href="{{ url_for('ki_district.theater') }}" class="btn btn-sm btn-outline-primary">Enter AI-DJ Theater →</a>
+          {% elif mod.id == 'motion' %}
+            <a href="{{ url_for('ki_district.motion_studio') }}" class="btn btn-sm btn-outline-primary">Open Motion Studio →</a>
+          {% elif mod.id == 'canvas' %}
+            <a href="{{ url_for('ki_district.canvas_studio') }}" class="btn btn-sm btn-outline-primary">Open Canvas Studio →</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- KAI - Knowledgeable AI Guide -->
+  <div class="kai-container">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" id="csrf-token">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <div class="kai-header">
+      <div class="kai-avatar">
+        <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" alt="KAI" width="40" height="40">
+      </div>
+      <div class="kai-info">
+        <h3><span data-i18n="ki_district_home.kai_your_district_guide">{{ _('ki_district_home.kai_your_district_guide') }}</span></h3>
+        <p><span data-i18n="ki_district_home.i_m_here_to_help_you_explore_the_ki_musicchain_district">{{ _('ki_district_home.i_m_here_to_help_you_explore_the_ki_musicchain_district') }}</span></p>
+      </div>
+    </div>
+    
+    <div class="kai-chat" id="kai-chat">
+      <div class="kai-messages" id="kai-messages">
+        <div class="kai-message kai-welcome">
+          <div class="kai-avatar-small">
+            <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" alt="KAI" width="30" height="30">
+          </div>
+          <div class="kai-bubble">
+            Welcome to the KI MusicChain District! I'm KAI, your guide. The district has multiple rings - from this public Outer Ring to exclusive member areas. Each ring offers different features and requires higher membership levels. What would you like to explore?
+          </div>
+        </div>
+      </div>
+      
+      <div class="kai-input-area">
+        <div class="kai-suggestions">
+          <button class="kai-suggestion" data-message="Tell me about the rings">Tell me about the rings</button>
+          <button class="kai-suggestion" data-message="How do I get access?">How do I get access?</button>
+          <button class="kai-suggestion" data-message="What is the Theater?">What is the Theater?</button>
+          <button class="kai-suggestion" data-message="How to create an account?">How to create an account?</button>
+          <button class="kai-suggestion" data-message="Is it free to join?">Is it free to join?</button>
+          <button class="kai-suggestion" data-message="How secure is MusicChain?">How secure is MusicChain?</button>
+          <button class="kai-suggestion" data-message="How to earn money?">How to earn money?</button>
+          <button class="kai-suggestion" data-message="Show me all pages">Show me all pages</button>
+        </div>
+        <div class="kai-input-row">
+          <input type="text" id="kai-input" placeholder="Ask KAI anything..." maxlength="200">
+          <button id="kai-send"><span data-i18n="ki_district_home.send">{{ _('ki_district_home.send') }}</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261115ki3">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district_premium.css') }}?v=20261115subnav3">
+<script src="{{ url_for('static', filename='js/ki_district_home.js') }}?v=20261115kai1"></script>
+
+{% endblock %}

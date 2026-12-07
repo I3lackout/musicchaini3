@@ -1,0 +1,658 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}index{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css', v='mci3p1') }}" />
+
+<h1 class="index">{{ (quick_hub.title if quick_hub else title) }}</h1>
+
+{% macro route_href(ep, fallback='') -%}
+    {%- if safe_url_for is defined -%}
+        {%- set built = safe_url_for(ep) -%}
+        {{- fallback if (built == '#' and fallback) else built -}}
+    {%- else -%}
+        {{- fallback or url_for(ep) -}}
+    {%- endif -%}
+{%- endmacro %}
+
+<div class="quick-hub-page">
+    <header class="quick-hub-header">
+        <p class="quick-hub-kicker" data-i18n="idx.quick_access">Quick Access</p>
+        <p class="quick-hub-sub" data-i18n="idx.quick_hub_tagline">i3 → Quick access. Less navigation. More action.</p>
+        <div class="quick-hub-header-actions">
+            <button type="button" id="indexMapJumpBtn" class="quick-hub-action-btn">🔍 Filter Full Index Map</button>
+            <button type="button" id="quickHubToggleAllBtn" class="quick-hub-action-btn" aria-expanded="false">➕ Expand All Tiles</button>
+            <a href="{{ url_for('search') }}" class="quick-hub-action-btn" data-ki-search-trigger="1">🧠 KAI Search (Ctrl+Space)</a>
+            <a href="{{ route_href('guide.guide_essence', '/guide/') }}" class="quick-hub-action-btn">📚 Guide</a>
+            <a href="{{ route_href('mobile_app.landing', '/app') }}" class="quick-hub-action-btn">📱 Mobile App</a>
+        </div>
+    </header>
+
+    {% if quick_hub and quick_hub.tiles %}
+    <section class="quick-hub-grid" aria-label="Quick Access">
+        {% for tile in quick_hub.tiles %}
+        <article class="quick-hub-tile{% if not tile.available %} is-disabled{% endif %} {{ tile.style }}" data-slot="{{ tile.slot }}" data-tile="{{ tile.id }}">
+            {% if tile.available %}
+            <a class="quick-hub-tile-main" href="{{ tile.href }}" id="Quick-{{ tile.id }}">
+            {% else %}
+            <div class="quick-hub-tile-main" id="Quick-{{ tile.id }}">
+            {% endif %}
+                <span class="quick-hub-slot">{{ '%02d'|format(tile.slot) }}</span>
+                <span class="quick-hub-label" data-i18n="idx.quick_{{ tile.id }}">{{ tile.label }}</span>
+                {% if tile.available %}<span class="quick-hub-tile-arrow" aria-hidden="true">↗</span>{% endif %}
+                <span class="quick-hub-desc">{{ tile.description }}</span>
+            {% if tile.available %}</a>{% else %}</div>{% endif %}
+            {% set visible_children = (tile.children | selectattr('available') | list) if tile.children else [] %}
+            {% if visible_children %}
+            {% set sub_cap = 9 %}
+            {% set has_overflow = (visible_children|length > sub_cap) %}
+            <ul class="quick-hub-subs" data-sub-cap="{{ sub_cap }}">
+                {% for child in visible_children %}
+                <li class="{% if has_overflow and loop.index > sub_cap %}quick-hub-sub-extra is-collapsed{% endif %}">
+                    <a href="{{ child.href }}" class="{{ child.style }}"{% if child.id == 'kai-search' %} data-ki-search-trigger="1"{% endif %}{% if child.description %} title="{{ child.description }}"{% endif %}>{{ child.label }}</a>
+                </li>
+                {% endfor %}
+                {% if has_overflow %}
+                <li>
+                    <button type="button" class="quick-hub-sub-btn quick-hub-more-btn" aria-expanded="false" data-extra-count="{{ visible_children|length - sub_cap }}">+{{ visible_children|length - sub_cap }} more</button>
+                </li>
+                {% endif %}
+            </ul>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="index-full-map-wrapper">
+        <details class="index-full-map" id="index-full-map" open>
+        <summary class="index-full-map-summary">
+            <div class="summary-left">
+                <span class="summary-icon">📋</span>
+                <span class="summary-title">{{ title }} — Full Index Map</span>
+                <span class="summary-counter-pill" id="totalPageCounter">All Pages</span>
+            </div>
+            <span class="summary-chevron">▼</span>
+        </summary>
+
+        <div class="index-map-toolbar">
+            <div class="index-map-search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="indexMapSearch" placeholder="Filter pages across entire platform..." autocomplete="off" />
+                <button type="button" id="indexMapClear" class="clear-btn" title="Clear search">✕</button>
+            </div>
+            <div class="index-map-filter-chips">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="core">🎵 Core</button>
+                <button type="button" class="chip" data-filter="economy">💰 Economy</button>
+                <button type="button" class="chip" data-filter="analytics">📊 Analytics</button>
+                <button type="button" class="chip" data-filter="blockchain">🧱 Blockchain</button>
+                <button type="button" class="chip" data-filter="live-ads">🎬 Live & Ads</button>
+                <button type="button" class="chip" data-filter="kai">🤖 KAI</button>
+                <button type="button" class="chip chip-ix3" data-filter="ix3">⚡ ix3</button>
+                <button type="button" class="chip chip-onchain" data-filter="onchain">🔗 On-Chain</button>
+                <button type="button" class="chip" data-filter="profile">👤 Profile</button>
+                <button type="button" class="chip" data-filter="system">⚙️ System & Legal</button>
+            </div>
+        </div>
+
+        {% macro link_item(counter, url, text, link_id='Index-Link', extra_attrs='') -%}
+            {% set counter.value = counter.value + 1 %}
+            {% set ikey = text|i18n_slug('idx') %}
+            {% set label = _(ikey) %}
+            {% set display_text = text if label == ikey else label %}
+            <li class="List-Index index-item" data-text="{{ (text ~ ' ' ~ display_text ~ ' ' ~ url)|lower }}">
+                <a href="{{ url }}" id="{{ link_id }}" class="{{ link_id }} index-link"{{ extra_attrs|safe }}>
+                    <span class="index-num">{{ '%02d'|format(counter.value) }}</span>
+                    <span class="index-text" data-i18n="{{ ikey }}">{{ display_text }}</span>
+                </a>
+            </li>
+        {%- endmacro %}
+        {% macro disabled_item(counter, text, link_id='Index-Link') -%}
+            {% set counter.value = counter.value + 1 %}
+            {% set ikey = text|i18n_slug('idx') %}
+            {% set label = _(ikey) %}
+            {% set display_text = text if label == ikey else label %}
+            <li class="List-Index index-item is-disabled" data-text="{{ (text ~ ' ' ~ display_text)|lower }}">
+                <span id="{{ link_id }}" class="disabled-link index-link">
+                    <span class="index-num">{{ '%02d'|format(counter.value) }}</span>
+                    <span class="index-text" data-i18n="{{ ikey }}">{{ display_text }}</span>
+                </span>
+            </li>
+        {%- endmacro %}
+
+        {% set counter = namespace(value=0) %}
+        {% set safe_user_id = user.id if user is defined and user is not none else 0 %}
+        {% set safe_username = user.username if user is defined and user is not none else 'anonymous' %}
+        {% set safe_track_id = track.id if track else 0 %}
+        {% set default_track_id = track.id if track else 0 %}
+        {% set default_track_genre = (track.genre|replace(' ', '+')) if track else 'all' %}
+
+        <div class="index-map-categories" id="indexCategoriesContainer">
+
+            <!-- 🎵 Core Platform & Music Discovery -->
+            <section class="index-map-category" data-category="core">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">🎵</span>
+                        <h3>Core Platform & Music Discovery</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('frontpage'), "Frontpage - The First-View-Attraction", 'Index-Link-Orange') }}
+                    {{ link_item(counter, url_for('index'), "Current Page - The Table of Content", 'Index-Link-Index') }}
+                    {{ link_item(counter, route_href('welcome', '/welcome'), "Welcome - Entry Overview") }}
+                    {{ link_item(counter, route_href('welcome_panel', '/welcome-panel'), "Welcome Panel - Live Status") }}
+                    {{ link_item(counter, url_for('disclaimer'), "Musichain - Disclaimer", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('musicchain'), "Musichain - Start ~ MusicChain Listenings", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('start', username='guest'), "Start - Quick Knowledge", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('guide.guide_essence', '/guide/'), "Guide - MusicChain Knowledge") }}
+                    {{ link_item(counter, url_for('stream'), "Stream [Interaction-Stream]") }}
+                    {{ link_item(counter, url_for('radio'), "Radio - MusicChain Continuous Playback") }}
+                    {{ link_item(counter, url_for('library'), "Library - All Music", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('favourite_recordings'), "Favourite-Recordings") }}
+                    {{ link_item(counter, route_href('playlists', '/playlists'), "Playlists - All Playlists") }}
+                    {{ link_item(counter, route_href('playlists_library', '/playlists-library'), "Playlists - Library View") }}
+                    {{ link_item(counter, route_href('library_playlists', '/library/playlists'), "Playlists - Library Collection") }}
+                    {{ link_item(counter, route_href('get_lia_leaderboard', '/playlists/lia-leaderboard'), "Playlists - LIA Leaderboard") }}
+                    {{ link_item(counter, url_for('tracks_by_genre', track_id=default_track_id, track_genre=default_track_genre), "Tracks By Genre") }}
+                    {{ link_item(counter, url_for('track', track_id=track.id if track else 0, track_title=(track.title|replace(' ', '+') if track else 'musicchain')), "Single Track") }}
+                    {{ link_item(counter, url_for('creators'), "Creators - All Creators") }}
+                    {{ link_item(counter, route_href('artists', '/artists/'), "Artists - All Artists") }}
+                    {{ link_item(counter, route_href('display_upload_tracks', '/display_upload_tracks'), "Uploads Gallery - Display Uploaded Tracks") }}
+                    {{ link_item(counter, url_for('feed'), "Feed", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('feed_temps', '/feed-temps'), "Feed Temps - Discovery Matrix") }}
+                    {{ link_item(counter, url_for('recommendation'), "Recommendation") }}
+                    {{ link_item(counter, route_href('personalized', '/personalized'), "Personalized - For You") }}
+                    {{ link_item(counter, route_href('get_top_tracks', '/top_tracks'), "Top Tracks - Overall") }}
+                    {{ link_item(counter, route_href('get_top_tracks_by_playtime', '/top_tracks_playtime'), "Top Tracks - By Playtime") }}
+                    {{ link_item(counter, route_href('get_top_tracks_by_engagement', '/top_tracks_engagement'), "Top Tracks - By Engagement") }}
+                    {{ link_item(counter, route_href('top_tracks_mccc_value', '/top_tracks_mccc_value'), "Top Tracks - McCC Value") }}
+                    {{ link_item(counter, url_for('highest_valuable_tracks'), "Highest-Valuable") }}
+                    {{ link_item(counter, url_for('most_wanted'), "Most-Wanted") }}
+                    {{ link_item(counter, url_for('top_chainers'), "Top-Chainers |") }}
+                    {% set _opt_url = safe_url_for('ranking.top_artists') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Rankings - Top Artists") }}{% endif %}
+                    {% set _opt_url = safe_url_for('ranking.top_tracks') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Rankings - Top Tracks") }}{% endif %}
+                    {% set _opt_url = safe_url_for('ranking.top_earners') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Rankings - Top Earners") }}{% endif %}
+                    {% set _opt_url = safe_url_for('ranking.rising_artists') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Rankings - Rising Artists") }}{% endif %}
+                    {{ link_item(counter, route_href('whotofollow.whotofollow', '/whotofollow/'), "Who to Follow - Creator Suggestions") }}
+                    {{ link_item(counter, route_href('likes.likes', '/likes/'), "Likes - Your Likes") }}
+                    {{ link_item(counter, route_href('stalk_bp.hub', '/stalk/'), "Stalk Hub - Creator Radar") }}
+                    {{ link_item(counter, route_href('stalk_bp.favorites_hub', '/stalk/favorites-hub'), "Stalk Hub - Favorites Hub") }}
+                    {{ link_item(counter, route_href('stalk_bp.following_hub', '/stalk/following-hub'), "Stalk Hub - Following Hub") }}
+                    {{ link_item(counter, route_href('stalk_bp.follow_relations', '/stalk/follow-relations'), "Stalk Hub - Follow Relations") }}
+                    {{ link_item(counter, route_href('stalk_bp.collab_remix_hub', '/stalk/collab-remix-hub'), "Stalk Hub - Collab & Remix Hub") }}
+                    {{ link_item(counter, route_href('stalk_bp.exchange_hub', '/stalk/exchange-hub'), "Stalk Hub - Exchange Hub") }}
+                    {{ link_item(counter, route_href('stalk_bp.vibes_radar', '/stalk/vibes-radar'), "Stalk Hub - Vibes Radar") }}
+                    {{ link_item(counter, route_href('gift.received_gifts', '/gift/received'), "Gifts - Received Gifts") }}
+                    {{ link_item(counter, route_href('gift.send_gift', '/gift/send'), "Gifts - Send a Gift") }}
+                    {{ link_item(counter, route_href('gift.sent_gifts', '/gift/sent'), "Gifts - Sent Gifts") }}
+                    {{ link_item(counter, url_for('upload_track', username=user.username if user else 'guest'), "Audio-& Video-Upload") }}
+                    {% if track %}
+                        {{ link_item(counter, url_for('edit_track', track_id=track.id), "Track-Edit (31 Days After Upload!) [Update]", 'Index-Link-Red') }}
+                    {% else %}
+                        {{ disabled_item(counter, "Track-Edit (31 Days After Upload!) [Update]") }}
+                    {% endif %}
+                </ul>
+            </section>
+
+            <!-- 💰 Economy, Treasury & Trading -->
+            <section class="index-map-category" data-category="economy">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">💰</span>
+                        <h3>Economy, Treasury & Trading</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('cash'), "Cash - Cash Claim(s)") }}
+                    {{ link_item(counter, route_href('claim_reward', '/claim_reward'), "Claim Reward - Claim Earnings") }}
+                    {{ link_item(counter, route_href('shop.shop', '/shop/'), "Shop - Buy some Resources") }}
+                    {{ link_item(counter, route_href('purchases', '/purchases'), "Purchases - Order History") }}
+                    {{ link_item(counter, url_for('membership'), "Membership - Upgrade(s)") }}
+                    {{ link_item(counter, url_for('membership') ~ '#upgrade', "Upgrade Instantly Membership") }}
+                    {{ link_item(counter, url_for('itc_exchange'), "ITC Exchange - Offer & Conversion") }}
+                    {{ link_item(counter, url_for('trading_market'), "Trading-Market - Peer-to-Peer Trades") }}
+                    {{ link_item(counter, route_href('i3ank.i3ank_page', '/i3ank/'), "I3ank - Platform Economy & Reserves") }}
+                    {{ link_item(counter, url_for('mccc.mccc'), "More ~ MusicChainCoin - McCC") }}
+                    {{ link_item(counter, url_for('musicchainfuel'), "More ~ MusicChainFuel - FUEL") }}
+                    {{ link_item(counter, url_for('musicchaingas'), "More ~ MusicChainGas - GAS") }}
+                    {{ link_item(counter, route_href('musicchainitc', '/musicchainitc/'), "More ~ MusicChainITC - ITC") }}
+                    {{ link_item(counter, url_for('musicchainiThree'), "MusicChain-iThree - MusicChain-Balance(s)") }}
+                    {{ link_item(counter, route_href('economics_page', '/economics/'), "Economics - Intelligence & Balance Ledger") }}
+                    {{ link_item(counter, route_href('my_economics', '/economics/my'), "Economics - My Economics Ledger") }}
+                    {% set _opt_url = safe_url_for('neural_economy.neural_economy_page') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Neural Economy - Resource Flow Network") }}{% endif %}
+                </ul>
+            </section>
+
+            <!-- 📊 Analytics, Interactions & Metrics -->
+            <section class="index-map-category" data-category="analytics">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">📊</span>
+                        <h3>Analytics, Interactions & Metrics</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('dashboard'), "Dashboard - Personal Overview") }}
+                    {{ link_item(counter, url_for('dashboard') ~ '/live', "Dashboard - Live Sessions") }}
+                    {{ link_item(counter, route_href('dashboard_earnings', '/dashboard/earnings'), "Dashboard - Earnings") }}
+                    {{ link_item(counter, route_href('live_313.live_313_terminal', '/live-313'), "Live 313 Terminal - Real-Time Flow") }}
+                    {{ link_item(counter, route_href('live_313.live_313_matrix', '/live-313/matrix'), "Matrix Terminal (313) - Global State") }}
+                    {{ link_item(counter, route_href('live_313.live_313_chronicle', '/live-313/chronicle'), "Live 313 Chronicle - Event History") }}
+                    {{ link_item(counter, url_for('start', username=user.username if user else 'guest'), "Analytics - Overview", 'Index-Link-Red') }}
+                    {% set _opt_url = safe_url_for('analytics.general') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - General Overview") }}{% endif %}
+                    {% set _opt_url = safe_url_for('analytics.stream') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - Stream Analytics") }}{% endif %}
+                    {% set _opt_url = safe_url_for('analytics.tias') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - TIAs Matrix") }}{% endif %}
+                    {% set _opt_url = safe_url_for('analytics.pias') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - PIAs Matrix") }}{% endif %}
+                    {% set _opt_url = safe_url_for('analytics.sias') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - SIAs Matrix") }}{% endif %}
+                    {% set _opt_url = safe_url_for('analytics.aias') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Analytics - AIAs Matrix") }}{% endif %}
+                    {{ link_item(counter, url_for('uploaded_tracks', username=user.username if user else 'guest', track_id=safe_track_id), "Analytics - Uploaded Tracks") }}
+                    {{ link_item(counter, url_for('TInteractions', user_id=safe_user_id, username=safe_username, track_id=safe_track_id), "Analytics - TInteractions") }}
+                    {% if user and user.id and user.username %}
+                        {{ link_item(counter, url_for('PInteractions', user_id=user.id, username=user.username), "Analytics - PInteractions") }}
+                        {{ link_item(counter, safe_url_for('SInteractions', user_id=user.id), "Analytics - SInteractions") }}
+                        {{ link_item(counter, safe_url_for('private_membership_evolution', username=user.username), "Analytics - Membership Evolution") }}
+                    {% else %}
+                        {{ disabled_item(counter, "Analytics - PInteractions (Unavailable)") }}
+                        {{ disabled_item(counter, "Analytics - SInteractions (Unavailable)") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Analytics - Membership Evolution") }}
+                    {% endif %}
+                    {{ link_item(counter, url_for('user_track_listenings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Listenings [Each Track]") }}
+                    {{ link_item(counter, url_for('user_track_likenings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Likenings [Each Track]") }}
+                    {{ link_item(counter, url_for('user_track_boostings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Boostings [Each Track]") }}
+                    {{ link_item(counter, url_for('user_track_followings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Followings [Each Track]") }}
+                    {{ link_item(counter, url_for('user_track_downloadings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Downloadings [Each Track]") }}
+                    {{ link_item(counter, url_for('user_track_commentings', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Commentings [Each Track]") }}
+                    {{ link_item(counter, safe_url_for('track_resources_breakdown', username=user.username if user else 'guest', track_id=track.id if track else 0), "Analytics - Track Resources Breakdown") }}
+                    {{ link_item(counter, url_for('insights'), "Insights", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('insights_diary', '/insights/diary'), "Insights - Daily Diary") }}
+                    {{ link_item(counter, route_href('insights_listening', '/insights/listening'), "Insights - Listening Trends") }}
+                    {{ link_item(counter, url_for('effectificienty.effectificienty'), "Effectificienty [Each User Seperated For It's Own]") }}
+                    {{ link_item(counter, route_href('effectivity.effectivity', '/effectivity/'), "Effectivity - Track Efficiency") }}
+                    {{ link_item(counter, route_href('efficienz.efficienz', '/efficienz/'), "Efficienz - Efficiency Monitor") }}
+                    {{ link_item(counter, url_for('in_depth_score_board'), "Daily-Score-Board - In Depth Score Board", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('blockchain_scoreboard', '/blockchain_scoreboard'), "Scoreboard - Blockchain Scoreboard") }}
+                    {{ link_item(counter, route_href('get_user_today_scoreboard', '/user_today_scoreboard'), "Scoreboard - Today Scoreboard") }}
+                </ul>
+            </section>
+
+            <!-- 🧱 Blockchain, Blocks & Explorer -->
+            <section class="index-map-category" data-category="blockchain">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">🧱</span>
+                        <h3>Blockchain, Blocks & Explorer</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, route_href('blockchain_overview', '/blockchain_overview'), "Blockchain Overview - Network Summary") }}
+                    {{ link_item(counter, url_for('I3lockchain_view'), "I3lockChain-View - Blocks & Minting") }}
+                    {{ link_item(counter, url_for('track_blockchain'), "Track-Blockchain [Track-Analytics (Global)]", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('trackblockchain.track_blockchain', '/trackblockchain/'), "Track-Blockchain - Explorer") }}
+                    {{ link_item(counter, route_href('trackblockchain.track_blockchain_history', '/trackblockchain/history'), "Track-Blockchain - History") }}
+                    {{ link_item(counter, route_href('userchain.user_chain', '/userchain/'), "User-Chain - Blockchain Explorer") }}
+                    {% if user and user.id %}
+                        {{ link_item(counter, safe_url_for('userchain.user_chain_for_user', user_id=user.id), "User-Chain - Your Chain") }}
+                    {% endif %}
+                    {% set _opt_url = safe_url_for('i3.users') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "I3 Identity - All Users") }}{% endif %}
+                    {% if user and user.id %}
+                        {% set _opt_url = safe_url_for('i3.i3_user_chain', user_id=user.id) if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "I3 Identity - Your Chain") }}{% endif %}
+                    {% endif %}
+                    {{ link_item(counter, route_href('proof_explorer.index', '/proof-explorer/'), "Proof Explorer - Cryptographic Consensus") }}
+                    {{ link_item(counter, route_href('proof_explorer.cfcm_matrix', '/proof-explorer/cfcm'), "Proof Explorer - CFCM Matrix") }}
+                    {{ link_item(counter, route_href('economic_history.birth_certificates_gallery', '/economic-history/birth-certificates'), "Economic History - Birth Certificates") }}
+                    {{ link_item(counter, route_href('economic_history.inclusion_proof_explorer_page', '/economic-history/inclusion-proof'), "Economic History - Inclusion Proof") }}
+                    {{ link_item(counter, route_href('economic_history.protocol_twin_page', '/economic-history/protocol-twin'), "Economic History - Protocol Twin") }}
+                    {{ link_item(counter, route_href('economic_history.settlements_gallery', '/economic-history/settlements'), "Economic History - Settlements") }}
+                    {{ link_item(counter, route_href('itc_epoch.dashboard', '/itc-epoch/dashboard'), "ITC Epoch - Dashboard") }}
+                    {{ link_item(counter, route_href('itc_epoch.epochs', '/itc-epoch/epochs'), "ITC Epoch - All Epochs") }}
+                    {{ link_item(counter, route_href('itc_epoch.create_epoch', '/itc-epoch/create-epoch'), "ITC Epoch - Create Epoch Cycle") }}
+                    {{ link_item(counter, route_href('itc_epoch.create_allocation', '/itc-epoch/create-allocation'), "ITC Epoch - Create Allocation") }}
+                    {{ link_item(counter, route_href('itc_epoch.visual', '/itc-epoch/visual'), "ITC Epoch - Visual Explorer") }}
+                    {% set _opt_url = safe_url_for('utility.causal_mesh') if safe_url_for is defined else '#' %}{% if _opt_url != '#' %}{{ link_item(counter, _opt_url, "Causal Mesh - State Transitions") }}{% endif %}
+                    {{ link_item(counter, route_href('pentapool_status', '/pentapool/status'), "PentaPool - Pool Status") }}
+                    {{ link_item(counter, route_href('seed_node.seed_a_node_page', '/seed-a-node/'), "Seed a Node - Network Growth") }}
+                    {{ link_item(counter, route_href('seed_node.referral_grants_page', '/referral-grants/'), "Referral Grants - Rewards") }}
+                    {{ link_item(counter, url_for('wallet'), "Wallet - Link Your Wallet With MusicChain") }}
+                    {{ link_item(counter, url_for('iThree'), "iThree - MusicChain Whitepaper", 'Index-Link-Yellow') }}
+                </ul>
+            </section>
+
+            <!-- 🎬 Live Broadcasts & Advertising -->
+            <section class="index-map-category" data-category="live-ads">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">🎬</span>
+                        <h3>Live Broadcasts & Advertising</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('live_session'), "Live-Session", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('live_session_discovery_new'), "Live - Discovery Portal") }}
+                    {{ link_item(counter, route_href('live_session_main_new', '/live_session_main'), "Live - Main Hall") }}
+                    {{ link_item(counter, route_href('live_session_active_new', '/live_session_active'), "Live - Active Broadcasts") }}
+                    {{ link_item(counter, url_for('live_session_create'), "Live - Create New Broadcast") }}
+                    {{ link_item(counter, url_for('live_session_manage_new'), "Live - Manage Broadcasts") }}
+                    {{ link_item(counter, route_href('live_session_settings_new', '/live_session_settings'), "Live - Broadcast Settings") }}
+                    {{ link_item(counter, route_href('live_session_analytics_new', '/live_session_analytics'), "Live - Session Analytics") }}
+                    {{ link_item(counter, url_for('charts.charts'), "Charts - Top of the Music") }}
+                    {{ link_item(counter, url_for('advertising'), "Advertising", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('advertising_discovery', '/advertising-discovery'), "Advertising - Discovery") }}
+                    {% if advertising_featured_campaign_id %}
+                        {{ link_item(counter, url_for('advertising_active', campaign_id=advertising_featured_campaign_id), "Advertising - Active") }}
+                    {% else %}
+                        {{ disabled_item(counter, "Advertising - Active (No Campaign Available)") }}
+                    {% endif %}
+                    {{ link_item(counter, url_for('advertising_manage'), "Advertising - Manage") }}
+                    {{ link_item(counter, url_for('advertising_create'), "Advertising - Create") }}
+                    {{ link_item(counter, route_href('advertising_analytics', '/advertising_analytics'), "Advertising - Analytics") }}
+                    {{ link_item(counter, url_for('advertising_settings'), "Advertising - Settings") }}
+                    {{ link_item(counter, url_for('advertising_exchange'), "Advertising - AIA Exchange") }}
+                </ul>
+            </section>
+
+            <!-- 🤖 KAI & Artificial Intelligence District -->
+            <section class="index-map-category" data-category="kai">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">🤖</span>
+                        <h3>KAI & Artificial Intelligence District</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('ki_district.district_home'), "KAI - KI District Home") }}
+                    {{ link_item(counter, url_for('ki_district.theater'), "KAI - KI Theater Experience") }}
+                    {{ link_item(counter, route_href('ki_district.motion_studio', '/ki-musicchain-district/motion'), "KAI - KI Motion Studio") }}
+                    {{ link_item(counter, route_href('ki_district.canvas_studio', '/ki-musicchain-district/canvas'), "KAI - KI Canvas Studio") }}
+                    {{ link_item(counter, safe_url_for('ki_district.district_ring', ring_key='outer'), "KAI - District Outer Ring") }}
+                    {{ link_item(counter, safe_url_for('ki_district.district_ring', ring_key='member'), "KAI - District Member Ring") }}
+                    {{ link_item(counter, url_for('search'), "KAI - KI Intelligent Search", 'Index-Link', ' data-ki-search-trigger="1"') }}
+                </ul>
+            </section>
+
+            <!-- ⚡ ix3 Smart Contracts (ix3~styled-colors) -->
+            <section class="index-map-category category-ix3" data-category="ix3">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">⚡</span>
+                        <h3 class="Index-Link-Green">ix3 Smart Contracts</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('ix3_bp.ix3'), "ix3 - Overview", 'Index-Link-Green') }}
+                    {{ link_item(counter, url_for('ix3_bp.ix3_contracts'), "ix3 - Contracts", 'Index-Link-Green') }}
+                    {{ link_item(counter, url_for('ix3_bp.ix3_flow'), "ix3 - Flow", 'Index-Link-Green') }}
+                    {{ link_item(counter, url_for('ix3_bp.ix3_ascend'), "ix3 - Ascend", 'Index-Link-Green') }}
+                    {{ link_item(counter, url_for('ix3_bp.musicchain_trade'), "ix3 - MusicChain Trade", 'Index-Link-Green') }}
+                </ul>
+            </section>
+
+            <!-- 🔗 On-Chain Infrastructure (onchain~styled-colors) -->
+            <section class="index-map-category category-onchain" data-category="onchain">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">🔗</span>
+                        <h3 class="Index-Link-Purple">On-Chain Infrastructure</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain'), "onchain - Main", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_chunks'), "onchain - Chunks", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_contracts'), "onchain - Contracts", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_exchanges'), "onchain - Exchanges", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_musicchain_trades'), "onchain - MusicChain Trades", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_itc_impact'), "onchain - ITC Impact", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_upgrades'), "onchain - Upgrades", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_governance'), "onchain - Governance", 'Index-Link-Purple') }}
+                    {{ link_item(counter, url_for('on_chain_bp.on_chain_nodes'), "onchain - Nodes", 'Index-Link-Purple') }}
+                </ul>
+            </section>
+
+            <!-- 👤 Profile, Security & Personal Activity -->
+            <section class="index-map-category" data-category="profile">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">👤</span>
+                        <h3>Profile, Security & Personal Activity</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {% if user %}
+                        {{ link_item(counter, url_for('user', username=user.username, user_id=user.id, track_id=track.id if track else 0), "Profile - Your Profile", 'Index-Link-Red') }}
+                    {% else %}
+                        {{ link_item(counter, url_for('start', username='guest'), "Profile - Your Profile", 'Index-Link-Red') }}
+                    {% endif %}
+                    {{ link_item(counter, url_for('profile_information'), "Profile - Profile Information") }}
+                    {{ link_item(counter, route_href('profilesettings', '/profilesettings'), "Profile - Profile Settings") }}
+                    {{ link_item(counter, route_href('creator_identity_settings', '/settings/creator_identity'), "Profile - Creator Identity") }}
+                    {{ link_item(counter, route_href('telegram_verification.telegram_settings', '/settings/telegram'), "Profile - Telegram Verification") }}
+                    {{ link_item(counter, url_for('biography'), "Profile - Biography") }}
+                    {{ link_item(counter, route_href('upload_profile_picture_page', '/upload-profile-picture-page'), "Profile - Upload Profile Picture") }}
+                    {{ link_item(counter, route_href('upload_background_picture_page', '/upload-background-picture-page'), "Profile - Upload Banner Picture") }}
+                    {{ link_item(counter, url_for('change_password'), "Profile - Change Password") }}
+                    {{ link_item(counter, route_href('forgot_password', '/forgot-password'), "Profile - Forgot Password") }}
+                    {{ link_item(counter, url_for('enable_2fa'), "Profile - Enable 2FA") }}
+                    {{ link_item(counter, url_for('change_email'), "Profile - Change Email Address") }}
+                    {{ link_item(counter, url_for('add_phone'), "Profile - Add Phone Number") }}
+                    {{ link_item(counter, url_for('verify_phone'), "Profile - Verify Phone Number") }}
+                    {{ link_item(counter, url_for('change_phone'), "Profile - Change Phone Number") }}
+                    {{ link_item(counter, route_href('delete_account_page', '/delete_account'), "Profile - Delete Account") }}
+                    {{ link_item(counter, url_for('notifications'), "Notifications - Alerts", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('notifications.notification_settings', '/settings/notifications/'), "Notifications - Settings") }}
+                    {% if user %}
+                        {{ link_item(counter, url_for('get_user_followings', user_id=user.id), "Profile - Followings") }}
+                        {{ link_item(counter, url_for('get_user_followers', user_id=user.id), "Profile - Followers") }}
+                        {{ link_item(counter, url_for('user_listenings', username=user.username), "Track - Listenings") }}
+                        {{ link_item(counter, url_for('user_listeneds', username=user.username), "Track - Listeneds") }}
+                        {{ link_item(counter, url_for('tracklikenings', username=user.username), "Track - Likenings") }}
+                        {{ link_item(counter, url_for('likedtracks', username=user.username), "Track - Liked") }}
+                        {{ link_item(counter, url_for('boostings', username=user.username), "Track - Boostings") }}
+                        {{ link_item(counter, url_for('boosted', username=user.username), "Track - Boosted") }}
+                        {{ link_item(counter, url_for('trackfollowings', username=user.username), "Track - Followings") }}
+                        {{ link_item(counter, url_for('trackfollowed', username=user.username), "Track - Followed") }}
+                        {{ link_item(counter, url_for('downloadings', username=user.username), "Track - Downloadings") }}
+                        {{ link_item(counter, url_for('downloaded', username=user.username), "Track - Downloaded") }}
+                        {{ link_item(counter, url_for('commentings', username=user.username), "Track - Commentings") }}
+                        {{ link_item(counter, url_for('commented', username=user.username), "Track - Commented") }}
+                    {% else %}
+                        {{ link_item(counter, url_for('start', username='guest'), "Profile - Followings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Profile - Followers") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Listenings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Listeneds") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Likenings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Liked") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Boostings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Boosted") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Followings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Followed") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Downloadings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Downloaded") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Commentings") }}
+                        {{ link_item(counter, url_for('start', username='guest'), "Track - Commented") }}
+                    {% endif %}
+                </ul>
+            </section>
+
+            <!-- ⚙️ System, Community & Legal -->
+            <section class="index-map-category" data-category="system">
+                <header class="index-category-header">
+                    <div class="index-category-title">
+                        <span class="category-icon">⚙️</span>
+                        <h3>System, Community & Legal</h3>
+                    </div>
+                </header>
+                <ul class="index-category-list UL-Index">
+                    {{ link_item(counter, url_for('settings'), "More ~ Settings - Some Options in MusicChain", 'Index-Link-Red') }}
+                    {{ link_item(counter, route_href('index_new', '/index_new'), "Index New - Classic View") }}
+                    {{ link_item(counter, route_href('mobile_app.landing', '/app'), "Mobile App - Android & Expo") }}
+                    {{ link_item(counter, route_href('test_pilot.test_pilot_page', '/test-pilot/'), "Test Pilot - Mission & Surveys") }}
+                    {{ link_item(counter, url_for('search'), "Search - Lets find what you want") }}
+                    {{ link_item(counter, url_for('discord'), "Discord - Community Chat") }}
+                    {{ link_item(counter, url_for('more.more'), "More - MusicChain", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('attention.attention'), "More ~ Attention") }}
+                    {{ link_item(counter, url_for('aboutus.aboutus'), "More ~ About Us - About MusicChain") }}
+                    {{ link_item(counter, url_for('blog.blog'), "More ~ Blog - MusicChain-Blog") }}
+                    {{ link_item(counter, url_for('report_bug'), "More ~ Bug Report - Report a Bug") }}
+                    {{ link_item(counter, url_for('copyright.copyright'), "More ~ Copyright - MusicChain-Copyright") }}
+                    {{ link_item(counter, url_for('creators.creators'), "More ~ Creators - Creators of MusicChain") }}
+                    {{ link_item(counter, url_for('dapp.dapp'), "More ~ DApp - Listen to Music as on a DezentralizedApp") }}
+                    {{ link_item(counter, url_for('development.development'), "More ~ Development - MusicChain-Development") }}
+                    {{ link_item(counter, url_for('feature_request'), "More ~ FeatureRequest - Help us to improve MusicChain") }}
+                    {{ link_item(counter, url_for('support.support'), "More ~ Support - MusicChain-Support") }}
+                    {{ link_item(counter, url_for('tac.tac'), "TAC - MusicChain - Terms and Conditions") }}
+                    {{ link_item(counter, url_for('cookies.cookies'), "Cookies - MusicChain-Cookies") }}
+                    {{ link_item(counter, url_for('dataprivacy.dataprivacy'), "Dataprivacy - MusicChain-Dataprivacy") }}
+                    {{ link_item(counter, url_for('faqs.faqs'), "FAQ's - MusicChain-FAQ's") }}
+                    {{ link_item(counter, url_for('impressum.impressum'), "Impressum - MusicChain-Impressum") }}
+                    {{ link_item(counter, url_for('signup'), "SignUp - Create Account") }}
+                    {{ link_item(counter, url_for('login'), "Login - Sign In") }}
+                    {{ link_item(counter, route_href('resend_verification', '/resend_verification'), "Verify - Resend Email Verification") }}
+                    {{ link_item(counter, url_for('logout'), "LogOut", 'Index-Link-Red') }}
+                    {{ link_item(counter, url_for('backpage.backpage'), "Backpage - The SeeYouSoon-Attraction", 'Index-Link-Orange') }}
+                </ul>
+            </section>
+
+        </div>
+        </details>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('indexMapSearch');
+    const clearBtn = document.getElementById('indexMapClear');
+    const jumpBtn = document.getElementById('indexMapJumpBtn');
+    const toggleAllBtn = document.getElementById('quickHubToggleAllBtn');
+    const moreButtons = document.querySelectorAll('.quick-hub-more-btn');
+    const detailsEl = document.getElementById('index-full-map');
+    const chips = document.querySelectorAll('.index-map-filter-chips .chip');
+    const categories = document.querySelectorAll('.index-map-category');
+    const items = document.querySelectorAll('.index-map-category .index-item');
+    const totalCounter = document.getElementById('totalPageCounter');
+
+    if (totalCounter && items.length) {
+        totalCounter.textContent = items.length + ' Pages';
+    }
+
+    function setTileExpanded(btn, expanded) {
+        const list = btn.closest('.quick-hub-subs');
+        if (!list) return;
+        list.querySelectorAll('li.quick-hub-sub-extra').forEach(function (li) {
+            li.classList.toggle('is-collapsed', !expanded);
+        });
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const extraCount = btn.getAttribute('data-extra-count') || '';
+        btn.textContent = expanded ? 'Less' : ('+' + extraCount + ' more');
+    }
+
+    moreButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            setTileExpanded(btn, !isExpanded);
+        });
+    });
+
+    if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function () {
+            const isExpanded = toggleAllBtn.getAttribute('aria-expanded') === 'true';
+            const nextState = !isExpanded;
+            moreButtons.forEach(function (btn) {
+                setTileExpanded(btn, nextState);
+            });
+            toggleAllBtn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+            toggleAllBtn.textContent = nextState ? '➖ Compact Tiles' : '➕ Expand All Tiles';
+        });
+    }
+
+    if (jumpBtn && searchInput) {
+        jumpBtn.addEventListener('click', function () {
+            if (detailsEl) detailsEl.open = true;
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            searchInput.focus();
+        });
+    }
+
+    document.querySelectorAll('[data-ki-search-trigger="1"]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+            }
+            if (window.kiSearch && typeof window.kiSearch.open === 'function') {
+                e.preventDefault();
+                window.kiSearch.open();
+            }
+        });
+    });
+
+    let activeFilter = 'all';
+
+    function applyFilter() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        categories.forEach(function (cat) {
+            const catType = cat.getAttribute('data-category');
+            const matchesChip = (activeFilter === 'all' || activeFilter === catType);
+
+            let catHasVisibleItems = false;
+            const catItems = cat.querySelectorAll('.index-item');
+
+            catItems.forEach(function (item) {
+                const text = item.getAttribute('data-text') || item.textContent.toLowerCase();
+                const matchesSearch = !query || text.includes(query);
+
+                if (matchesChip && matchesSearch) {
+                    item.style.display = '';
+                    catHasVisibleItems = true;
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            if (catHasVisibleItems) {
+                cat.style.display = '';
+            } else {
+                cat.style.display = 'none';
+            }
+        });
+
+        if (clearBtn) {
+            clearBtn.style.display = query ? 'block' : 'none';
+        }
+
+        if (totalCounter) {
+            totalCounter.textContent = query || activeFilter !== 'all'
+                ? visibleCount + ' of ' + items.length + ' Pages'
+                : items.length + ' Pages';
+        }
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+    }
+
+    if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+            searchInput.value = '';
+            applyFilter();
+            searchInput.focus();
+        });
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            chips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            activeFilter = chip.getAttribute('data-filter');
+            applyFilter();
+        });
+    });
+});
+</script>
+</div>
+
+{% endblock %}

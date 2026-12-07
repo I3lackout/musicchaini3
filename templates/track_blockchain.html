@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Track-Blockchain 🧱📀{% endblock %}
+{% block mobile_page_css %}track_blockchain{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<!-- Load Chart.js (deferred so initial render never blocks) -->
+<script defer src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/mc-soul-style.js') }}?v=20260624a"></script>
+<script defer src="{{ url_for('static', filename='js/mc-field-renderer.js') }}?v=20260624b"></script>
+<script defer src="{{ url_for('static', filename='js/mc-analytics-engine.js') }}?v=20260623f"></script>
+<script defer src="{{ url_for('static', filename='js/track_blockchain.js') }}?v=20261115_fast1"></script>
+<script id="tb-initial-chart-data" type="application/json">
+{{ {'global_chart_json': global_chart_json, 'chain_chart_json': chain_chart_json}|tojson }}
+</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_blockchain.css') }}?v=20261115rank413"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mc-field-renderer.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mc-analytics-dashboard.css') }}"/>
+
+<h1 class="Headline-Track-Blockchain" id="Headline-Track-Blockchain">🧱💿 <span data-i18n="track_blockchain.page_headline">{{ _('track_blockchain.page_headline') }}</span> 🧱📀</h1>
+
+{% set chain_nav_active = 'track' %}
+{% include 'partials/chain_explorer_nav.html' %}
+
+<p class="p-c-white"><a href="{{ url_for('live_313.live_313_terminal') }}"><span data-i18n="track_blockchain.live_313_resource_terminal_watch_velocity_glow_amp_tfps">{{ _('track_blockchain.live_313_resource_terminal_watch_velocity_glow_amp_tfps') }}</span></a> · <a href="{{ url_for('live_313.live_313_matrix') }}"><span data-i18n="track_blockchain.matrix_flow_v2_0">{{ _('track_blockchain.matrix_flow_v2_0') }}</span></a></p>
+
+<!-- 🌍 GLOBAL SUMMARY -->
+{% set stats = full_stats %}
+{% set title = '🌍 Overall Network Stats' %}
+{% set panel_class = '' %}
+{% set stat_item_class = '' %}
+{% set footer_link_url = none %}
+{% include 'partials/overall_network_stats_panel.html' %}
+
+<!-- ⛽ TODAY — OverallNetworkStatsThisDay -->
+{% set stats = overall_network_stats_this_day %}
+{% set title = '⛽ Overall Network Stats — Today (' ~ overall_network_stats_this_day.day_label ~ ')' %}
+{% set panel_class = 'overall-network-stats-this-day' %}
+{% set stat_item_class = 'ontsd-stat-item' %}
+{% set footer_link_url = none %}
+{% include 'partials/overall_network_stats_panel.html' %}
+
+<!-- 🛢️ YESTERDAY — last full day + deeper history link -->
+{% set stats = overall_network_stats_last_day %}
+{% set title = '🛢️ Overall Network Stats — Yesterday (' ~ overall_network_stats_last_day.day_label ~ ')' %}
+{% set panel_class = 'overall-network-stats-last-day' %}
+{% set stat_item_class = 'ontsd-stat-item ontsd-stat-item-last-day' %}
+{% set footer_link_url = url_for('trackblockchain.track_blockchain_history') %}
+{% set footer_link_text = '📜 Deeper daily history → /trackblockchain/history' %}
+{% set footer_class = 'ontsd-panel-footer-last-day' %}
+{% include 'partials/overall_network_stats_panel.html' %}
+
+<!-- 📈 GLOBAL CHARTS -->
+<h2><span data-i18n="track_blockchain.global_progression">{{ _('track_blockchain.global_progression') }}</span></h2>
+<canvas id="globalProgressionChart" height="100"></canvas>
+
+<h2><span data-i18n="track_blockchain.roi_chain_progression">{{ _('track_blockchain.roi_chain_progression') }}</span></h2>
+<canvas id="chainProgressionChart" height="80"></canvas>
+
+<h2><span data-i18n="track_blockchain.global_mccc_fuel_gas_distribution">{{ _('track_blockchain.global_mccc_fuel_gas_distribution') }}</span></h2>
+<canvas id="globalResourcesChart" width="900" height="400"></canvas>
+
+
+<hr>
+<br>
+<br>
+<!-- 🔗 LATEST NETWORK SNAPSHOT -->
+{% if snapshot_block %}
+<div class="blockchain-summary">
+  <h2><span data-i18n="track_blockchain.snapshot_block">{{ _('track_blockchain.snapshot_block') }}</span></h2>
+  <p><strong><span data-i18n="track_blockchain.block_id">{{ _('track_blockchain.block_id') }}</span></strong> {{ snapshot_block.id if snapshot_block.id is not none else '—' }}</p>
+  <p><strong><span data-i18n="track_blockchain.timestamp">{{ _('track_blockchain.timestamp') }}</span></strong>
+    {% if snapshot_block.timestamp %}
+      {% if snapshot_block.timestamp.strftime is defined %}
+        {{ snapshot_block.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC') }}
+      {% else %}
+        {{ snapshot_block.timestamp }}
+      {% endif %}
+    {% else %}
+      N/A
+    {% endif %}
+  </p>
+  <p><strong><span data-i18n="track_blockchain.block_hash">{{ _('track_blockchain.block_hash') }}</span></strong> {{ snapshot_block.block_hash }}</p>
+  <p><strong><span data-i18n="track_blockchain.previous_hash">{{ _('track_blockchain.previous_hash') }}</span></strong> {{ snapshot_block.previous_hash or '—' }}</p>
+  <p><strong><span data-i18n="track_blockchain.track_nonce">{{ _('track_blockchain.track_nonce') }}</span></strong> {{ snapshot_block.nonce }}</p>
+  <p><strong><span data-i18n="track_blockchain.scope">{{ _('track_blockchain.scope') }}</span></strong> {{ snapshot_block.title }} · {{ snapshot_block.artistname }}</p>
+
+  <h4><span data-i18n="track_blockchain.aggregated_top_13_snapshot">{{ _('track_blockchain.aggregated_top_13_snapshot') }}</span></h4>
+  {% if top_13_snapshot %}
+  <div class="snapshot-top13-list">
+    {% for row in top_13_snapshot %}
+      {% set rank_n = row.rank|int if row.rank is not none else 0 %}
+      {% set rank_class = 'rank-' ~ rank_n if rank_n and rank_n <= 3 else ('rank-4-13' if 4 <= rank_n <= 13 else '') %}
+      <div class="subblock-entry snapshot-top13-row {{ rank_class }}">
+        <strong><code class="code-tb2">Rank #{{ rank_n }}
+          {% if row.rank == 1 %} 🥇
+          {% elif row.rank == 2 %} 🥈
+          {% elif row.rank == 3 %} 🥉
+          {% endif %}
+        </code></strong> |
+        <span class="p-c-red"><code class="code-tb">Track ID: {{ row.track_id }}</code></span><br>
+        <span class="gas-c"><code class="code-tb">Track-Title: {{ row.title }}</code></span><br>
+        <span class="gas-c"><code class="code-tb">Creator: {{ row.artistname }}</code></span><br>
+        <span class="gas-c"><code class="code-tb">Genre: {{ row.genre or 'Unclassified' }}</code></span><br>
+        <hr class="p-c-red">
+        <span class="p-c-red underlined"><code class="code-tb">&nbsp;Attraction Score: {{ "%.6f"|format(row.attraction_score or 0.0) }}&nbsp;</code></span><br>
+        <hr class="p-c-red-span">
+        <span id="p-c-listening"><code class="code-tb">🎧 Listenings: {{ row.listenings or 0 }}</code></span> |
+        {% set pt = (row.playtime or 0)|int %}
+        {% set d = pt // 86400 %}
+        {% set h = (pt % 86400) // 3600 %}
+        {% set m = (pt % 3600) // 60 %}
+        {% set s = pt % 60 %}
+        <span id="p-c-playtime"><code class="code-tb">▶️ Playtime: {{ d }}d {{ h }}h {{ m }}m {{ s }}s</code></span>
+        <hr id="p-c-red-span">
+        <span id="p-c-like"><code class="code-tb">💖 Likes: {{ row.likes or 0 }}</code></span> |
+        <span id="p-c-boost"><code class="code-tb">🔋 Boosts: {{ row.boosts or 0 }}</code></span> |
+        <span id="p-c-track-follow"><code class="code-tb">👀 Follows: {{ row.follows or row.track_follows or 0 }}</code></span><br>
+        <span id="p-c-download"><code class="code-tb">⬇️ Downloads: {{ row.downloads or 0 }}</code></span> |
+        <span id="p-c-comment"><code class="code-tb">💬 Comments: {{ row.comments or 0 }}</code></span><br>
+        {% if row.field_pressure %}
+        {% set sfp = row.field_pressure %}
+        <hr class="p-c-red-span">
+        <span class="p-c-green"><code class="code-tb">{{ sfp.get('heat_badge', '') }}</code></span> |
+        <span class="p-c-white"><code class="code-tb">{{ sfp.get('field_state_label', '') }}</code></span> |
+        <span class="p-c-white"><code class="code-tb">P_final: {{ "%.6f"|format(sfp.get('pressure_final', 0.0) or 0.0) }}</code></span> |
+        <span class="p-c-white"><code class="code-tb">Momentum: {{ sfp.get('momentum_display', sfp.get('momentum_label', '—')) }}</code></span><br>
+        {% endif %}
+        <hr class="p-c-red-span">
+        <span class="mccc-c"><code class="code-tb">💎 McCC: {{ "%.6f"|format(row.mccc or 0.0) }}</code></span> |
+        <span class="fuel-c"><code class="code-tb">⛽ Fuel: {{ "%.6f"|format(row.fuel or 0.0) }}</code></span> |
+        <span class="gas-c"><code class="code-tb">🛢️ Gas: {{ "%.6f"|format(row.gas or 0.0) }}</code></span> |
+        <span class="roi-c"><code class="code-tb">🪙 ROI: {{ "%.4f"|format(row.roi or 0.0) }}</code></span>
+      </div>
+      <br><hr class="orange-c"><br>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+<br>
+{% endif %}
+<hr>
+<br>
+<br>
+<div class="pagination">
+  {% if page > 1 %}
+    <a href="{{ url_for('track_blockchain', page=page-1) }}" class="previous-p"><span data-i18n="track_blockchain.previous">{{ _('track_blockchain.previous') }}</span></a>
+  {% endif %}
+
+  <span>Page {{ page }} of {{ total_pages }}</span>
+
+  {% if page < total_pages %}
+    <a href="{{ url_for('track_blockchain', page=page+1) }}" class="next-p"><span data-i18n="track_blockchain.next">{{ _('track_blockchain.next') }}</span></a>
+  {% endif %}
+</div>
+<br>
+<br>
+<div class="sector">
+<hr>
+</div>
+<br>
+<!-- 🔀 PER-TRACK BLOCKS -->
+{% for block in blocks %}
+<div class="track-block" id="track-{{ block.track_id }}">
+  <div class="track-header">
+    <h2><code class="code-tb-1">#{{ loop.index }}</code> – {{ block.title }}</h2>
+    <br>
+    <p class="p-c-orange font-size-23-px-mono">By: <strong>{{ block.artistname }}</strong></p>
+    <br>
+    <p class="p-c-green font-size-23-px-mono">
+      🧱 Block Hash: <code class="code-tb">{{ block.block_hash }}</code>
+    </p>
+    <p class="p-c-green font-size-23-px-mono">
+      🔗 Previous Hash: <code class="code-tb">{{ block.previous_hash }}</code>
+    </p>
+    <p class="p-c-green font-size-23-px-mono">
+      🧮 Nonce: <code class="code-tb">{{ block.nonce }}</code>
+    </p>
+    <p class="p-c-green font-size-23-px-mono">
+      ⏱️ Timestamp: <code class="code-tb">{{ block.timestamp }}</code>
+    </p>
+  </div>
+    <br>
+<hr>
+    {% set totals = per_track_totals.get(block.track_id, {}) %}
+  <div>
+    <h3></h3>
+    <ul>
+      <li class="listening-c">🎧 <code class="code-tb-2">Listenings: {{ totals.get('listenings', 0) or 0 }}</code></li>
+<li class="playtime-c">▶️ <code class="code-tb-2">Playtime: 
+    {% set pt = totals.get('playtime', 0) | int %}
+    {% set d = pt // 86400 %}
+    {% set h = (pt % 86400) // 3600 %}
+    {% set m = (pt % 3600) // 60 %}
+    {% set s = pt % 60 %}
+    {{ d }}d {{ h }}h {{ m }}m {{ s }}s</code>
+</li>
+<br>
+<li class="like-c">💖 <code class="code-tb-2">Likes: {{ totals.get('likes', 0) or 0 }}</code></li>
+<li class="boost-c">🔋 <code class="code-tb-2">Boosts: {{ totals.get('boosts', 0) or 0 }}</code></li>
+<br>
+<li class="track-follow-c">👀 <code class="code-tb-2">Follows: {{ totals.get('track_follows', 0) or 0 }}</code></li>
+<li class="download-c">⬇️ <code class="code-tb-2">Downloads: {{ totals.get('downloads', 0) or 0 }}</code></li>
+<li class="comment-c">💬 <code class="code-tb-2">Comments: {{ totals.get('comments', 0) or 0 }}</code></li>
+    </ul>
+  </div>
+<br>
+<hr>
+  {% set fp = totals.get('field_pressure') %}
+  {% if fp %}
+  <div>
+    <h3><a href="/live-313/matrix?track_id={{ block.track_id }}">🌌 TFPS (Field Pressure v{{ fp.get('field_pressure_version', 1) }})</a></h3>
+    <ul>
+      <li class="p-c-white"><code class="code-tb-3">as_of: {{ fp.get('as_of', fp.get('day_label')) }}</code></li>
+      {% include 'partials/tfps_metrics.html' %}
+    </ul>
+    {% set base_m = totals.get('base_mccc') or 0 %}
+    {% if base_m %}
+      {% set eff = (block.total_mccc / base_m) %}
+      <p class="p-c-green font-size-23-px-mono">
+        Efficiency: <code class="code-tb">{{ "%.2f"|format(eff * 100) }}%</code>
+      </p>
+    {% endif %}
+  </div>
+  <hr>
+  {% endif %}
+  {% set soul = soul_by_track.get(block.track_id) %}
+  {% set soul_present = soul_present_by_track.get(block.track_id) if soul_present_by_track is defined else none %}
+  {% set energy_proof = energy_proof_by_track.get(block.track_id) if energy_proof_by_track is defined else none %}
+  {% include 'partials/track_soul_panel.html' %}
+  <hr>
+  <div>
+    <h3><span data-i18n="track_blockchain.economy">{{ _('track_blockchain.economy') }}</span></h3>
+    <ul>
+      <li class="mccc-c"><code class="code-tb-3">💎 MCCC: {{ "%.6f"|format(block.total_mccc or 0) }}</code></li>
+      <li class="fuel-c"><code class="code-tb-3">⛽ Fuel: {{ "%.6f"|format(block.total_fuel or 0) }}</code></li>
+      <li class="gas-c"><code class="code-tb-3">🛢️ Gas: {{ "%.6f"|format(block.total_gas or 0) }}</code></li>
+      <br>
+    </ul>
+    {% set energy_proof = energy_proof_by_track.get(block.track_id) if energy_proof_by_track is defined else none %}
+    {% include 'partials/mc_energy_field.html' %}
+    <p class="p-c-white soul-panel-note">
+      <a href="/api/track/{{ block.track_id }}/energy/proof"><span data-i18n="track_blockchain.energy_proof">{{ _('track_blockchain.energy_proof') }}</span></a>
+      · <a href="/api/track/{{ block.track_id }}/charts">📊 Charts API</a>
+      · <a href="/api/track/{{ block.track_id }}/history">📜 History API</a>
+    </p>
+    {% set track_id = block.track_id %}
+    {% include 'partials/mc_analytics_dashboard.html' %}
+  </div>
+<br>
+<hr>
+<br>
+<br>
+  <div class="track-links">
+    <a href="{{ url_for('track', track_id=block.track_id, track_title=block.title) }}" class="TB-Link"><span data-i18n="track_blockchain.tune_in">{{ _('track_blockchain.tune_in') }}</span></a>
+    <a href="{{ url_for('user_listenings', username=block.artistname) }}" class="TB-Link"><span data-i18n="track_blockchain.listenings">{{ _('track_blockchain.listenings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=block.artistname) }}" class="TB-Link"><span data-i18n="track_blockchain.interactions">{{ _('track_blockchain.interactions') }}</span></a>
+  </div>
+</div>
+<br>
+<hr class="orange-c">
+<br>
+<div class="sector">
+<br>
+</div>
+{% endfor %}
+
+{% endblock %}

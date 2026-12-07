@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_313_matrix{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_313_chronicle.css') }}?v=20260623-chronicle"/>
+
+<div class="chronicle-page" id="chronicleRoot" data-track-id="{{ track_id or '' }}">
+  <pre class="chronicle-banner">╔══════════════════════════════════════════════════════════════╗
+║ 313 MATRIX CHRONICLE                                        ║
+║ Immutable history · Events · Passports · TimeChain          ║
+╚══════════════════════════════════════════════════════════════╝</pre>
+
+  <div class="chronicle-toolbar">
+    <a class="chronicle-link" href="{{ url_for('live_313.live_313_matrix') }}"><span data-i18n="live_313_chronicle.matrix_flow">{{ _('live_313_chronicle.matrix_flow') }}</span></a>
+    <a class="chronicle-link" href="{{ url_for('live_313.live_313_terminal') }}"><span data-i18n="live_313_chronicle.live_313">{{ _('live_313_chronicle.live_313') }}</span></a>
+    <label for="chronicletrackinput"></label>
+    <input id="chronicleTrackInput" type="number" min="1" placeholder="{{ _('live_313_chronicle.track_passport') }}" value="{{ track_id or '' }}"/>
+    <button type="button" id="chronicleTrackBtn">Load track</button>
+  </div>
+
+  <div class="chronicle-layout">
+    <section class="chronicle-panel" aria-label="Chronicle pages">
+      <h2><span data-i18n="live_313_chronicle.pages">{{ _('live_313_chronicle.pages') }}</span></h2>
+      <div id="chroniclePages" class="chronicle-pages-list">Loading…</div>
+    </section>
+
+    <section class="chronicle-panel chronicle-panel-wide" aria-label="Matrix events">
+      <h2><span data-i18n="live_313_chronicle.events">{{ _('live_313_chronicle.events') }}</span></h2>
+      <div id="chronicleEvents" class="chronicle-events-feed">Loading…</div>
+    </section>
+
+    <section class="chronicle-panel" aria-label="Track passport" id="chroniclePassportPanel">
+      <h2><span data-i18n="live_313_chronicle.track_passport">{{ _('live_313_chronicle.track_passport') }}</span></h2>
+      <div id="chroniclePassport" class="chronicle-passport">Select a track or click an event.</div>
+      <div id="chronicleTrackHistory" class="chronicle-track-history"></div>
+    </section>
+
+    <section class="chronicle-panel chronicle-panel-wide" aria-label="Monthly matrix">
+      <h2><span data-i18n="live_313_chronicle.monthly_matrix">{{ _('live_313_chronicle.monthly_matrix') }}</span></h2>
+      <p class="chronicle-formula" id="chronicleMonthlyFormula"></p>
+      <div id="chronicleMonthly" class="chronicle-monthly-table">Loading…</div>
+    </section>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/live_313_chronicle.js') }}?v=20260623-chronicle" defer></script>
+{% endblock %}

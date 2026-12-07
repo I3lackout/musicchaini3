@@ -1,0 +1,53 @@
+{# Platform refresh restore — survives MySQL reset via instance/continuity_store.db #}
+<div id="continuity-restore-overlay" class="continuity-restore-overlay" hidden
+     data-status-url="{{ url_for('continuity.continuity_status_api') }}"
+     data-restore-url="{{ url_for('continuity.continuity_restore_api') }}"
+     data-invite-url="{{ url_for('continuity.continuity_invite_api') }}"
+     {% if continuity_restore.show_restore or continuity_restore.show_claim_upgrade or continuity_restore.show_continuity_modal %}data-show-on-load="true"{% endif %}
+     data-initial='{{ continuity_restore | tojson }}'>
+  <div class="continuity-restore-card" role="dialog" aria-labelledby="continuity-restore-title" aria-modal="true">
+    <h2 id="continuity-restore-title"><span data-i18n="continuity_restore.musicchain_refreshed">{{ _('continuity_restore.musicchain_refreshed') }}</span></h2>
+    <p id="continuity-restore-lead" class="continuity-restore-lead"></p>
+
+    <div id="continuity-restore-step-claim">
+      <p id="continuity-restore-claim-note" class="continuity-restore-note">
+        Your email stays verified. Pre-reset balance is claimed as one amount, plus the new-era pack.
+      </p>
+      <ul id="continuity-restore-list" class="continuity-restore-list" hidden></ul>
+      <div class="continuity-restore-actions">
+        <button type="button" class="continuity-restore-btn continuity-restore-btn-primary" id="continuity-restore-apply">
+          Claim my balances
+        </button>
+        <button type="button" class="continuity-restore-btn continuity-restore-btn-ghost" id="continuity-restore-later">
+          Later
+        </button>
+      </div>
+    </div>
+
+    <div id="continuity-restore-step-invite" class="continuity-restore-step-invite" hidden>
+      <p class="continuity-restore-note continuity-restore-invite-lead">
+        Balances claimed. <strong><span data-i18n="continuity_restore.have_you_been_invited">{{ _('continuity_restore.have_you_been_invited') }}</span></strong>
+        Enter your inviter&rsquo;s username or code (e.g. <code>MC-8523B</code>) — you have 72h.
+      </p>
+      <label class="continuity-restore-invite-label" for="continuity-restore-invite-code"><span data-i18n="continuity_restore.username_or_invite_code">{{ _('continuity_restore.username_or_invite_code') }}</span></label>
+      <input type="text" id="continuity-restore-invite-code" class="continuity-restore-invite-input"
+             placeholder="Username or MC-8523B" autocomplete="off" maxlength="64">
+      <p id="continuity-restore-invite-hint" class="continuity-restore-invite-hint" hidden></p>
+      <div class="continuity-restore-actions">
+        <button type="button" class="continuity-restore-btn continuity-restore-btn-primary" id="continuity-restore-invite-submit">
+          Link my inviter
+        </button>
+        <button type="button" class="continuity-restore-btn continuity-restore-btn-ghost" id="continuity-restore-invite-skip">
+          No — continue without invite
+        </button>
+      </div>
+      <p class="continuity-restore-seed-note">
+        🌱 <a href="{{ url_for('seed_node.seed_a_node_page') }}"><span data-i18n="continuity_restore.seed_a_node">{{ _('continuity_restore.seed_a_node') }}</span></a> is ready — grow your invite link when you are.
+      </p>
+    </div>
+
+    <p id="continuity-restore-status" class="continuity-restore-status" hidden></p>
+  </div>
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/continuity_restore.css') }}?v=20260704a">
+<script src="{{ url_for('static', filename='js/continuity_restore.js') }}?v=20260709a" defer></script>

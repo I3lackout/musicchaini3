@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+    <!-- Display Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else ('warning' if category == 'warning' else 'danger') }}" style="color: {{ '#25d32b' if category == 'success' else ('#ff9800' if category == 'warning' else '#ff4444') }}; font-weight: bold; margin: 10px auto; max-width: 600px; padding: 12px; border: 1px solid currentColor; border-radius: 8px; background: rgba(0,0,0,0.5); text-align: center;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h1>⚙️ {{ title }} ⚙️</h1>
+    <br>
+    {% set settings_index_active = 'settings' %}
+    {% set settings_index_jump_anchor = 'settings-list-start' %}
+    {% include 'partials/settings_index_summary.html' %}
+
+    <span id="settings-list-start" class="mc-viewpoint-index-target" aria-hidden="true"></span>
+    <div class="mci3-settings-card">
+    <ol class="settings" style="margin: 0; padding-left: 20px; line-height: 1.9;">
+        <li>1. Settings</li><br>
+        <li>2. Profile-Picture - [Upload | Update]</li><br>
+        <li>3. Profile-Background-Image - [Upload | Update]</li><br>
+        <li>4. Profile-Information - [Upload | Update]</li><br>
+        <li>5. Biography - [Upload | Update]</li><br>
+        <li>6. <a href="{{ url_for('creator_identity_settings') }}" style="color: inherit; text-decoration: underline;">Creator Identity &amp; MC-I3 Verification Code</a> - [Verify]</li><br>
+        <li>7. <a href="{{ url_for('profile_visibility_settings') }}" style="color: inherit; text-decoration: underline;">Profile &amp; Membership Visibility (Activists / Contributors / Creators)</a> - [Configure]</li><br>
+        <li>8. <a href="{{ safe_url_for('moderation.safety_settings_page') }}" style="color: inherit; text-decoration: underline;">Safety, Blocked Users, Reporting &amp; I3 Guardian Appeals</a> - [Manage]</li><br>
+        <li>9. Change Email - [Update]</li><br>
+        <li>9. Change Password - [Update]</li><br>
+        <li>10. 2FA - [Upgrade | Update]</li><br>
+        <li>11. <a href="{% if user.phone_number %}{{ url_for('change_phone') }}{% else %}{{ url_for('add_phone') }}{% endif %}" style="color: inherit; text-decoration: underline;">Mobile Phone</a> - 
+            {% if user.phone_number %}
+                <span style="color: #ff9900;">{{ user.phone_number }}</span>
+                {% if user.phone_verified %}
+                    <span style="color: #25d32b;">(Verified ✅)</span>
+                    <a href="{{ url_for('change_phone') }}" style="color: #33ccff; margin-left: 8px;">[Change]</a>
+                {% else %}
+                    <span style="color: #ff4444;">(Unverified ⚠️)</span>
+                    <a href="{{ url_for('verify_phone') }}" style="color: #25d32b; margin-left: 8px;">[Verify Now]</a>
+                    <a href="{{ url_for('change_phone') }}" style="color: #33ccff; margin-left: 8px;">[Change]</a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('add_phone') }}" style="color: #25d32b;">[Add Mobile Phone]</a>
+            {% endif %}
+        </li><br>
+        <li>12. Track-Edit (31 Days After Upload!) [Update]</li><br>
+        <li>13. <span class="delete-account-text">⚠️ Delete Account - [Permanent Action]</span></li>
+    </ol>
+    </div>
+
+{% endblock %}

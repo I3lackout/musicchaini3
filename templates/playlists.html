@@ -1,0 +1,674 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}playlists{% endblock %}
+{% block page_body_class %}page-library page-playlists{% endblock %}
+
+{% block title %}{{ title | default('MusicChain - Playlists Studio', true) }}{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/playlists.css') }}?v=20261115pldomino">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% set _nav_tracks = tracks_data if (tracks_data and tracks_data|length > 0) else (available_tracks if available_tracks else []) %}
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('library') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/library.png') }}" class="Profile-Information-Icon"
+                 alt="Library" title="Library" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('favourite_recordings') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/favourites.png') }}" class="Profile-Information-Icon"
+                 alt="Favourite-Recordings" title="Favourite-Recordings" width="30" height="28">
+        </a>
+
+        <!-- Profile Picture Upload -->
+        <a href="{{ url_for('playlists') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/playlists.png') }}" class="Upload-ProfilePicture"
+                 alt="Playlists" title="Playlists" width="30" height="25">
+        </a>
+
+        <!-- Background Picture Upload -->
+        {% if _nav_tracks %}
+        <a href="{{ url_for('tracks_by_genre', track_id=_nav_tracks[0].id, track_genre=((_nav_tracks[0].genre or 'all')|replace(' ', '+'))) }}" id="Upload-Background-Picture">
+            <img src="{{ url_for('static', filename='img/tracks.png') }}" class="Upload-Background-Picture"
+                alt="Tracks" title="Tracks" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('track', track_id=_nav_tracks[0].id, track_title=(_nav_tracks[0].title or _nav_tracks[0].name or 'track')) }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/track.png') }}" class="Biography"
+                alt="Track" title="Track" width="30" height="28">
+        </a>
+        {% else %}
+        <span class="text-muted"><span data-i18n="library.no_tracks_available">{{ _('library.no_tracks_available') }}</span></span>
+        {% endif %}
+
+        <a href="{{ url_for('creators') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/artists.png') }}" class="Biography"
+                 alt="Creators" title="Creators" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('charts.charts') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/charts.png') }}" class="Biography"
+                 alt="Charts" title="Charts" width="30" height="28">
+        </a>
+    </div>
+</nav>
+
+<div class="playlists-universe-shell" {% if active_playlist %}data-active-playlist-id="{{ active_playlist.id }}"{% endif %}>
+    {% if active_playlist %}
+    <script>window.currentPlaylistId = {{ active_playlist.id }};</script>
+    {% endif %}
+
+    <!-- Flagship Hero Header & Ecosystem Strip -->
+    <header class="playlists-hero-header">
+        <div class="playlists-hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span class="eyebrow-text">MUSICCHAIN PLAYLISTS STUDIO • ON-CHAIN LIA REWARDS ACTIVE</span>
+        </div>
+        <h1 id="Headline-Library">
+            <span class="headline-gradient-cyan">MusicChain</span>
+            <span class="headline-gradient-gold">{% if active_playlist %}{{ active_playlist.name }}{% else %}Playlists Studio{% endif %}</span>
+        </h1>
+        <p class="playlists-hero-sub">
+            Curate on-chain mixes, stream with live telemetry, manage custom track queues, and accumulate Listener Interaction Algorithm (LIA) rewards.
+        </p>
+
+        <!-- KPI Strip -->
+        <div class="playlists-kpi-strip">
+            <div class="pl-kpi-card">
+                <div class="pl-kpi-icon">📑</div>
+                <div class="pl-kpi-content">
+                    <div class="pl-kpi-label">Vault Capacity</div>
+                    <div class="pl-kpi-value cyan">
+                        {{ playlists_data|length }} / {{ limits.playlists if limits else 10 }} Playlists
+                        <span class="tier-pill">{{ (user_level or 'guest')|upper }}</span>
+                        {% if extra_playlists and extra_playlists > 0 %}
+                            <span class="bonus-slot-pill" title="Purchased curator slots">+{{ extra_playlists }} Slot{% if extra_playlists > 1 %}s{% endif %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <button type="button" class="btn-quick-buy-slot" data-action="open-buy-slot-modal" title="Unlock +1 Playlist Slot for 0.2967 McCC">
+                    <span>+1 Slot</span>
+                    <span class="slot-price-tag">0.2967 McCC</span>
+                </button>
+            </div>
+            <div class="pl-kpi-card orange">
+                <div class="pl-kpi-icon">🎵</div>
+                <div class="pl-kpi-content">
+                    <div class="pl-kpi-label">Active Mix Runtime</div>
+                    <div class="pl-kpi-value orange">
+                        {% if active_playlist %}
+                            {{ active_playlist.tracks_count }} Tracks • {{ active_playlist.duration_formatted }}
+                        {% else %}
+                            0 Tracks • 0:00
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="pl-kpi-card">
+                <div class="pl-kpi-icon">💎</div>
+                <div class="pl-kpi-content">
+                    <div class="pl-kpi-label">Combined Mix Worth</div>
+                    <div class="pl-kpi-value cyan">
+                        {{ "%.6f"|format(total_mccc_combined|default(0.0)|float) }} MCCC
+                    </div>
+                </div>
+            </div>
+            <div class="pl-kpi-card amber">
+                <div class="pl-kpi-icon">🎁</div>
+                <div class="pl-kpi-content">
+                    <div class="pl-kpi-label">Active LIA Yield</div>
+                    <div class="pl-kpi-value amber">
+                        {% if active_playlist and active_playlist.lia_earnings and active_playlist.lia_earnings.current_window %}
+                            {{ "%.6f"|format(active_playlist.lia_earnings.current_window.mccc|default(0.0)|float) }} MCCC
+                        {% else %}
+                            0.000000 MCCC
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Filter & New Playlist CTA Bar -->
+        <div class="hero-actions-bar">
+            <div class="hero-search-wrap">
+                <span class="hero-search-icon">🔍</span>
+                <input type="text" id="playlist-quick-filter" class="hero-search-input" placeholder="Quick filter playlists...">
+            </div>
+            <div class="hero-cta-group">
+                <button type="button" class="btn-buy-slot-cta" data-action="open-buy-slot-modal" title="Unlock +1 Playlist Slot for 0.2967 McCC">
+                    <span>💎</span>
+                    <span>+1 Playlist Slot</span>
+                    <span class="cta-price-badge">0.2967 McCC</span>
+                </button>
+                <button type="button" class="btn-create-playlist" data-action="create-playlist">
+                    <span>➕</span>
+                    <span>Create New Playlist</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 2-Column Desktop Studio Layout -->
+    <div class="main-layout">
+        <!-- Main Column: Grid of Playlist Cards -->
+        <main class="main-content">
+            <div class="content-header-strip">
+                <div class="content-title-box">
+                    <h2>🎛️ Your Curated Playlists</h2>
+                    <span class="deck-count-pill">{{ playlists_data|length }} / {{ limits.playlists if limits else 10 }}</span>
+                </div>
+            </div>
+
+            {% macro render_playlist_card(playlist, active_playlist) %}
+                    {% set _is_owner = playlist.get('is_owner', (playlist.get('user_id') == current_user.id) if playlist.get('user_id') is not none else true) %}
+                    {% set _creator_name = playlist.get('creator_name') or playlist.get('owner_username') or current_user.username %}
+                    {% set _creator_id = playlist.get('creator_id') or playlist.get('user_id') or current_user.id %}
+                    {% set _fav_count = playlist.get('favourite_count', playlist.get('follow_count', 0)) %}
+                    <article class="playlist-card {% if active_playlist and active_playlist.id == playlist.id %}active{% endif %}" data-playlist-id="{{ playlist.id }}" data-playlist-name="{{ playlist.name|lower }}" data-is-owner="{{ 'true' if _is_owner else 'false' }}">
+                        <a href="{{ url_for('get_playlist', playlist_id=playlist.id) }}" class="playlist-cover-link" title="Open {{ playlist.name }}">
+                            <div class="playlist-cover">
+                                {% if playlist.cover_art %}
+                                <img src="{{ playlist.cover_art }}" class="playlist-artwork-img" alt="{{ playlist.name }}">
+                                {% else %}
+                                <div class="playlist-artwork-placeholder">🎵</div>
+                                {% endif %}
+                                
+                                <div class="playlist-badge-cluster">
+                                    {% if playlist.is_public %}
+                                        <span class="public-indicator" title="Public Playlist">🌐 Public</span>
+                                    {% else %}
+                                        <span class="private-indicator" title="Private Vault">🔒 Private</span>
+                                    {% endif %}
+                                    <span class="track-count-pill">{{ playlist.tracks_count }} tracks</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <div class="playlist-info">
+                            <div class="playlist-header-meta">
+                                <h3 class="playlist-name">
+                                    <a href="{{ url_for('get_playlist', playlist_id=playlist.id) }}" class="playlist-title-link">{{ playlist.name }}</a>
+                                </h3>
+                                <span class="playlist-runtime">{{ playlist.duration_formatted }}</span>
+                            </div>
+                            <div class="playlist-owner-tag">
+                                Curated by <a href="{{ url_for('user', username=_creator_name, user_id=_creator_id) }}" class="playlist-creator-link"><strong>@{{ _creator_name }}</strong></a>
+                            </div>
+
+                            <p class="playlist-description">
+                                {{ playlist.description or 'Curated on-chain playlist • Ready for streaming and LIA rewards.' }}
+                            </p>
+
+                            <div class="playlist-stats">
+                                <span class="stat-item" title="Playlist Views">👁️ <span data-playlist-views="{{ playlist.id }}">{{ playlist.hit_count }}</span></span>
+                                <button type="button" class="stat-item stat-btn-like {% if playlist.get('user_liked') %}is-liked{% endif %}" data-action="like-playlist" data-playlist-id="{{ playlist.id }}" title="Like Playlist">
+                                    <span class="like-icon">{{ '❤️' if playlist.get('user_liked') else '🤍' }}</span>
+                                    <span data-playlist-likes="{{ playlist.id }}">{{ playlist.like_count }}</span>
+                                </button>
+                                <button type="button" class="stat-item stat-btn-fav {% if playlist.get('user_favourited') %}is-favourited{% endif %}" data-action="favourite-playlist" data-playlist-id="{{ playlist.id }}" title="Favourite Playlist">
+                                    <span class="fav-icon">{{ '🌟' if playlist.get('user_favourited') else '⭐' }}</span>
+                                    <span data-playlist-favourites="{{ playlist.id }}">{{ _fav_count }}</span>
+                                </button>
+                            </div>
+
+                            <!-- LIA Earnings Section (Owner Only) -->
+                            {% if _is_owner and playlist.lia_earnings and playlist.lia_earnings.has_earnings %}
+                            <div class="lia-earnings-section">
+                                <div class="lia-current-window">
+                                    <span class="lia-label">Current LIA:</span>
+                                    <span class="lia-amount cyan">{{ "%.6f"|format(playlist.lia_earnings.current_window.mccc|default(0.0)|float) }} MCCC</span>
+                                    <span class="lia-points">({{ "%.0f"|format(playlist.lia_earnings.current_window.points|default(0.0)|float) }} pts)</span>
+                                </div>
+                                {% if playlist.lia_earnings.available_to_claim and playlist.lia_earnings.available_to_claim.windows_count > 0 %}
+                                <div class="lia-available-claim">
+                                    <span class="lia-label">Available:</span>
+                                    <span class="lia-amount gold">{{ "%.6f"|format(playlist.lia_earnings.available_to_claim.mccc|default(0.0)|float) }} MCCC</span>
+                                </div>
+                                {% endif %}
+                                <div class="lia-timer">
+                                    {% if playlist.lia_earnings.current_window.hours_until_claim and playlist.lia_earnings.current_window.hours_until_claim > 0 %}
+                                        <span class="lia-countdown">⏰ {{ "%.1f"|format(playlist.lia_earnings.current_window.hours_until_claim) }}h until claim</span>
+                                    {% else %}
+                                        <span class="lia-ready">✨ Ready to Claim</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Actions Toolbar -->
+                            <div class="playlist-actions{% if not _is_owner %} readonly-actions{% endif %}" role="group" aria-label="Actions for {{ playlist.name }}">
+                                <button type="button" class="btn-action btn-play" data-action="play-playlist" data-playlist-id="{{ playlist.id }}" data-mode="normal" title="Play Playlist">
+                                    <span class="btn-icon" aria-hidden="true">▶️</span>
+                                    <span class="btn-label">Play</span>
+                                </button>
+                                <button type="button" class="btn-action btn-shuffle" data-action="play-playlist" data-playlist-id="{{ playlist.id }}" data-mode="shuffle" title="Shuffle Playback">
+                                    <span class="btn-icon" aria-hidden="true">🔀</span>
+                                    <span class="btn-label">Shuffle</span>
+                                </button>
+                                <a href="{{ url_for('get_playlist', playlist_id=playlist.id) }}" class="btn-action btn-view" title="Open Single Playlist Page">
+                                    <span class="btn-icon" aria-hidden="true">↗</span>
+                                    <span class="btn-label">Open</span>
+                                </a>
+                                <button type="button" class="btn-action btn-view" data-action="view-tracks" data-playlist-id="{{ playlist.id }}" title="Quick View Tracks">
+                                    <span class="btn-icon" aria-hidden="true">👁️</span>
+                                    <span class="btn-label">Tracks</span>
+                                </button>
+                                {% if _is_owner %}
+                                <button type="button" class="btn-action btn-add" data-action="add-tracks-to-playlist" data-playlist-id="{{ playlist.id }}" title="Add Tracks">
+                                    <span class="btn-icon" aria-hidden="true">➕</span>
+                                    <span class="btn-label">Add</span>
+                                </button>
+                                {% set _claim_windows = playlist.lia_earnings.available_to_claim.windows_count if (playlist.lia_earnings and playlist.lia_earnings.available_to_claim and playlist.lia_earnings.available_to_claim.windows_count) else 0 %}
+                                <button type="button" class="btn-action btn-lia{% if _claim_windows > 0 %} has-claim{% endif %}" id="lia-btn-{{ playlist.id }}" data-action="show-lia-status" data-playlist-id="{{ playlist.id }}" title="LIA Rewards">
+                                    <span class="btn-icon" aria-hidden="true">🎁</span>
+                                    <span class="btn-label">{% if _claim_windows > 0 %}Claim ({{ _claim_windows }}){% else %}LIA{% endif %}</span>
+                                </button>
+                                <button type="button" class="btn-action btn-edit" data-action="edit-playlist" data-playlist-id="{{ playlist.id }}" title="Edit Playlist">
+                                    <span class="btn-icon" aria-hidden="true">✏️</span>
+                                    <span class="btn-label">Edit</span>
+                                </button>
+                                <button type="button" class="btn-action btn-delete" data-action="delete-playlist" data-playlist-id="{{ playlist.id }}" data-playlist-name="{{ playlist.name }}" title="Delete Playlist" aria-label="Delete Playlist {{ playlist.name }}">
+                                    <span class="btn-icon" aria-hidden="true">🗑️</span>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+            {% endmacro %}
+
+            {% set _has_external_active = active_playlist and not active_playlist.get('is_owner', true) %}
+            {% if (playlists_data and playlists_data|length > 0) or _has_external_active %}
+                <div class="playlists-grid">
+                    {% if _has_external_active %}
+                        {{ render_playlist_card(active_playlist, active_playlist) }}
+                    {% endif %}
+                    {% for playlist in playlists_data %}
+                        {{ render_playlist_card(playlist, active_playlist) }}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-playlists">
+                    <div class="empty-icon">🎵✨</div>
+                    <h2>No playlists created yet</h2>
+                    <p>Build your first mix, organize your library recordings, and start accumulating on-chain LIA rewards.</p>
+                    <button type="button" class="btn-create-playlist" data-action="create-playlist">
+                        ✨ Create Your First Playlist
+                    </button>
+                </div>
+            {% endif %}
+
+            {% if favourited_playlists and favourited_playlists|length > 0 %}
+                <div class="content-header-strip" style="margin-top: 32px;">
+                    <div class="content-title-box">
+                        <h2>⭐ Your Favourited Playlists</h2>
+                        <span class="deck-count-pill">{{ favourited_playlists|length }}</span>
+                    </div>
+                </div>
+                <div class="playlists-grid favourited-playlists-grid">
+                    {% for fav_pl in favourited_playlists %}
+                        {{ render_playlist_card(fav_pl, active_playlist) }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </main>
+
+        <!-- Right Sidebar: Live Player HUD, Queue & Thermodynamic Telemetry -->
+        <aside class="right-sidebar">
+            <!-- Playlist Selector -->
+            <div class="sidebar-card playlist-selector">
+                <h3 class="sidebar-heading">
+                    <span>🎛️</span>
+                    <span>Playlist Selection</span>
+                </h3>
+                <div class="playlist-dropdown-wrap">
+                    <select id="sidebarPlaylistSelect" class="playlist-select">
+                        <option value="">Select a playlist...</option>
+                        {% for pl in playlists_data %}
+                        <option value="{{ pl.id }}" {% if active_playlist and active_playlist.id == pl.id %}selected{% endif %}>
+                            {{ pl.name }} ({{ pl.tracks_count }} tracks)
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button type="button" class="btn-load-playlist" data-action="load-selected-playlist">
+                        Load
+                    </button>
+                </div>
+            </div>
+
+            <!-- Now Playing Console (Disappeared per request: replaced by Domino Sidebar Player) -->
+            <div class="sidebar-card now-playing" style="display: none !important;" aria-hidden="true">
+                <div class="now-playing-header">
+                    <h3 class="sidebar-heading">
+                        <span>🎧</span>
+                        <span>Now Playing</span>
+                    </h3>
+                    <div class="eq-mini" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="current-track">
+                    <div class="track-artwork">
+                        {% if tracks_data and tracks_data[0].track_image_filename %}
+                        <img id="currentTrackImage" src="{{ url_for('static', filename='uploads/' ~ tracks_data[0].track_image_filename) }}" alt="Album Art">
+                        {% else %}
+                        <div id="currentTrackImagePlaceholder" class="track-artwork-placeholder">🎵</div>
+                        {% endif %}
+                    </div>
+                    <div class="track-info">
+                        <div class="track-title" id="currentTrackTitle">
+                            {% if tracks_data and tracks_data|length > 0 %}{{ tracks_data[0].title }}{% else %}No track playing{% endif %}
+                        </div>
+                        <div class="track-artist" id="currentTrackArtist">
+                            {% if tracks_data and tracks_data|length > 0 %}{{ tracks_data[0].artistname }}{% else %}-{% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playback Controls -->
+                <div class="playback-controls">
+                    <button type="button" class="control-btn prev-btn" data-action="previous-track" title="Previous Track">
+                        ⏮️
+                    </button>
+                    <button type="button" class="control-btn play-pause-btn" id="playPauseBtn" data-action="toggle-playback" title="Play / Pause">
+                        ▶️
+                    </button>
+                    <button type="button" class="control-btn next-btn" data-action="next-track" title="Next Track">
+                        ⏭️
+                    </button>
+                </div>
+
+                <!-- Playlist Progress Bar -->
+                <div class="playlist-progress">
+                    <div class="progress-bar" id="playlistProgressBar">
+                        <div class="progress-fill" id="playlistProgressFill"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span class="current-time" id="trackCurrentTime">0:00</span>
+                        <span class="total-time" id="trackTotalTime">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Track Selection inside loaded playlist -->
+                <div class="track-selection">
+                    <h4 class="track-selection-title">
+                        <span>🎶 Queue:</span>
+                        <span id="sidebarQueueCount">{% if tracks_data %}{{ tracks_data|length }}{% else %}0{% endif %} tracks</span>
+                    </h4>
+                    <div class="track-list" id="sidebarTrackList">
+                        {% if tracks_data and tracks_data|length > 0 %}
+                            {% for t in tracks_data %}
+                            <div class="sidebar-track-item {% if loop.first %}active{% endif %}" 
+                                 data-track-id="{{ t.id }}" 
+                                 data-action="select-sidebar-track" 
+                                 data-audio-src="{% if t.audio_filename %}{{ url_for('static', filename='uploads/' ~ t.audio_filename) }}{% elif t.video_filename %}{{ url_for('convert_video_to_mp3', filename=t.video_filename) }}{% endif %}"
+                                 data-title="{{ t.title }}"
+                                 data-artist="{{ t.artistname }}"
+                                 data-artwork="{% if t.track_image_filename %}{{ url_for('static', filename='uploads/' ~ t.track_image_filename) }}{% endif %}">
+                                <span class="st-num">#{{ '%02d'|format(loop.index) }}</span>
+                                <div class="st-info">
+                                    <div class="st-title">{{ t.title }}</div>
+                                    <div class="st-artist">{{ t.artistname }}</div>
+                                    {% if t.genre %}
+                                    <div class="st-genre">{{ t.genre }}{% with track=t %}{% include 'partials/track_subgenres.html' %}{% endwith %}</div>
+                                    {% endif %}
+                                </div>
+                                <span class="st-dur">{{ '%.0f'|format(t.playtime or 0) }}s</span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-tracks">No tracks in this playlist</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Session Telemetry (Fuel / Gas / MCCC) -->
+            <div class="sidebar-card session-interactions">
+                <h3 class="sidebar-heading">
+                    <span>⚡</span>
+                    <span>Session Interactions</span>
+                </h3>
+
+                <!-- Fuel Tracking -->
+                <div class="interaction-section">
+                    <div class="interaction-header">
+                        <span class="it-label">⛽ Listener Fuel</span>
+                        <span class="stat-status" id="fuelStatus">neutral</span>
+                    </div>
+                    <div class="interaction-stats">
+                        <span class="stat-delta orange" id="fuelDelta">0.00</span>
+                        <span class="balance-badge">Bal: {{ "%.4f"|format(current_user.fuel_balance|default(0.0)|float) }}</span>
+                    </div>
+                </div>
+
+                <!-- Gas Tracking -->
+                <div class="interaction-section">
+                    <div class="interaction-header">
+                        <span class="it-label">🛢️ Creator Gas</span>
+                        <span class="stat-status" id="gasStatus">neutral</span>
+                    </div>
+                    <div class="interaction-stats">
+                        <span class="stat-delta amber" id="gasDelta">0.00</span>
+                        <span class="balance-badge">Bal: {{ "%.4f"|format(current_user.gas_balance|default(0.0)|float) }}</span>
+                    </div>
+                </div>
+
+                <!-- MCCC Activist Tracking -->
+                <div class="interaction-section">
+                    <div class="interaction-header">
+                        <span class="it-label">💎 MCCC Activist</span>
+                        <span class="stat-status" id="mccStatus">neutral</span>
+                    </div>
+                    <div class="interaction-stats">
+                        <span class="stat-delta cyan" id="mccDelta">0.00</span>
+                        <span class="balance-badge">Bal: {{ "%.4f"|format(current_user.mccc_balance|default(0.0)|float) }}</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Audio Player Element (hidden) -->
+<audio id="mc-playlist-audio" preload="metadata"></audio>
+
+<!-- Modals -->
+<!-- 1. Create Playlist Modal -->
+<div id="createPlaylistModal" class="mc-modal">
+    <div class="mc-modal-box">
+        <div class="mc-modal-header">
+            <h3>✨ Create New Playlist</h3>
+            <button type="button" class="mc-modal-close" data-action="close-modal" data-modal="createPlaylistModal">×</button>
+        </div>
+        <form id="createPlaylistForm">
+            <div class="mc-modal-body">
+                <div id="playlistLimitWarning" class="playlist-limit-notice" {% if not (playlists_data|length >= (limits.playlists if limits else 10)) %}style="display:none;"{% endif %}>
+                    <div class="notice-text">
+                        <strong>⚠️ Vault Capacity Reached</strong>
+                        <span>You have used all {{ limits.playlists if limits else 10 }} available playlist slots. Unlock an extra slot directly for <strong>0.2967 McCC</strong> to create this playlist.</span>
+                    </div>
+                    <button type="button" class="btn-instant-buy-slot" data-action="buy-playlist-pass-direct">
+                        <span>💎</span>
+                        <span>Unlock +1 Slot (0.2967 McCC)</span>
+                    </button>
+                </div>
+                <div class="mc-form-group">
+                    <label for="playlistName">Playlist Name</label>
+                    <input type="text" id="playlistName" name="name" class="mc-input" placeholder="e.g. Neon Horizon Mix #01" required>
+                </div>
+                <div class="mc-form-group">
+                    <label for="playlistDescription">Description (optional)</label>
+                    <textarea id="playlistDescription" name="description" rows="3" class="mc-textarea" placeholder="What is this playlist about?"></textarea>
+                </div>
+                <div class="mc-form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="playlistPublic" name="is_public">
+                        <span class="checkbox-custom"></span>
+                        <span>Make playlist public &amp; discoverable</span>
+                    </label>
+                </div>
+            </div>
+            <div class="mc-modal-footer">
+                <button type="button" class="btn-modal-cancel" data-action="close-modal" data-modal="createPlaylistModal">Cancel</button>
+                <button type="submit" class="btn-modal-submit primary">Create Playlist</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. Edit Playlist Modal -->
+<div id="editPlaylistModal" class="mc-modal">
+    <div class="mc-modal-box">
+        <div class="mc-modal-header">
+            <h3>✏️ Edit Playlist</h3>
+            <button type="button" class="mc-modal-close" data-action="close-modal" data-modal="editPlaylistModal">×</button>
+        </div>
+        <form id="editPlaylistForm">
+            <div class="mc-modal-body">
+                <div class="mc-form-group">
+                    <label for="editPlaylistName">Playlist Name</label>
+                    <input type="text" id="editPlaylistName" name="name" class="mc-input" required>
+                </div>
+                <div class="mc-form-group">
+                    <label for="editPlaylistDescription">Description</label>
+                    <textarea id="editPlaylistDescription" name="description" rows="3" class="mc-textarea"></textarea>
+                </div>
+                <div class="mc-form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="editPlaylistPublic" name="is_public">
+                        <span class="checkbox-custom"></span>
+                        <span>Make playlist public &amp; discoverable</span>
+                    </label>
+                </div>
+            </div>
+            <div class="mc-modal-footer">
+                <button type="button" class="btn-modal-cancel" data-action="close-modal" data-modal="editPlaylistModal">Cancel</button>
+                <button type="submit" class="btn-modal-submit primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. Add Tracks Modal -->
+<div id="addTracksModal" class="mc-modal">
+    <div class="mc-modal-box mc-modal-lg">
+        <div class="mc-modal-header">
+            <h3>➕ Add Tracks to Playlist</h3>
+            <button type="button" class="mc-modal-close" data-action="close-add-tracks-modal">×</button>
+        </div>
+        <div class="mc-modal-body">
+            <div class="search-section">
+                <input type="text" id="trackSearch" placeholder="🔍 Search library tracks by title, artist, or genre..." class="mc-input">
+            </div>
+            <div id="searchResults" class="search-results-list">
+                <div class="modal-loading-text">Search for tracks or browse library recordings...</div>
+            </div>
+            <div class="selected-tracks-bar">
+                <span>Selected Tracks (<span id="selectedCount">0</span>)</span>
+                <button type="button" class="btn-modal-submit primary" data-action="add-selected-tracks">✓ Add Selected Tracks</button>
+            </div>
+            <div id="selectedTracksList" class="selected-tracks-chips"></div>
+        </div>
+        <div class="mc-modal-footer">
+            <button type="button" class="btn-modal-cancel" data-action="close-add-tracks-modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- 4. View Tracks Modal -->
+<div id="viewTracksModal" class="mc-modal">
+    <div class="mc-modal-box mc-modal-lg">
+        <div class="mc-modal-header">
+            <h3>🎶 Playlist Tracks</h3>
+            <button type="button" class="mc-modal-close" data-action="close-view-tracks-modal">×</button>
+        </div>
+        <div class="mc-modal-body">
+            <div id="viewTracksContent" class="view-tracks-list">
+                <div class="modal-loading-text">Loading tracks...</div>
+            </div>
+        </div>
+        <div class="mc-modal-footer">
+            <button type="button" class="btn-modal-cancel" data-action="close-view-tracks-modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- 5. LIA Status Modal -->
+<div id="liaStatusModal" class="mc-modal">
+    <div class="mc-modal-box">
+        <div class="mc-modal-header">
+            <h3>🎁 LIA Earnings &amp; Rewards Status</h3>
+            <button type="button" class="mc-modal-close" data-action="close-lia-status-modal">×</button>
+        </div>
+        <div class="mc-modal-body" id="liaStatusContent">
+            <div class="modal-loading-text">Loading LIA status...</div>
+        </div>
+        <div class="mc-modal-footer">
+            <button type="button" class="btn-modal-cancel" data-action="close-lia-status-modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- 6. Buy Playlist Slot Modal -->
+<div id="buyPlaylistSlotModal" class="mc-modal">
+    <div class="mc-modal-box">
+        <div class="mc-modal-header">
+            <h3>💎 Unlock +1 Playlist Slot</h3>
+            <button type="button" class="mc-modal-close" data-action="close-modal" data-modal="buyPlaylistSlotModal">×</button>
+        </div>
+        <div class="mc-modal-body">
+            <div class="slot-offer-card">
+                <div class="slot-offer-badge">Economics Capacity Offer</div>
+                <h4 class="slot-offer-title">Curator Playlist Slot (+1)</h4>
+                <p class="slot-offer-desc">
+                    Adds one permanent additional playlist capacity slot beyond your <strong>{{ (user_level or 'guest')|upper }}</strong> tier limit.
+                </p>
+                <div class="slot-offer-metrics">
+                    <div class="metric-row">
+                        <span>Current Vault Usage</span>
+                        <strong class="cyan">{{ playlists_data|length }} / {{ limits.playlists if limits else 10 }} Playlists</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Membership Base</span>
+                        <span>{{ limits.base_playlists|default(limits.playlists)|default(2) }} Playlists</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Active Bonus Slots</span>
+                        <span class="gold">+{{ extra_playlists|default(0) }}</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-row highlight">
+                        <span>Offer Price</span>
+                        <strong class="gold-text">0.2967 McCC</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Your McCC Balance</span>
+                        <span id="userMcccBalanceDisplay">{{ "%.4f"|format(user_data.mccc_balance|default(0.0)|float) }} McCC</span>
+                    </div>
+                </div>
+            </div>
+            <div id="buySlotErrorBox" class="buy-slot-error" style="display:none;"></div>
+        </div>
+        <div class="mc-modal-footer">
+            <button type="button" class="btn-modal-cancel" data-action="close-modal" data-modal="buyPlaylistSlotModal">Cancel</button>
+            <button type="button" id="btnConfirmBuySlot" class="btn-modal-submit primary" data-action="confirm-buy-playlist-slot">
+                <span>✓ Confirm &amp; Unlock for 0.2967 McCC</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Controller Script -->
+<script src="{{ url_for('static', filename='js/playlists.js') }}?v=20261115pldomino"></script>
+
+{% endblock %}

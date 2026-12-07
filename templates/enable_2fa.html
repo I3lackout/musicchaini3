@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+<h1>🔐🛡️MusicChain-2FA🛡️🔐</h1>
+<br>
+<div class="td-c-yellow border-radius13px" id="Width73P">
+    <br>
+    <h2>Enable Two-Factor Authentication</h2>
+    <p>Scan this QR code with Google Authenticator, Authy, or another TOTP app:</p>
+    <img src="data:image/png;base64,{{ qr_b64 }}" alt="2FA QR Code" class="td-c-green">
+
+    <p>If you cannot scan, manually enter this secret: 
+    <b class="p-c-orange">{{ secret }}</b></p>
+    <br>
+    <br>
+    <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="otp" class="overlined">Enter 6-digit code from your Authenticator:</label><br><br>
+    <input type="text" name="otp" required>
+    <button type="submit" class="btnbtn-success">Enable 2FA</button>
+    </form>
+    <br>
+</div></div>
+
+{% endblock %}

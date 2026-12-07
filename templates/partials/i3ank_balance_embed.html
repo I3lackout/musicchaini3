@@ -1,0 +1,99 @@
+{# I³ank strip — embedded at bottom of MusicChain treasury balances view #}
+{% if i3ank %}
+{% set res = i3ank.observe.resources %}
+{% set mult = (i3ank.active_policy.multipliers if i3ank.active_policy is defined else {}) or {} %}
+{% set rec = i3ank.balance.primary %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/i3ank_embed.css') }}?v=20260629d">
+<script src="{{ url_for('static', filename='js/i3ank_embed.js') }}?v=20260629d" defer></script>
+
+<div class="stat-item4 i3ank-balance-embed" id="i3ank-balance-embed"
+     data-poll-url="{{ url_for('i3ank.i3ank_status_api') }}">
+    <h2 class="h2Resources"><span data-i18n="i3ank_balance_embed.i_ank_treasury_balance_intelligence">{{ _('i3ank_balance_embed.i_ank_treasury_balance_intelligence') }}</span></h2>
+    <p class="i3ank-embed-lead">
+        I³ank reads the treasury balances above and tunes <strong><span data-i18n="i3ank_balance_embed.global_sec_rate_knobs">{{ _('i3ank_balance_embed.global_sec_rate_knobs') }}</span></strong> only —
+        never individual wallet balances.
+        <a href="{{ url_for('i3ank.i3ank_page') }}" class="i3ank-embed-link"><span data-i18n="i3ank_balance_embed.open_full_i_ank">{{ _('i3ank_balance_embed.open_full_i_ank') }}</span></a>
+    </p>
+
+    <div class="i3ank-embed-pipeline" aria-label="I³ pipeline">
+        <span data-embed-pipeline="observe">{{ i3ank.pipeline.observe.label }}</span>
+        <span class="i3ank-embed-arrow">→</span>
+        <span data-embed-pipeline="learn">{{ i3ank.pipeline.learn.label }}</span>
+        <span class="i3ank-embed-arrow">→</span>
+        <span data-embed-pipeline="balance">{{ i3ank.pipeline.balance.label }}</span>
+    </div>
+
+    <div class="i3ank-embed-bridge">
+        <div class="i3ank-embed-cell i3ank-embed-itc">
+            <span class="i3ank-embed-label"><span data-i18n="i3ank_balance_embed.treasury_itc">{{ _('i3ank_balance_embed.treasury_itc') }}</span></span>
+            <strong class="i3ank-embed-value" id="i3ank-embed-itc">{{ '%.9f' | format(musicchain_balance_itc|default(0.0)) }}</strong>
+            <em class="i3ank-embed-health">{{ res.itc.emoji }} {{ res.itc.label }}{% if res.itc.trend_pct is defined %} ({{ res.itc.trend_pct|round(1) }}%){% endif %}</em>
+        </div>
+        <div class="i3ank-embed-cell i3ank-embed-mccc">
+            <span class="i3ank-embed-label"><span data-i18n="i3ank_balance_embed.treasury_mccc">{{ _('i3ank_balance_embed.treasury_mccc') }}</span></span>
+            <strong class="i3ank-embed-value" id="i3ank-embed-mccc">{{ '%.9f' | format(musicchain_balance_mccc|default(0.0)) }}</strong>
+            <em class="i3ank-embed-health">{{ res.mccc.emoji }} {{ res.mccc.label }}</em>
+            <small class="i3ank-embed-knob">SEC ×{{ (mult.MCCC_PER_SEC or 1)|round(3) }}</small>
+        </div>
+        <div class="i3ank-embed-cell i3ank-embed-fuel">
+            <span class="i3ank-embed-label"><span data-i18n="i3ank_balance_embed.treasury_fuel">{{ _('i3ank_balance_embed.treasury_fuel') }}</span></span>
+            <strong class="i3ank-embed-value" id="i3ank-embed-fuel">{{ '%.9f' | format(musicchain_balance_fuel|default(0.0)) }}</strong>
+            <em class="i3ank-embed-health">{{ res.fuel.emoji }} {{ res.fuel.label }}</em>
+            <small class="i3ank-embed-knob">SEC ×{{ (mult.FUEL_PER_SEC or 1)|round(3) }}</small>
+        </div>
+        <div class="i3ank-embed-cell i3ank-embed-gas">
+            <span class="i3ank-embed-label"><span data-i18n="i3ank_balance_embed.treasury_gas">{{ _('i3ank_balance_embed.treasury_gas') }}</span></span>
+            <strong class="i3ank-embed-value" id="i3ank-embed-gas">{{ '%.9f' | format(musicchain_balance_gas|default(0.0)) }}</strong>
+            <em class="i3ank-embed-health">{{ res.gas.emoji }} {{ res.gas.label }}</em>
+            <small class="i3ank-embed-knob">SEC ×{{ (mult.GAS_PER_SEC or 1)|round(3) }}</small>
+        </div>
+    </div>
+
+    {% if i3ank.balance_equivalence is defined and i3ank.balance_equivalence %}
+    {% set eq = i3ank.balance_equivalence %}
+    <div class="i3ank-embed-equiv">
+        <h3><span data-i18n="i3ank_balance_embed.treasury_vs_all_member_wallets">{{ _('i3ank_balance_embed.treasury_vs_all_member_wallets') }}</span></h3>
+        <div class="i3ank-embed-equiv-grid">
+            {% for row in eq.rows %}
+            <div class="i3ank-embed-equiv-row i3ank-embed-equiv-{{ row.treasury_sign }}">
+                <span>{{ row.emoji }} {{ row.label }}</span>
+                <strong>T {{ '%.4f'|format(row.treasury) }}</strong>
+                <strong>U {{ '%.4f'|format(row.member_users) }}</strong>
+                <em>Σ {{ '%.4f'|format(row.system_total) }}</em>
+            </div>
+            {% endfor %}
+        </div>
+        {% if eq.policy_hints %}
+        <p class="i3ank-embed-hint">{{ eq.policy_hints[0] }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="i3ank-embed-meta">
+        <p>Ecosystem Health <strong id="i3ank-embed-ehi">{{ i3ank.observe.ecosystem_health_index|round(0)|int }}%</strong></p>
+        <p>Triad <strong>{{ i3ank.triad.activist_creator_ratio }}:1</strong><span data-i18n="i3ank_balance_embed.activist_creator">{{ _('i3ank_balance_embed.activist_creator') }}</span></p>
+        <p>Patterns <strong id="i3ank-embed-patterns">{{ i3ank.learn.patterns|length }}</strong></p>
+        <p>Window <strong>{{ i3ank.window_days }}d</strong></p>
+    </div>
+
+    <div class="i3ank-embed-rec" id="i3ank-embed-rec"{% if not rec %} hidden{% endif %}>
+        {% if rec %}
+        <h3><span data-i18n="i3ank_balance_embed.current_recommendation">{{ _('i3ank_balance_embed.current_recommendation') }}</span></h3>
+        <p>
+            <span id="i3ank-embed-rec-text">{{ rec.action }} <strong>{{ rec.delta_pct|round(1) }}%</strong> on <code>{{ rec.target_knob }}</code></span>
+            · confidence {{ (rec.confidence * 100)|round(0)|int }}%
+        </p>
+        {% endif %}
+    </div>
+
+    <div class="i3ank-embed-actions">
+        <a href="{{ url_for('i3ank.i3ank_page') }}" class="i3ank-embed-btn i3ank-embed-btn-gold"><span data-i18n="i3ank_balance_embed.i_ank_hub">{{ _('i3ank_balance_embed.i_ank_hub') }}</span></a>
+        <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="i3ank-embed-btn"><span data-i18n="i3ank_balance_embed.digital_twin">{{ _('i3ank_balance_embed.digital_twin') }}</span></a>
+        {% if is_admin and rec %}
+        <a href="{{ url_for('i3ank.i3ank_page') }}#i3ank-rec-panel" class="i3ank-embed-btn i3ank-embed-btn-admin"><span data-i18n="i3ank_balance_embed.apply_policy_admin">{{ _('i3ank_balance_embed.apply_policy_admin') }}</span></a>
+        {% endif %}
+    </div>
+
+    <p class="musicchain-updated i3ank-embed-foot">{{ i3ank.balance.policy_note }}</p>
+</div>
+{% endif %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}guide{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chain_explorer_nav.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}?v=20260630b">
+<script src="{{ url_for('static', filename='js/guide.js') }}?v=20260630b" defer></script>
+
+<section class="guide-hub">
+  {% set chain_nav_active = 'guide' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+
+  <header class="guide-header">
+    <h1><span data-i18n="essence.musicchain_i_guide">{{ _('essence.musicchain_i_guide') }}</span></h1>
+    <p class="guide-subtitle"><span data-i18n="essence.guide_subtitle">{{ _('essence.guide_subtitle') }}</span></p>
+  </header>
+
+  <div class="guide-layout">
+    <nav class="guide-nav" aria-label="Guide layers">
+      {% for layer in layers %}
+      <a href="#layer-{{ layer.id }}" class="guide-nav-link" data-layer="{{ layer.id }}">
+        {{ layer.icon }} {{ layer.title }}
+      </a>
+      {% endfor %}
+    </nav>
+
+    <main class="guide-main">
+      <article class="guide-intro">
+        <h2><span data-i18n="essence.what_is_musicchain">{{ _('essence.what_is_musicchain') }}</span></h2>
+        <p>
+          MusicChain is a living economic and cultural system where music, attention, and contribution
+          form a closed loop. Every interaction generates or transforms value. The goal is not just
+          distribution of music, but continuous evolution of an ecosystem.
+        </p>
+      </article>
+
+      {% for layer in layers %}
+      <article class="guide-layer" id="layer-{{ layer.id }}">
+        <h2>{{ layer.icon }} {{ layer.title }}</h2>
+        {% for sec in layer.sections %}
+        <section class="guide-section">
+          <h3>{{ sec.title }}</h3>
+          <div class="guide-body">{{ sec.body|safe }}</div>
+          {% if sec.live_html %}{{ sec.live_html|safe }}{% endif %}
+        </section>
+        {% endfor %}
+      </article>
+      {% endfor %}
+
+      <article class="guide-layer" id="layer-you">
+        <h2><span data-i18n="essence.what_you_are_part_of">{{ _('essence.what_you_are_part_of') }}</span></h2>
+        <ul class="guide-role-list">
+          {% for line in user_roles %}
+          <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+        <p class="guide-muted"><span data-i18n="essence.guide_muted">{{ _('essence.guide_muted') }}</span></p>
+      </article>
+    </main>
+
+    <aside class="guide-live" aria-live="polite">
+      <h2><span data-i18n="essence.live_status">{{ _('essence.live_status') }}</span></h2>
+      <ul class="guide-live-list">
+        {% for item in live_status %}
+        <li class="guide-live-{{ item.level }}">{{ item.text }}</li>
+        {% endfor %}
+      </ul>
+      <p class="guide-muted"><a href="/i3ank/"><span data-i18n="essence.open_i_ank">{{ _('essence.open_i_ank') }}</span></a></p>
+      <p class="guide-muted"><a href="{{ url_for('aboutus.aboutus') }}"><span data-i18n="essence.about_us">{{ _('essence.about_us') }}</span></a></p>
+      <p class="guide-muted"><a href="{{ url_for('notifications.notification_settings') }}"><span data-i18n="essence.notification_settings">{{ _('essence.notification_settings') }}</span></a></p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

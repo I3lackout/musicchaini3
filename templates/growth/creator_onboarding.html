@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block title %}Creator Onboarding — Launch Your First Track | musicchaini3{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<style>
+  .onboard-shell { max-width: 960px; margin: 24px auto; padding: 0 16px; color: #f1f5f9; }
+  .onboard-card {
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 14px; padding: 22px; margin-bottom: 20px;
+  }
+  .step-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px; border-radius: 10px; margin-bottom: 10px;
+    background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .step-done { border-color: rgba(16, 185, 129, 0.5); }
+  .badge-ok { color: #34d399; font-weight: 700; }
+  .badge-todo { color: #fbbf24; font-weight: 700; }
+  .form-input {
+    width: 100%; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid #475569; background: #0f172a; color: #f8fafc; margin-bottom: 12px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="onboard-shell">
+  <div class="onboard-card">
+    <h1 style="margin-top: 0;">Creator Onboarding & First-Track Launch</h1>
+    <p style="color: #cbd5e1;">
+      Progress: <strong>{{ onboarding.completed_count }}/{{ onboarding.total_steps }}</strong> steps
+      (<strong>{{ onboarding.progress_pct }}%</strong>) ·
+      TrustLedger: <strong>{{ onboarding.eligibility.trust_score }}/100</strong> ({{ onboarding.eligibility.level_name }})
+    </p>
+    <div style="height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden;">
+      <div style="width: {{ onboarding.progress_pct }}%; height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4);"></div>
+    </div>
+  </div>
+
+  <div class="onboard-card">
+    <h2 style="margin-top: 0;">Activation Checklist</h2>
+    {% for step in onboarding.steps %}
+      <div class="step-row {% if step.done %}step-done{% endif %}">
+        <div>
+          <div>
+            {% if step.done %}<span class="badge-ok">[DONE]</span>{% else %}<span class="badge-todo">[TODO]</span>{% endif %}
+            <strong>{{ step.title }}</strong>
+          </div>
+          <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">{{ step.description }}</div>
+        </div>
+        {% if step.cta_path %}
+          <a href="{{ step.cta_path }}" style="color: #38bdf8; white-space: nowrap; font-weight: 600;">{{ step.cta_label }}</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="onboard-card" id="onboarding-profile-form">
+    <h2 style="margin-top: 0;">Step 2: Set Artist Identity & Unlock Publishing</h2>
+    <p style="color: #94a3b8; font-size: 0.92rem;">
+      Completing your artist identity updates your public creator profile and unlocks Level 2 verified creator publishing (Trust Score 50+) once your email is verified.
+    </p>
+    <form method="POST" action="{{ url_for('growth.creator_onboarding') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="artistname">Artist / DJ / Producer Name *</label>
+      <input class="form-input" id="artistname" name="artistname" required value="{{ onboarding.profile_artistname or user.name or '' }}" placeholder="e.g. Nova Pulse">
+
+      <label for="genre">Primary Genre *</label>
+      <input class="form-input" id="genre" name="genre" required value="{{ onboarding.profile_genre or '' }}" placeholder="e.g. Electronic, Techno, Hip-Hop, Ambient">
+
+      <label for="role_tags">Creator Role</label>
+      <select class="form-input" id="role_tags" name="role_tags">
+        <option value="independent_artist">Independent Artist</option>
+        <option value="dj">DJ / Mix Creator</option>
+        <option value="producer">Music Producer</option>
+        <option value="remix_artist">Remix Artist</option>
+      </select>
+
+      <label for="biography">Short Artist Bio</label>
+      <textarea class="form-input" id="biography" name="biography" rows="3" placeholder="Tell new listeners about your sound...">{{ user.biography or '' }}</textarea>
+
+      <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+        <input type="checkbox" name="accept_guidelines" value="1" checked required>
+        <span>I confirm that tracks I upload are original works or properly cleared mixes/remixes.</span>
+      </label>
+
+      <button type="submit" style="background: #10b981; color: #04131c; font-weight: 700; border: 0; padding: 11px 20px; border-radius: 8px; cursor: pointer;">
+        Save Profile & Check Publishing Readiness
+      </button>
+    </form>
+  </div>
+
+  <div class="onboard-card" id="social-verification-v12">
+    <h2 style="margin-top: 0;">Step 3 (V1.2): Verified Social Identities (0/3 → 3/3)</h2>
+    {% if onboarding.v12_publishing %}
+      {% set v12 = onboarding.v12_publishing %}
+      <p style="color: #cbd5e1;">
+        Publishing State: <strong>{{ v12.state }}</strong> ·
+        Verified Socials: <strong>{{ v12.verified_social_count }}/{{ v12.required_social_count }}</strong>
+        {% if v12.social_gate_enabled %}
+          (Strict V1.2 Gate Active)
+        {% else %}
+          (Preview — V1.2 Flag Currently Disabled)
+        {% endif %}
+      </p>
+      <div style="height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 12px;">
+        {% set social_pct = [100, ((v12.verified_social_count * 100) // v12.required_social_count)]|min %}
+        <div style="width: {{ social_pct }}%; height: 100%; background: linear-gradient(90deg, #06b6d4, #10b981);"></div>
+      </div>
+      <p style="color: #94a3b8; font-size: 0.9rem;">
+        When Creator Eligibility V1.2 is enabled, <strong>at least 3 distinct social-media platforms</strong> must be server-verified
+        (OAuth or single-use ownership challenge — saving bio URLs alone does not unlock public publishing).
+        Private drafts remain available under existing draft rules.
+      </p>
+    {% endif %}
+
+    {% if onboarding.social_verifications %}
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;">
+        {% for item in onboarding.social_verifications.providers %}
+          <div style="padding: 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>{{ item.label }}</strong>
+              {% if item.status == 'verified' %}
+                <span class="badge-ok">[VERIFIED]</span>
+              {% elif item.status in ('expired', 'revoked') %}
+                <span style="color:#f87171; font-weight:700;">[{{ item.status|upper }}]</span>
+              {% else %}
+                <span class="badge-todo">[UNVERIFIED]</span>
+              {% endif %}
+            </div>
+            {% if item.verification and item.verification.profile_url %}
+              <div style="font-size:0.82rem; color:#94a3b8; word-break:break-all; margin-bottom:6px;">
+                {{ item.verification.profile_url }}
+                {% if item.verification.expires_at %}
+                  <br>Expires: {{ item.verification.expires_at[:10] }}
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if item.status == 'verified' %}
+              <form method="POST" action="{{ url_for('growth.api_revoke_social_verification', provider=item.provider) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" style="background:#334155; color:#f8fafc; border:0; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem;">
+                  Disconnect
+                </button>
+              </form>
+            {% else %}
+              <form method="POST" action="{{ url_for('growth.api_initiate_social_verification') }}" style="margin-bottom:6px;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="provider" value="{{ item.provider }}">
+                <input type="hidden" name="method" value="ownership_challenge">
+                <input class="form-input" style="margin-bottom:6px; padding:7px 9px; font-size:0.85rem;" name="profile_url" placeholder="{{ item.placeholder }}" required>
+                <button type="submit" style="background:#0ea5e9; color:#04131c; font-weight:700; border:0; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem;">
+                  Connect &amp; Get Challenge
+                </button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <form method="POST" action="{{ url_for('growth.api_confirm_social_verification') }}" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.2);">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h3 style="margin-top:0; font-size:1rem;">Confirm Ownership Challenge</h3>
+        <input class="form-input" name="challenge_id" placeholder="Challenge ID returned after initiation" required>
+        <input class="form-input" name="post_url" placeholder="Optional public post URL containing #MusicChainVerify &amp; code">
+        <button type="submit" style="background:#10b981; color:#04131c; font-weight:700; border:0; padding:8px 16px; border-radius:8px; cursor:pointer;">
+          Verify Ownership Server-Side
+        </button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="onboard-card">
+    <h3 style="margin-top: 0;">Invite Other Creators & Producers</h3>
+    <p style="color: #94a3b8;">Share your referral code <code>{{ onboarding.invite_code }}</code> or link: <code>{{ request.url_root.rstrip('/') }}{{ onboarding.invite_path }}</code></p>
+    <a href="{{ url_for('growth.creator_analytics') }}" style="color: #38bdf8;">Creator Analytics</a> ·
+    <a href="{{ url_for('growth.discover') }}" style="color: #38bdf8;">Discover Newcomers</a> ·
+    <a href="{{ url_for('growth.creator_campaigns') }}" style="color: #38bdf8;">Join Pilot Campaigns</a>
+  </div>
+</div>
+{% endblock %}

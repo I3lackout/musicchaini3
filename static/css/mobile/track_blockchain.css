@@ -1,0 +1,169 @@
+/**
+ * Mobile overrides — track blockchain (match user.html track-blocks on mobile web)
+ */
+@import url('track_blocks_shell.css');
+
+body.mc-mobile-web:has(#Headline-Track-Blockchain) #smoothScroll.container,
+body.mc-mobile-web:has(#Headline-Track-Blockchain) .container.bg-gray-900,
+body.mc-mobile-web:has(.track-blockchain-history-page) #smoothScroll.container,
+body.mc-mobile-web:has(.track-blockchain-history-page) .container.bg-gray-900 {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-inline: var(--mc-mobile-gutter, 10px) !important;
+}
+
+body.mc-mobile-web:has(#Headline-Track-Blockchain) #smoothScroll .max-w-6xl,
+body.mc-mobile-web:has(#Headline-Track-Blockchain) .max-w-6xl.mx-auto,
+body.mc-mobile-web:has(.track-blockchain-history-page) #smoothScroll .max-w-6xl,
+body.mc-mobile-web:has(.track-blockchain-history-page) .max-w-6xl.mx-auto {
+  padding: 0 !important;
+}
+
+body.mc-mobile-web:has(#Headline-Track-Blockchain) main,
+body.mc-mobile-web:has(#Headline-Track-Blockchain) main center,
+body.mc-mobile-web:has(#Headline-Track-Blockchain) .mc-i18n-content,
+body.mc-mobile-web .track-blockchain-history-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+/* Kill legacy track_blockchain.css zoom/scale hacks on mobile web */
+body.mc-mobile-web:has(#Headline-Track-Blockchain),
+body.mc-mobile-web:has(.track-blockchain-history-page) {
+  max-width: 100% !important;
+  width: 100% !important;
+  transform: none !important;
+  zoom: 1 !important;
+}
+
+body.mc-mobile-web #Headline-Track-Blockchain,
+body.mc-mobile-web .Headline-Track-Blockchain {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  text-align: center !important;
+}
+
+body.mc-mobile-web .chain-explorer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 14px !important;
+  padding: 10px 0 !important;
+  text-align: center;
+}
+
+body.mc-mobile-web .chain-nav-sep {
+  display: none;
+}
+
+body.mc-mobile-web .chain-nav-link {
+  flex: 1 1 calc(50% - 10px);
+  min-width: 0;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+body.mc-mobile-web .track-block,
+body.mc-mobile-web .blockchain-summary,
+body.mc-mobile-web .global-summary,
+body.mc-mobile-web .overall-network-stats-this-day,
+body.mc-mobile-web .overall-network-stats-last-day,
+body.mc-mobile-web .overall-network-stats-history-day,
+body.mc-mobile-web .snapshot-top13-row,
+body.mc-mobile-web .subblock-entry {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px !important;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+body.mc-mobile-web .overall-network-stats-this-day,
+body.mc-mobile-web .overall-network-stats-last-day,
+body.mc-mobile-web .overall-network-stats-history-day,
+body.mc-mobile-web .blockchain-summary,
+body.mc-mobile-web .global-summary {
+  padding: 14px 12px !important;
+  border-radius: 14px !important;
+  border-width: 2px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+}
+
+body.mc-mobile-web .snapshot-top13-list {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto;
+  text-align: center;
+}
+
+body.mc-mobile-web .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100% !important;
+  margin: 16px auto !important;
+}
+
+body.mc-mobile-web .tb-chart-slot canvas,
+body.mc-mobile-web .mc-analytics-cell canvas {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+body.mc-mobile-web .track-block .track-links,
+body.mc-mobile-web .snapshot-top13-row .track-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+body.mc-mobile-web .track-block .font-size-23-px-mono,
+body.mc-mobile-web .snapshot-top13-row .font-size-23-px-mono {
+  font-size: 0.82rem !important;
+  line-height: 1.4 !important;
+  word-break: break-word;
+  white-space: normal;
+}
+
+body.mc-mobile-web .track-block ul,
+body.mc-mobile-web .snapshot-top13-row ul,
+body.mc-mobile-web .blockchain-summary ul {
+  padding-left: 1.1rem;
+  margin: 8px auto;
+  text-align: left;
+  display: inline-block;
+}
+
+body.mc-mobile-web .track-block .mc-energy-field,
+body.mc-mobile-web .track-block .mc-analytics-dashboard,
+body.mc-mobile-web .track-block .track-soul-panel,
+body.mc-mobile-web .track-block .soul-panel-note {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+body.mc-mobile-web .ontsd-history-intro {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 0 !important;
+  text-align: center;
+  line-height: 1.45;
+}

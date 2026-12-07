@@ -1,0 +1,154 @@
+// mc_visualizer.js
+(() => {
+  let ctx, analyser, srcNode, rafId;
+  const freq = new Uint8Array(128);
+
+  function ensureAudioContext() {
+    if (ctx) return ctx;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.85;
+    analyser.connect(ctx.destination);
+    return ctx;
+  }
+
+  function connectElementMedia(el) {
+    if (!el) return;
+    ensureAudioContext();
+
+    // Avoid double-connecting the same element
+    if (el._mcConnected) return;
+    el._mcConnected = true;
+
+    srcNode = ctx.createMediaElementSource(el);
+    srcNode.connect(analyser);
+    // analyser already connects to destination above
+  }
+
+  function setCubeVars(volume01, bass01) {
+    const cube = document.querySelector("#mc-nowplaying .mc-nowplaying-cube");
+    if (!cube) return;
+
+    // volume drives glow; bass drives tilt for "4D" vibe
+    cube.style.setProperty("--mcGlow", (volume01 * 14).toFixed(2) + "px");
+    cube.style.setProperty("--mcTiltX", ((bass01 - 0.5) * 10).toFixed(2) + "deg");
+    cube.style.setProperty("--mcTiltY", ((volume01 - 0.5) * 12).toFixed(2) + "deg");
+
+    // Drive your bar heights (all bars across all faces)
+    document.querySelectorAll("#mc-nowplaying .mc-viz-bar").forEach((bar, i) => {
+      // map a few bins to bars
+      const v = freq[(i * 3) % freq.length] / 255; // 0..1
+      bar.style.transform = `scaleY(${0.2 + v * 1.8})`;
+      bar.style.opacity = (0.35 + v * 0.65).toFixed(2);
+    });
+
+    // Drive wave/core (if you use them)
+    document.querySelectorAll("#mc-nowplaying .mc-viz-wave").forEach(w => {
+      w.style.opacity = (0.15 + volume01 * 0.65).toFixed(2);
+    });
+    document.querySelectorAll("#mc-nowplaying .mc-viz-core").forEach(c => {
+      c.style.transform = `translateZ(3px) scale(${0.85 + volume01 * 0.35})`;
+      c.style.opacity = (0.35 + volume01 * 0.65).toFixed(2);
+    });
+  }
+
+  function tick() {
+    if (!analyser) return;
+    analyser.getByteFrequencyData(freq);
+
+    // compute quick energy metrics
+    let sum = 0;
+    for (let i = 0; i < freq.length; i++) sum += freq[i];
+    const volume01 = (sum / (freq.length * 255));
+
+    // bass energy: first ~12 bins
+    let bass = 0;
+    for (let i = 0; i < 12; i++) bass += freq[i];
+    const bass01 = bass / (12 * 255);
+
+    setCubeVars(volume01, bass01);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Clone cube from button to now playing widget
+  function ensureNowPlayingCubeFromButton() {
+    const np = document.getElementById("mc-nowplaying");
+    if (!np) return;
+
+    const target = np.querySelector(".mc-nowplaying-cube");
+    if (target && target.children.length) return;
+
+    const btnCube = document.querySelector("#mc-loader-btn .mc-btn-cube");
+    if (!btnCube) return;
+
+    const clone = btnCube.cloneNode(true);
+    clone.classList.add("mc-nowplaying-cube");
+    clone.id = "mc-viz-cube";
+    // replace placeholder if exists
+    if (target) target.replaceWith(clone);
+    else np.prepend(clone);
+  }
+
+  // Public hook: call when your player changes track / element
+  window.MCVisualizer = {
+    attachToMediaElement(mediaEl) {
+      console.log("🎵 MCVisualizer.attachToMediaElement called with:", mediaEl);
+      // Must resume on user gesture in many browsers
+      const c = ensureAudioContext();
+      if (c.state === "suspended") c.resume().catch(()=>{});
+      connectElementMedia(mediaEl);
+      if (!rafId) tick();
+    },
+    setPaused(isPaused) {
+      console.log("⏸️ MCVisualizer.setPaused called with:", isPaused);
+      const np = document.getElementById("mc-nowplaying");
+      if (!np) return;
+      np.classList.toggle("is-paused", !!isPaused);
+    },
+    showNowPlaying(title, artist) {
+      console.log("👁️ MCVisualizer.showNowPlaying called with:", title, artist);
+      const np = document.getElementById("mc-nowplaying");
+      if (!np) {
+        console.error("❌ mc-nowplaying element not found");
+        return;
+      }
+      
+      const titleEl = document.getElementById("mc-np-title");
+      const artistEl = document.getElementById("mc-np-artist");
+      
+      if (titleEl) titleEl.textContent = title || "";
+      else console.error("❌ mc-np-title element not found");
+      
+      if (artistEl) artistEl.textContent = artist || "";
+      else console.error("❌ mc-np-artist element not found");
+      
+      np.classList.add("visible");
+      console.log("✅ mc-nowplaying widget made visible");
+      
+      ensureNowPlayingCubeFromButton();
+    },
+    hideNowPlaying() {
+      console.log("🙈 MCVisualizer.hideNowPlaying called");
+      const np = document.getElementById("mc-nowplaying");
+      if (!np) return;
+      np.classList.remove("visible");
+    },
+    stop() {
+      console.log("🛑 MCVisualizer.stop called");
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    },
+    _getAnalyserState() {
+      console.log("📊 MCVisualizer._getAnalyserState called, analyser:", !!analyser);
+      return { analyser, freq };
+    }
+  };
+
+  // Auto-initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureNowPlayingCubeFromButton);
+  } else {
+    ensureNowPlayingCubeFromButton();
+  }
+})();

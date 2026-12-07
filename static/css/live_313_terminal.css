@@ -1,0 +1,392 @@
+.live313-page {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", "Courier New", monospace;
+  background: #050508;
+  color: #c8f7c5;
+  padding: 1rem 1.25rem 2rem;
+  min-height: 80vh;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.live313-banner {
+  color: #7dff9a;
+  margin: 0 0 1rem;
+  white-space: pre;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+.live313-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(260px, 0.9fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .live313-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .live313-my-follows {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .live313-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .live313-my-follows {
+    grid-column: auto;
+  }
+}
+
+.live313-panel {
+  border: 1px solid #1a3d24;
+  background: rgba(8, 16, 10, 0.92);
+  padding: 0.75rem;
+  box-shadow: 0 0 24px rgba(0, 255, 120, 0.04);
+}
+
+.live313-section-title {
+  margin: 0 0 0.5rem;
+  color: #9effb8;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live313-divider {
+  border-top: 1px dashed #2a5c38;
+  margin: 0.5rem 0;
+}
+
+.live313-rankings-table {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.live313-rankings-inner {
+  min-width: 102rem;
+}
+
+.live313-panel-head,
+.live313-row {
+  --live313-cols:
+    2.5rem 3.25rem minmax(100px, 1.15fr) 3.75rem 4.5rem
+    repeat(9, minmax(11ch, 1fr));
+  display: grid;
+  grid-template-columns: var(--live313-cols);
+  gap: 0.35rem 0.65rem;
+  align-items: center;
+}
+
+.live313-col-rank {
+  text-align: center;
+}
+
+.live313-col-thermo {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #ffd166;
+  font-size: 10px;
+}
+
+.live313-col-track {
+  min-width: 0;
+}
+
+.live313-col-glow,
+.live313-col-state {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.live313-col-rate {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.live313-sec-rate,
+.live313-min-rate {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.live313-min-rate {
+  color: #9effb8;
+  opacity: 0.92;
+}
+
+.live313-hour-rate {
+  color: #7ec8ff;
+  opacity: 0.95;
+  font-size: 10px;
+  letter-spacing: -0.02em;
+}
+
+.live313-hour-head {
+  color: #7ec8ff;
+}
+
+.live313-rate-unit {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.live313-sec-rate,
+.live313-min-rate {
+  font-size: 10px;
+  letter-spacing: -0.02em;
+}
+
+.live313-panel-head {
+  color: #6bdc88;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.live313-track-list {
+  max-height: 72vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.live313-kv li.live313-kv-section {
+  margin-top: 0.35rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed #2a5c38;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6bdc88;
+  justify-content: flex-start;
+}
+
+.live313-my-follows-list {
+  max-height: 58vh;
+  overflow: auto;
+}
+
+.live313-my-head,
+.live313-my-row {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(90px, 1fr) 4rem 4.5rem minmax(14ch, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 11px;
+}
+
+.live313-my-head {
+  color: #6bdc88;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.live313-my-row {
+  padding: 0.25rem 0.15rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+
+.live313-my-row:hover,
+.live313-my-row.is-focused {
+  background: rgba(255, 209, 102, 0.08);
+  border-left-color: #ffd166;
+}
+
+.live313-my-row .live313-rank-out {
+  color: #6a8a72;
+  font-size: 10px;
+}
+
+.live313-hunter-gain {
+  color: #ffd166;
+  font-size: 10px;
+}
+
+.live313-hunter-pending {
+  color: #7dff9a;
+  font-size: 10px;
+}
+
+.live313-my-empty {
+  color: #6a8a72;
+  font-size: 12px;
+  padding: 0.5rem 0;
+}
+
+.live313-row {
+  padding: 0.2rem 0.15rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+
+.live313-row:hover,
+.live313-row.is-focused {
+  background: rgba(40, 120, 60, 0.15);
+  border-left-color: #44ff88;
+}
+
+.live313-row.is-followed {
+  box-shadow: inset 0 0 0 1px rgba(255, 200, 80, 0.35);
+}
+
+.live313-row.boom-glow-active,
+.live313-my-row.boom-glow-active {
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  z-index: 1;
+  position: relative;
+}
+
+.live313-row.boom-glow-viral,
+.live313-my-row.boom-glow-viral {
+  animation: live313-boom-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live313-boom-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+
+.live313-boom-tag {
+  font-size: 9px;
+  color: #ffb347;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live313-rank {
+  color: #ffd166;
+}
+
+.live313-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live313-glow {
+  letter-spacing: -1px;
+}
+
+.live313-glow-1 { color: #4a6a55; }
+.live313-glow-2 { color: #6bdc88; text-shadow: 0 0 4px rgba(80, 255, 120, 0.3); }
+.live313-glow-3 { color: #9effb8; text-shadow: 0 0 8px rgba(100, 255, 140, 0.45); }
+.live313-glow-4 { color: #ffb347; text-shadow: 0 0 10px rgba(255, 170, 60, 0.55); }
+.live313-glow-5 { color: #ff6b6b; text-shadow: 0 0 14px rgba(255, 80, 80, 0.7); }
+
+.live313-state-exploding,
+.live313-state-supernova { color: #ff6b6b; }
+.live313-state-booming { color: #ffb347; }
+.live313-state-active { color: #9effb8; }
+.live313-state-emerging { color: #7dff9a; }
+.live313-state-quiet { color: #6a8a72; }
+
+.live313-rate-pos { color: #7dff9a; }
+.live313-rate-neg { color: #ff8a80; }
+
+.live313-kv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.live313-kv li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.live313-kv .label { color: #6bdc88; }
+.live313-kv .value { color: #eaffea; }
+
+.live313-follow-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.live313-slot {
+  border: 1px solid #2a5c38;
+  background: #0a140c;
+  color: #9effb8;
+  padding: 0.25rem 0.45rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.live313-slot.active {
+  border-color: #ffd166;
+  color: #ffd166;
+}
+
+.live313-slot.empty {
+  color: #4a6a55;
+}
+
+.live313-follow-detail h3 {
+  margin: 0 0 0.5rem;
+  color: #ffd166;
+  font-size: 14px;
+}
+
+.live313-follow-detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.live313-follow-detail dt { color: #6bdc88; }
+.live313-follow-detail dd { margin: 0; color: #eaffea; }
+
+.live313-events {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #2a5c38;
+}
+
+.live313-events li {
+  color: #9effb8;
+  font-size: 12px;
+}
+
+.live313-forecast {
+  margin-top: 0.5rem;
+  font-size: 12px;
+}
+
+.live313-hint,
+.live313-muted,
+.live313-footer {
+  color: #6a8a72;
+  font-size: 12px;
+}
+
+.live313-footer a {
+  color: #7dff9a;
+}
+
+.live313-key-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+
+.live313-key-list kbd {
+  border: 1px solid #2a5c38;
+  padding: 0 0.3rem;
+  color: #ffd166;
+}
+
+.live313-momentum-bullish { color: #7dff9a; }
+.live313-momentum-bearish { color: #ff8a80; }

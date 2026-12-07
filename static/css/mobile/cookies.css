@@ -1,0 +1,58 @@
+/**
+ * Mobile overrides for cookies
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web h1 {
+  font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+  word-break: break-word;
+}
+
+body.mc-mobile-web .container,
+body.mc-mobile-web main .container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web form {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.mc-mobile-web .btn,
+body.mc-mobile-web button[type="submit"] {
+  max-width: 100%;
+}
+
+body.mc-mobile-web .cookie-banner {
+  width: 100%;
+  left: 0;
+  right: 0;
+  border-radius: 0;
+  padding: 12px 10px;
+}
+
+body.mc-mobile-web .cookie-banner-inner {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body.mc-mobile-web .cookie-banner-actions {
+  width: 100%;
+}
+
+body.mc-mobile-web .cookie-banner-actions button {
+  flex: 1 1 auto;
+  min-width: 120px;
+}
+
+body.mc-mobile-web #cookie-settings,
+body.mc-mobile-web .cookie-settings {
+  width: calc(100% - 24px);
+  max-width: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 85vh;
+  overflow-y: auto;
+}

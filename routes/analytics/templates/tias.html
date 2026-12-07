@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIAS Analytics - MusicChain</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Analytics CSS -->
+    <link href="{{ url_for('analytics.analytics_static', filename='css/analytics.css') }}" rel="stylesheet">
+</head>
+<body data-page="tias">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="fas fa-music"></i> MusicChain
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('analytics.analytics_dashboard') }}">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid analytics-dashboard">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-analytics">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/analytics/">Analytics</a></li>
+                        <li class="breadcrumb-item active">TIAS</li>
+                    </ol>
+                </nav>
+                <div class="analytics-header">
+                    <h1><i class="fas fa-hand-pointer"></i> Track Interaction Analytics (TIAS)</h1>
+                    <p class="text-muted">Comprehensive track interaction statistics and patterns</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIAS Metrics -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>{{ total_interactions or 0 }}</h4>
+                <p>Total Interactions</p>
+                <small>All time interactions</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ interactions_30d or 0 }}</h4>
+                <p>Last 30 Days</p>
+                <small>Recent interactions</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ ((interactions_30d or 0) / 30)|round(1) }}</h4>
+                <p>Daily Average</p>
+                <small>Per day average</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ interactions_by_type|length if interactions_by_type else 0 }}</h4>
+                <p>Interaction Types</p>
+                <small>Different types</small>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Interaction Types -->
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-pie"></i> Interactions by Type</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if interactions_by_type %}
+                        <div class="chart-container">
+                            <canvas id="interactionTypesChart"></canvas>
+                        </div>
+                        <div class="mt-3">
+                            {% for interaction_type in interactions_by_type[:5] %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>{{ interaction_type.interaction_type|title }}</span>
+                                <span class="badge bg-primary">{{ interaction_type.count }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No interaction type data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Trends -->
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Daily Interaction Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if daily_trends %}
+                        <div class="chart-container">
+                            <canvas id="dailyTrendsChart"></canvas>
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No daily trend data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Most Interacted Tracks -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-fire"></i> Most Interacted Tracks</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if most_interacted %}
+                        <div class="table-responsive">
+                            <table class="table analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Track Title</th>
+                                        <th>Artist</th>
+                                        <th class="text-end">Total Interactions</th>
+                                        <th class="text-center">Engagement Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for track in most_interacted %}
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-music text-primary"></i> {{ track.title }}
+                                        </td>
+                                        <td>{{ track.artist_name }}</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-info">{{ track.interactions }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            {% set max_interactions = most_interacted[0].interactions %}
+                                            {% set engagement_level = (track.interactions / max_interactions * 100) %}
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-success progress-bar-animated" style="width: {{ engagement_level }}%">
+                                                    {{ engagement_level|round(0) }}%
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No track interaction data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Analytics JS -->
+    <script src="{{ url_for('analytics.analytics_static', filename='js/analytics.js') }}"></script>
+    <script>
+        // Initialize TIAS charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data from Flask
+            const interactionsByType = {{ interactions_by_type|tojson if interactions_by_type else '[]' }};
+            const dailyTrends = {{ daily_trends|tojson if daily_trends else '[]' }};
+
+            // Interaction Types Chart
+            if (interactionsByType.length > 0) {
+                const ctx = document.getElementById('interactionTypesChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: interactionsByType.map(item => item.interaction_type),
+                        datasets: [{
+                            data: interactionsByType.map(item => item.count),
+                            backgroundColor: [
+                                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
+                                '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0', '#FF6384'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Daily Trends Chart
+            if (dailyTrends.length > 0) {
+                const ctx = document.getElementById('dailyTrendsChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dailyTrends.map(item => item.date),
+                        datasets: [{
+                            label: 'Daily Interactions',
+                            data: dailyTrends.map(item => item.interactions),
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}reposted{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<style>
+    table {
+        font-family: monospace !important;
+        font-size: 20px !important;
+    }
+</style>
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.listenings">{{ _('reposted.listenings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.likenings">{{ _('reposted.likenings') }}</span></a>
+    <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.boostings">{{ _('reposted.boostings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.followings">{{ _('reposted.followings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.downloadings">{{ _('reposted.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposted.commentings">{{ _('reposted.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="reposted.listened">{{ _('reposted.listened') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="reposted.liked">{{ _('reposted.liked') }}</span></a>
+    <a href="{{ url_for('reposted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="reposted.boosted">{{ _('reposted.boosted') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="reposted.followed">{{ _('reposted.followed') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="reposted.downloaded">{{ _('reposted.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="reposted.commented">{{ _('reposted.commented') }}</span></a>
+</div>
+
+<h1>Boosted From {{ user.username }}</h1>
+<br>
+<p style="color:rgb(0, 255, 255); border: 5px solid rgb(0, 255, 255); border-top: 0px !important;">
+    User Balance After: 🔥⛽🔥💎 -0.00350 FUEL &
+    -0.00380 GAS &
+    +0.00023 McCC 💎🔥🛢️🔥   <br>
+    Creator Balance After: 🔥⛽🔥💎 +0.00120 FUEL &
+    +0.00220 GAS &
+    +0.00016 McCC 💎🔥🛢️🔥  
+</p>
+<br>
+<input type="text" id="searchInput" style="width: 513px; padding: 13px; margin: 31px 513px; color: rgb(0, 255, 0); border: 5px solid rgb(0, 255, 0); background-color: black; font-family:'Courier New', Courier, monospace;" placeholder="Search User ID, Creator Names, Track Titles or Genre...🔍"> 
+<br>
+{% if reposted_tracks %}
+<table id="likeningsTable" class="TrackLikeningsClass" border="2" cellspacing="5" cellpadding="5" class="TrackCommentClass" style="border-collapse: separate; border-spacing: 10px;">
+    <thead>
+        <tr>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.track_id">{{ _('reposted.track_id') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.boost_id">{{ _('reposted.boost_id') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.boosted_by">{{ _('reposted.boosted_by') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.boost_count">{{ _('reposted.boost_count') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.boost_time">{{ _('reposted.boost_time') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.original_poster">{{ _('reposted.original_poster') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.track_title">{{ _('reposted.track_title') }}</span></th>
+            <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="reposted.genre">{{ _('reposted.genre') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for repost in reposted_tracks %}
+        <tr>
+            <td style="border: 3.1px solid red;"><span style="color: rgb(255, 0, 0);">{{ repost.track.id }}</span></td>
+            <td style="border: 3.1px solid rgb(255, 81, 0);"><span style="color: rgb(255, 81, 0);">{{ loop.index }}</span></td>
+            <td style="border: 3.1px solid rgb(255, 81, 0);"><span style="color: rgb(255, 81, 0);">{{ repost.reposted_by.username }}</span></td>
+            <td style="border: 3.1px solid rgb(0, 255, 0);;"><span style="color: rgb(0, 255, 0);">🔋 {{ repost.repost_count }} 🔋</span></td>
+            <td style="border: 3.1px solid rgb(0, 255, 0);;"><span style="color: rgb(0, 255, 0);">📆 {{ repost.repost_timestamp.strftime('%Y-%m-%d %H:%M:%S') }} 📆<span></span></td>
+            <td style="border: 3.1px solid red;"><span style="color: rgb(255, 0, 0);">{{ repost.original_poster.username }}</span></td>
+            <td style="border: 3.1px solid red;"><span style="color: red;">{{ repost.track.title }}</span></td>
+            <td style="border: 3.1px solid yellow;"><span style="color: yellow;">{{ repost.track.genre }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>{{ user.username }} has not boosted any tracks yet.</p>
+{% endif %}
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll('.TrackLikeningsClass tbody tr');
+    
+        rows.forEach(row => {
+            const cells = row.cells;
+            const trackId = cells[0]?.innerText.toLowerCase() || "";
+            const likedBy = cells[2]?.innerText.toLowerCase() || "";
+            const artist = cells[3]?.innerText.toLowerCase() || "";
+            const title = cells[6]?.innerText.toLowerCase() || "";
+            const genre = cells[7]?.innerText.toLowerCase() || "";
+    
+            if (
+                trackId.includes(filter) ||
+                likedBy.includes(filter) ||
+                artist.includes(filter) ||
+                title.includes(filter) ||
+                genre.includes(filter)
+            ) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+    </script>
+{% endblock %}

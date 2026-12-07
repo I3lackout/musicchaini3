@@ -1,0 +1,11 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+  {% include 'me3r_panel_motorx.html' %}
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  {% if current_user.is_admin %}
+    <script src="{{ url_for('static', filename='js/motorx_diagnostics.js') }}"></script>
+  {% endif %}
+{% endblock %}

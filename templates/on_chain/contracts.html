@@ -1,0 +1,26 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="contracts.smart_contracts">{{ _('contracts.smart_contracts') }}</span></h2>
+    <p><span data-i18n="contracts.blockchain_smart_contracts_information_and_management">{{ _('contracts.blockchain_smart_contracts_information_and_management') }}</span></p>
+    
+    <div class="contract-info">
+        <h3><span data-i18n="contracts.available_contracts">{{ _('contracts.available_contracts') }}</span></h3>
+        <ul>
+            <li><span data-i18n="contracts.musicchain_token_contract">{{ _('contracts.musicchain_token_contract') }}</span></li>
+            <li><span data-i18n="contracts.creator_royalty_contract">{{ _('contracts.creator_royalty_contract') }}</span></li>
+            <li><span data-i18n="contracts.streaming_rights_contract">{{ _('contracts.streaming_rights_contract') }}</span></li>
+            <li><span data-i18n="contracts.itc_distribution_contract">{{ _('contracts.itc_distribution_contract') }}</span></li>
+        </ul>
+    </div>
+    
+    <div class="contract-stats">
+        <h3><span data-i18n="contracts.contract_statistics">{{ _('contracts.contract_statistics') }}</span></h3>
+        <p><span data-i18n="contracts.total_contracts_4">{{ _('contracts.total_contracts_4') }}</span></p>
+        <p><span data-i18n="contracts.active_contracts_4">{{ _('contracts.active_contracts_4') }}</span></p>
+        <p><span data-i18n="contracts.total_transactions_1_234">{{ _('contracts.total_transactions_1_234') }}</span></p>
+    </div>
+</div>
+{% endblock %}

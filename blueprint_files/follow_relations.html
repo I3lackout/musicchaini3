@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Follow Relations | MusicChain-i3{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/promotion.css') }}">
+<div class="hub-container promotion-page">
+  <header class="hub-header">
+    <h1>Follow Relations</h1>
+    <p>Track who you're following and who follows or stalks you.</p>
+  </header>
+
+  <section class="hub-grid">
+    <article class="hub-card">
+      <h2>Followed users</h2>
+      {% if followings %}
+        <ul>
+          {% for relation, user in followings %}
+            <li><a href="{{ url_for('user', user_id=relation.profile_followed_id, username=user.username if user else 'Unknown') }}">{{ user.username if user else 'Unknown' }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>You are not following anyone yet.</p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2>Followers</h2>
+      {% if followers %}
+        <ul>
+          {% for relation, user in followers %}
+            <li><a href="{{ url_for('user', user_id=relation.profile_follower_id, username=user.username if user else 'Unknown') }}">{{ user.username if user else 'Unknown' }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No one is following you yet.</p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2>Shared favourites</h2>
+      {% if shared_favorites %}
+        <ul>
+          {% for row in shared_favorites %}
+            <li>{{ row.username }} ({{ row.count }} shared favs)</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No shared favorites yet.</p>
+      {% endif %}
+    </article>
+  </section>
+</div>
+{% endblock %}

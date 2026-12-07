@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}security_events{% endblock %}
+
+{% block title %}Security Events | Admin{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mt-4">
+  <h1><span data-i18n="security_events.security_events">{{ _('security_events.security_events') }}</span></h1>
+  <table class="table table-dark table-striped mt-3">
+    <thead>
+      <tr>
+        <th><span data-i18n="security_events.time">{{ _('security_events.time') }}</span></th>
+        <th><span data-i18n="security_events.ip">{{ _('security_events.ip') }}</span></th>
+        <th><span data-i18n="security_events.path">{{ _('security_events.path') }}</span></th>
+        <th><span data-i18n="security_events.code">{{ _('security_events.code') }}</span></th>
+        <th><span data-i18n="security_events.severity">{{ _('security_events.severity') }}</span></th>
+        <th><span data-i18n="security_events.reason">{{ _('security_events.reason') }}</span></th>
+        <th><span data-i18n="security_events.user">{{ _('security_events.user') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ev in events %}
+      <tr class="{% if ev.severity in ['high','critical'] %}table-danger{% endif %}">
+        <td>{{ ev.created_at }}</td>
+        <td>{{ ev.ip }}</td>
+        <td>{{ ev.path }}</td>
+        <td>{{ ev.status_code or '–' }}</td>
+        <td>{{ ev.severity }}</td>
+        <td>{{ ev.reason }}</td>
+        <td>{{ ev.user_id or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% block additional_scripts %}
+{{ super() }}
+<script>
+function refreshSecurityBadge() {
+  fetch("{{ url_for('admin_security_bp.security_unread_count') }}", {
+    headers: {"X-Requested-With": "XMLHttpRequest"}
+  })
+  .then(res => res.json())
+  .then(data => {
+    const badge = document.getElementById("sec-alert-badge");
+    if (!badge) return;
+    if (data.unread > 0) {
+      badge.style.display = "inline-block";
+      badge.textContent = data.unread;
+    } else {
+      badge.style.display = "none";
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", () => {
+  refreshSecurityBadge();
+  setInterval(refreshSecurityBadge, 30000);
+});
+</script>
+{% endblock %}
+{% endblock %}

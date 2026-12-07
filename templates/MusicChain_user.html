@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}MusicChain_user{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<br><br><br>
+<div class="lg"></div>
+
+<div class="Headline-Div">
+    <h1 class="Headline">{{ title | default('MusicChain - Profile', true) }}</h1>
+</div>
+<center>
+<div class="Profile-Background-Picture">
+  <div>
+      <img src="{{ url_for('static', filename='img/default_background_image.png') }}" alt="MusicChain Background Picture" class="BackgroundPicture">
+  </div>
+    <div class="Profile-Background-Overlay"></div>
+</div>
+<div class="Profile-Picture">
+    <div>
+        <img src="{{ url_for('static', filename='img/default_profile.png') }}" alt="MusicChain Profile Picture" class="ProfilePicture">
+    </div>
+</div>
+
+<div class="Generations">
+    <p>
+        <span class="mccc-c-span underlined">🤑💎 MusicChain McCC's = '{{ format_unit_template(user.mccc_balance, 'mccc', show_symbol=False) }}' 💎🤑</span>
+        <br>
+        <span class="itc-c-span underlined">🎉🏆✨ MusicChain ITC's = '{{ format_unit_template(user.itc_balance, 'itc', show_symbol=False) }}' ✨🏆🎉</span>
+    </p>
+    <p>
+        <span class="fuel-c-span underlined">{{ get_unit_symbol_template('fuel') }} {{ get_unit_display_name_template('fuel') }} = '{{ format_unit_template(user.fuel_balance, 'fuel', show_symbol=False) }}' {{ get_unit_symbol_template('fuel') }}</span>
+        <span class="gas-c-span underlined">{{ get_unit_symbol_template('gas') }} {{ get_unit_display_name_template('gas') }} = '{{ format_unit_template(user.gas_balance, 'gas', show_symbol=False) }}' {{ get_unit_symbol_template('gas') }}</span>
+    </p>
+    <p> 
+        <span class="p-c-yellow-span underlined">💥⚡ MusicChain PIA's = '{{ user.pinteraction_balance }}' ⚡💥</span>
+        <span class="p-c-green-span underlined">💥📼 MusicChain TIA's = '{{ user.tinteraction_balance }}' 📼💥</span>
+    </p>
+</div>
+
+<div id="User-Stats" class="section-pulsed-zoom-in">
+    <p class="User-Received-Listenings">➕ MusicChain Received Listenings: <span id="User-Received-Listenings">{{ total_received_listenings | default(0) }}</span></p>
+    <p class="User-Total-Listenings">➕ MusicChain Given Listenings: <span id="User-Total-Listenings">{{ total_given_listenings | default(0) }}</span></p>
+    <p class="User-Received-Playtime">🎵 MusicChain Received Playtime:
+        <span id="User-Received-Playtime">
+            {{ (total_received_playtime | default(0)) | format_time }}
+        </span>
+    </p>
+    <p class="User-Total-Playtime">🎵 MusicChain Given Playtime: <span id="User-Total-Playtime">{{ (user.user_total_given_playtime | default(total_given_playtime | default(0))) | format_time }}</span></p>
+</div>
+
+<div class="Counts1 section-pulsed-zoom-in">
+    <div class="Track-Count-Wrapper1">
+        <p class="Track-Count underlined" ></br>📼 MusicChain Total Tracks: <span id="Track-Count1">{{ track_count }}</span></p>
+    </div>
+    <div class="Track-Count-Wrapper2">
+        <p class="Track-Count">👀 MusicChain T-Followings: <span id="Track-Count2">{{ track_following_count }}</span></p>
+        <p class="Track-Count">👀 MusicChain T-Followed: <span id="Track-Count3">{{ track_follow_count }}</span></p>
+    </div>
+    <div class="Track-Count-Wrapper3">
+        <p class="Track-Count">💖 MusicChain Likenings: <span id="Track-Count2">{{ likening_count }}</span></p>
+        <p class="Track-Count">💖 MusicChain Liked: <span id="Track-Count3">{{ like_count }}</span></p>
+    </div>
+    <br>
+    <div class="Counts2 section-pulsed-zoom-in">
+        <div class="Track-Count-Wrapper1">
+            <p class="Track-Count">🔋 MusicChain Boostings: <span id="Track-Count2">{{ boosting_count }}</span></p>
+            <p class="Track-Count">🔋 MusicChain Boosted: <span id="Track-Count3">{{ boost_count }}</span></p>
+        </div>
+        <div class="Track-Count-Wrapper2">
+            <p class="Track-Count">📥  MusicChain Downloadings: <span id="Track-Count2">{{ downloading_count }}</span></p>
+            <p class="Track-Count">📥  MusicChain Downloaded: <span id="Track-Count3">{{ download_count }}</span></p>
+        </div>
+        <div class="Track-Count-Wrapper3">
+            <p class="Track-Count">💬 MusicChain Commentings: <span id="Track-Count2">{{ commenting_count }}</span></p>
+            <p class="Track-Count">💬 MusicChain Commented: <span id="Track-Count3">{{ comment_count }}</span></p>
+        </div>
+    </div>   
+</div>
+
+<div id="Profile-Navigation4" class="section-pulsed-zoom-in">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.listenings">{{ _('MusicChain_user.listenings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.likenings">{{ _('MusicChain_user.likenings') }}</span></a>
+    <a href="{{ url_for('boostings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.boostings">{{ _('MusicChain_user.boostings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.followings">{{ _('MusicChain_user.followings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.downloadings">{{ _('MusicChain_user.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="MusicChain_user.commentings">{{ _('MusicChain_user.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation5" class="section-pulsed-zoom-in">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.listeneds">{{ _('MusicChain_user.listeneds') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.liked">{{ _('MusicChain_user.liked') }}</span></a>
+    <a href="{{ url_for('boosted', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.boosted">{{ _('MusicChain_user.boosted') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.followed">{{ _('MusicChain_user.followed') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.downloaded">{{ _('MusicChain_user.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link"><span data-i18n="MusicChain_user.commented">{{ _('MusicChain_user.commented') }}</span></a>
+</div>
+
+<!-- Smooth Jump Navigation -->
+<div id="smooth-jump-nav" class="smooth-jump-nav">
+    <h3><span data-i18n="MusicChain_user.quick_jump_navigation">{{ _('MusicChain_user.quick_jump_navigation') }}</span></h3>
+    <div class="jump-buttons">
+        <button class="jump-btn" onclick="smoothJumpTo('i3log-section')"><span data-i18n="MusicChain_user.i3log">{{ _('MusicChain_user.i3log') }}</span></button>
+        <button class="jump-btn" onclick="smoothJumpTo('description-section')">📖 About MusicChain</button>
+        <button class="jump-btn" onclick="smoothJumpTo('promotion-section')"><span data-i18n="MusicChain_user.promotions">{{ _('MusicChain_user.promotions') }}</span></button>
+    </div>
+</div>
+</center>
+
+<!-- 📜 I3LOG SECTION -->
+<center>
+<div id="i3log-section" class="i3log-section section-pulsed-zoom-in">
+    <h2 class="i3log-title"><span data-i18n="MusicChain_user.musicchain_i3log">{{ _('MusicChain_user.musicchain_i3log') }}</span></h2>
+    <br>
+    <div class="i3log-content">
+        <p class="i3log-entry">
+            <span class="i3log-date">2026-04-16</span> - MusicChain system initialized and running smoothly
+        </p>
+        <p class="i3log-entry">
+            <span class="i3log-date">2026-04-15</span> - Daily efficiency scheduler fixed and operational
+        </p>
+        <p class="i3log-entry">
+            <span class="i3log-date">2026-04-14</span> - Circular import issues resolved in blueprints
+        </p>
+        <p class="i3log-entry">
+            <span class="i3log-date">2026-04-13</span> - TrackBlocks rendering system improved
+        </p>
+        <p class="i3log-entry">
+            <span class="i3log-date">2026-04-12</span> - Blockchain integrity checks enhanced
+        </p>
+    </div>
+</div>
+</center>
+<br>
+
+<!-- 📖 DESCRIPTION SECTION -->
+<center>
+<div id="description-section" class="musicchain-description-section section-pulsed-zoom-in">
+    <h2 class="description-title"><span data-i18n="MusicChain_user.about_musicchain">{{ _('MusicChain_user.about_musicchain') }}</span></h2>
+    <br>
+    <div class="description-content">
+        <p class="description-text"><span data-i18n="MusicChain_user.musicchain_is_the_decentralized_music_ecosystem_transpa">{{ _('MusicChain_user.musicchain_is_the_decentralized_music_ecosystem_transpa') }}</span></p>
+        <br>
+        <div class="description-features">
+            <h3><span data-i18n="MusicChain_user.newsletter">{{ _('MusicChain_user.newsletter') }}</span></h3>
+            <p><span data-i18n="MusicChain_user.stay_updated_with_the_latest_musicchain_developments_art">{{ _('MusicChain_user.stay_updated_with_the_latest_musicchain_developments_art') }}</span></p>
+            <br>
+            <h3><span data-i18n="MusicChain_user.blog">{{ _('MusicChain_user.blog') }}</span></h3>
+            <p><span data-i18n="MusicChain_user.read_in_depth_articles_about_music_blockchain_technology">{{ _('MusicChain_user.read_in_depth_articles_about_music_blockchain_technology') }}</span></p>
+            <br>
+            <h3><span data-i18n="MusicChain_user.stabilize_musicchaini3_market">{{ _('MusicChain_user.stabilize_musicchaini3_market') }}</span></h3>
+            <p><span data-i18n="MusicChain_user.participate_in_market_stabilization_efforts_through_reso">{{ _('MusicChain_user.participate_in_market_stabilization_efforts_through_reso') }}</span></p>
+            <br>
+            <h3><span data-i18n="MusicChain_user.creator_empowerment">{{ _('MusicChain_user.creator_empowerment') }}</span></h3>
+            <p><span data-i18n="MusicChain_user.creators_maintain_100_ownership_of_their_music_earn_fair">{{ _('MusicChain_user.creators_maintain_100_ownership_of_their_music_earn_fair') }}</span></p>
+            <br>
+            <h3><span data-i18n="MusicChain_user.blockchain_transparency">{{ _('MusicChain_user.blockchain_transparency') }}</span></h3>
+            <p><span data-i18n="MusicChain_user.every_transaction_is_recorded_on_the_blockchain_ensuring">{{ _('MusicChain_user.every_transaction_is_recorded_on_the_blockchain_ensuring') }}</span></p>
+        </div>
+    </div>
+</div>
+</center>
+<br>
+
+<!-- 🚀 PROMOTION SECTION -->
+<center>
+<div id="promotion-section" class="promotion-section section-pulsed-zoom-in">
+    <h2 class="promotion-title"><span data-i18n="MusicChain_user.featured_promotions">{{ _('MusicChain_user.featured_promotions') }}</span></h2>
+    <br>
+    <div class="promotion-content">
+        <div class="promotion-category">
+            <h3><span data-i18n="MusicChain_user.special_users">{{ _('MusicChain_user.special_users') }}</span></h3>
+            <div class="promotion-grid">
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.top_contributor">{{ _('MusicChain_user.top_contributor') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.featured_creator_of_the_week">{{ _('MusicChain_user.featured_creator_of_the_week') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.rising_star">{{ _('MusicChain_user.rising_star') }}</span></p>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="promotion-category">
+            <h3><span data-i18n="MusicChain_user.featured_tracks">{{ _('MusicChain_user.featured_tracks') }}</span></h3>
+            <div class="promotion-grid">
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.trending_now">{{ _('MusicChain_user.trending_now') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.editor_s_pick">{{ _('MusicChain_user.editor_s_pick') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.staff_favorites">{{ _('MusicChain_user.staff_favorites') }}</span></p>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="promotion-category">
+            <h3><span data-i18n="MusicChain_user.live_sessions">{{ _('MusicChain_user.live_sessions') }}</span></h3>
+            <div class="promotion-grid">
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.upcoming_live_sessions">{{ _('MusicChain_user.upcoming_live_sessions') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.featured_performers">{{ _('MusicChain_user.featured_performers') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.past_recordings">{{ _('MusicChain_user.past_recordings') }}</span></p>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="promotion-category">
+            <h3><span data-i18n="MusicChain_user.advertisements">{{ _('MusicChain_user.advertisements') }}</span></h3>
+            <div class="promotion-grid">
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.sponsored_content">{{ _('MusicChain_user.sponsored_content') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.promoted_tracks">{{ _('MusicChain_user.promoted_tracks') }}</span></p>
+                </div>
+                <div class="promotion-card">
+                    <p class="promotion-item"><span data-i18n="MusicChain_user.targeted_campaigns">{{ _('MusicChain_user.targeted_campaigns') }}</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</center>
+<br>
+
+<!-- 💬 KAI CHAT SECTION (Placeholder for future implementation) -->
+<center>
+<div id="kai-chat-section" class="kai-chat-section section-pulsed-zoom-in">
+    <h2 class="kai-chat-title"><span data-i18n="MusicChain_user.chat_with_musicchain_kai">{{ _('MusicChain_user.chat_with_musicchain_kai') }}</span></h2>
+    <br>
+    <div class="kai-chat-placeholder">
+        <p class="kai-chat-message"><span data-i18n="MusicChain_user.kai_chat_is_coming_soon_ask_questions_get_platform_tips">{{ _('MusicChain_user.kai_chat_is_coming_soon_ask_questions_get_platform_tips') }}</span></p>
+        <br>
+        <p class="kai-chat-message"><span data-i18n="MusicChain_user.stay_tuned_for_the_full_kai_integration_on_this_profile">{{ _('MusicChain_user.stay_tuned_for_the_full_kai_integration_on_this_profile') }}</span></p>
+    </div>
+</div>
+</center>
+<br>
+<center>
+    <button class="jump-btn" type="button" onclick="if(typeof smoothJumpTo==='function'){smoothJumpTo('smooth-jump-nav')}else{window.scrollTo({top:0,behavior:'smooth'})}"><span data-i18n="MusicChain_user.jump_back_to_top">{{ _('MusicChain_user.jump_back_to_top') }}</span></button>
+</center>
+<br>
+
+{% endblock %}

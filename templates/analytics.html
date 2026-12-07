@@ -1,0 +1,891 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}analytics{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics_modern.css') }}?v=20261107size">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economics_analytics.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Profile-Information-Icon" alt="Analytics" title="Analytics" width="30" height="28">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Profile-Information-Icon" alt="Uploaded Tracks" title="Uploaded Tracks" width="30" height="28">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Profile-Information-Icon" alt="Track Interactions" title="Track Interactions" width="30" height="28">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Profile-Information-Icon" alt="Profile Interactions" title="Profile Interactions" width="30" height="28">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Profile-Information-Icon" alt="Session Interactions" title="Session Interactions" width="30" height="28">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Profile-Information-Icon" alt="Advertising Analytics" title="Advertising Analytics" width="30" height="28">
+        </a>
+    </div>
+</nav>
+
+<div class="container analytics2">
+    <h1 class="analytics3" id="Headline-Analytics">📊 {{ title | default('MusicChain - Analytics', true) }} 📊</h1>
+</div>
+
+<div class="container analytics2">
+    {% include 'partials/economics_analytics_dashboard.html' %}
+</div>
+
+{% if current_user.is_authenticated and current_user.id == user.id %}
+<section class="container analytics2 membership-evolution-entry" aria-labelledby="membershipEvolutionEntryTitle">
+    <div class="membership-evolution-entry-copy">
+        <span class="membership-evolution-eyebrow">PRIVATE · ONLY YOU CAN SEE THIS</span>
+        <h2 id="membershipEvolutionEntryTitle">Membership Evolution Analytics</h2>
+        <p>Your economic history belongs to the moment it happened. Explore your membership timeline, event snapshots, resource deltas, claims, listening economics and efficiency.</p>
+        <a class="membership-evolution-open" href="{{ url_for('private_membership_evolution', username=user.username) }}">Open my private analytics <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="membership-evolution-entry-state" id="membershipEvolutionEntryState" aria-live="polite">Loading your saved snapshot overview…</div>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/membership_evolution_analytics.css') }}?v=4">
+<script src="{{ url_for('static', filename='js/membership_evolution_analytics.js') }}?v=10" defer></script>
+{% endif %}
+
+<div class="lg"></div>
+
+<div class="container analytics2">
+    <h2><span data-i18n="analytics.track_overview">{{ _('analytics.track_overview') }}</span></h2>
+    <div class="user-analytics">
+        <div>
+            <ul>
+                <h3><span data-i18n="analytics.upload_stats">{{ _('analytics.upload_stats') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.total_uploaded_tracks">{{ _('analytics.total_uploaded_tracks') }}</span></span> 
+                        <span class="p-c-red">{{ uploaded_tracks_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <span>Upload Capacity:</span>
+                    <span class="p-c-green font-weight-bold">{{ base_upload_quota + (active_upload_passes_count or 0) + (consumed_upload_passes_count or 0) }} tracks</span>
+                    <small style="color: #94a3b8; font-size: 0.75rem;">(Base: {{ base_upload_quota }}{% if active_upload_passes_count %} + {{ active_upload_passes_count }} active{% endif %}{% if consumed_upload_passes_count %} + {{ consumed_upload_passes_count }} used{% endif %})</small>
+                </p>
+                <p>
+                    <a href="{{ url_for('cash', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.fuel_balance">{{ _('analytics.fuel_balance') }}</span></span> 
+                        <span class="fuel-c-span">{{ current_user.fuel_balance }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('cash', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.gas_balance">{{ _('analytics.gas_balance') }}</span></span> 
+                        <span class="gas-c-span">{{ current_user.gas_balance }}</span>
+                    </a>
+                </p>
+
+                {% if upload_passes %}
+                <div class="purchased-upload-passes" style="margin-top: 10px; padding: 10px; background: rgba(255, 132, 0, 0.08); border: 1px solid rgba(255, 132, 0, 0.25); border-radius: 6px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="color: #ff9800; font-weight: bold; font-size: 0.88rem;">📦 Upload Passes ({{ upload_passes|length }} Buys)</span>
+                        <a href="{{ url_for('purchases') }}" style="color: #64d2ff; font-size: 0.75rem; text-decoration: underline;">View All Purchases</a>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        {% for pass in upload_passes %}
+                        <div style="padding: 6px 8px; background: rgba(0, 0, 0, 0.35); border-left: 3px solid {{ '#4cd964' if pass.is_active else '#8e8e93' }}; border-radius: 4px; font-size: 0.8rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="color: #fff;">+{{ pass.quantity }} {{ pass.product_name }}</strong>
+                                <span class="badge" style="font-size: 0.68rem; padding: 2px 5px; border-radius: 3px; font-weight: bold; background: {{ '#28a745' if pass.is_active else '#6c757d' }}; color: #fff;">
+                                    {{ pass.status | upper }}
+                                </span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: #bbb; margin-top: 2px;">
+                                {% if pass.is_active %}
+                                    <span style="color: #5cdbb5;">✨ Ready for next upload (Active slot)</span>
+                                {% elif pass.is_consumed %}
+                                    <span style="color: #64d2ff;">📼 Used on: <strong>{{ pass.consumed_track_name }}</strong>{% if pass.consumed_at_fmt %} ({{ pass.consumed_at_fmt }}){% endif %}</span>
+                                {% endif %}
+                            </div>
+                            <div style="font-size: 0.72rem; color: #888; margin-top: 2px;">
+                                <span>Bought: {{ pass.created_at_fmt }}</span>
+                                {% if pass.price_display %} · <span>Paid: <strong style="color: #ffb74d;">{{ pass.price_display }}</strong></span>{% endif %}
+                                {% if pass.order_reference %} · <span style="font-family: monospace;">{{ pass.order_reference }}</span>{% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div>
+            <ul>
+                <h3><span data-i18n="analytics.listening_stats">{{ _('analytics.listening_stats') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('user_listenings', username=user.username) }}">
+                        <span><span data-i18n="analytics.received_listenings">{{ _('analytics.received_listenings') }}</span></span> 
+                        <span class="p-c-red">{{ total_received_listenings }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('user_listeneds', username=user.username) }}">
+                        <span><span data-i18n="analytics.given_listeneds">{{ _('analytics.given_listeneds') }}</span></span> 
+                        <span class="p-c-red">{{ total_given_listenings }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('user_listenings', username=user.username) }}">
+                        <span><span data-i18n="analytics.received_playtime">{{ _('analytics.received_playtime') }}</span></span> 
+                        <span class="p-c-red">{{ (total_received_playtime | default(0)) | format_time }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('user_listeneds', username=user.username) }}">
+                        <span><span data-i18n="analytics.given_playtime">{{ _('analytics.given_playtime') }}</span></span> 
+                        <span class="p-c-red">{{ (total_given_playtime | default(0)) | format_time }}</span>
+                    </a>
+                </p>
+                <p class="analytics-own-play-declaration" style="margin-top: 8px; padding: 6px 8px; background: rgba(255, 170, 0, 0.12); border-left: 3px solid #ffaa00; border-radius: 4px; font-size: 0.8rem; line-height: 1.4;">
+                    <span style="color: #ffaa00; font-weight: bold;">🛡️ Self-Play Protection: Active</span><br>
+                    <span style="color: #ddd;">Creator/Contributor own playtime is ca. 4x less than average &amp; counted in listeneds only (not both).</span><br>
+                    <span style="color: #00ff88;">Specification: Listener {{ user.username }} &amp; Artist/Creator {{ user.username }}</span>
+                    {% if own_plays_count and own_plays_count > 0 %}
+                        <br><span style="color: #ffcc66;">Recorded: {{ own_plays_count }} own plays ({{ (own_plays_playtime | default(0)) | format_time }})</span>
+                    {% endif %}
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul>
+                <h3><span data-i18n="analytics.tia_interactions">{{ _('analytics.tia_interactions') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('tracklikenings', username=user.username) }}">
+                        <span><span data-i18n="analytics.likenings">{{ _('analytics.likenings') }}</span></span> 
+                        <span class="p-c-green">{{ like_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('likedtracks', username=user.username) }}">
+                        <span><span data-i18n="analytics.likeds">{{ _('analytics.likeds') }}</span></span> 
+                        <span class="p-c-green">{{ likening_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('boostings', username=user.username) }}">
+                        <span><span data-i18n="analytics.boostings">{{ _('analytics.boostings') }}</span></span> 
+                        <span class="p-c-green">{{ boost_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('boosted', username=user.username) }}">
+                        <span><span data-i18n="analytics.boosteds">{{ _('analytics.boosteds') }}</span></span> 
+                        <span class="p-c-green">{{ boosting_count }}</span>
+                    </a>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul>
+                <h3><span data-i18n="analytics.more_tia_actions">{{ _('analytics.more_tia_actions') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('trackfollowings', username=user.username) }}">
+                        <span><span data-i18n="analytics.track_followings">{{ _('analytics.track_followings') }}</span></span> 
+                        <span class="p-c-green">{{ track_follow_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('trackfollowed', username=user.username) }}">
+                        <span><span data-i18n="analytics.track_followeds">{{ _('analytics.track_followeds') }}</span></span> 
+                        <span class="p-c-green">{{ track_following_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('downloadings', username=user.username) }}">
+                        <span><span data-i18n="analytics.downloadings">{{ _('analytics.downloadings') }}</span></span> 
+                        <span class="p-c-green">{{ download_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('downloaded', username=user.username) }}">
+                        <span><span data-i18n="analytics.downloadeds">{{ _('analytics.downloadeds') }}</span></span> 
+                        <span class="p-c-green">{{ downloading_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('commentings', username=user.username) }}">
+                        <span><span data-i18n="analytics.commentings">{{ _('analytics.commentings') }}</span></span> 
+                        <span class="p-c-green">{{ comment_count }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('commented', username=user.username) }}">
+                        <span><span data-i18n="analytics.commenteds">{{ _('analytics.commenteds') }}</span></span> 
+                        <span class="p-c-green">{{ commenting_count }}</span>
+                    </a>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul>
+                <h3><span data-i18n="analytics.pia_interactions">{{ _('analytics.pia_interactions') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}">
+                        <span>Received:</span> 
+                        <span class="p-c-yellow">{{ received_data_pia }}</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}">
+                        <span>Given:</span> 
+                        <span class="p-c-yellow">{{ given_data_pia }}</span>
+                    </a>
+                </p>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="container analytics2 analytics-charts-section">
+  <h2 class="analytics-charts-headline"><span data-i18n="analytics.analytics_charts">{{ _('analytics.analytics_charts') }}</span></h2>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="analytics.tinteraction_counts_overview">{{ _('analytics.tinteraction_counts_overview') }}</span></h6>
+          <div class="chart-container" id="Chart-Size">
+            <canvas id="interactionCountChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="analytics.total_resource_flow">{{ _('analytics.total_resource_flow') }}</span></h6>
+          <div class="chart-container" id="Chart-Size">
+            <canvas id="resourceFlowChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="analytics.listening_amp_listened_resources">{{ _('analytics.listening_amp_listened_resources') }}</span></h6>
+          <p class="analytics-chart-sub mb-2">
+            McCC · FUEL · GAS on every point —
+            <span class="analytics-chart-meta analytics-chart-meta--listened"><span data-i18n="analytics.listened">{{ _('analytics.listened') }}</span></span> (you listen)
+            ·
+            <span class="analytics-chart-meta analytics-chart-meta--listening"><span data-i18n="analytics.listening">{{ _('analytics.listening') }}</span></span> (on your tracks)
+            {% if listen_timeline %}
+              <span class="analytics-chart-meta">({{ listen_timeline.listened_count }} listened · {{ listen_timeline.listening_count }} listening)</span>
+            {% endif %}
+          </p>
+          <div class="chart-container chart-container--listenings" id="Chart-Size">
+            <canvas id="justListenedResourceChart"></canvas>
+          </div>
+          <p class="analytics-chart-foot mb-0 mt-2">
+            <a href="{{ url_for('user_listeneds', username=user.username) }}"><span data-i18n="analytics.listeneds">{{ _('analytics.listeneds') }}</span></a>
+            ·
+            <a href="{{ url_for('user_listenings', username=user.username) }}"><span data-i18n="analytics.listenings">{{ _('analytics.listenings') }}</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lg"></div>
+
+<div class="container analytics2">
+    <h2><span data-i18n="analytics.resource_values_overview">{{ _('analytics.resource_values_overview') }}</span></h2>
+    <div class="user-analytics">
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.total_tia_resources">{{ _('analytics.total_tia_resources') }}</span></h3>
+                <p>
+                    <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.total_mccc">{{ _('analytics.total_mccc') }}</span></span> 
+                        <span class="mccc-c-span">{{ "%.10f"|format(total_total_mccc) }} McCC</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.total_fuel">{{ _('analytics.total_fuel') }}</span></span> 
+                        <span class="fuel-c-span">{{ "%.10f"|format(total_total_fuel) }} FUEL</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}">
+                        <span><span data-i18n="analytics.total_gas">{{ _('analytics.total_gas') }}</span></span> 
+                        <span class="gas-c-span">{{ "%.10f"|format(total_total_gas) }} GAS</span>
+                    </a>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.listening_resources">{{ _('analytics.listening_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(listening_mccc if listening_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(listening_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(listening_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.liking_resources">{{ _('analytics.liking_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(like_count_mccc if like_count_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(like_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(like_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.boosting_resources">{{ _('analytics.boosting_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(boost_count_mccc if boost_count_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(boost_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(boost_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.following_resources">{{ _('analytics.following_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(follow_count_mccc if follow_count_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(follow_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(follow_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.downloading_resources">{{ _('analytics.downloading_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(download_count_mccc if download_count_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(download_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(download_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.commenting_resources">{{ _('analytics.commenting_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(comment_count_mccc if comment_count_mccc is defined else 0.0) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(comment_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(comment_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.listened_resources">{{ _('analytics.listened_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.10f"|format(listened_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.10f"|format(listened_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.10f"|format(listened_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.liked_resources">{{ _('analytics.liked_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(liked_count_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(liked_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(liked_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.boosted_resources">{{ _('analytics.boosted_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(boosted_count_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(boosted_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(boosted_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.followed_resources">{{ _('analytics.followed_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(followed_count_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(followed_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(followed_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.downloaded_resources">{{ _('analytics.downloaded_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(downloaded_count_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(downloaded_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(downloaded_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+
+        <div>
+            <ul class="border-c-cyan bg-glow">
+                <h3><span data-i18n="analytics.commented_resources">{{ _('analytics.commented_resources') }}</span></h3>
+                <p>
+                    <span>McCC:</span> 
+                    <span class="mccc-c-span">{{ "%.6f"|format(commented_count_mccc) }} McCC</span>
+                </p>
+                <p>
+                    <span>FUEL:</span> 
+                    <span class="fuel-c-span">{{ "%.6f"|format(commented_count_fuel) }} FUEL</span>
+                </p>
+                <p>
+                    <span>GAS:</span> 
+                    <span class="gas-c-span">{{ "%.6f"|format(commented_count_gas) }} GAS</span>
+                </p>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="lg"></div>
+
+<div class="container analytics2">
+    <h2><span data-i18n="analytics.pia_resources_details">{{ _('analytics.pia_resources_details') }}</span></h2>
+    <div class="TInteractions">
+        <h3><span data-i18n="analytics.pinteraction_resource_flow">{{ _('analytics.pinteraction_resource_flow') }}</span></h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th><span data-i18n="analytics.interaction">{{ _('analytics.interaction') }}</span></th>
+                    <th><span data-i18n="analytics.given_count">{{ _('analytics.given_count') }}</span></th>
+                    <th><span data-i18n="analytics.given_mccc">{{ _('analytics.given_mccc') }}</span></th>
+                    <th><span data-i18n="analytics.given_fuel">{{ _('analytics.given_fuel') }}</span></th>
+                    <th><span data-i18n="analytics.given_gas">{{ _('analytics.given_gas') }}</span></th>
+                    <th><span data-i18n="analytics.received_count">{{ _('analytics.received_count') }}</span></th>
+                    <th><span data-i18n="analytics.received_mccc">{{ _('analytics.received_mccc') }}</span></th>
+                    <th><span data-i18n="analytics.received_fuel">{{ _('analytics.received_fuel') }}</span></th>
+                    <th><span data-i18n="analytics.received_gas">{{ _('analytics.received_gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for interaction, stats in interaction_stats.items() %}
+                <tr>
+                    <td>{{ interaction }}</td>
+                    <td>{{ stats.given.count }}</td>
+                    <td class="mccc-c">{{ stats.given.mccc }}</td>
+                    <td class="fuel-c">{{ stats.given.fuel }}</td>
+                    <td class="gas-c">{{ stats.given.gas }}</td>
+                    <td>{{ stats.received.count }}</td>
+                    <td class="mccc-c">{{ stats.received.mccc }}</td>
+                    <td class="fuel-c">{{ stats.received.fuel }}</td>
+                    <td class="gas-c">{{ stats.received.gas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container analytics2">
+    <div class="TInteractions-summary">
+        <h3><span data-i18n="analytics.pia_totals_summary">{{ _('analytics.pia_totals_summary') }}</span></h3>
+        <table class="table-bordered">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="mccc-c"><span data-i18n="analytics.mccc">{{ _('analytics.mccc') }}</span></th>
+                    <th class="fuel-c"><span data-i18n="analytics.fuel">{{ _('analytics.fuel') }}</span></th>
+                    <th class="gas-c"><span data-i18n="analytics.gas">{{ _('analytics.gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span data-i18n="analytics.given">{{ _('analytics.given') }}</span></td>
+                    <td class="mccc-c">{{ total_given.mccc }}</td>
+                    <td class="fuel-c">{{ total_given.fuel }}</td>
+                    <td class="gas-c">{{ total_given.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.received">{{ _('analytics.received') }}</span></td>
+                    <td class="mccc-c">{{ total_received.mccc }}</td>
+                    <td class="fuel-c">{{ total_received.fuel }}</td>
+                    <td class="gas-c">{{ total_received.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.overall">{{ _('analytics.overall') }}</span></td>
+                    <td class="mccc-c">{{ total_overall.mccc }}</td>
+                    <td class="fuel-c">{{ total_overall.fuel }}</td>
+                    <td class="gas-c">{{ total_overall.gas }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container analytics2 analytics-pia-chart-section">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h6 class="card-title mb-2"><span data-i18n="analytics.pia_resource_distribution_given_vs_received">{{ _('analytics.pia_resource_distribution_given_vs_received') }}</span></h6>
+            <div class="chart-container" id="Chart-Size">
+                <canvas id="piaChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="lg"></div>
+
+<div class="container analytics2">
+    <h2><span data-i18n="analytics.sia_resources_details">{{ _('analytics.sia_resources_details') }}</span></h2>
+    <div class="TInteractions">
+        <h3><span data-i18n="analytics.stream_interaction_resource_flow">{{ _('analytics.stream_interaction_resource_flow') }}</span></h3>
+        {% if sia_stats %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th><span data-i18n="analytics.action">{{ _('analytics.action') }}</span></th>
+                    <th><span data-i18n="analytics.viewer_count">{{ _('analytics.viewer_count') }}</span></th>
+                    <th><span data-i18n="analytics.viewer_mccc">{{ _('analytics.viewer_mccc') }}</span></th>
+                    <th><span data-i18n="analytics.viewer_fuel">{{ _('analytics.viewer_fuel') }}</span></th>
+                    <th><span data-i18n="analytics.viewer_gas">{{ _('analytics.viewer_gas') }}</span></th>
+                    <th><span data-i18n="analytics.host_count">{{ _('analytics.host_count') }}</span></th>
+                    <th><span data-i18n="analytics.host_mccc">{{ _('analytics.host_mccc') }}</span></th>
+                    <th><span data-i18n="analytics.host_fuel">{{ _('analytics.host_fuel') }}</span></th>
+                    <th><span data-i18n="analytics.host_gas">{{ _('analytics.host_gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for action, stats in sia_stats.items() %}
+                <tr>
+                    <td>{{ action }}</td>
+                    <td>{{ stats.viewer.count }}</td>
+                    <td class="mccc-c">{{ stats.viewer.mccc }}</td>
+                    <td class="fuel-c">{{ stats.viewer.fuel }}</td>
+                    <td class="gas-c">{{ stats.viewer.gas }}</td>
+                    <td>{{ stats.host.count }}</td>
+                    <td class="mccc-c">{{ stats.host.mccc }}</td>
+                    <td class="fuel-c">{{ stats.host.fuel }}</td>
+                    <td class="gas-c">{{ stats.host.gas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="analytics-chart-sub"><span data-i18n="analytics.no_live_session_stream_interactions_recorded_yet">{{ _('analytics.no_live_session_stream_interactions_recorded_yet') }}</span></p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container analytics2">
+    <div class="TInteractions-summary">
+        <h3><span data-i18n="analytics.sia_totals_summary">{{ _('analytics.sia_totals_summary') }}</span></h3>
+        <table class="table-bordered">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="mccc-c"><span data-i18n="analytics.mccc">{{ _('analytics.mccc') }}</span></th>
+                    <th class="fuel-c"><span data-i18n="analytics.fuel">{{ _('analytics.fuel') }}</span></th>
+                    <th class="gas-c"><span data-i18n="analytics.gas">{{ _('analytics.gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span data-i18n="analytics.as_viewer">{{ _('analytics.as_viewer') }}</span></td>
+                    <td class="mccc-c">{{ sia_total_viewer.mccc }}</td>
+                    <td class="fuel-c">{{ sia_total_viewer.fuel }}</td>
+                    <td class="gas-c">{{ sia_total_viewer.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.as_host">{{ _('analytics.as_host') }}</span></td>
+                    <td class="mccc-c">{{ sia_total_host.mccc }}</td>
+                    <td class="fuel-c">{{ sia_total_host.fuel }}</td>
+                    <td class="gas-c">{{ sia_total_host.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.overall">{{ _('analytics.overall') }}</span></td>
+                    <td class="mccc-c">{{ sia_total_overall.mccc }}</td>
+                    <td class="fuel-c">{{ sia_total_overall.fuel }}</td>
+                    <td class="gas-c">{{ sia_total_overall.gas }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container analytics2 analytics-pia-chart-section">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h6 class="card-title mb-2"><span data-i18n="analytics.sia_resource_distribution_viewer_vs_host">{{ _('analytics.sia_resource_distribution_viewer_vs_host') }}</span></h6>
+            <div class="chart-container" id="Chart-Size">
+                <canvas id="siaChart"></canvas>
+            </div>
+            <p class="analytics-chart-foot mb-0">
+                <a href="{{ url_for('SInteractions', user_id=user.id) }}"><span data-i18n="analytics.sinteractions">{{ _('analytics.sinteractions') }}</span></a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="container analytics2">
+    <h2><span data-i18n="analytics.aia_resources_details">{{ _('analytics.aia_resources_details') }}</span></h2>
+    <div class="TInteractions">
+        <h3><span data-i18n="analytics.creator_campaigns_aia_spent_on_your_ads">{{ _('analytics.creator_campaigns_aia_spent_on_your_ads') }}</span></h3>
+        {% if aia_creator_campaigns %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th><span data-i18n="analytics.campaign">{{ _('analytics.campaign') }}</span></th>
+                    <th><span data-i18n="analytics.views">{{ _('analytics.views') }}</span></th>
+                    <th><span data-i18n="analytics.seconds">{{ _('analytics.seconds') }}</span></th>
+                    <th><span data-i18n="analytics.aia">{{ _('analytics.aia') }}</span></th>
+                    <th><span data-i18n="analytics.mccc">{{ _('analytics.mccc') }}</span></th>
+                    <th><span data-i18n="analytics.fuel">{{ _('analytics.fuel') }}</span></th>
+                    <th><span data-i18n="analytics.gas">{{ _('analytics.gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in aia_creator_campaigns %}
+                <tr>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.views }}</td>
+                    <td>{{ row.seconds }}</td>
+                    <td class="p-c-yellow">{{ row.aia }}</td>
+                    <td class="mccc-c">{{ row.mccc }}</td>
+                    <td class="fuel-c">{{ row.fuel }}</td>
+                    <td class="gas-c">{{ row.gas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="analytics-chart-sub"><span data-i18n="analytics.no_creator_advertising_campaigns_with_views_yet">{{ _('analytics.no_creator_advertising_campaigns_with_views_yet') }}</span></p>
+        {% endif %}
+
+        <h3 class="mt-4"><span data-i18n="analytics.viewer_campaigns_aia_earned_watching_ads">{{ _('analytics.viewer_campaigns_aia_earned_watching_ads') }}</span></h3>
+        {% if aia_viewer_campaigns %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th><span data-i18n="analytics.campaign">{{ _('analytics.campaign') }}</span></th>
+                    <th><span data-i18n="analytics.views">{{ _('analytics.views') }}</span></th>
+                    <th><span data-i18n="analytics.seconds">{{ _('analytics.seconds') }}</span></th>
+                    <th><span data-i18n="analytics.aia">{{ _('analytics.aia') }}</span></th>
+                    <th><span data-i18n="analytics.mccc">{{ _('analytics.mccc') }}</span></th>
+                    <th><span data-i18n="analytics.fuel">{{ _('analytics.fuel') }}</span></th>
+                    <th><span data-i18n="analytics.gas">{{ _('analytics.gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in aia_viewer_campaigns %}
+                <tr>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.views }}</td>
+                    <td>{{ row.seconds }}</td>
+                    <td class="p-c-yellow">{{ row.aia }}</td>
+                    <td class="mccc-c">{{ row.mccc }}</td>
+                    <td class="fuel-c">{{ row.fuel }}</td>
+                    <td class="gas-c">{{ row.gas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="analytics-chart-sub"><span data-i18n="analytics.no_ad_views_recorded_as_viewer_yet">{{ _('analytics.no_ad_views_recorded_as_viewer_yet') }}</span></p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container analytics2">
+    <div class="TInteractions-summary">
+        <h3><span data-i18n="analytics.aia_totals_summary">{{ _('analytics.aia_totals_summary') }}</span></h3>
+        <table class="table-bordered">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="p-c-yellow"><span data-i18n="analytics.aia">{{ _('analytics.aia') }}</span></th>
+                    <th class="mccc-c"><span data-i18n="analytics.mccc">{{ _('analytics.mccc') }}</span></th>
+                    <th class="fuel-c"><span data-i18n="analytics.fuel">{{ _('analytics.fuel') }}</span></th>
+                    <th class="gas-c"><span data-i18n="analytics.gas">{{ _('analytics.gas') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span data-i18n="analytics.creator_spent">{{ _('analytics.creator_spent') }}</span></td>
+                    <td class="p-c-yellow">{{ aia_total_creator.aia }}</td>
+                    <td class="mccc-c">{{ aia_total_creator.mccc }}</td>
+                    <td class="fuel-c">{{ aia_total_creator.fuel }}</td>
+                    <td class="gas-c">{{ aia_total_creator.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.viewer_earned">{{ _('analytics.viewer_earned') }}</span></td>
+                    <td class="p-c-yellow">{{ aia_total_viewer.aia }}</td>
+                    <td class="mccc-c">{{ aia_total_viewer.mccc }}</td>
+                    <td class="fuel-c">{{ aia_total_viewer.fuel }}</td>
+                    <td class="gas-c">{{ aia_total_viewer.gas }}</td>
+                </tr>
+                <tr>
+                    <td><span data-i18n="analytics.overall">{{ _('analytics.overall') }}</span></td>
+                    <td class="p-c-yellow">{{ aia_total_overall.aia }}</td>
+                    <td class="mccc-c">{{ aia_total_overall.mccc }}</td>
+                    <td class="fuel-c">{{ aia_total_overall.fuel }}</td>
+                    <td class="gas-c">{{ aia_total_overall.gas }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container analytics2 analytics-pia-chart-section">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h6 class="card-title mb-2"><span data-i18n="analytics.aia_resource_distribution_creator_vs_viewer">{{ _('analytics.aia_resource_distribution_creator_vs_viewer') }}</span></h6>
+            <div class="chart-container" id="Chart-Size">
+                <canvas id="aiaChart"></canvas>
+            </div>
+            <p class="analytics-chart-foot mb-0">
+                <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}"><span data-i18n="analytics.advertising_analytics">{{ _('analytics.advertising_analytics') }}</span></a>
+            </p>
+        </div>
+    </div>
+</div>
+<div class="lg"></div>
+<br>
+{% set tia_summary = {
+    "listen": {"mccc": total_mccc, "fuel": total_fuel, "gas": total_gas},
+    "like": {"mccc": total_like_mccc, "fuel": total_like_fuel, "gas": total_like_gas},
+    "boost": {"mccc": total_boost_mccc, "fuel": total_boost_fuel, "gas": total_boost_gas},
+    "follow": {"mccc": total_follow_mccc, "fuel": total_follow_fuel, "gas": total_follow_gas},
+    "download": {"mccc": total_download_mccc, "fuel": total_download_fuel, "gas": total_download_gas},
+    "comment": {"mccc": total_comment_mccc, "fuel": total_comment_fuel, "gas": total_comment_gas}
+} %}
+
+{% set listen_summary = {
+    "listened": {
+        "mccc": listened_mccc if listened_mccc is defined else 0,
+        "fuel": listened_fuel if listened_fuel is defined else 0,
+        "gas": listened_gas if listened_gas is defined else 0,
+        "count": total_given_listenings if total_given_listenings is defined else 0
+    },
+    "listening": {
+        "mccc": listening_mccc if listening_mccc is defined else 0,
+        "fuel": listening_fuel if listening_fuel is defined else 0,
+        "gas": listening_gas if listening_gas is defined else 0,
+        "count": total_received_listenings if total_received_listenings is defined else 0
+    }
+} %}
+
+<div id="analytics-data"
+     data-tia="{{ tia_summary|tojson|forceescape }}"
+     data-pia="{{ interaction_stats|tojson|forceescape }}"
+     data-sia="{{ sia_stats|tojson|forceescape }}"
+     data-aia="{{ aia_chart_stats|tojson|forceescape }}"
+     data-just-listened="{{ just_listened_points|tojson|forceescape }}"
+     data-listen-summary="{{ listen_summary|tojson|forceescape }}">
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}?v=20261107case6"></script>
+
+{% endblock %}

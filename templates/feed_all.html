@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}feed{% endblock %}
+{% block page_body_class %}page-feed-all mci3-premium{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_intelligence_cards.css') }}?v=20261123all">
+
+{% set feed_nav_active = 'feed_all' %}
+{% include 'partials/feed_secondary_nav.html' %}
+
+<h1 id="Headline-Feed">🎵 All Tracks ({{ total_tracks }}) 🎵</h1>
+
+{% set feed_index_active = 'feed_all' %}
+{% set feed_index_lead_key = 'feed_index.lead' %}
+{% set feed_index_jump_anchor = 'feed-content-start' %}
+{% include 'partials/feed_index_summary.html' %}
+
+<section class="ti-feed-all-controls" aria-label="Filter and Sort All Tracks">
+  <div class="ti-feed-all-lanes">
+    {% for lane in discovery_lanes %}
+      <a href="{{ url_for('feed_all', discovery=lane.key, thermal=thermal, sort=sort, genre=genre, q=q) }}"
+         class="ti-lane-pill{% if discovery == lane.key %} is-active{% endif %}">
+        <span>{{ lane.icon }}</span>
+        <span>{{ lane.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <form method="get" action="{{ url_for('feed_all') }}" class="ti-feed-all-filters">
+    {% if discovery %}
+      <input type="hidden" name="discovery" value="{{ discovery }}">
+    {% endif %}
+    <select name="sort" aria-label="Sort tracks">
+      {% for opt in sort_options %}
+        <option value="{{ opt.key }}"{% if sort == opt.key %} selected{% endif %}>{{ opt.label }}</option>
+      {% endfor %}
+    </select>
+    <select name="thermal" aria-label="Thermal filter">
+      {% for opt in thermal_options %}
+        <option value="{{ opt.key }}"{% if thermal == opt.key %} selected{% endif %}>{{ opt.label }}</option>
+      {% endfor %}
+    </select>
+    <select name="genre" aria-label="Genre filter">
+      <option value="">🏷️ All Genres</option>
+      {% for g in genres %}
+        <option value="{{ g }}"{% if genre == g %} selected{% endif %}>{{ g }}</option>
+      {% endfor %}
+    </select>
+    <input type="search" name="q" value="{{ q }}" placeholder="Search title, creator, genre...">
+    <button type="submit" class="ti-filter-btn">Apply</button>
+    {% if discovery or thermal or genre or q or sort != 'newest' %}
+      <a href="{{ url_for('feed_all') }}" class="ti-filter-reset">Reset</a>
+    {% endif %}
+    <span class="ti-feed-all-summary">
+      Showing <strong>{{ tracks | length }}</strong> of <strong>{{ total_tracks }}</strong> · Page <strong>{{ page }}</strong> / {{ total_pages }} ({{ per_page }}/page)
+    </span>
+  </form>
+</section>
+
+<span id="feed-content-start" class="mc-viewpoint-index-target" aria-hidden="true"></span>
+
+{% if hero_track %}
+  {# Top 1x3 Hero Card #}
+  <div class="mci3-track-grid ti-feed-all-hero-wrap" data-layout="1x3-hero">
+    {% set track = hero_track %}
+    {% set ti_title = track.title or track.trackname %}
+    {% set ti_creator = track.artistname or 'Unknown Artist' %}
+    {% set ti_uploader = track.username %}
+    {% set ti_intel = track.intel if track.intel is defined else none %}
+    {% set ti_mccc_fallback = track.total_mccc %}
+    {% set ti_playtime_fallback = track.playtime %}
+    {% set ti_interactions_fallback = track.interactions_total | default(0) %}
+    {% set ti_video_clip_url = none %}
+    {% set ti_subline = track.discovery_badge.detail if track.discovery_badge is defined and track.discovery_badge else none %}
+    {% set ti_show_play_hint = true %}
+    {% if track.track_image_filename and track.track_image_filename != 'default_cover.jpg' and not track.track_image_filename.startswith('img/') %}
+      {% set ti_image_url = url_for('static', filename='uploads/' ~ track.track_image_filename) %}
+    {% else %}
+      {% set ti_image_url = url_for('static', filename='img/default_cover.jpg') %}
+    {% endif %}
+    <a class="ti-hero-link" href="{{ url_for('track', track_id=track.id, track_title=track.encoded_title|replace(' ', '+')) }}">
+      <div class="track-container ti-feed-card ti-hero-card" id="track-{{ track.id }}" data-track-id="{{ track.id }}" data-hero-card="true">
+        <div class="mci3-card-top">
+          <span class="mci3-rank-badge{% if track.feed_rank == 1 %} rank-1{% elif track.feed_rank == 2 %} rank-2{% elif track.feed_rank == 3 %} rank-3{% endif %}">
+            {% if track.feed_rank == 1 %}👑 #1 Spotlight Lead{% else %}#{{ track.feed_rank }}{% endif %}
+          </span>
+          <div class="ti-card-badges">
+            {% if track.discovery_badge is defined and track.discovery_badge %}
+              <span class="ti-pill ti-pill--paid">{{ track.discovery_badge.icon }} {{ track.discovery_badge.label }}</span>
+            {% endif %}
+            {% if track.genre %}<span class="ti-pill">🏷️ {{ track.genre }}</span>{% endif %}
+            {% if track.uploaded_at %}<span class="ti-pill">📅 {{ track.uploaded_at.strftime('%Y-%m-%d') if track.uploaded_at.strftime is defined else track.uploaded_at }}</span>{% endif %}
+          </div>
+        </div>
+
+        {% include 'partials/track_intelligence_card_body.html' %}
+
+        <div class="ti-card-foot">
+          <span>🎧 <strong>{{ track.listenings }}</strong> listens</span>
+          <span>🛢️ <strong>{{ track.owner_gas_balance }}</strong> GAS</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  {# 3x3 Grid Blocks (9 tracks per block, up to 102 grid tracks + 1 hero = 103/page) #}
+  {% for batch in grid_batches %}
+  <div class="mci3-track-grid ti-feed-all-3x3" data-grid-block="{{ loop.index }}">
+    {% for track in batch %}
+      {% set ti_title = track.title or track.trackname %}
+      {% set ti_creator = track.artistname or 'Unknown Artist' %}
+      {% set ti_uploader = track.username %}
+      {% set ti_intel = track.intel if track.intel is defined else none %}
+      {% set ti_mccc_fallback = track.total_mccc %}
+      {% set ti_playtime_fallback = track.playtime %}
+      {% set ti_interactions_fallback = track.interactions_total | default(0) %}
+      {% set ti_video_clip_url = none %}
+      {% set ti_subline = track.discovery_badge.detail if track.discovery_badge is defined and track.discovery_badge else none %}
+      {% set ti_show_play_hint = true %}
+      {% if track.track_image_filename and track.track_image_filename != 'default_cover.jpg' and not track.track_image_filename.startswith('img/') %}
+        {% set ti_image_url = url_for('static', filename='uploads/' ~ track.track_image_filename) %}
+      {% else %}
+        {% set ti_image_url = url_for('static', filename='img/default_cover.jpg') %}
+      {% endif %}
+      <a href="{{ url_for('track', track_id=track.id, track_title=track.encoded_title|replace(' ', '+')) }}">
+        <div class="track-container ti-feed-card" id="track-{{ track.id }}" data-track-id="{{ track.id }}">
+          <div class="mci3-card-top">
+            <span class="mci3-rank-badge{% if track.feed_rank == 2 %} rank-2{% elif track.feed_rank == 3 %} rank-3{% endif %}">
+              {% if track.feed_rank == 2 %}🥈 #2{% elif track.feed_rank == 3 %}🥉 #3{% else %}#{{ track.feed_rank }}{% endif %}
+            </span>
+            <div class="ti-card-badges">
+              {% if track.discovery_badge is defined and track.discovery_badge %}
+                <span class="ti-pill">{{ track.discovery_badge.icon }} {{ track.discovery_badge.label }}</span>
+              {% endif %}
+              {% if track.genre %}<span class="ti-pill">🏷️ {{ track.genre }}</span>{% endif %}
+              {% if track.uploaded_at %}<span class="ti-pill">📅 {{ track.uploaded_at.strftime('%Y-%m-%d') if track.uploaded_at.strftime is defined else track.uploaded_at }}</span>{% endif %}
+            </div>
+          </div>
+
+          {% include 'partials/track_intelligence_card_body.html' %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  {% if total_pages > 1 %}
+  <nav class="ti-feed-all-pagination" aria-label="All Tracks Feed pagination">
+    <a class="ti-page-link{% if page <= 1 %} is-disabled{% endif %}"
+       href="{{ url_for('feed_all', page=page-1, discovery=discovery, thermal=thermal, sort=sort, genre=genre, q=q) }}">← Prev</a>
+    {% for p in range(1, total_pages + 1) %}
+      {% if p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+        <a class="ti-page-link{% if p == page %} is-active{% endif %}"
+           href="{{ url_for('feed_all', page=p, discovery=discovery, thermal=thermal, sort=sort, genre=genre, q=q) }}">{{ p }}</a>
+      {% elif p == page - 3 or p == page + 3 %}
+        <span class="ti-page-link is-disabled">…</span>
+      {% endif %}
+    {% endfor %}
+    <a class="ti-page-link{% if page >= total_pages %} is-disabled{% endif %}"
+       href="{{ url_for('feed_all', page=page+1, discovery=discovery, thermal=thermal, sort=sort, genre=genre, q=q) }}">Next →</a>
+  </nav>
+  {% endif %}
+{% else %}
+  <div class="mci3-track-grid">
+    <div class="mci3-empty-state">
+      <div class="mci3-empty-icon">🎵</div>
+      <h3 class="mci3-empty-title">No Matching Tracks Found</h3>
+      <p class="mci3-empty-desc">Adjust your discovery lane, thermal filter, genre, or search query.</p>
+      <a href="{{ url_for('feed_all') }}" class="mci3-gold-btn">Reset Filters</a>
+    </div>
+  </div>
+{% endif %}
+
+<br><br>
+{% endblock %}

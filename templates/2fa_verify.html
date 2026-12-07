@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}2fa_verify{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114settings">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261114settings">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mx-auto mt-10 p-6 bg-gray-900 rounded-xl shadow-lg text-white max-w-md">
+    <h2 class="text-2xl font-bold mb-4 text-pink-500"><span data-i18n="2fa_verify.2fa_login">{{ _('2fa_verify.2fa_login') }}</span></h2>
+    <p class="mb-4"><span data-i18n="2fa_verify.enter_your_6_digit_authenticator_code">{{ _('2fa_verify.enter_your_6_digit_authenticator_code') }}</span></p>
+
+    <form method="POST">
+        <input type="text" name="code" maxlength="6" pattern="\d{6}" required
+               class="w-full p-2 mb-4 rounded text-black" placeholder="123456">
+        <button type="submit"
+                class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded">
+            Login
+        </button>
+    </form>
+
+    <p class="text-sm mt-4 text-gray-400"><span data-i18n="2fa_verify.no_code_make_sure_your_app_s_time_is_synced_correctly">{{ _('2fa_verify.no_code_make_sure_your_app_s_time_is_synced_correctly') }}</span></p>
+</div>
+{% endblock %}

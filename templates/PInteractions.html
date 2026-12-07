@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}PInteractions{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics_modern.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="analytics3">📊 {{ title | default('MusicChain - Analytics', true) }} 📊</h1>
+</div>
+
+{% if total_pages and total_pages > 1 %}
+<div>
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username, page=page-1) }}"><span data-i18n="PInteractions.laquo_prev">{{ _('PInteractions.laquo_prev') }}</span></a>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+            {% if p == page %}
+                <span class="p-c-green">{{ p }}</span>
+            {% else %}
+                <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username, page=p) }}">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page < total_pages %}
+            <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username, page=page+1) }}"><span data-i18n="PInteractions.next_raquo">{{ _('PInteractions.next_raquo') }}</span></a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+<br>
+<br>
+<div class="container my-5">
+  <h2 class="mb-4"><span data-i18n="PInteractions.profile_interaction_analytics">{{ _('PInteractions.profile_interaction_analytics') }}</span></h2>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="PInteractions.interaction_type_frequency">{{ _('PInteractions.interaction_type_frequency') }}</span></h6>
+          <canvas id="interactionCountChart" height="90"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="PInteractions.resource_flow_mccc_fuel_gas">{{ _('PInteractions.resource_flow_mccc_fuel_gas') }}</span></h6>
+          <canvas id="interactionResourceChart" height="90"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+{% for interaction in interactions_data %}
+<div class="UL-Index">
+    <ul class="li-orange-mono underlined font-size-23-px itc-c">
+        <br>
+        <li class="p-c-yellow">Type: {{ interaction.interaction_type }}</li>
+        <li class="p-c-green">When: {{ interaction.timestamp }}</li>
+        <li class="p-c-white">Direction: {{ interaction.direction }}</li>
+        <li class="p-c-red">From: {{ interaction.sender }}{{ render_user_badges(interaction.sender) }}</li>
+        <li class="gas-c">To: {{ interaction.receiver }}{{ render_user_badges(interaction.receiver) }}</li>
+        {% if interaction.mccc %}
+            <li class="mccc-c">McCC: {{ interaction.mccc }}</li>
+        {% endif %}
+        {% if interaction.fuel %}
+            <li class="fuel-c">FUEL: {{ interaction.fuel }}</li>
+        {% endif %}
+        {% if interaction.gas %}
+            <li class="gas-c">GAS: {{ interaction.gas }}</li>
+        {% endif %}
+        <br>
+    </ul>
+    <br>
+    <br>
+    <hr class="itc-c">
+    <br>
+</div>
+{% endfor %}
+
+{% set interaction_summary = {} %}
+{% for i in interactions_data %}
+    {% set t = i.interaction_type %}
+    {% if t not in interaction_summary %}
+        {% set _ = interaction_summary.update({t: {'count': 0, 'mccc': 0.0, 'fuel': 0.0, 'gas': 0.0}}) %}
+    {% endif %}
+    {% set _ = interaction_summary[t].update({
+        'count': interaction_summary[t].count + 1,
+        'mccc': interaction_summary[t].mccc + (i.mccc or 0.0),
+        'fuel': interaction_summary[t].fuel + (i.fuel or 0.0),
+        'gas': interaction_summary[t].gas + (i.gas or 0.0)
+    }) %}
+{% endfor %}
+
+<div id="interaction-data"
+     data-summary="{{ interaction_summary|tojson|forceescape }}">
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pinteraction_analytics.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+{% endblock %}

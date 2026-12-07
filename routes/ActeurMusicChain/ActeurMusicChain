@@ -1,0 +1,23 @@
+MUSICCHAIN_SYSTEM_USERNAME = "MusicChain"
+
+
+def ensure_musicchain_user():
+    """Guarantee there is a system user mirroring MusicChain treasury balances."""
+    username = current_app.config.get("MUSICCHAIN_USERNAME", MUSICCHAIN_SYSTEM_USERNAME)
+    user = User.query.filter_by(username=username).first()
+    if user:
+        return user
+
+    email = f"{username.lower()}@musicchain.system"
+    password = generate_password_hash(secrets.token_urlsafe(24))
+    user = User(
+        username=username,
+        email=email,
+        password_hash=password,
+        is_admin=True,
+        is_active=True,
+    )
+    db.session.add(user)
+    db.session.commit()
+    current_app.logger.info("🧱 Created MusicChain system user '%s' (id=%s)", username, user.id)
+    return user

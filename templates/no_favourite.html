@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}no_favourite{% endblock %}
+
+{% block content %}
+
+<h1>💫🎼 {{ title }} 🎼💫</h1>
+<br>
+<p class="p-c-yellow">Your account or content was removed.</p>
+<a href="{{ url_for('library') }}" class="p-c-green">
+    Go explore the library 🎵
+</a>
+{% endblock %}

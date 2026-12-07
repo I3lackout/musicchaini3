@@ -1,0 +1,56 @@
+{# First-viewpoint Insights index — diary, effectificienty, etc. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/viewpoint_index.css') }}?v=20260716vi2">
+
+<div class="mc-viewpoint-index mc-viewpoint-index--insights">
+  <header class="mc-viewpoint-index-header">
+    <h2>📊 <span data-i18n="insight_index.title">{{ _('insight_index.title') }}</span></h2>
+    <p class="mc-viewpoint-index-lead" data-i18n="{{ insight_index_lead_key | default('insight_index.lead') }}">
+      {{ _(insight_index_lead_key | default('insight_index.lead')) }}
+    </p>
+  </header>
+
+  <nav class="mc-viewpoint-index-links" aria-label="{{ _('insight_index.title') }}">
+    <a
+      href="{{ url_for('insights') }}"
+      class="mc-viewpoint-index-link{% if insight_index_active == 'insights' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">📈</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="insight_index.link_insights">{{ _('insight_index.link_insights') }}</strong>
+        <small data-i18n="insight_index.link_insights_desc">{{ _('insight_index.link_insights_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ url_for('insights_diary') }}"
+      class="mc-viewpoint-index-link{% if insight_index_active == 'diary' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">📔</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="insight_index.link_diary">{{ _('insight_index.link_diary') }}</strong>
+        <small data-i18n="insight_index.link_diary_desc">{{ _('insight_index.link_diary_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ url_for('effectificienty.effectificienty') }}"
+      class="mc-viewpoint-index-link{% if insight_index_active == 'effectificienty' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🎯</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="insight_index.link_effectificienty">{{ _('insight_index.link_effectificienty') }}</strong>
+        <small data-i18n="insight_index.link_effectificienty_desc">{{ _('insight_index.link_effectificienty_desc') }}</small>
+      </span>
+    </a>
+    <a href="{{ url_for('ki_district.district_home') }}" class="mc-viewpoint-index-link" title="KI">
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">⚛️</span>
+      <span class="mc-viewpoint-index-link-text"><strong>KI</strong></span>
+    </a>
+  </nav>
+
+  {% if insight_index_jump_anchor %}
+  <p class="mc-viewpoint-index-jump">
+    <a href="#{{ insight_index_jump_anchor }}" class="mc-viewpoint-index-jump-link" data-i18n="insight_index.jump_to_content">
+      {{ _('insight_index.jump_to_content') }}
+    </a>
+  </p>
+  {% endif %}
+</div>

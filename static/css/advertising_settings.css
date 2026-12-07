@@ -1,0 +1,108 @@
+/* Cyan side glow */
+.cyan-glow-left,
+.cyan-glow-right {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 300px;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+.cyan-glow-left {
+    left: 0;
+    background: radial-gradient(
+        ellipse at left center,
+        rgba(0, 255, 255, 0.5) 0%,
+        rgba(0, 255, 255, 0.2) 35%,
+        rgba(0, 255, 255, 0.08) 55%,
+        transparent 75%
+    );
+}
+
+.cyan-glow-right {
+    right: 0;
+    background: radial-gradient(
+        ellipse at right center,
+        rgba(0, 255, 255, 0.5) 0%,
+        rgba(0, 255, 255, 0.2) 35%,
+        rgba(0, 255, 255, 0.08) 55%,
+        transparent 75%
+    );
+}
+
+@keyframes cyanPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.cyan-glow-left,
+.cyan-glow-right {
+    animation: cyanPulse 6s ease-in-out infinite;
+}
+
+/* --- Main container --- */
+.container.mt-4 {
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 30px rgba(255, 166, 0, 0.15);
+  color: #fefefe;
+  max-width: 800px;
+  margin: auto;
+  border: 23px outset rgba(50, 255, 126, 0.5);
+  position: relative;
+  z-index: 1000000;
+}
+
+.container.mt-4 h2 {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.8rem;
+}
+
+/* --- Typography --- */
+.font-size-23-px-mono { font-family: 'Share Tech Mono', monospace; font-size: 1.3rem; }
+.font-size-19-px-mono { font-family: 'Share Tech Mono', monospace; font-size: 1.1rem; }
+
+.p-c-orange { color: #ff9800; }
+.p-c-green  { color: #9cff7f; }
+.p-c-yellow { color: yellow; }
+
+/* --- Form styling --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-control, .form-select {
+  background-color: rgba(30, 30, 40, 0.9);
+  border: 1px solid #444;
+  color: #c5ffc1;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 6px rgba(255, 152, 0, 0.5);
+  outline: none;
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+
+/* --- Responsive tweaks --- */
+@media (max-width: 768px) {
+  .container.mt-4 {
+    padding: 1rem;
+  }
+  .font-size-23-px-mono { font-size: 1.1rem; }
+  .font-size-19-px-mono { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+}

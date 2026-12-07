@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}disclaimer{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/disclaimer_premium.css') }}?v=20261104colors" />
+
+<br><br><br>
+<div class="Disclaimer-Div">
+
+    <h1 class="Disclaimer-h1"><span data-i18n="disclaimer.page_title">{{ _('disclaimer.page_title') }}</span></h1>
+
+    <hr class="Disclaimer-hr">
+
+    <b><span data-i18n="disclaimer.music_streaming_is_broken_musicchaini3_fixes_it">{{ _('disclaimer.music_streaming_is_broken_musicchaini3_fixes_it') }}</span></b>
+
+    <br><br>
+
+    🎶 <b><span data-i18n="disclaimer.welcome_to_musicchaini3">{{ _('disclaimer.welcome_to_musicchaini3') }}</span></b> 🎶
+    <span data-i18n="disclaimer.tagline_lead">{{ _('disclaimer.tagline_lead') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    ⚡ <b><span data-i18n="disclaimer.tl_dr">{{ _('disclaimer.tl_dr') }}</span></b> ⚡
+    - <span data-i18n="disclaimer.play_like_boost_comment_or_follow">{{ _('disclaimer.play_like_boost_comment_or_follow') }}</span>
+    <span data-i18n="disclaimer.tldr_costs_resources">{{ _('disclaimer.tldr_costs_resources') }}</span><br>
+    - <b><span data-i18n="disclaimer.that_value_flows">{{ _('disclaimer.that_value_flows') }}</span></b>
+    <span data-i18n="disclaimer.tldr_value_flows">{{ _('disclaimer.tldr_value_flows') }}</span><br>
+    - <b><span data-i18n="disclaimer.no_bots_no_empty_numbers">{{ _('disclaimer.no_bots_no_empty_numbers') }}</span></b>
+    <span data-i18n="disclaimer.tldr_real_support">{{ _('disclaimer.tldr_real_support') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🔑 <b><span data-i18n="disclaimer.the_big_idea">{{ _('disclaimer.the_big_idea') }}</span></b> 🔑
+    <b><span data-i18n="disclaimer.on_musicchain_nothing_is_free_and_that_s_the_magic">{{ _('disclaimer.on_musicchain_nothing_is_free_and_that_s_the_magic') }}</span></b>
+
+    <br><br>
+    <span data-i18n="disclaimer.micro_transaction_intro">{{ _('disclaimer.micro_transaction_intro') }}</span><br>
+    🎧 <span class="Disclaimer-span"><span data-i18n="disclaimer.play_a_track">{{ _('disclaimer.play_a_track') }}</span></span><br>
+    💖 <span class="Disclaimer-span"><span data-i18n="disclaimer.like_it">{{ _('disclaimer.like_it') }}</span></span><br>
+    🔋 <span class="Disclaimer-span"><span data-i18n="disclaimer.boost_it">{{ _('disclaimer.boost_it') }}</span></span><br>
+    💬 <span class="Disclaimer-span"><span data-i18n="disclaimer.comment_on_it">{{ _('disclaimer.comment_on_it') }}</span></span><br>
+    👣 <span class="Disclaimer-span"><span data-i18n="disclaimer.follow_the_artist">{{ _('disclaimer.follow_the_artist') }}</span></span><br>
+
+    <br>
+    <span data-i18n="disclaimer.spend_resources_intro">{{ _('disclaimer.spend_resources_intro') }}</span>
+    <span class="Disclaimer-span-FUEL">⛽ <span data-i18n="disclaimer.fuel">{{ _('disclaimer.fuel') }}</span></span>,
+    <span class="Disclaimer-span-GAS">🛢️ <span data-i18n="disclaimer.gas">{{ _('disclaimer.gas') }}</span></span>,
+    <span class="Disclaimer-span-McCC">💎 <span data-i18n="disclaimer.mccc">{{ _('disclaimer.mccc') }}</span></span>.
+
+    <br><br>
+    <span data-i18n="disclaimer.resources_distributed_intro">{{ _('disclaimer.resources_distributed_intro') }}</span><br>
+    <span data-i18n="disclaimer.artist_earns">{{ _('disclaimer.artist_earns') }}</span><br>
+    <span data-i18n="disclaimer.platform_share">{{ _('disclaimer.platform_share') }}</span><br>
+    <span data-i18n="disclaimer.burned_portion">{{ _('disclaimer.burned_portion') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🌍 <b><span data-i18n="disclaimer.why_it_matters">{{ _('disclaimer.why_it_matters') }}</span></b> 🌍
+    - <span data-i18n="disclaimer.creators_win">{{ _('disclaimer.creators_win') }}</span><br>
+    - <span data-i18n="disclaimer.fans_win">{{ _('disclaimer.fans_win') }}</span><br>
+    - <span data-i18n="disclaimer.platform_wins">{{ _('disclaimer.platform_wins') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🎧 <b><span data-i18n="disclaimer.how_it_works_for_fans">{{ _('disclaimer.how_it_works_for_fans') }}</span></b> 🎧
+    - <span data-i18n="disclaimer.fans_on_chain">{{ _('disclaimer.fans_on_chain') }}</span><br>
+    - <span data-i18n="disclaimer.fans_support">{{ _('disclaimer.fans_support') }}</span><br>
+    - <span data-i18n="disclaimer.fans_cash_claim">{{ _('disclaimer.fans_cash_claim') }}</span>
+    <a href="{{ url_for('cash') }}" class="drl-Link"><span data-i18n="disclaimer.cash">{{ _('disclaimer.cash') }}</span></a>.
+
+    <br><br>
+    💰 <b><span data-i18n="disclaimer.no_real_money_required_to_start">{{ _('disclaimer.no_real_money_required_to_start') }}</span></b> 💰
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🚀 <b><span data-i18n="disclaimer.how_it_works_for_creators">{{ _('disclaimer.how_it_works_for_creators') }}</span></b> 🚀
+    - <span data-i18n="disclaimer.creators_upload">{{ _('disclaimer.creators_upload') }}</span><br>
+    - <span data-i18n="disclaimer.creators_membership">{{ _('disclaimer.creators_membership') }}</span><br>
+    - <span data-i18n="disclaimer.creators_withdraw">{{ _('disclaimer.creators_withdraw') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    💎 <b><span data-i18n="disclaimer.claim_your_free_daily_credits">{{ _('disclaimer.claim_your_free_daily_credits') }}</span></b> 💎
+    ⛽ <span class="Disclaimer-span-FUEL"><span data-i18n="disclaimer.fuel">{{ _('disclaimer.fuel') }}</span></span> → active actions.<br>
+    🛢️ <span class="Disclaimer-span-GAS"><span data-i18n="disclaimer.gas">{{ _('disclaimer.gas') }}</span></span> → passive support.<br>
+    💎 <span class="Disclaimer-span-McCC"><span data-i18n="disclaimer.mccc">{{ _('disclaimer.mccc') }}</span></span> → long-term stacking.<br>
+    <span data-i18n="disclaimer.credits_claiming">{{ _('disclaimer.credits_claiming') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🔄 <b><span data-i18n="disclaimer.conversion_flexibility">{{ _('disclaimer.conversion_flexibility') }}</span></b> 🔄
+    <span data-i18n="disclaimer.conversion_swap">{{ _('disclaimer.conversion_swap') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    ⚡ <b><span data-i18n="disclaimer.example_in_action">{{ _('disclaimer.example_in_action') }}</span></b> ⚡
+    <span data-i18n="disclaimer.example_like">{{ _('disclaimer.example_like') }}</span><br>
+    <span data-i18n="disclaimer.example_follow">{{ _('disclaimer.example_follow') }}</span><br>
+    <span data-i18n="disclaimer.example_download">{{ _('disclaimer.example_download') }}</span>
+
+    <br><br><hr class="Disclaimer-hr2"><br><br>
+
+    🔮 <b><span data-i18n="disclaimer.the_future_of_music_support">{{ _('disclaimer.the_future_of_music_support') }}</span></b> 🔮
+    <span data-i18n="disclaimer.future_forget">{{ _('disclaimer.future_forget') }}</span><br>
+    - <span data-i18n="disclaimer.future_rewards">{{ _('disclaimer.future_rewards') }}</span><br>
+    - <span data-i18n="disclaimer.future_support">{{ _('disclaimer.future_support') }}</span><br>
+    - <span data-i18n="disclaimer.future_blockchain">{{ _('disclaimer.future_blockchain') }}</span>
+
+    <br><br><hr class="Disclaimer-hr"><br><br>
+
+    🎶 <b><span data-i18n="disclaimer.welcome_to_musicchaini3_where_every_click_counts_every_t">{{ _('disclaimer.welcome_to_musicchaini3_where_every_click_counts_every_t') }}</span></b> 🎶
+    <br>
+    <a href="{{ url_for('signup') }}" class="drl-Link"><span data-i18n="disclaimer.sign_up">{{ _('disclaimer.sign_up') }}</span></a>
+    <span data-i18n="disclaimer.sign_up_and_claim">{{ _('disclaimer.sign_up_and_claim') }}</span>
+    <br><br><br>
+</div>
+<br>
+{% endblock %}

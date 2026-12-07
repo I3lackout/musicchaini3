@@ -1,0 +1,153 @@
+/* McCC Field Renderer — triadic energy visualization (presentation layer) */
+
+.mc-energy-field {
+  --mc-fuel-width: 33%;
+  --mc-gas-width: 33%;
+  --mc-mccc-glow: 0.5;
+  --mc-rotation-deg: 0deg;
+  --mc-stability: 0.6;
+  margin: 0.75rem 0 1rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(20, 20, 20);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mc-energy-field__title {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(201, 179, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.mc-energy-field__net {
+  font-family: monospace;
+  font-size: 1.05rem;
+  color: cyan;
+  text-shadow: 0 0 calc(12px * var(--mc-mccc-glow)) rgba(0, 255, 255, 0.45);
+  margin-bottom: 10px;
+}
+
+.mc-field {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+}
+
+.mc-field__leg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 0.82rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-fuel {
+  color: rgb(255, 165, 0);
+  background: rgba(255, 165, 0, 0.08);
+  text-align: left;
+}
+
+.mc-fuel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: var(--mc-fuel-width);
+  background: linear-gradient(90deg, rgb(255, 165, 0), rgba(0, 255, 255, 0.35));
+}
+
+.mc-gas {
+  color: rgb(255, 72, 0);
+  background: rgba(255, 72, 0, 0.08);
+  text-align: right;
+}
+
+.mc-gas::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  width: var(--mc-gas-width);
+  background: linear-gradient(270deg, rgb(255, 72, 0), rgba(0, 255, 255, 0.35));
+}
+
+.mc-mccc-core {
+  flex: 0 0 38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: cyan;
+  font-weight: bold;
+  font-family: monospace;
+  position: relative;
+}
+
+.mc-mccc-core__diamond {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(var(--mc-rotation-deg));
+  transition: transform 0.4s linear;
+  animation: mc-field-spin 8s linear infinite;
+  animation-duration: calc(18s / max(0.15, var(--mc-stability)));
+}
+
+.mc-energy-field[data-damped="true"] .mc-mccc-core__diamond {
+  animation-duration: calc(28s / max(0.15, var(--mc-stability)));
+}
+
+.mc-mccc-core__diamond-inner {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(0, 255, 255, calc(0.35 + var(--mc-mccc-glow) * 0.65));
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 255, calc(0.15 + var(--mc-mccc-glow) * 0.35)) 0%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  box-shadow: 0 0 calc(20px * var(--mc-mccc-glow)) rgba(0, 255, 255, 0.35);
+}
+
+.mc-mccc-core__label {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.mc-energy-field__breakdown {
+  margin-top: 10px;
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+}
+
+.mc-energy-field__breakdown .eq-fuel { color: rgb(255, 165, 0); }
+.mc-energy-field__breakdown .eq-gas { color: rgb(255, 72, 0); }
+.mc-energy-field__breakdown .eq-mccc { color: cyan; }
+
+@keyframes mc-field-spin {
+  from { transform: rotate(var(--mc-rotation-deg)); }
+  to { transform: rotate(calc(var(--mc-rotation-deg) + 360deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-mccc-core__diamond {
+    animation: none;
+  }
+}

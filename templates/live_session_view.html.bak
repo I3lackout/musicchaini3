@@ -1,0 +1,645 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_view{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_view.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/automation_panel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/csp_fixes.css') }}">
+{% endblock %}
+
+{% block additional_scripts %}
+{{ super() }}
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/webrtc_ice_config.js') }}?v=20260627"></script>
+<script src="{{ url_for('static', filename='js/live_socket.js') }}"></script>
+<script src="{{ url_for('static', filename='js/live_session_webrtc.js') }}?v=20260627"></script>
+<script src="{{ url_for('static', filename='js/webrtc_screen_share.js') }}?v=20260627"></script>
+<script src="{{ url_for('static', filename='js/host_screen_share_manager.js') }}?v=20260627"></script>
+<script src="{{ url_for('static', filename='js/viewer_webrtc.js') }}?v=20260627"></script>
+<script src="{{ url_for('static', filename='js/live_session_view.js') }}?v=20260704xss1"></script>
+<script src="{{ url_for('static', filename='js/automation_panel.js') }}?v=20260309-2"></script>
+<script src="{{ url_for('static', filename='js/live_session_config.js') }}"></script>
+<script src="{{ url_for('static', filename='js/live_session_interactions.js') }}?v=20260704xss1"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<!-- DEBUG: This is live_session_view.html (CSP-safe version) -->
+
+<!-- Live Session Configuration Meta Tags -->
+<meta name="session-id" content="{{ live_session.id }}">
+<script id="webrtc-ice-config-data" type="application/json">{{ webrtc_ice_config | default({}) | tojson | safe }}</script>
+<meta name="webrtc-ice-config" content="{{ webrtc_ice_config | default({}) | tojson }}">
+<meta name="current-username" content="{{ (current_user.username if current_user.is_authenticated else 'Viewer') }}">
+<meta name="current-user-id" content="{{ (current_user.id if current_user.is_authenticated else 'null') }}">
+<meta name="display-name" content="{{ (current_user.username if current_user.is_authenticated else 'Viewer') }}">
+<meta name="is-host" content="{{ 'true' if is_host else 'false' }}">
+<meta name="record-session-enabled" content="{{ 'true' if record_session_enabled else 'false' }}">
+<meta name="recording-upload-url" content="{{ (live_session_endpoints.recording_upload if live_session_endpoints else '/api/live-sessions/' ~ live_session.id ~ '/recording') }}">
+
+<!-- Live Session Endpoints (JSON) -->
+<meta name="live-session-endpoints" content='{
+    "id": {{ live_session.id|tojson }},
+    "endBroadcastUrl": {{ (live_session_endpoints.end_broadcast if live_session_endpoints else "/live_session/" ~ live_session.id ~ "/end_broadcast")|tojson }},
+    "sendGiftUrl": {{ (live_session_endpoints.send_gift if live_session_endpoints else "/live_session/" ~ live_session.id ~ "/send_gift")|tojson }}
+}'>
+
+<!-- Debug Information Meta Tags -->
+<meta name="debug-session-id" content="{{ live_session.id }}">
+<meta name="debug-session-host-id" content="{{ live_session.host_id }}">
+<meta name="debug-current-user-id" content="{{ current_user.id }}">
+<meta name="debug-session-is-active" content="{{ live_session.is_active }}">
+
+<!-- CSRF Token for external JavaScript -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        {% if selected_session %}
+        <a href="{{ url_for('live_session_view', session_id=selected_session['live_session'].id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% elif live_sessions %}
+        <a href="{{ url_for('live_session_view', session_id=live_sessions[0]['live_session'].id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('live_session_create_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Create-First-Session" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+
+<div class="live-session-view">
+    <header class="live-header">
+        <div class="session-info">
+            <h1 class="session-title"><span data-i18n="live_session_view.session_title">{{ _('live_session_view.session_title') }}</span></h1>
+            <div class="session-meta">
+                <span class="meta-item">
+                    🎥 Host: <strong>{{ host_user.username if host_user else 'Unknown' }}</strong>
+                </span>
+                <span class="meta-item">
+                    📋 {{ live_session.session_type or 'Live Session' }}
+                </span>
+                <span class="meta-item">
+                    👥 <span id="viewerCount">{{ live_session.viewers_count or 0 }}</span> viewers
+                </span>
+                <span class="meta-item">
+                    ⏱️ <span id="sessionDuration">00:00:00</span>
+                </span>
+                <span class="meta-item live-indicator">
+                    🔴 LIVE
+                </span>
+            </div>
+        </div>
+        <div class="session-actions">
+            {% if live_session.is_active and live_session.host_id == current_user.id %}
+            <button id="toggleBroadcast" class="btn btn-danger">⏹️ End Broadcast</button>
+            {% elif live_session.is_active %}
+            <a href="#" id="joinLiveBtn" class="join-live-btn">
+                🎥 Join Live
+            </a>
+            {% endif %}
+            <button id="toggleFullscreen" class="btn btn-secondary"><span data-i18n="live_session_view.fullscreen">{{ _('live_session_view.fullscreen') }}</span></button>
+            <button id="shareSession" class="btn btn-primary"><span data-i18n="live_session_view.share">{{ _('live_session_view.share') }}</span></button>
+            {% if is_host %}
+            <!-- Automation Toggle -->
+            <button id="toggleAutomation" class="btn btn-automation">🤖 Automation</button>
+            {% endif %}
+            {% if recording_download and recording_download.available %}
+            <a href="{{ recording_download.url }}" class="btn btn-secondary" download>⬇️ Download Recording</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="live-main">
+        <!-- Video Section -->
+        <section class="video-section">
+            <!-- Screen Share -->
+            <div id="screenShareContainer" class="video-container">
+                <video id="screenShareVideo" autoplay playsinline class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🖥️ Screen Share</div>
+                </div>
+            </div>
+            
+            <!-- Viewer Remote Video (for receiving host stream) -->
+            <div id="viewerRemoteContainer" class="video-container">
+                <video id="viewerRemoteVideo" playsinline controls class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🎥 Live Stream</div>
+                </div>
+            </div>
+            
+            <!-- WebRTC Screen Share Elements -->
+            <div id="localScreenShareContainer" class="video-container">
+                <video id="localScreenShareVideo" autoplay playsinline muted class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🖥️</div>
+                </div>
+            </div>
+            
+            <!-- Embedded Live Session Iframes -->
+            <div id="embeddedSessionContainer" class="video-container">
+                <iframe 
+                    id="embeddedSessionFrame"
+                    src=""
+                    width="100%"
+                    height="480"
+                    frameborder="0"
+                    allow="camera; microphone; display-capture; fullscreen; autoplay"
+                    title="Embedded Live Session">
+                </iframe>
+                <div class="video-overlay">
+                    <div class="screen-label">📺 Embedded Session</div>
+                </div>
+            </div>
+            
+            <!-- Guest Stream Iframe -->
+            <div id="guestStreamContainer" class="video-container">
+                <iframe 
+                    id="guestStreamFrame"
+                    src=""
+                    width="100%"
+                    height="360"
+                    frameborder="0"
+                    allow="camera; microphone; display-capture; fullscreen; autoplay"
+                    title="Guest Stream">
+                </iframe>
+                <div class="video-overlay">
+                    <div class="screen-label">🎥 Guest Stream</div>
+                </div>
+            </div>
+            
+            <div id="remoteScreenShareContainer" class="video-container">
+                <h4><span data-i18n="live_session_view.remote_screen_shares">{{ _('live_session_view.remote_screen_shares') }}</span></h4>
+                <div id="remoteScreenShareList">
+                    <!-- Remote screen shares will be added here dynamically -->
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <button id="toggleScreenShare" class="btn btn-info"><span data-i18n="live_session_view.share_screen">{{ _('live_session_view.share_screen') }}</span></button>
+                <button id="recordSession" class="btn btn-warning"><span data-i18n="live_session_view.record">{{ _('live_session_view.record') }}</span></button>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="chat-section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3><span data-i18n="live_session_view.live_chat">{{ _('live_session_view.live_chat') }}</span></h3>
+                    <span id="onlineCount"><span data-i18n="live_session_view.0_online">{{ _('live_session_view.0_online') }}</span></span>
+                </div>
+                
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message system">
+                        🎉 Welcome to live session! Chat is now active. 🚀✨
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" id="chatInput" class="chat-input" data-i18n-placeholder="live_session_view_ph.type_a_message" placeholder="{{ _('live_session_view_ph.type_a_message') }}" maxlength="500">
+                        <button id="sendMessageBtn" class="btn btn-primary"><span data-i18n="live_session_view.send">{{ _('live_session_view.send') }}</span></button>
+                    </div>
+                    {% if is_host %}
+                    <div class="host-controls">
+                        <button id="endBroadcastBtn" class="btn btn-danger"><span data-i18n="live_session_view.end_broadcast">{{ _('live_session_view.end_broadcast') }}</span></button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- SIA Interactions Section - Premium Design (Viewer Only) -->
+            {% if not is_host %}
+            <div class="sia-container">
+                <div class="sia-header">
+                    <h4><span data-i18n="live_session_view.send_interactions">{{ _('live_session_view.send_interactions') }}</span></h4>
+                    <div id="siaCostDisplay" class="sia-cost-display"><span data-i18n="live_session_view.select_an_interaction">{{ _('live_session_view.select_an_interaction') }}</span></div>
+                </div>
+                
+                <!-- Love Section -->
+                <div class="sia-action-section">
+                    <div class="sia-action-header">
+                        <span class="sia-action-icon">❤️</span>
+                        <span class="sia-action-title"><span data-i18n="live_session_view.send_love">{{ _('live_session_view.send_love') }}</span></span>
+                        <div class="sia-cost-info">💎 -0.000340 ⛽ -0.006000 🛢️ -0.002100</div>
+                        <div class="sia-action-desc"><span data-i18n="live_session_view.light_appreciation_pulse_for_the_host">{{ _('live_session_view.light_appreciation_pulse_for_the_host') }}</span></div>
+                    </div>
+                    <div class="sia-options">
+                        <div class="sia-multiplier-options">
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="1" id="toggleBroadcast">1x ❤️</button>
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="3" id="toggleFullscreen">3x 💕</button>
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="5" id="shareSession">5x ❤️‍🔥</button>
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="8" id="toggleAutomation">8x 💖</button>
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="13" id="toggleScreenShare">13x ✨</button>
+                            <button class="sia-multiplier-btn" data-action="love" data-multiplier="custom" id="recordSession"><span data-i18n="live_session_view.custom">{{ _('live_session_view.custom') }}</span></button>
+                        </div>
+                        <div class="custom-sia-row" id="loveCustomRow" style="display:none;">
+                            <input type="number" id="loveCustomAmount" data-i18n-placeholder="live_session_view_ph.custom_amount" placeholder="{{ _('live_session_view_ph.custom_amount') }}" min="0.001" step="0.001">
+                            <button id="sendLoveCustom" class="btn btn-love"><span data-i18n="live_session_view.send_love">{{ _('live_session_view.send_love') }}</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Boost Section -->
+                <div class="sia-action-section">
+                    <div class="sia-action-header">
+                        <span class="sia-action-icon">⚡</span>
+                        <span class="sia-action-title"><span data-i18n="live_session_view.boost">{{ _('live_session_view.boost') }}</span></span>
+                        <div class="sia-cost-info">💎 -0.001050 ⛽ -0.012500 🛢️ -0.004200</div>
+                        <div class="sia-action-desc"><span data-i18n="live_session_view.bigger_push_that_also_feeds_chain_reserves">{{ _('live_session_view.bigger_push_that_also_feeds_chain_reserves') }}</span></div>
+                    </div>
+                    <div class="sia-options">
+                        <div class="sia-multiplier-options">
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="1" id="sendMessageBtn">1x ⚡</button>
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="3" id="endBroadcastBtn">3x 🚀</button>
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="5" id="toggleBroadcast">5x 🔥</button>
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="8" id="toggleFullscreen">8x 💫</button>
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="13" id="shareSession">13x 🌟</button>
+                            <button class="sia-multiplier-btn" data-action="boost" data-multiplier="custom" id="toggleAutomation"><span data-i18n="live_session_view.custom">{{ _('live_session_view.custom') }}</span></button>
+                        </div>
+                        <div class="custom-sia-row" id="boostCustomRow" style="display:none;">
+                            <input type="number" id="boostCustomAmount" data-i18n-placeholder="live_session_view_ph.custom_amount" placeholder="{{ _('live_session_view_ph.custom_amount') }}" min="0.001" step="0.001">
+                            <button id="sendBoostCustom" class="btn btn-boost"><span data-i18n="live_session_view.send_boost">{{ _('live_session_view.send_boost') }}</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tip Section -->
+                <div class="sia-action-section">
+                    <div class="sia-action-header">
+                        <span class="sia-action-icon">💸</span>
+                        <span class="sia-action-title"><span data-i18n="live_session_view.tip">{{ _('live_session_view.tip') }}</span></span>
+                        <div class="sia-cost-info">💎 -0.003300 ⛽ -0.022000 🛢️ -0.009500</div>
+                        <div class="sia-action-desc"><span data-i18n="live_session_view.high_impact_support_for_spotlight_moments">{{ _('live_session_view.high_impact_support_for_spotlight_moments') }}</span></div>
+                    </div>
+                    <div class="sia-options">
+                        <div class="sia-multiplier-options">
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="1" id="toggleScreenShare"><span data-i18n="live_session_view.1x">{{ _('live_session_view.1x') }}</span></button>
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="3" id="recordSession"><span data-i18n="live_session_view.3x">{{ _('live_session_view.3x') }}</span></button>
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="5" id="sendLoveCustom"><span data-i18n="live_session_view.5x">{{ _('live_session_view.5x') }}</span></button>
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="8" id="sendMessageBtn"><span data-i18n="live_session_view.8x">{{ _('live_session_view.8x') }}</span></button>
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="13" id="endBroadcastBtn"><span data-i18n="live_session_view.13x">{{ _('live_session_view.13x') }}</span></button>
+                            <button class="sia-multiplier-btn" data-action="tip" data-multiplier="custom"><span data-i18n="live_session_view.custom">{{ _('live_session_view.custom') }}</span></button>
+                        </div>
+                        <div class="custom-sia-row" id="tipCustomRow" style="display:none;">
+                            <input type="number" id="tipCustomAmount" data-i18n-placeholder="live_session_view_ph.custom_amount" placeholder="{{ _('live_session_view_ph.custom_amount') }}" min="0.001" step="0.001">
+                            <button id="sendTipCustom" class="btn btn-tip"><span data-i18n="live_session_view.send_tip">{{ _('live_session_view.send_tip') }}</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SIA Message -->
+                <div class="sia-message-section">
+                    <textarea id="siaMessage" data-i18n-placeholder="live_session_view_ph.add_a_message_optional" placeholder="{{ _('live_session_view_ph.add_a_message_optional') }}" maxlength="200"></textarea>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endif %}
+
+{% if is_host %}
+<!-- 🤖 Automation Panel -->
+<div id="automationPanel" class="automation-panel">
+    <div class="automation-header">
+        <h3><span data-i18n="live_session_view.automation_control">{{ _('live_session_view.automation_control') }}</span></h3>
+        <button id="closeAutomationPanel" class="close-btn"><span data-i18n="live_session_view.times">{{ _('live_session_view.times') }}</span></button>
+    </div>
+    
+    <div class="automation-content">
+        <!-- Quick Actions -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.quick_actions">{{ _('live_session_view.quick_actions') }}</span></h4>
+            <div class="automation-buttons">
+                <button id="autoStartStream" class="btn btn-automation"><span data-i18n="live_session_view.auto_start_stream">{{ _('live_session_view.auto_start_stream') }}</span></button>
+                <button id="autoSetupOBS" class="btn btn-automation"><span data-i18n="live_session_view.setup_obs_scenes">{{ _('live_session_view.setup_obs_scenes') }}</span></button>
+                <button id="autoLoadContent" class="btn btn-automation"><span data-i18n="live_session_view.load_content_queue">{{ _('live_session_view.load_content_queue') }}</span></button>
+                <button id="autoStartMonitoring" class="btn btn-automation"><span data-i18n="live_session_view.start_monitoring">{{ _('live_session_view.start_monitoring') }}</span></button>
+            </div>
+        </div>
+
+        <!-- Workflow Templates -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.workflow_templates">{{ _('live_session_view.workflow_templates') }}</span></h4>
+            <div class="workflow-selector">
+                <select id="workflowTemplate" class="form-select">
+                    <option value=""><span data-i18n="live_session_view.select_workflow">{{ _('live_session_view.select_workflow') }}</span></option>
+                    <option value="daily_show"><span data-i18n="live_session_view.daily_music_show">{{ _('live_session_view.daily_music_show') }}</span></option>
+                    <option value="weekly_podcast">🎙️ Weekly Podcast</option>
+                    <option value="dj_set">🎧 DJ Set</option>
+                    <option value="tutorial"><span data-i18n="live_session_view.tutorial_session">{{ _('live_session_view.tutorial_session') }}</span></option>
+                    <option value="emergency"><span data-i18n="live_session_view.emergency_stream">{{ _('live_session_view.emergency_stream') }}</span></option>
+                </select>
+                <button id="executeWorkflow" class="btn btn-primary"><span data-i18n="live_session_view.execute_workflow">{{ _('live_session_view.execute_workflow') }}</span></button>
+            </div>
+        </div>
+
+        <!-- OBS Control -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.obs_studio_control">{{ _('live_session_view.obs_studio_control') }}</span></h4>
+            <div class="obs-controls">
+                <!-- Source Switching -->
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.video_source">{{ _('live_session_view.video_source') }}</span></label>
+                    <div class="source-buttons">
+                        <button id="switchToOBS" class="btn btn-outline source-btn" data-source="obs"><span data-i18n="live_session_view.obs_virtual_camera">{{ _('live_session_view.obs_virtual_camera') }}</span></button>
+                        <button id="switchToScreenShare" class="btn btn-outline source-btn" data-source="screen"><span data-i18n="live_session_view.screen_share">{{ _('live_session_view.screen_share') }}</span></button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span id="currentSourceStatus" class="source-status"><span data-i18n="live_session_view.current_none">{{ _('live_session_view.current_none') }}</span></span>
+                </div>
+                
+                <!-- Scene Control -->
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.scene">{{ _('live_session_view.scene') }}</span></label>
+                    <select id="obsSceneSelect" class="form-select">
+                        <option value="Starting Soon"><span data-i18n="live_session_view.starting_soon">{{ _('live_session_view.starting_soon') }}</span></option>
+                        <option value="Live Performance"><span data-i18n="live_session_view.live_performance">{{ _('live_session_view.live_performance') }}</span></option>
+                        <option value="Chat Overlay"><span data-i18n="live_session_view.chat_overlay">{{ _('live_session_view.chat_overlay') }}</span></option>
+                        <option value="Ending Soon"><span data-i18n="live_session_view.ending_soon">{{ _('live_session_view.ending_soon') }}</span></option>
+                    </select>
+                    <button id="switchOBSScene" class="btn btn-secondary"><span data-i18n="live_session_view.switch_scene">{{ _('live_session_view.switch_scene') }}</span></button>
+                </div>
+                <div class="control-row">
+                    <button id="startOBSStream" class="btn btn-success"><span data-i18n="live_session_view.start_obs_stream">{{ _('live_session_view.start_obs_stream') }}</span></button>
+                    <button id="stopOBSStream" class="btn btn-danger"><span data-i18n="live_session_view.stop_obs_stream">{{ _('live_session_view.stop_obs_stream') }}</span></button>
+                    <button id="startOBSRecording" class="btn btn-warning"><span data-i18n="live_session_view.start_recording">{{ _('live_session_view.start_recording') }}</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Pipeline -->
+        <div class="automation-section">
+            <h4>📁 Content Pipeline</h4>
+            <div class="content-controls">
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.playlist">{{ _('live_session_view.playlist') }}</span></label>
+                    <select id="playlistSelect" class="form-select">
+                        <option value=""><span data-i18n="live_session_view.select_playlist">{{ _('live_session_view.select_playlist') }}</span></option>
+                        <option value="daily_show"><span data-i18n="live_session_view.daily_show_playlist">{{ _('live_session_view.daily_show_playlist') }}</span></option>
+                        <option value="dj_set"><span data-i18n="live_session_view.dj_set_playlist">{{ _('live_session_view.dj_set_playlist') }}</span></option>
+                        <option value="podcast"><span data-i18n="live_session_view.podcast_playlist">{{ _('live_session_view.podcast_playlist') }}</span></option>
+                    </select>
+                    <button id="loadPlaylist" class="btn btn-secondary"><span data-i18n="live_session_view.load_playlist">{{ _('live_session_view.load_playlist') }}</span></button>
+                </div>
+                <div class="control-row">
+                    <button id="processMedia" class="btn btn-info"><span data-i18n="live_session_view.process_media_files">{{ _('live_session_view.process_media_files') }}</span></button>
+                    <button id="generatePreview" class="btn btn-info"><span data-i18n="live_session_view.generate_preview">{{ _('live_session_view.generate_preview') }}</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monitoring -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.monitoring_analytics">{{ _('live_session_view.monitoring_analytics') }}</span></h4>
+            <div class="monitoring-controls">
+                <div class="control-row">
+                    <button id="toggleRealTimeMonitoring" class="btn btn-success"><span data-i18n="live_session_view.real_time_monitoring">{{ _('live_session_view.real_time_monitoring') }}</span></button>
+                    <button id="generateReport" class="btn btn-secondary"><span data-i18n="live_session_view.generate_report">{{ _('live_session_view.generate_report') }}</span></button>
+                </div>
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.alerts">{{ _('live_session_view.alerts') }}</span></label>
+                    <div class="alert-settings">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertHighViewers" checked>
+                            High Viewer Count
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertStreamQuality" checked>
+                            Stream Quality Issues
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertTipsSpike" checked>
+                            Tips Spike
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduled Sessions -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.scheduled_sessions">{{ _('live_session_view.scheduled_sessions') }}</span></h4>
+            <div class="schedule-controls">
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.template">{{ _('live_session_view.template') }}</span></label>
+                    <select id="scheduleTemplate" class="form-select">
+                        <option value="daily_show"><span data-i18n="live_session_view.daily_show">{{ _('live_session_view.daily_show') }}</span></option>
+                        <option value="weekly_podcast"><span data-i18n="live_session_view.weekly_podcast">{{ _('live_session_view.weekly_podcast') }}</span></option>
+                        <option value="dj_set"><span data-i18n="live_session_view.dj_set">{{ _('live_session_view.dj_set') }}</span></option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label><span data-i18n="live_session_view.date_time">{{ _('live_session_view.date_time') }}</span></label>
+                    <input type="datetime-local" id="scheduleDateTime" class="form-control">
+                    <button id="scheduleSession" class="btn btn-primary"><span data-i18n="live_session_view.schedule_session">{{ _('live_session_view.schedule_session') }}</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation Status -->
+        <div class="automation-section">
+            <h4><span data-i18n="live_session_view.system_status">{{ _('live_session_view.system_status') }}</span></h4>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="status-label"><span data-i18n="live_session_view.obs_connection">{{ _('live_session_view.obs_connection') }}</span></span>
+                    <span id="obsStatus" class="status-value"><span data-i18n="live_session_view.disconnected">{{ _('live_session_view.disconnected') }}</span></span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span data-i18n="live_session_view.content_pipeline">{{ _('live_session_view.content_pipeline') }}</span></span>
+                    <span id="pipelineStatus" class="status-value"><span data-i18n="live_session_view.inactive">{{ _('live_session_view.inactive') }}</span></span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span data-i18n="live_session_view.monitoring">{{ _('live_session_view.monitoring') }}</span></span>
+                    <span id="monitoringStatus" class="status-value"><span data-i18n="live_session_view.inactive">{{ _('live_session_view.inactive') }}</span></span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span data-i18n="live_session_view.database">{{ _('live_session_view.database') }}</span></span>
+                    <span id="databaseStatus" class="status-value"><span data-i18n="live_session_view.connected">{{ _('live_session_view.connected') }}</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Automation Status Indicator -->
+<div id="automationStatus" class="automation-status">
+    <span class="status-dot"></span>
+    <span class="status-text"><span data-i18n="live_session_view.automation">{{ _('live_session_view.automation') }}</span></span>
+</div>
+{% endif %}
+
+<!-- Emoji Picker Modal -->
+<div id="emojiPicker" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4><span data-i18n="live_session_view.choose_emoji">{{ _('live_session_view.choose_emoji') }}</span></h4>
+            <button id="closeEmojiPicker" class="close-btn"><span data-i18n="live_session_view.times">{{ _('live_session_view.times') }}</span></button>
+        </div>
+        <div class="emoji-grid">
+            <!-- Emojis will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Additional elements needed by JavaScript -->
+<div id="hostContainer" class="hidden"></div>
+
+<!-- Emoji and gift controls -->
+<button id="toggleEmoji" class="hidden">😊</button>
+<button id="toggleGift" class="hidden">🎁</button>
+<button id="clearChat" class="hidden">🗑️</button>
+
+<!-- Gift modal elements -->
+<div id="giftModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4><span data-i18n="live_session_view.send_gift">{{ _('live_session_view.send_gift') }}</span></h4>
+            <button id="closeGiftModal" class="close-btn"><span data-i18n="live_session_view.times">{{ _('live_session_view.times') }}</span></button>
+        </div>
+        <div class="modal-body">
+            <p><span data-i18n="live_session_view.gift_functionality_coming_soon">{{ _('live_session_view.gift_functionality_coming_soon') }}</span></p>
+        </div>
+    </div>
+</div>
+
+<!-- Additional video element for fallback -->
+<video id="viewerVideo" class="hidden" autoplay playsinline></video>
+
+<!-- User Resources Display -->
+{% if not is_host %}
+<div id="userResources" class="user-resources-panel" style="display: none;">
+    <h4><span data-i18n="live_session_view.your_resources">{{ _('live_session_view.your_resources') }}</span></h4>
+    <div class="resources-content">
+        <!-- Resources will be populated by JavaScript -->
+    </div>
+</div>
+{% endif %}
+
+<!-- Block Info Display (Host Only) -->
+{% if is_host %}
+<div id="blockInfo" class="block-info-panel" style="display: none;">
+    <h4><span data-i18n="live_session_view.viewer_blocks">{{ _('live_session_view.viewer_blocks') }}</span></h4>
+    <!-- Block info will be populated by JavaScript -->
+</div>
+{% endif %}
+
+<!-- Automation Manager Script -->
+<script src="{{ url_for('static', filename='js/webrtc_lifecycle_manager.js') }}"></script>
+<script src="{{ url_for('static', filename='js/webrtc_connection_monitor.js') }}"></script>
+<script src="{{ url_for('static', filename='js/automation_manager.js') }}"></script>
+
+<!-- Initialize Live Session Interactions -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get session info from meta tags
+    const sessionId = parseInt(document.querySelector('meta[name="session-id"]').content);
+    const isHost = document.querySelector('meta[name="is-host"]').content === 'true';
+    
+    // Wait for LiveSessionInteractions to be available
+    function initializeInteractions() {
+        if (typeof LiveSessionInteractions !== 'undefined') {
+            // Initialize interactions system
+            if (sessionId && !window.liveSessionInteractions) {
+                window.liveSessionInteractions = new LiveSessionInteractions(sessionId, isHost);
+                
+                // Make resource panels visible after initialization
+                setTimeout(() => {
+                    const userResources = document.getElementById('userResources');
+                    const blockInfo = document.getElementById('blockInfo');
+                    
+                    if (userResources && !isHost) {
+                        userResources.style.display = 'block';
+                    }
+                    
+                    if (blockInfo && isHost) {
+                        blockInfo.style.display = 'block';
+                    }
+                }, 1000);
+            }
+        } else {
+            // Retry after a short delay
+            setTimeout(initializeInteractions, 100);
+        }
+    }
+    
+    // Start initialization
+    initializeInteractions();
+});
+
+// Handle page unload for proper resource settlement
+window.addEventListener('beforeunload', function() {
+    if (window.liveSessionInteractions) {
+        window.liveSessionInteractions.leaveSession();
+    }
+});
+</script>
+
+<style>
+.user-resources-panel, .block-info-panel {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 250px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-resources-panel h4, .block-info-panel h4 {
+    margin: 0 0 10px 0;
+    color: #00ff88;
+    font-size: 1em;
+}
+
+.resources-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+@media (max-width: 768px) {
+    .user-resources-panel, .block-info-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+</style>
+
+{% endblock %}

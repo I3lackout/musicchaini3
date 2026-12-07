@@ -1,0 +1,200 @@
+{# First-viewpoint Settings index — account, security, profile, and verification #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/viewpoint_index.css') }}?v=20261104">
+
+<div class="mc-viewpoint-index mc-viewpoint-index--settings">
+  <header class="mc-viewpoint-index-header">
+    <h2>⚙️ <span>{{ _('Settings Hub & Account Controls') }}</span></h2>
+    <p class="mc-viewpoint-index-lead">
+      {{ _('Manage your personal profile, security credentials, mobile verification, and music chain preferences.') }}
+    </p>
+  </header>
+
+  <nav class="mc-viewpoint-index-links" aria-label="Settings Hub">
+    <a
+      href="{{ url_for('settings') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'settings' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">⚙️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Overview & Preferences') }}</strong>
+        <small>{{ _('Main settings dashboard, options overview, and status checks') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('upload_profile_picture_page') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'profile_picture' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🖼️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Profile Picture') }}</strong>
+        <small>{{ _('Upload, change or remove your public avatar') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('upload_background_picture_page') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'background_picture' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🎨</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Header & Background Banner') }}</strong>
+        <small>{{ _('Customize your profile banner and visual atmosphere') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('profile_information') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'profile_info' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">👤</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Profile Information') }}</strong>
+        <small>{{ _('Display name, musical roles, links, and identity') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('biography') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'biography' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">📝</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Biography & Story') }}</strong>
+        <small>{{ _('Write your artist or listener bio for the community') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('creator_identity_settings') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'creator_identity' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🪪</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Creator Identity & MC-I3 Code') }}</strong>
+        <small>{{ _('Verify linked profiles and manage your MC-I3 verification code') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('profile_visibility_settings') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'profile_visibility' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">👁️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Profile & Membership Visibility') }}</strong>
+        <small>{{ _('Choose what Activists, Contributors & Creators see on your profile') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ safe_url_for('moderation.safety_settings_page') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'safety' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🚩</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Safety, Moderation & Blocked Users') }}</strong>
+        <small>{{ _('Report abusive behavior, manage blocked users & I3 Guardian appeals') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('change_email') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'change_email' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">✉️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Email Address') }}</strong>
+        <small>{{ _('Update your primary login and notification email') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('change_password') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'change_password' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🔑</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Password & Security') }}</strong>
+        <small>{{ _('Update your account password with confirmation') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{{ url_for('enable_2fa') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == '2fa' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🛡️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Two-Factor Authentication (2FA)') }}</strong>
+        <small>{{ _('Protect your wallet and account with authenticator OTP') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="{% if user and user.phone_number %}{{ url_for('change_phone') }}{% else %}{{ url_for('add_phone') }}{% endif %}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'phone' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">📱</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>
+          {{ _('Mobile Phone Authentication') }}
+          {% if user and user.phone_number %}
+            {% if user.phone_verified %}
+              <span style="color: #25d32b; font-size: 0.8rem; margin-left: 6px;">(Verified ✅)</span>
+            {% else %}
+              <span style="color: #ff9900; font-size: 0.8rem; margin-left: 6px;">(Unverified ⚠️)</span>
+            {% endif %}
+          {% endif %}
+        </strong>
+        <small>{{ _('Add, verify or update SMS mobile phone for quick sign-in') }}</small>
+      </span>
+    </a>
+
+    <a
+      href="https://t.me/musicchaini3"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mc-viewpoint-index-link"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">✈️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Telegram Community & Alerts') }}</strong>
+        <small>{{ _('Join official MusicChain-i3 Telegram channel & notifications') }}</small>
+      </span>
+    </a>
+
+    {% if track %}
+    <a
+      href="{{ url_for('edit_track', track_id=track.id) }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'edit_track' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🎵</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>{{ _('Track Editor') }}</strong>
+        <small>{{ _('Edit metadata, audio or artwork for uploaded tracks') }}</small>
+      </span>
+    </a>
+    {% endif %}
+
+    <a
+      href="{{ url_for('delete_account') }}"
+      class="mc-viewpoint-index-link{% if settings_index_active == 'delete_account' %} is-active{% endif %}"
+      style="border-color: rgba(255, 68, 68, 0.4);"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">⚠️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong style="color: #ff5555;">{{ _('Delete Account') }}</strong>
+        <small>{{ _('Permanent account removal and data purge options') }}</small>
+      </span>
+    </a>
+  </nav>
+
+  {% if settings_index_jump_anchor %}
+  <p class="mc-viewpoint-index-jump">
+    <a href="#{{ settings_index_jump_anchor }}" class="mc-viewpoint-index-jump-link">
+      {{ _('Jump to Detailed Settings List ↓') }}
+    </a>
+  </p>
+  {% endif %}
+</div>

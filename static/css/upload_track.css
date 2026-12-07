@@ -1,0 +1,214 @@
+/* Cyan side glow */
+.cyan-glow-left,
+.cyan-glow-right {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 300px;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+.cyan-glow-left {
+    left: 0;
+    background: radial-gradient(
+        ellipse at left center,
+        rgba(255, 89, 0, 0.5) 0%,
+        rgba(255, 89, 0, 0.2) 35%,
+        rgba(255, 89, 0, 0.08) 55%,
+        transparent 75%
+    );
+}
+
+.cyan-glow-right {
+    right: 0;
+    background: radial-gradient(
+        ellipse at right center,
+        rgba(255, 89, 0, 0.5) 0%,
+        rgba(255, 89, 0, 0.2) 35%,
+        rgba(255, 89, 0, 0.08) 55%,
+        transparent 75%
+    );
+}
+
+@keyframes cyanPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.cyan-glow-left,
+.cyan-glow-right {
+    animation: cyanPulse 6s ease-in-out infinite;
+}
+
+#uploadTrackContainer {
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 30px rgba(255, 166, 0, 0.15);
+  color: #fefefe;
+  max-width: 900px;
+  margin: auto;
+  border: 52px inset rgb(255, 165, 0) !important;
+  position: relative;
+  z-index: 1000000;
+}
+
+#uploadTrackContainer h2 {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.8rem;
+}
+
+/* Typography & Palette */
+.font-size-23-px-mono { font-family: 'Share Tech Mono', monospace; font-size: 1.3rem; }
+.font-size-19-px-mono { font-family: 'Share Tech Mono', monospace; font-size: 1.1rem; }
+
+.p-c-orange { color: #ff9800; }
+.p-c-green  { color: #9cff7f; }
+.p-c-yellow { color: yellow; }
+
+#UploadTrackForm{
+  background-color: #222 !important;
+}
+
+/* Form Styling */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  background-color: #222 !important;
+}
+
+.form-control, .form-select {
+  background-color: rgba(30, 30, 40, 0.9);
+  border: 1px solid #444;
+  color: #c5ffc1;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 6px rgba(255, 152, 0, 0.5);
+  outline: none;
+}
+
+/* Buttons */
+.btn-outline-primary {
+  background: linear-gradient(90deg, #ff9800, #ffc107);
+  border: none;
+  color: #111;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.25s ease-in-out;
+}
+
+.btn-outline-primary:hover {
+  transform: scale(1.04);
+  background: linear-gradient(90deg, #ffb300, #ffe082);
+  box-shadow: 0 0 15px rgba(255, 152, 0, 0.4);
+}
+
+/* Cards */
+.card {
+  background: rgba(30, 30, 40, 0.9);
+  border: 1px solid rgba(255, 152, 0, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  color: #ff9800;
+  font-family: 'Share Tech Mono', monospace;
+  text-align: center;
+}
+
+/* Minimal grid utilities (when Bootstrap grid is unavailable) */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+
+.col-md-3,
+.col-md-6,
+.col-md-9 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  width: 100%;
+}
+
+.g-2 {
+  gap: 0.5rem;
+}
+
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.mt-5 { margin-top: 3rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+
+@media (min-width: 768px) {
+  .col-md-3 { width: 25%; }
+  .col-md-6 { width: 50%; }
+  .col-md-9 { width: 75%; }
+  .mt-md-0 { margin-top: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #uploadTrackContainer { padding: 1rem; }
+  .font-size-23-px-mono { font-size: 1.1rem; }
+  .font-size-19-px-mono { font-size: 1rem; }
+}
+
+.playback-mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.playback-mode-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.playback-thermo-hint {
+  display: block;
+  margin-top: 0.5rem;
+  line-height: 1.35;
+}
+
+.playback-mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+
+.playback-choice-btn {
+  border: 1px solid #ff5900;
+  background: transparent;
+  color: #ff5900;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: monospace;
+}
+
+.playback-choice-btn.active {
+  background: #ff5900;
+  color: #000;
+  font-weight: bold;
+}

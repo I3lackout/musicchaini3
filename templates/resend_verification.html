@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}resend_verification{% endblock %}
+
+{% block title %}Resend Verification | MusicChain{% endblock %}
+
+{% block content %}
+
+<div>
+    <h2>Resend Email Verification</h2>
+    <br>
+    <p>If you did not receive your verification email, enter your email below:</p>
+
+    <!-- Flash messages -->
+    {% if flashed_messages %}
+      {% for category, message in flashed_messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+    {% endif %}
+    <br>
+    <!-- Form -->
+    <form method="POST" action="{{ url_for('auth.resend_verification') }}">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", placeholder="Enter your email") }}
+      </div>
+      <br>
+      <br>
+      <button type="submit" class="btnbtn-success">Resend Verification Email</button>
+    </form>
+</div>
+{% endblock %}

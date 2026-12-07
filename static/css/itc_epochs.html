@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ ITC Epochs</h1>
+            <p>Complete History of ITC Generation and Governance Allocations</p>
+        </div>
+        
+        <!-- Summary Statistics -->
+        <div class="summary-stats">
+            <div class="stat-card">
+                <div class="stat-value">{{ epochs|length }}</div>
+                <div class="stat-label">Total Epochs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ "%.2f"|format(epochs|sum(attribute='itc_in_total')) }}</div>
+                <div class="stat-label">Total ITC In</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ "%.2f"|format(epochs|sum(attribute='itc_out_total')) }}</div>
+                <div class="stat-label">Total ITC Out</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ "%.2f"|format(epochs|sum(attribute='itc_net_change')) }}</div>
+                <div class="stat-label">Net Change</div>
+            </div>
+        </div>
+        
+        <!-- Filter Controls -->
+        <div class="card">
+            <h3>🔍 Filter Epochs</h3>
+            <div class="filter-controls">
+                <select id="statusFilter" class="status-filter">
+                    <option value="">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                    <option value="proposed">Proposed</option>
+                    <option value="approved">Approved</option>
+                    <option value="executed">Executed</option>
+                    <option value="finalized">Finalized</option>
+                </select>
+                
+                <input type="text" id="searchFilter" placeholder="Search epoch ID..." class="search-input">
+                
+                <button class="btn btn-primary btn-sm clear-filters-btn">Clear Filters</button>
+            </div>
+        </div>
+        
+        <!-- Epochs Table -->
+        <div class="card">
+            <h3>📋 Epoch History</h3>
+            
+            {% if epochs %}
+            <table class="epochs-table" id="epochsTable">
+                <thead>
+                    <tr>
+                        <th>Epoch ID</th>
+                        <th>Status</th>
+                        <th>Time Period</th>
+                        <th>ITC In</th>
+                        <th>ITC Out</th>
+                        <th>Net Change</th>
+                        <th>Treasury Δ</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for epoch in epochs %}
+                    <tr class="epoch-row" data-status="{{ epoch.status }}" data-id="{{ epoch.epoch_id }}">
+                        <td>
+                            <span class="epoch-id">{{ epoch.epoch_id }}</span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ epoch.status }}">
+                                {{ epoch.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {{ epoch.time_start.strftime('%Y-%m-%d %H:%M') if epoch.time_start else 'N/A' }}<br>
+                            <small class="date-range">
+                                to {{ epoch.time_end.strftime('%Y-%m-%d %H:%M') if epoch.time_end else 'N/A' }}
+                            </small>
+                        </td>
+                        <td class="itc-amount itc-positive">
+                            +{{ "%.2f"|format(epoch.itc_in_total) }}
+                        </td>
+                        <td class="itc-amount itc-negative">
+                            -{{ "%.2f"|format(epoch.itc_out_total) }}
+                        </td>
+                        <td class="itc-amount {% if epoch.itc_net_change > 0 %}itc-positive{% elif epoch.itc_net_change < 0 %}itc-negative{% else %}itc-neutral{% endif %}">
+                            {% if epoch.itc_net_change > 0 %}+{% endif %}{{ "%.2f"|format(epoch.itc_net_change) }}
+                        </td>
+                        <td>
+                            {{ "%.2f"|format(epoch.treasury_balance_before) }} → 
+                            {{ "%.2f"|format(epoch.treasury_balance_after) }}
+                        </td>
+                        <td>
+                            {{ epoch.created_at.strftime('%Y-%m-%d %H:%M') if epoch.created_at else 'N/A' }}
+                        </td>
+                        <td>
+                            <div class="actions actions-compact">
+                                <a href="/itc-epoch/epoch/{{ epoch.epoch_id }}" class="btn btn-primary btn-sm">
+                                    👁️ View
+                                </a>
+                                {% if epoch.status == 'open' %}
+                                <button class="btn btn-warning btn-sm close-epoch-btn" data-epoch-id="{{ epoch.epoch_id }}">
+                                    🔒 Close
+                                </button>
+                                {% endif %}
+                                {% if epoch.status in ['closed', 'approved'] %}
+                                <button class="btn btn-success btn-sm finalize-epoch-btn" data-epoch-id="{{ epoch.epoch_id }}">
+                                    ✅ Finalize
+                                </button>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <h3>No epochs found</h3>
+                <p>Create your first ITC epoch to start tracking governance activities.</p>
+                <div class="actions">
+                    <a href="/itc-epoch/create-epoch" class="btn btn-primary">
+                        🆕 Create First Epoch
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Actions -->
+        <div class="actions">
+            <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-primary">
+                📊 Dashboard
+            </a>
+            <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-success">
+                🎨 Visual View
+            </a>
+            <a href="{{ url_for('itc_epoch.create_epoch') }}" class="btn btn-warning">
+                🆕 Create Epoch
+            </a>
+            <a href="{{ url_for('itc_epoch.create_allocation') }}" class="btn btn-success">
+                ➕ Create Allocation
+            </a>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/itc_epochs.js') }}"></script>
+</body>
+</html>

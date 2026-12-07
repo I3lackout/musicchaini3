@@ -1,0 +1,38 @@
+# MusicChain Economic Rules
+# Rule-driven economic behavior configuration
+
+# Profile interaction rules
+profile_interactions:
+  mode: mirror  # viewer + creator get same rewards
+  category: profile_interactions
+  description: "Profile interactions reward both viewer and creator equally"
+
+# Track interaction rules  
+track_interactions:
+  mode: creator  # only creator gets rewards
+  category: track_interactions
+  description: "Track interactions reward only the track creator"
+
+# Track playtime rules
+track_playtime:
+  mode: triad  # viewer/creator/chain get rewards
+  category: track_playtime
+  description: "Playtime rewards all three participants"
+
+# SIA (Live Session Interaction) rules
+sia_interactions:
+  mode: triad  # viewer/host/chain get rewards
+  category: sia_interactions
+  description: "Live session interactions reward viewer, host, and chain"
+
+# Advertising rules
+advertising:
+  mode: viewer  # only viewer gets rewards
+  category: advertising
+  description: "Advertising rewards only the viewer with burn rate applied"
+
+# Economic modes explanation:
+# mirror: viewer and creator receive identical rewards
+# creator: only creator receives rewards  
+# triad: viewer, creator, and chain each receive different rewards
+# viewer: only viewer receives rewards (used for advertising)

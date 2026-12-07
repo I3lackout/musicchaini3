@@ -1,0 +1,420 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_create_new{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_create_new.css') }}?v=20261115form1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        {% if host_session %}
+        <a href="{{ url_for('live_session_view', session_id=host_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% elif live_sessions %}
+        <a href="{{ url_for('live_session_view', session_id=live_sessions[0].live_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('live_session_create_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Create-First-Session" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+
+<div class="live-session-layout">
+    <section class="live-session-host-tools">
+        {% if host_session %}
+            <h2><span data-i18n="live_session_create_new.your_live_session_control">{{ _('live_session_create_new.your_live_session_control') }}</span></h2>
+            <p><strong>{{ host_session.title }}</strong> — {% if host_session.start_time %}started {{ host_session.start_time.strftime('%Y-%m-%d %H:%M UTC') }}{% else %}started recently{% endif %}</p>
+            <p>Viewers counted: {{ host_session.viewers_count or 0 }}</p>
+            {% if host_session.host_stream_enabled %}
+            <div class="live-ingest-info">
+                <h3><span data-i18n="live_session_create_new.musicchain_host_stream">{{ _('live_session_create_new.musicchain_host_stream') }}</span></h3>
+                <p><strong><span data-i18n="live_session_create_new.rtmp_ingest">{{ _('live_session_create_new.rtmp_ingest') }}</span></strong> <code>{{ host_session.ingest_url }}</code></p>
+                <p><strong><span data-i18n="live_session_create_new.playback_url">{{ _('live_session_create_new.playback_url') }}</span></strong> <code>{{ host_session.stream_url }}</code></p>
+                {% if host_session.ingest_key %}
+                <p><strong><span data-i18n="live_session_create_new.stream_key">{{ _('live_session_create_new.stream_key') }}</span></strong> <code>{{ host_session.ingest_key }}</code></p>
+                {% endif %}
+                <small class="hint"><span data-i18n="live_session_create_new.point_your_encoder_at_the_ingest_endpoint_with_the_strea">{{ _('live_session_create_new.point_your_encoder_at_the_ingest_endpoint_with_the_strea') }}</span></small>
+            </div>
+            {% endif %}
+            <form action="{{ url_for('live_session_end', session_id=host_session.id) }}" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-success btn-lg"><span data-i18n="live_session_create_new.create_live_session">{{ _('live_session_create_new.create_live_session') }}</span></button>
+            </form>
+            <a class="btn btn-secondary" href="{{ url_for('live_session', session_id=host_session.id) }}"><span data-i18n="live_session_create_new.view_session_page">{{ _('live_session_create_new.view_session_page') }}</span></a>
+        {% else %}
+            <h2><span data-i18n="live_session_create_new.launch_a_live_session">{{ _('live_session_create_new.launch_a_live_session') }}</span></h2>
+            <form action="{{ url_for('live_session_create_new') }}" method="post" class="live-session-form" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-row">
+                    <label for="title"></label>
+                    <input type="text" id="Session-Title" name="title" placeholder="Late Night Synthwave" required>
+                </div>
+                <div class="form-row">
+                    <label for="description"></label>
+                    <textarea id="Session-Title" name="description" rows="3" placeholder="Let everyone know what you are about to play."></textarea>
+                </div>
+                <div class="form-row">
+                    <label for="media_file"></label>
+                    <input type="file" id="media_file" name="media_file" accept="audio/*,video/*">
+                    <small class="hint"><span data-i18n="live_session_create_new.provide_an_audio_or_video_file_to_stream_directly_from_m">{{ _('live_session_create_new.provide_an_audio_or_video_file_to_stream_directly_from_m') }}</span></small>
+                </div>
+                <div class="form-row dual">
+                    <div>
+                        <label for="stream_url"></label>
+                        <input type="url" id="stream_url" name="stream_url" placeholder="https://...">
+                    </div>
+                    <div>
+                        <label for="preview_image_url"></label>
+                        <input type="url" id="preview_image_url" name="preview_image_url" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="checkbox-row">
+                        <input type="checkbox" name="use_musicchain_stream">
+                        Use MusicChain host stream (auto-generate ingest & playback URLs)
+                    </label>
+                    <small class="hint"><span data-i18n="live_session_create_new.leave_the_stream_url_blank_to_rely_solely_on_the_generat">{{ _('live_session_create_new.leave_the_stream_url_blank_to_rely_solely_on_the_generat') }}</span></small>
+                </div>
+                <div class="form-row dual">
+                    <div>
+                        <label for="start_time"></label>
+                        <input type="text" id="start_time" name="start_time" placeholder="2025-01-12 20:30">
+                    </div>
+                    <div class="checkbox-row">
+                        <label>
+                            <input type="checkbox" name="is_video" checked>
+                            Stream includes video
+                        </label>
+                    </div>
+                </div>
+                <div class="form-row dual">
+                    <div>
+                        <label for="session_type"></label>
+                        <select id="session_type" name="session_type">
+                            <option value="public"><span data-i18n="live_session_create_new.public">{{ _('live_session_create_new.public') }}</span></option>
+                            <option value="community"><span data-i18n="live_session_create_new.community">{{ _('live_session_create_new.community') }}</span></option>
+                            <option value="ticketed"><span data-i18n="live_session_create_new.ticketed">{{ _('live_session_create_new.ticketed') }}</span></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="advertising_campaign_id"></label>
+                        <input type="text" id="advertising_campaign_id" name="advertising_campaign_id" placeholder="Optional">
+                    </div>
+                </div>
+                <button type="submit"><span data-i18n="live_session_create_new.create_live_session">{{ _('live_session_create_new.create_live_session') }}</span></button>
+            </form>
+        {% endif %}
+    </section>
+
+    <section class="live-session-stage"
+             {% if selected_session %}
+             data-live-session="{{ selected_session.id }}"
+             data-watch-url="{{ watch_record_url or '' }}"
+             data-watch-enabled="{{ '1' if watch_tracking_enabled else '0' }}"
+             {% endif %}>
+        {% if selected_session %}
+            <header class="live-session-header">
+                <div>
+                    <h2>{{ selected_session.title }}</h2>
+                    <p class="host-line">
+                        Hosted by
+                        <a href="{{ url_for('user', username=selected_session.host.username, user_id=selected_session.host.id) }}">
+                            {{ selected_session.host.username }}
+                        </a>
+                    </p>
+                    <p class="meta"><span data-i18n="live_session_create_new.meta">{{ _('live_session_create_new.meta') }}</span></p>
+                    {% if selected_session.host_stream_enabled %}
+                    <p class="meta host-stream-note">
+                        MusicChain playback URL: <code>{{ selected_session.stream_url }}</code>
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="stats">
+                    <div>
+                        <strong><span data-i18n="live_session_create_new.unique_viewers">{{ _('live_session_create_new.unique_viewers') }}</span></strong>
+                        <span data-viewer-count>{{ session_stats.unique_viewers|default(0) }}</span>
+                    </div>
+                    <div>
+                        <strong><span data-i18n="live_session_create_new.total_sia_points">{{ _('live_session_create_new.total_sia_points') }}</span></strong>
+                        <span data-sia-points>{{ '%.2f'|format(session_stats.total_points|default(0)) }}</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="live-player">
+                {% if selected_session.stream_url %}
+                    {% set media_kind = selected_session.media_kind or ('video' if selected_session.is_video else 'video') %}
+                    {% if selected_session.media_mime %}
+                        {% set media_mime = selected_session.media_mime %}
+                    {% elif selected_session.stream_url and selected_session.stream_url.lower().endswith('.m3u8') %}
+                        {% set media_mime = 'application/x-mpegURL' %}
+                    {% elif media_kind == 'audio' %}
+                        {% set media_mime = 'audio/mpeg' %}
+                    {% else %}
+                        {% set media_mime = 'video/mp4' %}
+                    {% endif %}
+
+                    {% if media_kind == 'audio' %}
+                        <audio id="live-session-player" controls autoplay>
+                            <source src="{{ selected_session.stream_url }}" type="{{ media_mime }}">
+                            Your browser does not support the audio element.
+                        </audio>
+                    {% else %}
+                        <video id="live-session-player" controls playsinline autoplay muted>
+                            <source src="{{ selected_session.stream_url }}" type="{{ media_mime }}">
+                            Your browser does not support embedded live streams.
+                        </video>
+                    {% endif %}
+                {% else %}
+                    <div class="live-placeholder">
+                        <strong><span data-i18n="live_session_create_new.stream_not_connected_yet">{{ _('live_session_create_new.stream_not_connected_yet') }}</span></strong>
+                        <p><span data-i18n="live_session_create_new.ask_the_host_to_add_a_stream_url_or_enjoy_the_chat_vibes">{{ _('live_session_create_new.ask_the_host_to_add_a_stream_url_or_enjoy_the_chat_vibes') }}</span></p>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if selected_session.advertising_campaign %}
+            <aside class="live-ad-card">
+                <h3>{{ selected_session.advertising_campaign.emoji or '📢' }} Sponsored Spotlight</h3>
+                <p class="ad-title"><span data-i18n="live_session_create_new.ad_title">{{ _('live_session_create_new.ad_title') }}</span></p>
+                <p class="ad-desc"><span data-i18n="live_session_create_new.ad_desc">{{ _('live_session_create_new.ad_desc') }}</span></p>
+                <div class="ad-meta">
+                    <span>Reward: {{ '%.6f'|format(selected_session.advertising_campaign.reward_mccc or 0) }} McCC</span>
+                    <span>Budget left: {{ '%.6f'|format(selected_session.advertising_campaign.budget_mccc or 0) }} McCC</span>
+                </div>
+                {% if selected_session.advertising_campaign.content_url %}
+                    <a class="btn btn-ad" href="{{ selected_session.advertising_campaign.content_url }}" target="_blank" rel="noopener">
+                        Watch Ad
+                    </a>
+                {% endif %}
+            </aside>
+            {% endif %}
+
+            <section class="sia-action-panel">
+                <h3><span data-i18n="live_session_create_new.session_interactions">{{ _('live_session_create_new.session_interactions') }}</span></h3>
+                <p class="hint">
+                    Tap an action to send live energy. Costs &amp; rewards scale with your tier automatically.
+                </p>
+                <div class="sia-buttons">
+                    {% for action in sia_actions %}
+                        <button type="button"
+                                class="sia-button"
+                                data-sia-action="{{ action.key }}"
+                                data-cooldown="{{ action.cooldown }}">
+                            {{ action.icon }} {{ action.label }}
+                        </button>
+                    {% endfor %}
+                </div>
+                <div class="sia-status" data-sia-status></div>
+                <table class="sia-action-table">
+                    <thead>
+                        <tr>
+                            <th><span data-i18n="live_session_create_new.action">{{ _('live_session_create_new.action') }}</span></th>
+                            <th>Viewer Δ</th>
+                            <th><span data-i18n="live_session_create_new.host">{{ _('live_session_create_new.host') }}</span></th>
+                            <th><span data-i18n="live_session_create_new.chain">{{ _('live_session_create_new.chain') }}</span></th>
+                            <th><span data-i18n="live_session_create_new.cooldown">{{ _('live_session_create_new.cooldown') }}</span></th>
+                            <th><span data-i18n="live_session_create_new.points">{{ _('live_session_create_new.points') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for action in sia_actions %}
+                        <tr>
+                            <td>
+                                <strong>{{ action.icon }} {{ action.label }}</strong><br>
+                                <small>{{ action.description }}</small>
+                            </td>
+                            <td class="sia-totals">
+                                💎 {{ action.viewer.mccc }}<br>
+                                ⛽ {{ action.viewer.fuel }}<br>
+                                🛢️ {{ action.viewer.gas }}
+                            </td>
+                            <td class="sia-totals positive">
+                                💎 {{ action.host.mccc }}<br>
+                                ⛽ {{ action.host.fuel }}<br>
+                                🛢️ {{ action.host.gas }}
+                            </td>
+                            <td class="sia-totals chain">
+                                💎 {{ action.chain.mccc }}<br>
+                                ⛽ {{ action.chain.fuel }}<br>
+                                🛢️ {{ action.chain.gas }}
+                            </td>
+                            <td>{{ action.cooldown }} s</td>
+                            <td>{{ '%.1f'|format(action.points) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="sia-summary">
+                <h3><span data-i18n="live_session_create_new.live_session_totals">{{ _('live_session_create_new.live_session_totals') }}</span></h3>
+                <div class="totals-grid">
+                    <div>
+                        <h4><span data-i18n="live_session_create_new.viewer_balance_flow">{{ _('live_session_create_new.viewer_balance_flow') }}</span></h4>
+                        <p>💎 {{ session_stats.totals_formatted.viewer.mccc|default('+0.0000000000') }}</p>
+                        <p>⛽ {{ session_stats.totals_formatted.viewer.fuel|default('+0.0000000000') }}</p>
+                        <p>🛢️ {{ session_stats.totals_formatted.viewer.gas|default('+0.0000000000') }}</p>
+                    </div>
+                    <div>
+                        <h4><span data-i18n="live_session_create_new.host_rewards">{{ _('live_session_create_new.host_rewards') }}</span></h4>
+                        <p>💎 {{ session_stats.totals_formatted.host.mccc|default('+0.0000000000') }}</p>
+                        <p>⛽ {{ session_stats.totals_formatted.host.fuel|default('+0.0000000000') }}</p>
+                        <p>🛢️ {{ session_stats.totals_formatted.host.gas|default('+0.0000000000') }}</p>
+                    </div>
+                    <div>
+                        <h4><span data-i18n="live_session_create_new.chain_contribution">{{ _('live_session_create_new.chain_contribution') }}</span></h4>
+                        <p>💎 {{ session_stats.totals_formatted.chain.mccc|default('+0.0000000000') }}</p>
+                        <p>⛽ {{ session_stats.totals_formatted.chain.fuel|default('+0.0000000000') }}</p>
+                        <p>🛢️ {{ session_stats.totals_formatted.chain.gas|default('+0.0000000000') }}</p>
+                    </div>
+                </div>
+
+                {% if session_stats.breakdown_formatted %}
+                <h4><span data-i18n="live_session_create_new.per_action_breakdown">{{ _('live_session_create_new.per_action_breakdown') }}</span></h4>
+                <table class="sia-breakdown-table">
+                    <thead>
+                        <tr>
+                            <th><span data-i18n="live_session_create_new.action">{{ _('live_session_create_new.action') }}</span></th>
+                            <th><span data-i18n="live_session_create_new.count">{{ _('live_session_create_new.count') }}</span></th>
+                            <th>Viewer Δ</th>
+                            <th><span data-i18n="live_session_create_new.host">{{ _('live_session_create_new.host') }}</span></th>
+                            <th><span data-i18n="live_session_create_new.chain">{{ _('live_session_create_new.chain') }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for action, data in session_stats.breakdown_formatted.items() %}
+                        <tr>
+                            <td>{{ action|capitalize }}</td>
+                            <td>{{ data.count }}</td>
+                            <td class="sia-totals">
+                                💎 {{ data.viewer.mccc }}<br>
+                                ⛽ {{ data.viewer.fuel }}<br>
+                                🛢️ {{ data.viewer.gas }}
+                            </td>
+                            <td class="sia-totals positive">
+                                💎 {{ data.host.mccc }}<br>
+                                ⛽ {{ data.host.fuel }}<br>
+                                🛢️ {{ data.host.gas }}
+                            </td>
+                            <td class="sia-totals chain">
+                                💎 {{ data.chain.mccc }}<br>
+                                ⛽ {{ data.chain.fuel }}<br>
+                                🛢️ {{ data.chain.gas }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            </section>
+        {% else %}
+            <div class="live-placeholder">
+                <h2><span data-i18n="live_session_create_new.no_live_sessions_yet">{{ _('live_session_create_new.no_live_sessions_yet') }}</span></h2>
+                <p><span data-i18n="live_session_create_new.get_the_party_started_launch_a_live_session_and_appear_h">{{ _('live_session_create_new.get_the_party_started_launch_a_live_session_and_appear_h') }}</span></p>
+            </div>
+        {% endif %}
+    </section>
+
+    <aside class="live-session-sidebar">
+        <section>
+            <h3><span data-i18n="live_session_create_new.currently_live">{{ _('live_session_create_new.currently_live') }}</span></h3>
+            <ul>
+                {% if live_sessions %}
+                    {% for s in live_sessions %}
+                        <li>
+                            <a href="{{ url_for('live_session', session_id=s.id) }}">
+                                {{ s.title }} · {{ s.host.username }}
+                            </a>
+                            <small>Started {{ s.start_time.strftime('%H:%M UTC') }}</small>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li><span data-i18n="live_session_create_new.no_sessions_live_right_now">{{ _('live_session_create_new.no_sessions_live_right_now') }}</span></li>
+                {% endif %}
+            </ul>
+        </section>
+
+        <section>
+            <h3><span data-i18n="live_session_create_new.upcoming_sessions">{{ _('live_session_create_new.upcoming_sessions') }}</span></h3>
+            <ul>
+                {% if upcoming_sessions %}
+                    {% for s in upcoming_sessions %}
+                        <li>
+                            <a href="{{ url_for('live_session', session_id=s.id) }}">
+                                {{ s.title }} · {{ s.host.username }}
+                            </a>
+                            <small>Starts {{ s.start_time.strftime('%Y-%m-%d %H:%M UTC') }}</small>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li><span data-i18n="live_session_create_new.no_upcoming_sessions_announced">{{ _('live_session_create_new.no_upcoming_sessions_announced') }}</span></li>
+                {% endif %}
+            </ul>
+        </section>
+
+        <section>
+            <h3><span data-i18n="live_session_create_new.latest_session_interactions">{{ _('live_session_create_new.latest_session_interactions') }}</span></h3>
+            <ul class="recent-interactions">
+                {% if recent_interactions %}
+                    {% for item in recent_interactions %}
+                        <li>
+                            <div class="interaction-headline">
+                                <span>{{ item.icon or '💥' }} {{ item.label }}</span>
+                                <small>{{ item.timestamp.strftime('%H:%M:%S') }}</small>
+                            </div>
+                            <div class="interaction-detail">
+                                <span><span data-i18n="live_session_create_new.viewer">{{ _('live_session_create_new.viewer') }}</span></span>
+                                <a href="{{ url_for('user', username=item.viewer_username, user_id=item.viewer_id) }}">
+                                    {{ item.viewer_username }}
+                                </a>
+                            </div>
+                            <div class="interaction-totals">
+                                <span>Viewer Δ 💎 {{ item.viewer_rewards.mccc }}, ⛽ {{ item.viewer_rewards.fuel }}, 🛢️ {{ item.viewer_rewards.gas }}</span><br>
+                                <span>Host Δ 💎 {{ item.host_rewards.mccc }}, ⛽ {{ item.host_rewards.fuel }}, 🛢️ {{ item.host_rewards.gas }}</span>
+                            </div>
+                            <div class="interaction-points">Points: {{ '%.1f'|format(item.points) }}</div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li><span data-i18n="live_session_create_new.no_session_interactions_recorded_yet">{{ _('live_session_create_new.no_session_interactions_recorded_yet') }}</span></li>
+                {% endif %}
+            </ul>
+        </section>
+    </aside>
+</div>
+
+{% if selected_session %}
+<script src="{{ url_for('static', filename='js/live_session.js') }}"></script>
+{% endif %}
+
+{% endblock %} 

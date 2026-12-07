@@ -1,0 +1,30 @@
+/**
+ * Mobile overrides for cash
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .cash-cointainer,
+body.mc-mobile-web .cash-border {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+body.mc-mobile-web .cash-border canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+body.mc-mobile-web #font-size-24 {
+  font-size: 1.1rem !important;
+  word-break: break-word;
+}
+
+body.mc-mobile-web .btnbtn-success {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 8px;
+}

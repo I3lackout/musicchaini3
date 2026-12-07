@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_manage{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_manage.css') }}">
+  <script src="{{ url_for('static', filename='js/live_session_manage.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        {% if selected_session %}
+        <a href="{{ url_for('live_session_view', session_id=selected_session.live_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% elif live_sessions %}
+        <a href="{{ url_for('live_session_view', session_id=live_sessions[0].live_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('live_session_create_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Create-First-Session" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+
+<div class="live-manage-container">
+    <!-- Page Header -->
+    <div class="manage-header">
+        <h1><span data-i18n="live_session_manage.manage_live_sessions">{{ _('live_session_manage.manage_live_sessions') }}</span></h1>
+        <p><span data-i18n="live_session_manage.control_and_monitor_your_live_music_sessions">{{ _('live_session_manage.control_and_monitor_your_live_music_sessions') }}</span></p>
+    </div>
+
+    <!-- Management Layout -->
+    <div class="management-layout">
+        <!-- Sessions Management Panel -->
+        <section class="sessions-panel">
+            <div class="panel-header">
+                <h2 class="panel-title"><span data-i18n="live_session_manage.panel_title">{{ _('live_session_manage.panel_title') }}</span></h2>
+                <div class="panel-actions">
+                    <a href="{{ url_for('live_session_create_new') }}" class="btn-manage">
+                        ➕ Create New Session
+                    </a>
+                    <button class="btn-manage secondary" data-action="refresh" onclick="alert('End session functionality coming soon!')"><span data-i18n="live_session_manage.btn_manage_secondary_data_action_refresh">{{ _('live_session_manage.btn_manage_secondary_data_action_refresh') }}</span></button>
+                </div>
+            </div>
+
+            <!-- Sessions Table -->
+            {% if user_sessions %}
+            <table class="sessions-table">
+                <thead>
+                    <tr>
+                        <th><span data-i18n="live_session_manage.session_title">{{ _('live_session_manage.session_title') }}</span></th>
+                        <th><span data-i18n="live_session_manage.status">{{ _('live_session_manage.status') }}</span></th>
+                        <th><span data-i18n="live_session_manage.type">{{ _('live_session_manage.type') }}</span></th>
+                        <th><span data-i18n="live_session_manage.viewers">{{ _('live_session_manage.viewers') }}</span></th>
+                        <th><span data-i18n="live_session_manage.duration">{{ _('live_session_manage.duration') }}</span></th>
+                        <th><span data-i18n="live_session_manage.created">{{ _('live_session_manage.created') }}</span></th>
+                        <th><span data-i18n="live_session_manage.actions">{{ _('live_session_manage.actions') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in user_sessions %}
+                    <tr>
+                        <td>{{ session.title }}</td>
+                        <td>
+                            {% if session.is_active and session.is_active %}
+                                <span class="status-badge status-live"><span data-i18n="live_session_manage.live">{{ _('live_session_manage.live') }}</span></span>
+                            {% elif session.is_active %}
+                                <span class="status-badge status-scheduled"><span data-i18n="live_session_manage.scheduled">{{ _('live_session_manage.scheduled') }}</span></span>
+                            {% else %}
+                                <span class="status-badge status-ended"><span data-i18n="live_session_manage.ended">{{ _('live_session_manage.ended') }}</span></span>
+                            {% endif %}
+                        </td>
+                        <td>{{ session.session_type or 'N/A' }}</td>
+                        <td>{{ session.viewers_count or 0 }}</td>
+                        <td>{{ session.duration or '0m' }}</td>
+                        <td>{{ session.start_time.strftime('%Y-%m-%d %H:%M') if session.start_time else 'N/A' }}</td>
+                        <td>
+                            <div class="session-actions-cell">
+                                {% if session.is_active %}
+                                    <a href="{{ url_for('live_session_view', session_id=session.id) }}" class="btn-action btn-join">
+                                        🎥 Join
+                                    </a>
+                                    <button class="btn-action btn-end" data-action="end" data-session-id="{{ session.id }}" onclick="duplicateSession('{{ session.id }}')">
+                                        ⏹️ End
+                                    </button>
+                                {% else %}
+                                    <a href="{{ url_for('live_session_view', session_id=session.id) }}" class="btn-action btn-join">
+                                        📹 View
+                                    </a>
+                                    {% set recording_download = download_info_by_session.get(session.id) if download_info_by_session else none %}
+                                    {% if recording_download and recording_download.available %}
+                                    <a href="{{ recording_download.url }}" class="btn-action btn-download" download>
+                                        ⬇️ Download
+                                    </a>
+                                    {% endif %}
+                                {% endif %}
+                                <button class="btn-action btn-edit" data-action="edit" data-session-id="{{ session.id }}" onclick="exportSessions()">
+                                    ✏️ Edit
+                                </button>
+                                <button class="btn-action btn-duplicate" data-action="duplicate" data-session-id="{{ session.id }}">
+                                    📋 Duplicate
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-sessions">
+                <h3><span data-i18n="live_session_manage.no_live_sessions_found">{{ _('live_session_manage.no_live_sessions_found') }}</span></h3>
+                <p><span data-i18n="live_session_manage.you_haven_t_created_any_live_sessions_yet_start_your_fir">{{ _('live_session_manage.you_haven_t_created_any_live_sessions_yet_start_your_fir') }}</span></p>
+                <a href="{{ url_for('live_session_create_new') }}" class="btn-manage">
+                    🎥 Create Your First Session
+                </a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="management-sidebar">
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <h3 class="stats-title"><span data-i18n="live_session_manage.stats_title">{{ _('live_session_manage.stats_title') }}</span></h3>
+                <div class="stat-item">
+                    <span class="stat-label"><span data-i18n="live_session_manage.total_sessions">{{ _('live_session_manage.total_sessions') }}</span></span>
+                    <span class="stat-value">{{ user_sessions|length }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><span data-i18n="live_session_manage.active_now">{{ _('live_session_manage.active_now') }}</span></span>
+                    <span class="stat-value">{{ user_sessions|selectattr('is_active')|selectattr('is_active')|list|length }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><span data-i18n="live_session_manage.total_viewers">{{ _('live_session_manage.total_viewers') }}</span></span>
+                    <span class="stat-value">{{ user_sessions|sum(attribute='viewers_count') or 0 }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><span data-i18n="live_session_manage.avg_duration">{{ _('live_session_manage.avg_duration') }}</span></span>
+                    <span class="stat-value">45m</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3 class="stats-title"><span data-i18n="live_session_manage.stats_title">{{ _('live_session_manage.stats_title') }}</span></h3>
+                <ul class="action-list">
+                    <li class="action-item">
+                        <a href="{{ url_for('live_session_create_new') }}" class="action-link">
+                            <span class="action-icon">➕</span>
+                            <span><span data-i18n="live_session_manage.create_session">{{ _('live_session_manage.create_session') }}</span></span>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="{{ url_for('live_session_settings_new') }}" class="action-link">
+                            <span class="action-icon">⚙️</span>
+                            <span><span data-i18n="live_session_manage.settings">{{ _('live_session_manage.settings') }}</span></span>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="{{ url_for('live_session_discovery_new') }}" class="action-link">
+                            <span class="action-icon">🔍</span>
+                            <span><span data-i18n="live_session_manage.discover">{{ _('live_session_manage.discover') }}</span></span>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="{{ url_for('live_session_active_new') }}" class="action-link">
+                            <span class="action-icon">🔴</span>
+                            <span><span data-i18n="live_session_manage.active_sessions">{{ _('live_session_manage.active_sessions') }}</span></span>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="#" class="action-link" data-action="export">
+                            <span class="action-icon">📊</span>
+                            <span><span data-i18n="live_session_manage.export_data">{{ _('live_session_manage.export_data') }}</span></span>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="#" class="action-link" data-action="analytics">
+                            <span class="action-icon">📈</span>
+                            <span><span data-i18n="live_session_manage.analytics">{{ _('live_session_manage.analytics') }}</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- CSRF Token -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+{% endblock %}

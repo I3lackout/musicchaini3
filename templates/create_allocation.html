@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1><span data-i18n="create_allocation.create_governance_allocation">{{ _('create_allocation.create_governance_allocation') }}</span></h1>
+            <p><span data-i18n="create_allocation.allocate_itc_from_closed_epochs_to_governance_funds_and">{{ _('create_allocation.allocate_itc_from_closed_epochs_to_governance_funds_and') }}</span></p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Epoch Selection -->
+        <div class="card">
+            <h2>📋 Select Epoch</h2>
+            
+            {% if available_epochs %}
+            <div class="epoch-selector">
+                <h3><span data-i18n="create_allocation.available_epochs_for_allocation">{{ _('create_allocation.available_epochs_for_allocation') }}</span></h3>
+                {% for epoch in available_epochs %}
+                <div class="epoch-info">
+                    <div>
+                        <strong>{{ epoch.epoch_id }}</strong>
+                        <span class="status-badge status-{{ epoch.status }}">{{ epoch.status }}</span>
+                        <br>
+                        <small>Available: {{ "%.2f"|format(epoch.itc_in_total - epoch.itc_out_total) }} ITC</small>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="selectEpoch('{{ epoch.epoch_id }}', {{ (epoch.itc_in_total - epoch.itc_out_total)|float }})">
+                        Select
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                ⚠️ No epochs with available ITC are currently ready for allocation. Process pentablocks or create an epoch first.
+                <div class="actions" style="margin-top: 10px;">
+                    <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-primary btn-sm">📊 Dashboard</a>
+                    <a href="{{ url_for('itc_epoch.create_epoch') }}" class="btn btn-secondary btn-sm">🆕 Create Epoch</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Allocation Form -->
+        <div class="card" id="allocationForm" style="display: none;">
+            <h2><span data-i18n="create_allocation.allocation_details">{{ _('create_allocation.allocation_details') }}</span></h2>
+            
+            <!-- Success/Error Messages -->
+            {% if success_message %}
+            <div class="alert alert-success">
+                ✅ {{ success_message }}
+            </div>
+            {% endif %}
+            
+            {% if error_message %}
+            <div class="alert alert-error">
+                ❌ {{ error_message }}
+            </div>
+            {% endif %}
+            
+            <form method="POST" id="createAllocationForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" id="selected_epoch_id" name="epoch_id" required>
+                
+                <div class="form-group">
+                    <label><span data-i18n="create_allocation.selected_epoch">{{ _('create_allocation.selected_epoch') }}</span></label>
+                    <input type="text" id="epoch_display" readonly style="background: #f7fafc;">
+                </div>
+                
+                <div class="form-group">
+                    <label><span data-i18n="create_allocation.available_itc">{{ _('create_allocation.available_itc') }}</span></label>
+                    <input type="text" id="available_itc" readonly style="background: #f7fafc;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="allocation_type"><span data-i18n="create_allocation.allocation_type">{{ _('create_allocation.allocation_type') }}</span></label>
+                    <div class="allocation-types" id="allocationTypes">
+                        {% for type_key, type_name in allocation_types.items() %}
+                        <div class="allocation-type" onclick="selectAllocationType('{{ type_key }}', '{{ type_name }}')" data-type="{{ type_key }}">
+                            <h4>{{ type_name }}</h4>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="allocation_type" name="allocation_type" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount_itc"><span data-i18n="create_allocation.amount_itc">{{ _('create_allocation.amount_itc') }}</span></label>
+                        <input type="number" id="amount_itc" name="amount_itc" step="0.00000001" min="0.00000001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipient_type">Recipient Type</label>
+                        <select id="recipient_type" name="recipient_type" required>
+                            <option value="pool">Pool</option>
+                            <option value="ops_wallet">Operations Wallet</option>
+                            <option value="user">User</option>
+                            <option value="burn">Burn</option>
+                            <option value="contract">Smart Contract</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipient_id"><span data-i18n="create_allocation.recipient_user_id">{{ _('create_allocation.recipient_user_id') }}</span></label>
+                        <input type="text" id="recipient_id" name="recipient_id" placeholder="Optional ID (user ID, pool name, contract)">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title"><span data-i18n="create_allocation.title">{{ _('create_allocation.title') }}</span></label>
+                    <input type="text" id="title" name="title" required placeholder="Brief description of this allocation">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description"><span data-i18n="create_allocation.description">{{ _('create_allocation.description') }}</span></label>
+                    <textarea id="description" name="description" placeholder="Detailed explanation of this allocation..."></textarea>
+                </div>
+                
+                <div class="actions">
+                    <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                        ❌ Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        💰 Create Allocation
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Info Box -->
+        <div class="card">
+            <h2><span data-i18n="create_allocation.about_governance_allocations">{{ _('create_allocation.about_governance_allocations') }}</span></h2>
+            <div class="info-box">
+                <h4><span data-i18n="create_allocation.allocation_process">{{ _('create_allocation.allocation_process') }}</span></h4>
+                <ul>
+                    <li><strong><span data-i18n="create_allocation.select_epoch">{{ _('create_allocation.select_epoch') }}</span></strong><span data-i18n="create_allocation.choose_a_closed_epoch_with_available_itc">{{ _('create_allocation.choose_a_closed_epoch_with_available_itc') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.choose_type">{{ _('create_allocation.choose_type') }}</span></strong><span data-i18n="create_allocation.select_from_predefined_allocation_categories">{{ _('create_allocation.select_from_predefined_allocation_categories') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.set_amount">{{ _('create_allocation.set_amount') }}</span></strong><span data-i18n="create_allocation.specify_itc_amount_cannot_exceed_available">{{ _('create_allocation.specify_itc_amount_cannot_exceed_available') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.add_details">{{ _('create_allocation.add_details') }}</span></strong><span data-i18n="create_allocation.provide_title_and_description_for_transparency">{{ _('create_allocation.provide_title_and_description_for_transparency') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.execute">{{ _('create_allocation.execute') }}</span></strong><span data-i18n="create_allocation.allocations_start_as_proposed_and_can_be_executed">{{ _('create_allocation.allocations_start_as_proposed_and_can_be_executed') }}</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4><span data-i18n="create_allocation.allocation_categories">{{ _('create_allocation.allocation_categories') }}</span></h4>
+                <ul>
+                    <li><strong><span data-i18n="create_allocation.creator_pool">{{ _('create_allocation.creator_pool') }}</span></strong><span data-i18n="create_allocation.rewards_for_content_creators">{{ _('create_allocation.rewards_for_content_creators') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.dev_fund">{{ _('create_allocation.dev_fund') }}</span></strong><span data-i18n="create_allocation.development_and_maintenance">{{ _('create_allocation.development_and_maintenance') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.marketing">{{ _('create_allocation.marketing') }}</span></strong><span data-i18n="create_allocation.promotion_and_user_acquisition">{{ _('create_allocation.promotion_and_user_acquisition') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.ops_fund">{{ _('create_allocation.ops_fund') }}</span></strong><span data-i18n="create_allocation.operational_expenses">{{ _('create_allocation.operational_expenses') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.liquidity">{{ _('create_allocation.liquidity') }}</span></strong><span data-i18n="create_allocation.market_liquidity_provision">{{ _('create_allocation.market_liquidity_provision') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.buyback_burn">{{ _('create_allocation.buyback_burn') }}</span></strong><span data-i18n="create_allocation.token_buyback_programs">{{ _('create_allocation.token_buyback_programs') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.grants">{{ _('create_allocation.grants') }}</span></strong><span data-i18n="create_allocation.community_grants_and_initiatives">{{ _('create_allocation.community_grants_and_initiatives') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.insurance">{{ _('create_allocation.insurance') }}</span></strong><span data-i18n="create_allocation.risk_coverage_fund">{{ _('create_allocation.risk_coverage_fund') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.staking_rewards">{{ _('create_allocation.staking_rewards') }}</span></strong><span data-i18n="create_allocation.validator_rewards">{{ _('create_allocation.validator_rewards') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.emergency_fund">{{ _('create_allocation.emergency_fund') }}</span></strong><span data-i18n="create_allocation.emergency_reserves">{{ _('create_allocation.emergency_reserves') }}</span></li>
+                    <li><strong><span data-i18n="create_allocation.reserve">{{ _('create_allocation.reserve') }}</span></strong><span data-i18n="create_allocation.general_reserve_fund">{{ _('create_allocation.general_reserve_fund') }}</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <h3><span data-i18n="create_allocation.quick_actions">{{ _('create_allocation.quick_actions') }}</span></h3>
+            <div class="actions" style="justify-content: flex-start;">
+                <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                    📊 Dashboard
+                </a>
+                <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-secondary">
+                    📋 View Epochs
+                </a>
+                <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-secondary">
+                    🎨 Visual View
+                </a>
+                <a href="{{ url_for('itc_epoch.create_epoch') }}" class="btn btn-secondary">
+                    🆕 Create Epoch
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedEpoch = null;
+        let selectedType = null;
+        
+        function selectEpoch(epochId, availableITC) {
+            selectedEpoch = {
+                id: epochId,
+                available: availableITC
+            };
+            
+            document.getElementById('selected_epoch_id').value = epochId;
+            document.getElementById('epoch_display').value = epochId;
+            document.getElementById('available_itc').value = availableITC.toFixed(8) + ' ITC';
+            document.getElementById('allocationForm').style.display = 'block';
+            
+            // Scroll to form
+            document.getElementById('allocationForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function selectAllocationType(typeKey, typeName) {
+            // Remove previous selection
+            document.querySelectorAll('.allocation-type').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selection to clicked type
+            document.querySelector(`[data-type="${typeKey}"]`).classList.add('selected');
+            
+            selectedType = typeKey;
+            document.getElementById('allocation_type').value = typeKey;
+        }
+        
+        // Form validation
+        document.getElementById('createAllocationForm').addEventListener('submit', function(e) {
+            if (!selectedEpoch) {
+                e.preventDefault();
+                alert('Please select an epoch first');
+                return;
+            }
+
+            const amount = parseFloat(document.getElementById('amount_itc').value);
+            const available = parseFloat(selectedEpoch.available);
+            
+            if (amount > available) {
+                e.preventDefault();
+                alert(`Amount (${amount} ITC) exceeds available ITC (${available.toFixed(8)} ITC)`);
+                return;
+            }
+            
+            if (!selectedType) {
+                e.preventDefault();
+                alert('Please select an allocation type');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '⏳ Creating Allocation...';
+            submitBtn.disabled = true;
+            
+            // Re-enable after 5 seconds in case of error
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 5000);
+        });
+        
+        // Auto-format amount input
+        document.getElementById('amount_itc').addEventListener('input', function(e) {
+            const max = parseFloat(selectedEpoch ? selectedEpoch.available : 0);
+            const value = parseFloat(e.target.value);
+            
+            if (selectedEpoch && value > max) {
+                e.target.value = max.toFixed(8);
+            }
+        });
+
+        // Pre-select epoch or allocation type from query params
+        document.addEventListener('DOMContentLoaded', function() {
+            const preselectedEpochId = {{ (selected_epoch_id or '')|tojson }};
+            const preselectedType = {{ (selected_allocation_type or '')|tojson }};
+            const availableEpochs = {
+                {% for epoch in available_epochs %}
+                {{ epoch.epoch_id|tojson }}: {{ (epoch.itc_in_total - epoch.itc_out_total)|float }},
+                {% endfor %}
+            };
+
+            if (preselectedEpochId && Object.prototype.hasOwnProperty.call(availableEpochs, preselectedEpochId)) {
+                selectEpoch(preselectedEpochId, availableEpochs[preselectedEpochId]);
+            } else {
+                const epochIds = Object.keys(availableEpochs);
+                if (epochIds.length === 1) {
+                    selectEpoch(epochIds[0], availableEpochs[epochIds[0]]);
+                }
+            }
+
+            if (preselectedType) {
+                const typeCard = document.querySelector(`.allocation-type[data-type="${preselectedType}"]`);
+                if (typeCard) {
+                    selectAllocationType(preselectedType, typeCard.textContent.trim());
+                }
+            }
+        });
+    </script>
+</body>
+</html>

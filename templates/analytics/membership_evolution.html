@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Membership Evolution Analytics{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/membership_evolution_analytics.css') }}?v=4">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/listening_activity_charts.css') }}?v=1">
+<main class="container membership-evolution-page" id="membershipEvolutionPage" data-api="/api/membership-evolution/interactions" data-user-id="{{ user.id }}">
+    <a class="membership-evolution-back" href="{{ url_for('start', username=user.username) }}">← Back to my Analytics</a>
+    <header class="membership-evolution-hero">
+        <span class="membership-evolution-eyebrow">PRIVATE ACCOUNT ANALYTICS</span>
+        <h1>Membership Evolution</h1>
+        <p>Your economic history belongs to the moment it happened.</p>
+        <div class="membership-evolution-page-status" id="membershipEvolutionPageStatus" aria-live="polite">Loading your immutable snapshots…</div>
+    </header>
+    {% if current_user.is_authenticated and current_user.id == user.id %}
+      {% include 'partials/membership_xp_preview.html' %}
+    {% endif %}
+    <section class="membership-evolution-kpis" id="membershipEvolutionKpis" aria-label="Snapshot overview"></section>
+    <section class="membership-evolution-section">
+        <h2>Resource delta by membership period</h2>
+        <p>Actual event snapshots compared with their saved Iron baseline. Each resource has its own scale.</p>
+        <div class="membership-evolution-chart-grid">
+            <article><h3>McCC</h3><canvas id="membershipEvolutionChartMccc"></canvas></article>
+            <article><h3>FUEL</h3><canvas id="membershipEvolutionChartFuel"></canvas></article>
+            <article><h3>GAS</h3><canvas id="membershipEvolutionChartGas"></canvas></article>
+        </div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Listenings &amp; listeneds</h2>
+        <p>Listenings are playback commits you made. Listeneds are playback commits on your tracks. Each chart uses saved activity and includes recovered events under Legacy.</p>
+        <div id="membershipEvolutionActivity">{% include 'partials/listening_activity_charts.html' %}</div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Listener ↔ creator economics</h2>
+        <p>Compare your saved listening gains with gains on your own tracks, separated by membership active at the event.</p>
+        <div id="membershipEvolutionListeningSample" class="membership-evolution-sample-note"></div>
+        <div class="membership-evolution-chart-grid">
+            <article><h3>McCC delta · listener vs creator</h3><canvas id="membershipEvolutionRoleChartMccc"></canvas></article>
+            <article><h3>FUEL delta · listener vs creator</h3><canvas id="membershipEvolutionRoleChartFuel"></canvas></article>
+            <article><h3>GAS delta · listener vs creator</h3><canvas id="membershipEvolutionRoleChartGas"></canvas></article>
+        </div>
+        <h3 class="membership-evolution-combined-title">Combined listening legs · Iron → higher memberships</h3>
+        <p class="membership-evolution-combined-note">Listener rewards plus creator rewards on your tracks, grouped by the membership active for each role. Totals are gross role flows; the same playback can contribute to both sides.</p>
+        <div id="membershipEvolutionCombinedEmpty" class="membership-evolution-sample-note" hidden></div>
+        <div id="membershipEvolutionCombinedCharts" class="membership-evolution-chart-grid">
+            <article><h3>McCC · combined by tier</h3><canvas id="membershipEvolutionCombinedChartMccc"></canvas></article>
+            <article><h3>FUEL · combined by tier</h3><canvas id="membershipEvolutionCombinedChartFuel"></canvas></article>
+            <article><h3>GAS · combined by tier</h3><canvas id="membershipEvolutionCombinedChartGas"></canvas></article>
+        </div>
+        <div id="membershipEvolutionListenedTracks" class="membership-evolution-track-grid"></div>
+    </section>
+    <section class="membership-evolution-section" id="thermodynamicBoostLab">
+        <span class="membership-evolution-eyebrow">DESIGN SCENARIO · NO PURCHASES OR PAYOUTS</span>
+        <h2>Thermodynamic Boost Lab</h2>
+        <p>Compare three possible boost levels by energy cost and pressure uplift. Enter candidate values to see their relative pressure efficiency; these settings are local to this browser and do not change MusicChain economics.</p>
+        <div class="membership-evolution-targets">
+            <span><strong>Level I target:</strong> ~8h listening <em>or</em> ~40h of other people listening to your tracks</span>
+            <small>Proposed break-even activity goals; not guaranteed payouts. Resource costs and membership rules still need calibration.</small>
+        </div>
+        <div id="thermodynamicBoostLevels" class="membership-evolution-boost-grid"></div>
+        <div class="membership-evolution-boost-chart-wrap">
+            <h3>Pressure uplift per energy unit</h3>
+            <canvas id="thermodynamicBoostEfficiencyChart"></canvas>
+        </div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Membership timeline</h2>
+        <div id="membershipEvolutionTimeline" class="membership-evolution-timeline"></div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Economics by membership period</h2>
+        <p id="membershipEvolutionAttributionNote"></p>
+        <div id="membershipEvolutionPeriods" class="membership-evolution-period-grid"></div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Claims & listening</h2>
+        <div id="membershipEvolutionSources" class="membership-evolution-period-grid"></div>
+    </section>
+    <section class="membership-evolution-section">
+        <h2>Thermodynamic fields & efficiency</h2>
+        <div id="membershipEvolutionEfficiency" class="membership-evolution-period-grid"></div>
+    </section>
+</main>
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/listening_activity_charts.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='js/membership_evolution_analytics.js') }}?v=10" defer></script>
+{% endblock %}

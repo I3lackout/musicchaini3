@@ -1,0 +1,146 @@
+/* Dedicated MusicChain trade console styling */
+.musicchain-trade {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.musicchain-trade__hero {
+  background: radial-gradient(circle, rgba(255, 158, 196, 0.1), rgba(6, 7, 17, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+  color: #f4f4ff;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.35);
+}
+
+.musicchain-trade__hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.musicchain-trade__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.musicchain-trade__stat {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.musicchain-trade__stat span {
+  display: block;
+  font-size: 1.3rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.musicchain-trade__form,
+.musicchain-trade__offers,
+.musicchain-trade__history {
+  background: rgba(12, 10, 24, 0.95);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.musicchain-trade__form form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.musicchain-trade__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.musicchain-trade__form input,
+.musicchain-trade__form select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 14, 26, 0.9);
+  color: #fff;
+}
+
+.musicchain-trade__form button {
+  grid-column: 1 / -1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  background: linear-gradient(120deg, #ff6b81, #ff9ec4);
+  color: #08060e;
+}
+
+.musicchain-offers__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.musicchain-offers__table th,
+.musicchain-offers__table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.musicchain-offers__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.musicchain-offers__actions button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.musicchain-offers__actions .accept {
+  background: rgba(106, 230, 189, 0.14);
+  border-color: rgba(106, 230, 189, 0.4);
+  color: #74ffce;
+}
+
+.musicchain-offers__actions .cancel {
+  background: rgba(255, 138, 138, 0.14);
+  border-color: rgba(255, 138, 138, 0.5);
+  color: #ff9999;
+}
+
+.musicchain-note {
+  font-size: 0.85rem;
+  color: rgba(223, 223, 255, 0.75);
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .musicchain-trade__form form {
+    grid-template-columns: 1fr;
+  }
+  
+  .musicchain-offers__actions {
+    flex-direction: column;
+  }
+}

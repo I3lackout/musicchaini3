@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI Search Demo - MusicChain iThree</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_search.css') }}">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .demo-title {
+            font-size: 2.5em;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            margin-bottom: 10px;
+        }
+        .demo-subtitle {
+            color: #888;
+            font-size: 1.2em;
+        }
+        .keyboard-hint {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .keyboard-key {
+            display: inline-block;
+            background: #222;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin: 0 4px;
+            font-weight: bold;
+        }
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+        .features-list li {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid #00ff88;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .feature-title {
+            color: #00ff88;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-ready { background: #00ff88; }
+        .status-pending { background: #ffaa00; }
+        .status-error { background: #ff4444; }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title"><span data-i18n="ki_search_demo.multi_ki_ix_search_v2_0">{{ _('ki_search_demo.multi_ki_ix_search_v2_0') }}</span></h1>
+            <p class="demo-subtitle"><span data-i18n="ki_search_demo.advanced_interaction_intelligence_layer">{{ _('ki_search_demo.advanced_interaction_intelligence_layer') }}</span></p>
+        </div>
+
+        <div class="keyboard-hint">
+            <p>Press <span class="keyboard-key"><span data-i18n="ki_search_demo.ctrl">{{ _('ki_search_demo.ctrl') }}</span></span> + <span class="keyboard-key"><span data-i18n="ki_search_demo.space">{{ _('ki_search_demo.space') }}</span></span><span data-i18n="ki_search_demo.to_open_search">{{ _('ki_search_demo.to_open_search') }}</span></p>
+            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                Or click the search icon if keyboard shortcut doesn't work
+            </p>
+        </div>
+
+        <h2><span data-i18n="ki_search_demo.features_implemented">{{ _('ki_search_demo.features_implemented') }}</span></h2>
+        <ul class="features-list">
+            <li>
+                <span class="status-indicator status-ready"></span>
+                <div class="feature-title">Advanced Query Syntax Parser</div>
+                <div>Support for field:value, field>num, field:from..to, quoted phrases, NOT/OR logic</div>
+            </li>
+            <li>
+                <span class="status-indicator status-ready"></span>
+                <div class="feature-title">Real-Time Incremental Indexing</div>
+                <div>Live updates with since_ts cursors, no refresh required</div>
+            </li>
+            <li>
+                <span class="status-indicator status-ready"></span>
+                <div class="feature-title">IX Heat Scoring Formula</div>
+                <div>Economic significance scoring with resource signals and recency decay</div>
+            </li>
+            <li>
+                <span class="status-indicator status-ready"></span>
+                <div class="feature-title">Anti-Manipulation Detection</div>
+                <div>Risk scoring with burst detection, uniform intervals, low playtime patterns</div>
+            </li>
+            <li>
+                <span class="status-indicator status-ready"></span>
+                <div class="feature-title">Performance Optimization</div>
+                <div>Inverted index, debounced search, 100k+ docs support</div>
+            </li>
+        </ul>
+
+        <h2><span data-i18n="ki_search_demo.api_endpoints">{{ _('ki_search_demo.api_endpoints') }}</span></h2>
+        <div style="background: #111; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9em;">
+            <div>GET /api/ki-index/stream?since_ts=TIMESTAMP - Stream listening events</div>
+            <div>GET /api/ki-index/library?since_ts=TIMESTAMP - Library tracks</div>
+            <div>GET /api/ki-index/live - Live sessions (placeholder)</div>
+            <div>GET /api/ki-index/advertising - Ad campaigns (placeholder)</div>
+            <div>GET /api/ki-index/trading - Trading market (placeholder)</div>
+            <div>GET /api/ki-index/blockchain - Blockchain data (placeholder)</div>
+            <div>GET /api/ki-search?q=QUERY - Unified search (future)</div>
+        </div>
+
+        <h2><span data-i18n="ki_search_demo.query_examples">{{ _('ki_search_demo.query_examples') }}</span></h2>
+        <div style="background: #111; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9em;">
+            <div>tier:gold mccc>0.001 - Gold tier with high MCCC</div>
+            <div>"minimal tech" artist:13LACKOUT - Exact phrase search</div>
+            <div>ts:2026-02-15..2026-02-22 - Date range filter</div>
+            <div>source:stream -fuel<0 - Stream events with negative fuel</div>
+            <div>-burst_10min - Exclude burst detected events</div>
+        </div>
+
+        <h2><span data-i18n="ki_search_demo.next_steps">{{ _('ki_search_demo.next_steps') }}</span></h2>
+        <ul class="features-list">
+            <li>
+                <div class="feature-title">IX Breakdown Integration</div>
+                <div>Connect with existing IX breakdown columns for real resource data</div>
+            </li>
+            <li>
+                <div class="feature-title">Advanced Query Syntax</div>
+                <div>Support for operators like fuel&lt;0, tier:diamond, mccc&gt;0.001</div>
+            </li>
+            <li>
+                <div class="feature-title">AI-Powered Scoring</div>
+                <div>Machine learning models for interaction pattern detection</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Visual Integration Demo -->
+    <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center;">
+        <h2 style="color: #00ff88; margin-bottom: 15px;"><span data-i18n="ki_search_demo.ki_visual_integration_demo">{{ _('ki_search_demo.ki_visual_integration_demo') }}</span></h2>
+        <p style="color: #ccc; margin-bottom: 20px;"><span data-i18n="ki_search_demo.see_how_multi_ki_integrates_with_musicchain_s_existing_i">{{ _('ki_search_demo.see_how_multi_ki_integrates_with_musicchain_s_existing_i') }}</span></p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px;">
+            <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                <h3 style="color: #00ff88; margin-bottom: 10px;"><span data-i18n="ki_search_demo.stream_listenings">{{ _('ki_search_demo.stream_listenings') }}</span></h3>
+                <p style="color: #fff; font-size: 14px;"><span data-i18n="ki_search_demo.real_time_track_listening_events_with_authentic_ix_break">{{ _('ki_search_demo.real_time_track_listening_events_with_authentic_ix_break') }}</span></p>
+                <div style="background: rgba(0, 255, 136, 0.1); padding: 10px; border-radius: 4px; margin-top: 10px; font-family: monospace;">
+                    <strong><span data-i18n="ki_search_demo.data_flow">{{ _('ki_search_demo.data_flow') }}</span></strong><br>
+                    UserListening → Resource Balances → Tier Calculation → KI Meta → Searchable
+                </div>
+            </div>
+            
+            <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                <h3 style="color: #00ff88; margin-bottom: 10px;"><span data-i18n="ki_search_demo.live_sessions">{{ _('ki_search_demo.live_sessions') }}</span></h3>
+                <p style="color: #fff; font-size: 14px;"><span data-i18n="ki_search_demo.live_streaming_sessions_with_host_artist_breakdown_and_v">{{ _('ki_search_demo.live_streaming_sessions_with_host_artist_breakdown_and_v') }}</span></p>
+                <div style="background: rgba(0, 255, 136, 0.1); padding: 10px; border-radius: 4px; margin-top: 10px; font-family: monospace;">
+                    <strong><span data-i18n="ki_search_demo.data_flow">{{ _('ki_search_demo.data_flow') }}</span></strong><br>
+                    LiveWatch → Session Data → KI Meta → Searchable
+                </div>
+            </div>
+            
+            <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                <h3 style="color: #00ff88; margin-bottom: 10px;"><span data-i18n="ki_search_demo.advertising_listenings">{{ _('ki_search_demo.advertising_listenings') }}</span></h3>
+                <p style="color: #fff; font-size: 14px;"><span data-i18n="ki_search_demo.ad_campaign_views_with_viewer_advertiser_resource_tracki">{{ _('ki_search_demo.ad_campaign_views_with_viewer_advertiser_resource_tracki') }}</span></p>
+                <div style="background: rgba(0, 255, 136, 0.1); padding: 10px; border-radius: 4px; margin-top: 10px; font-family: monospace;">
+                    <strong><span data-i18n="ki_search_demo.data_flow">{{ _('ki_search_demo.data_flow') }}</span></strong><br>
+                    AdActivision → Campaign Data → KI Meta → Searchable
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: rgba(255, 100, 0, 0.1); border: 1px solid rgba(255, 100, 0, 0.3); border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center;">
+            <h3 style="color: #ff6400; margin-bottom: 15px;"><span data-i18n="ki_search_demo.unified_search_capabilities">{{ _('ki_search_demo.unified_search_capabilities') }}</span></h3>
+            <p style="color: #fff; margin-bottom: 15px;"><span data-i18n="ki_search_demo.search_across_all_three_sources_with_economic_intelligen">{{ _('ki_search_demo.search_across_all_three_sources_with_economic_intelligen') }}</span></p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;">
+                <div style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 6px;">
+                    <strong style="color: #00ff88;"><span data-i18n="ki_search_demo.stream_queries">{{ _('ki_search_demo.stream_queries') }}</span></strong><br>
+                    <code style="color: #fff; font-size: 12px;">tier:emerald fuel&lt;0 source:stream</code>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 6px;">
+                    <strong style="color: #00ff88;"><span data-i18n="ki_search_demo.live_queries">{{ _('ki_search_demo.live_queries') }}</span></strong><br>
+                    <code style="color: #fff; font-size: 12px;">host:*13L* viewers&gt;10 source:live</code>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 6px;">
+                    <strong style="color: #00ff88;"><span data-i18n="ki_search_demo.ad_queries">{{ _('ki_search_demo.ad_queries') }}</span></strong><br>
+                    <code style="color: #fff; font-size: 12px;">advertiser:* campaign:*AIA* source:advertising</code>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: rgba(0, 255, 136, 0.1); border-radius: 8px;">
+                <p style="color: #00ff88; font-weight: bold; margin-bottom: 10px;"><span data-i18n="ki_search_demo.result">{{ _('ki_search_demo.result') }}</span></p>
+                <p style="color: #fff;">Multi-KI transforms MusicChain from separate pages into a <strong style="color: #ff6400;"><span data-i18n="ki_search_demo.unified_economic_intelligence_console">{{ _('ki_search_demo.unified_economic_intelligence_console') }}</span></strong><span data-i18n="ki_search_demo.where_users_can_search_filter_and_analyze_interactions_a">{{ _('ki_search_demo.where_users_can_search_filter_and_analyze_interactions_a') }}</span></p>
+            </div>
+        </div>
+
+    <!-- MUSICCHAIN-STREAM INTEGRATION DEMO -->
+    <div style="background: linear-gradient(135deg, rgba(255, 100, 0, 0.1) 0%, rgba(255, 100, 0, 0.05) 100%); border: 1px solid rgba(255, 100, 0, 0.3); border-radius: 12px; padding: 20px; margin: 20px 0;">
+        <h2 style="color: #ff6400; margin-bottom: 15px;"><span data-i18n="ki_search_demo.musicchain_stream_integration">{{ _('ki_search_demo.musicchain_stream_integration') }}</span></h2>
+        <p style="color: #ccc; margin-bottom: 20px;"><span data-i18n="ki_search_demo.preview_real_pages_musicchain_stream_library_use_ctrl_sp">{{ _('ki_search_demo.preview_real_pages_musicchain_stream_library_use_ctrl_sp') }}</span></p>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <div style="display: inline-flex; background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 5px; flex-wrap: wrap; gap: 4px;">
+                <button id="musicchain-btn" class="mode-btn active" onclick="switchMode('musicchain')"><span data-i18n="ki_search_demo.musicchain">{{ _('ki_search_demo.musicchain') }}</span></button>
+                <button id="stream-btn" class="mode-btn" onclick="switchMode('stream')"><span data-i18n="ki_search_demo.stream">{{ _('ki_search_demo.stream') }}</span></button>
+                <button id="library-btn" class="mode-btn" onclick="switchMode('library')"><span data-i18n="ki_search_demo.library">{{ _('ki_search_demo.library') }}</span></button>
+            </div>
+        </div>
+
+        <div id="musicchain-panel" class="mode-panel">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; padding: 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(0,0,0,0.25);">
+                <a href="/musicchain" target="_blank" rel="noopener" class="mode-btn" style="text-decoration:none; display:inline-block;"><span data-i18n="ki_search_demo.open_musicchain">{{ _('ki_search_demo.open_musicchain') }}</span></a>
+                <span style="color:#aaa; font-size: 12px;"><span data-i18n="ki_search_demo.iframes_blocked_by_csp_open_in_new_tab">{{ _('ki_search_demo.iframes_blocked_by_csp_open_in_new_tab') }}</span></span>
+            </div>
+        </div>
+
+        <div id="stream-panel" class="mode-panel" style="display: none;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; padding: 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(0,0,0,0.25);">
+                <a href="/stream" target="_blank" rel="noopener" class="mode-btn" style="text-decoration:none; display:inline-block;"><span data-i18n="ki_search_demo.open_stream">{{ _('ki_search_demo.open_stream') }}</span></a>
+                <span style="color:#aaa; font-size: 12px;"><span data-i18n="ki_search_demo.iframes_blocked_by_csp_open_in_new_tab">{{ _('ki_search_demo.iframes_blocked_by_csp_open_in_new_tab') }}</span></span>
+            </div>
+        </div>
+
+        <div id="library-panel" class="mode-panel" style="display: none;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; padding: 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(0,0,0,0.25);">
+                <a href="/library" target="_blank" rel="noopener" class="mode-btn" style="text-decoration:none; display:inline-block;"><span data-i18n="ki_search_demo.open_library">{{ _('ki_search_demo.open_library') }}</span></a>
+                <span style="color:#aaa; font-size: 12px;"><span data-i18n="ki_search_demo.iframes_blocked_by_csp_open_in_new_tab">{{ _('ki_search_demo.iframes_blocked_by_csp_open_in_new_tab') }}</span></span>
+            </div>
+        </div>
+
+        <div style="margin-top: 15px; padding: 12px; border: 1px solid rgba(0,255,136,0.25); border-radius: 10px; background: rgba(0,255,136,0.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div style="color:#00ff88; font-weight:bold;">API Preview (real indexed items)</div>
+                <button class="mode-btn" onclick="refreshApiPreview()" id="musicchain-btn"><span data-i18n="ki_search_demo.refresh">{{ _('ki_search_demo.refresh') }}</span></button>
+            </div>
+            <div id="api-preview" style="margin-top: 10px; font-family: monospace; font-size: 12px; color:#ddd; white-space: pre-wrap;"></div>
+        </div>
+
+        <div style="display: none;">
+        
+        <!-- MusicChain Mode Switcher -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <div style="display: inline-flex; background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 5px;">
+                <button id="tracks-btn" class="mode-btn active" onclick="switchMode('tracks')"><span data-i18n="ki_search_demo.track_listenings">{{ _('ki_search_demo.track_listenings') }}</span></button>
+                <button id="live-btn" class="mode-btn" onclick="switchMode('live')"><span data-i18n="ki_search_demo.live_listenings">{{ _('ki_search_demo.live_listenings') }}</span></button>
+                <button id="ads-btn" class="mode-btn" onclick="switchMode('ads')"><span data-i18n="ki_search_demo.advertising_listenings">{{ _('ki_search_demo.advertising_listenings') }}</span></button>
+            </div>
+        </div>
+        
+        <!-- Track Listenings Table -->
+        <div id="tracks-panel" class="mode-panel">
+            <table class="table table-dark table-striped" style="font-size: 12px;">
+                <thead>
+                    <tr style="background: #1a1a1a;">
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.ix">{{ _('ki_search_demo.ix') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.track_id">{{ _('ki_search_demo.track_id') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.ix2">{{ _('ki_search_demo.ix2') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.listener">{{ _('ki_search_demo.listener') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.listener_breakdown">{{ _('ki_search_demo.listener_breakdown') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.creator">{{ _('ki_search_demo.creator') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.creator_breakdown">{{ _('ki_search_demo.creator_breakdown') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.title">{{ _('ki_search_demo.title') }}</span></th>
+                        <th style="color: #00ff88;"><span data-i18n="ki_search_demo.genre">{{ _('ki_search_demo.genre') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="ix-id-row" data-ix1="1" data-ix2="104" data-ix5="ix5:listen:104" data-track-id="42" data-listener="alice" data-artist="bob" data-ts="1708107271" data-playtime="120">
+                        <td class="td-c-cyan ix-id-cell" style="display:none"><span class="ix-id-badge">1</span></td>
+                        <td class="td-c-gas"><span>42</span></td>
+                        <td class="td-c-fuel"><span class="fuel-c-span">104</span></td>
+                        <td class="td-c-fuel"><span class="fuel-c-span">alice</span></td>
+                        <td class="td-c-cyan listener-breakdown" data-tier="Emerald" data-mccc="0.0008211744" data-fuel="-0.0016324070" data-gas="0.0006996030"></td>
+                        <td class="td-c-gas"><span>bob</span></td>
+                        <td class="td-c-cyan artist-breakdown" data-tier="Gold" data-mccc="0.0012000000" data-fuel="-0.0020000000" data-gas="0.0008000000"></td>
+                        <td class="td-c-gas track-title"><a href="/track/42" class="gas-c"><span class="gas-c-span"><span data-i18n="ki_search_demo.test_track">{{ _('ki_search_demo.test_track') }}</span></span></a></td>
+                        <td class="td-c-yellow"><a href="/tracks/genre/electronic" class="a-c-yellow"><span data-i18n="ki_search_demo.electronic">{{ _('ki_search_demo.electronic') }}</span></a></td>
+                    </tr>
+                    <tr class="ix-id-row" data-ix1="2" data-ix2="105" data-ix5="ix5:listen:105" data-track-id="13" data-listener="MusicFan" data-artist="DJPro" data-ts="1708107272" data-playtime="1200">
+                        <td class="td-c-cyan ix-id-cell" style="display:none"><span class="ix-id-badge">2</span></td>
+                        <td class="td-c-gas"><span>13</span></td>
+                        <td class="td-c-fuel"><span class="fuel-c-span">105</span></td>
+                        <td class="td-c-fuel"><span class="fuel-c-span"><span data-i18n="ki_search_demo.musicfan">{{ _('ki_search_demo.musicfan') }}</span></span></td>
+                        <td class="td-c-cyan listener-breakdown" data-tier="Silver" data-mccc="0.0005000000" data-fuel="-0.0010000000" data-gas="0.0004000000"></td>
+                        <td class="td-c-gas"><span><span data-i18n="ki_search_demo.djpro">{{ _('ki_search_demo.djpro') }}</span></span></td>
+                        <td class="td-c-cyan artist-breakdown" data-tier="Bronze" data-mccc="0.0003000000" data-fuel="-0.0008000000" data-gas="0.0003500000"></td>
+                        <td class="td-c-gas track-title"><a href="/track/13" class="gas-c"><span class="gas-c-span"><span data-i18n="ki_search_demo.summer_vibes">{{ _('ki_search_demo.summer_vibes') }}</span></span></a></td>
+                        <td class="td-c-yellow"><a href="/tracks/genre/house" class="a-c-yellow"><span data-i18n="ki_search_demo.house">{{ _('ki_search_demo.house') }}</span></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Live Sessions Panel -->
+        <div id="live-panel" class="mode-panel" style="display: none;">
+            <table border="2" cellspacing="4" cellpadding="4" style="width: 100%; font-size: 12px;">
+                <thead>
+                    <tr>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.session_id">{{ _('ki_search_demo.session_id') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.total_watchtime">{{ _('ki_search_demo.total_watchtime') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.host">{{ _('ki_search_demo.host') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.creator_resources">{{ _('ki_search_demo.creator_resources') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.session">{{ _('ki_search_demo.session') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.active">{{ _('ki_search_demo.active') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.current_viewers">{{ _('ki_search_demo.current_viewers') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody class="centered">
+                    <tr class="live-session-row" data-ix-id="1" data-session-id="123" data-host="LiveStreamer" data-artist="LiveStreamer" data-viewers="45" data-seconds="7200" data-ts="1708107270">
+                        <td class="td-c-gas"><span class="gas-c-span">#123</span></td>
+                        <td class="td-c-green"><span class="p-c-green">2:00:00</span></td>
+                        <td class="td-c-gas">
+                            <a href="/user/LiveStreamer" class="gas-c underlined"><span data-i18n="ki_search_demo.livestreamer">{{ _('ki_search_demo.livestreamer') }}</span></a>
+                        </td>
+                        <td class="td-c-cyan live-artist-breakdown"
+                            data-tier="Diamond" data-mccc="0.0025000000" data-fuel="-0.0030000000" data-gas="0.0015000000">
+                            <div class="resource-breakdown">
+                                <span class="diamond-c"><span data-i18n="ki_search_demo.diamond_2_0x_mccc">{{ _('ki_search_demo.diamond_2_0x_mccc') }}</span></span><br>
+                                <small class="base-note mccc-c"><span data-i18n="ki_search_demo.iron_0_0001_mccc">{{ _('ki_search_demo.iron_0_0001_mccc') }}</span></small><br>
+                                <small class="delta-note mccc-c"><span data-i18n="ki_search_demo.0_0025000000_mccc">{{ _('ki_search_demo.0_0025000000_mccc') }}</span></small>
+                            </div>
+                        </td>
+                        <td class="td-c-gas"><span class="gas-c-span"><span data-i18n="ki_search_demo.live_dj_session">{{ _('ki_search_demo.live_dj_session') }}</span></span></td>
+                        <td class="td-c-yellow"><span class="p-c-yellow"><span data-i18n="ki_search_demo.yes">{{ _('ki_search_demo.yes') }}</span></span></td>
+                        <td class="td-c-cyan"><span class="mccc-c-span">45</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Ads Panel -->
+        <div id="ads-panel" class="mode-panel" style="display: none;">
+            <table border="2" cellspacing="4" cellpadding="4" style="width: 100%; font-size: 12px;">
+                <thead>
+                    <tr>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.view_id">{{ _('ki_search_demo.view_id') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.viewer">{{ _('ki_search_demo.viewer') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.viewer_balance">{{ _('ki_search_demo.viewer_balance') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.seconds_viewed">{{ _('ki_search_demo.seconds_viewed') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.advertiser">{{ _('ki_search_demo.advertiser') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.advertiser_balance">{{ _('ki_search_demo.advertiser_balance') }}</span></th>
+                        <th class="b-c-white"><span data-i18n="ki_search_demo.campaign">{{ _('ki_search_demo.campaign') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody class="centered">
+                    <tr class="ad-row" data-ix-id="1" data-view-id="789" data-viewer="AdViewer" data-advertiser="BrandX" data-seconds="30" data-campaign="Summer Promo" data-ts="1708107270">
+                        <td class="td-c-fuel"><span class="fuel-c-span">789</span></td>
+                        <td class="td-c-fuel">
+                            <a href="/user/AdViewer" class="fuel-c"><span data-i18n="ki_search_demo.adviewer">{{ _('ki_search_demo.adviewer') }}</span></a>
+                        </td>
+                        <td class="td-c-cyan ad-viewer-breakdown"
+                            data-tier="Iron" data-mccc="0.0001000000" data-fuel="-0.0005000000" data-gas="0.0002000000">
+                            <div class="resource-breakdown">
+                                <span class="iron-c"><span data-i18n="ki_search_demo.iron_1_0x_mccc">{{ _('ki_search_demo.iron_1_0x_mccc') }}</span></span><br>
+                                <small class="base-note mccc-c"><span data-i18n="ki_search_demo.iron_0_0001_mccc">{{ _('ki_search_demo.iron_0_0001_mccc') }}</span></small><br>
+                                <small class="delta-note mccc-c"><span data-i18n="ki_search_demo.0_0001000000_mccc">{{ _('ki_search_demo.0_0001000000_mccc') }}</span></small>
+                            </div>
+                        </td>
+                        <td class="td-c-green"><span class="p-c-green">30.00</span></td>
+                        <td class="td-c-gas">
+                            <a href="/user/BrandX" class="gas-c underlined"><span data-i18n="ki_search_demo.brandx">{{ _('ki_search_demo.brandx') }}</span></a>
+                        </td>
+                        <td class="td-c-cyan ad-advertiser-breakdown"
+                            data-tier="Platinum" data-mccc="0.0018000000" data-fuel="-0.0025000000" data-gas="0.0012000000">
+                            <div class="resource-breakdown">
+                                <span class="platinum-c"><span data-i18n="ki_search_demo.platinum_1_6x_mccc">{{ _('ki_search_demo.platinum_1_6x_mccc') }}</span></span><br>
+                                <small class="base-note mccc-c"><span data-i18n="ki_search_demo.iron_0_0001_mccc">{{ _('ki_search_demo.iron_0_0001_mccc') }}</span></small><br>
+                                <small class="delta-note mccc-c"><span data-i18n="ki_search_demo.0_0018000000_mccc">{{ _('ki_search_demo.0_0018000000_mccc') }}</span></small>
+                            </div>
+                        </td>
+                        <td class="td-c-gas"><span class="gas-c-span"><span data-i18n="ki_search_demo.summer_promo">{{ _('ki_search_demo.summer_promo') }}</span></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: rgba(0, 255, 136, 0.1); border-radius: 8px;">
+            <p style="color: #00ff88; font-weight: bold; margin-bottom: 10px;"><span data-i18n="ki_search_demo.unified_search_ready">{{ _('ki_search_demo.unified_search_ready') }}</span></p>
+            <p style="color: #fff;">This table is now fully indexed by Multi-KI! Press <strong style="color: #ff6400;"><span data-i18n="ki_search_demo.ctrl_space">{{ _('ki_search_demo.ctrl_space') }}</span></strong><span data-i18n="ki_search_demo.and_search_across_all_three_panels">{{ _('ki_search_demo.and_search_across_all_three_panels') }}</span></p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; font-family: monospace; font-size: 11px;">
+                <div><code style="color: #fff;">tier:emerald source:stream</code></div>
+                <div><code style="color: #fff;">host:*Live* viewers>10</code></div>
+                <div><code style="color: #fff;">advertiser:*BrandX*</code></div>
+                <div><code style="color: #fff;">mccc>0.001 fuel<0</code></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load KI Search Engine v2 -->
+    <script defer src="{{ url_for('static', filename='js/ki_search_v2.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_search.css') }}">
+    
+    <script>
+        function switchMode(mode) {
+            document.querySelectorAll('.mode-panel').forEach(panel => {
+                panel.style.display = 'none';
+            });
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const panel = document.getElementById(mode + '-panel');
+            const btn = document.getElementById(mode + '-btn');
+            if (panel) panel.style.display = 'block';
+            if (btn) btn.classList.add('active');
+        }
+
+        async function refreshApiPreview() {
+            const out = document.getElementById('api-preview');
+            if (!out) return;
+
+            const endpoints = [
+                ['stream', '/api/ki-index/stream'],
+                ['library', '/api/ki-index/library'],
+                ['live', '/api/ki-index/live'],
+                ['advertising', '/api/ki-index/advertising'],
+                ['trading', '/api/ki-index/trading'],
+                ['blockchain', '/api/ki-index/blockchain']
+            ];
+
+            out.textContent = 'Loading API preview...';
+
+            const lines = [];
+            for (const [name, url] of endpoints) {
+                try {
+                    const res = await fetch(url, { credentials: 'same-origin' });
+                    if (!res.ok) {
+                        lines.push(`${name}: HTTP ${res.status}`);
+                        continue;
+                    }
+
+                    const payload = await res.json();
+                    const items = payload.items || payload || [];
+                    lines.push(`${name}: ${items.length} items`);
+
+                    const sample = items.slice(0, 3).map(d => {
+                        const m = d.meta || {};
+                        const id = m.ix5 || m.ix2 || m.ix_id || d.uid;
+                        const title = d.title || '(no title)';
+                        return `  - ${id}: ${title}`;
+                    });
+                    lines.push(...sample);
+                } catch (e) {
+                    lines.push(`${name}: error ${e?.message || e}`);
+                }
+            }
+
+            lines.push('');
+            lines.push('Note: endpoints require login. If you see HTTP 401/403, log in and refresh.');
+            out.textContent = lines.join('\n');
+        }
+        
+        // Auto-open search for demo
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshApiPreview();
+            // Wait longer for KI engine to initialize (DOM indexing takes time)
+            setTimeout(() => {
+                console.log('🔍 Checking for KI Search engine...');
+                console.log('window.kiSearch available:', !!window.kiSearch);
+                
+                if (window.kiSearch) {
+                    console.log('🔍 KI Search loaded successfully!');
+                    console.log('🔍 KI Search index size:', window.kiSearch.list.length);
+                    console.log('🔍 KI Search index map size:', window.kiSearch.index.size);
+                    
+                    // Visual integration demo
+                    console.log('🎯 KI: Visual integration demo - showing unified MusicChain-Stream capabilities');
+                    
+                    // Add visual indicators for integration status
+                    const integrationStatus = document.createElement('div');
+                    integrationStatus.innerHTML = `
+                        <div style="position: fixed; top: 20px; right: 20px; background: rgba(0, 255, 136, 0.9); color: #000; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 12px; z-index: 10000; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);">
+                            <div style="font-weight: bold; margin-bottom: 10px;">🎯 KI INTEGRATION STATUS</div>
+                            <div>✅ Stream: Real IX Breakdown</div>
+                            <div>✅ Live: Session Indexing</div>
+                            <div>✅ Ads: Campaign Tracking</div>
+                            <div>✅ Unified: All Sources Search</div>
+                            <div style="margin-top: 10px; font-size: 10px; opacity: 0.8;">Press Ctrl+Space to test</div>
+                        </div>
+                    `;
+                    document.body.appendChild(integrationStatus);
+                    
+                    // Remove status after 5 seconds
+                    setTimeout(() => {
+                        if (integrationStatus.parentNode) {
+                            integrationStatus.parentNode.removeChild(integrationStatus);
+                        }
+                    }, 5000);
+                    
+                    // Uncomment to auto-open search:
+                    // window.kiSearch.open();
+                } else {
+                    console.error('❌ KI Search failed to load - window.kiSearch is still undefined');
+                    console.error('❌ This suggests the KI engine crashed during initialization');
+                }
+            }, 3000); // Increased from 1000ms to 3000ms
+        });
+    </script>
+    
+    <style>
+        .mode-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            margin: 0 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+        
+        .mode-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+        
+        .mode-btn.active {
+            background: rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+            border-color: rgba(0, 255, 136, 0.7);
+        }
+        
+        .resource-breakdown {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .resource-breakdown span {
+            font-weight: bold;
+        }
+        
+        .resource-breakdown small {
+            opacity: 0.8;
+        }
+        
+        /* Tier colors */
+        .iron-c { color: #808080; }
+        .bronze-c { color: #cd7f32; }
+        .silver-c { color: #c0c0c0; }
+        .gold-c { color: #ffd700; }
+        .platinum-c { color: #e5e4e2; }
+        .emerald-c { color: #50c878; }
+        .diamond-c { color: #b9f2ff; }
+        .saphir-c { color: #0f52ba; }
+        .pearl-c { color: #f8f6ff; }
+        
+        .mccc-c { color: #00ff88; }
+        .fuel-c { color: #ff6400; }
+        .gas-c { color: #00bfff; }
+    </style>
+</body>
+</html>

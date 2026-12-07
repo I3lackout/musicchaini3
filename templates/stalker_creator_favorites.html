@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}stalker_creator_favorites{% endblock %}
+
+{% block title %}{{ target.username }} – Favourite Tracks{% endblock %}
+
+{% block content %}
+<style>
+  .stalker-creator {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .stalker-creator header h1 {
+    font-size: 2.2rem;
+    color: #c27dff;
+  }
+  .track-card {
+    border-radius: 14px;
+    padding: 18px;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  }
+  .track-card h3 {
+    color: #fff;
+  }
+  .track-card p {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 8px 0;
+  }
+  .stalker-tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+</style>
+<div class="stalker-creator">
+  <header>
+    <h1>Favorites from {{ target.username }}</h1>
+    <p>Tracks from this creator that you have bookmarked.</p>
+  </header>
+  {% if tracks %}
+    <div class="stalker-tracks">
+      {% for track in tracks %}
+        <article class="track-card">
+          <h3>{{ track.title }}</h3>
+          <p class="stalk-card__meta">Stalk Card Meta</p>
+          <p class="stalk-card__meta">Stalk Card Meta</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="stalk-hub__hint">Stalk Hub Hint</p>
+  {% endif %}
+</div>
+{% endblock %}

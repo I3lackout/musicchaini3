@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}test_pilot{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/test_pilot.css') }}?v=20260628b">
+<script src="{{ url_for('static', filename='js/test_pilot.js') }}?v=20260628b" defer></script>
+
+<section class="tp-page">
+  <header class="tp-hero">
+    <p class="tp-kicker">{{ ti('🧪 MusicChain Test Pilot Program', 'test_pilot') }}</p>
+    <h1 id="Headline-Test-Pilot">{{ title | default('MusicChain - Test Pilot', true) }}</h1>
+    <p class="tp-lead">{{ ti('Report bugs, try missions early, vote on ideas — earn XP, badges, and small ITC/McCC rewards.', 'test_pilot') }}</p>
+    {% if pilot_error %}
+    <p class="tp-status error" role="alert">{{ pilot_error }}</p>
+    {% endif %}
+    {% set p = dashboard.profile %}
+    <div class="tp-profile-card">
+      <div>
+        <p class="tp-level">{{ dashboard.level_label }}</p>
+        <p class="tp-meta">Member since {{ p.member_since_version or 'Beta v0.8' }} · Badge: {{ (p.badge_slug or 'test_pilot').replace('_', ' ').title() }}</p>
+      </div>
+      <div class="tp-stats">
+        <span><strong>{{ p.reputation_score }}</strong> reputation</span>
+        <span><strong>{{ p.suggestions_submitted }}</strong> suggestions</span>
+        <span><strong>{{ p.xp }}</strong> XP</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tp-grid">
+    <article class="tp-card">
+      <h2>{{ ti('Benefits', 'test_pilot') }}</h2>
+      <ul>
+        <li>🧪 Early access — features 3–14 days before release</li>
+        <li>🎁 Small ITC/McCC after completed testing rounds</li>
+        <li>🏅 Test Pilot badge &amp; cosmetic themes</li>
+        <li>📈 Reputation score &amp; invite-only experiments</li>
+      </ul>
+    </article>
+
+    <article class="tp-card tp-card-wide" id="tp-contribute">
+      <h2>{{ ti('Submit contribution', 'test_pilot') }}</h2>
+      <form id="tp-contribution-form" class="tp-form">
+        <label>Type
+          <select name="kind">
+            {% for slug, label, hint in dashboard.contribution_kinds %}
+            <option value="{{ slug }}">{{ label }} — {{ hint }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Feature area
+          <input name="feature_area" placeholder="Live Sessions, Trading, Matrix 313…">
+        </label>
+        <label>Title
+          <input name="title" required maxlength="255">
+        </label>
+        <label>Details
+          <textarea name="description" rows="4" required></textarea>
+        </label>
+        <button type="submit">{{ ti('Submit contribution', 'test_pilot') }}</button>
+      </form>
+      <p id="tp-contribute-status" class="tp-status" hidden role="status"></p>
+    </article>
+
+    <article class="tp-card tp-card-wide">
+      <h2>{{ ti('🧪 Test Missions', 'test_pilot') }}</h2>
+      {% for c in dashboard.campaigns %}
+      <div class="tp-mission" data-campaign-id="{{ c.id }}">
+        <h3>Mission #{{ c.mission_number }} — {{ c.title }}</h3>
+        <p>{{ c.goal }}</p>
+        <p class="tp-muted">{{ c.participants_label }}</p>
+        <p class="tp-muted">
+          Reward: +{{ '%.4f'|format(c.reward_itc|default(0)) }} ITC
+          {%- if c.reward_mccc %} · +{{ '%.4f'|format(c.reward_mccc) }} McCC{% endif -%}
+          · {{ c.duration_hours }}h window
+        </p>
+        {% if c.joined %}
+        <span class="tp-tag">Joined ✓</span>
+        {% else %}
+        <button type="button" class="tp-join-mission">{{ ti('Join mission', 'test_pilot') }}</button>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="tp-muted">No active missions right now — check back soon.</p>
+      {% endfor %}
+    </article>
+
+    <article class="tp-card tp-card-wide" id="tp-survey">
+      <h2>{{ ti('Quick survey', 'test_pilot') }}</h2>
+      <form id="tp-survey-form" class="tp-form">
+        <label>Feature tested
+          <input name="feature_name" value="Live Sessions" required>
+        </label>
+        <label>Overall experience (1–5 stars)
+          <input type="number" name="overall_stars" min="1" max="5" value="5">
+        </label>
+        <label>How easy was this feature?
+          <select name="ease_emoji">
+            <option value="😞">😞 Hard</option>
+            <option value="😐">😐 OK</option>
+            <option value="🙂" selected>🙂 Good</option>
+            <option value="😃">😃 Great</option>
+            <option value="🤩">🤩 Loved it</option>
+          </select>
+        </label>
+        <label>Did something confuse you?</label>
+        <textarea name="confuse_text" rows="2"></textarea>
+        <label>Did anything feel slow?</label>
+        <textarea name="slow_text" rows="2"></textarea>
+        <label>Would you use this again?</label>
+        <select name="use_again">
+          <option value="yes">Yes</option>
+          <option value="maybe">Maybe</option>
+          <option value="no">No</option>
+        </select>
+        <label>How important is this feature? (1–5)</label>
+        <input type="number" name="importance_stars" min="1" max="5" value="4">
+        <label>Any ideas?</label>
+        <textarea name="ideas_text" rows="3"></textarea>
+        <button type="submit">{{ ti('Submit survey', 'test_pilot') }}</button>
+      </form>
+      <p class="tp-muted">Didn't find your idea? <a href="#tp-features">Visit the Feature Request Board 💡</a></p>
+    </article>
+
+    <article class="tp-card tp-card-wide" id="tp-features">
+      <h2>{{ ti('Feature Request Board', 'test_pilot') }}</h2>
+      <form id="tp-idea-form" class="tp-form tp-form-inline">
+        <input name="title" placeholder="Idea title" required>
+        <input name="feature_area" placeholder="Area">
+        <textarea name="description" rows="2" placeholder="Describe your idea" required></textarea>
+        <button type="submit">{{ ti('Submit idea', 'test_pilot') }}</button>
+      </form>
+      <ul class="tp-ideas" id="tp-ideas-list">
+        {% for idea in dashboard.feature_ideas %}
+        <li class="tp-idea" data-idea-id="{{ idea.id }}">
+          <div>
+            <strong>{{ idea.title }}</strong>
+            <span class="tp-tag tp-tag-{{ idea.status }}">{{ idea.status.replace('_', ' ') }}</span>
+            <p>{{ (idea.description or '')[:180] }}{% if (idea.description or '')|length > 180 %}…{% endif %}</p>
+          </div>
+          <button type="button" class="tp-vote-btn">👍 {{ idea.vote_count }}</button>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="tp-card tp-card-wide">
+      <h2>{{ ti('Your recent contributions', 'test_pilot') }}</h2>
+      <ul class="tp-contrib-list">
+        {% for c in dashboard.contributions %}
+        <li><span class="tp-tag">{{ c.kind }}</span> <strong>{{ c.title }}</strong> — {{ c.status }}</li>
+        {% else %}
+        <li class="tp-muted">No contributions yet — submit your first report above.</li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+</section>
+{% endblock %}

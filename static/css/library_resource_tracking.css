@@ -1,0 +1,189 @@
+/* ====== Library Resource Tracking Button & Sidebar ====== */
+
+/* IMPORTANT: Override any global button styles */
+.library-btn-primary,
+.library-btn-secondary {
+  all: unset;
+  /* Re-apply our specific styles */
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.library-resource-tracking-toggle {
+  position: fixed;
+  top: calc(50% + 60px); /* Position below KAI domino (which is at 50%) */
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 100, 0, 0.9); /* Bright orange for visibility */
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1002; /* Higher z-index */
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(255, 100, 0, 0.5); /* Add glow */
+}
+
+.library-resource-tracking-toggle:hover {
+  background: rgba(0, 100, 200, 0.8);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.library-resource-tracking-toggle img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0.8);
+  transition: filter 0.3s ease;
+}
+
+.library-resource-tracking-toggle:hover img {
+  filter: brightness(1.2);
+}
+
+.library-sidebar-resource-tracking {
+  position: fixed;
+  top: calc(50% + 100px); /* Position below button */
+  left: -350px;
+  width: 320px;
+  max-height: 80vh;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 1000;
+  transition: left 0.3s ease;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+
+.library-sidebar-resource-tracking.show {
+  left: 10px;
+}
+
+.library-resource-tracking-container h3 {
+  color: #fff;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.library-tracking-date {
+  margin-bottom: 20px;
+}
+
+.library-tracking-date label {
+  color: #fff;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.library-tracking-date input {
+  width: 100%;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.library-tracking-date input:focus {
+  outline: none;
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 5px rgba(0, 229, 255, 0.3);
+}
+
+.library-tracking-stats h4 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.library-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.library-stat-label {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.library-stat-value {
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.library-tracking-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.library-btn-primary {
+  background: linear-gradient(135deg, #ff7a18, #00e5ff) !important;
+  color: #fff !important;
+}
+
+.library-btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(255, 122, 24, 0.4) !important;
+}
+
+.library-btn-secondary {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.library-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .library-resource-tracking-toggle {
+    top: calc(50% + 50px);
+    left: 5px;
+    width: 35px;
+    height: 35px;
+  }
+  
+  .library-resource-tracking-toggle img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .library-sidebar-resource-tracking {
+    width: 280px;
+    left: -320px;
+  }
+  
+  .library-sidebar-resource-tracking.show {
+    left: 5px;
+  }
+}

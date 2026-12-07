@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}500{% endblock %}
+
+{% block content %}
+<body>
+    <h1 data-i18n="error.500_title">{{ _('error.500_title') }}</h1>
+    <img src="/static/img/500.jpeg" alt="500" title="500" class="PNF"/>
+    <p data-i18n="error.500_lead">{{ _('error.500_lead') }}</p>
+</body>
+{% endblock %}

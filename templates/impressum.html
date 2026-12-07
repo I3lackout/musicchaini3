@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}impressum{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="impressum">🖋️🏛️ <span data-i18n="impressum.impressum">{{ _('impressum.impressum') }}</span> 🏛️🖋️</h1>
+    </br>
+    {% include 'partials/legal_effective_date.html' %}
+    <p><span data-i18n="impressum.welcome_to_the_musicchain_impressum_page_this_section_pr">{{ _('impressum.welcome_to_the_musicchain_impressum_page_this_section_pr') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_company">{{ _('impressum.heading_company') }}</span></h3>
+    <p><strong><span data-i18n="impressum.company_name">{{ _('impressum.company_name') }}</span></strong><span data-i18n="impressum.musicchain_inc">{{ _('impressum.musicchain_inc') }}</span></p>
+    <p><strong><span data-i18n="impressum.legal_form">{{ _('impressum.legal_form') }}</span></strong><span data-i18n="impressum.decentralized_application_dapp_based_on_blockchain_techn">{{ _('impressum.decentralized_application_dapp_based_on_blockchain_techn') }}</span></p>
+    <p><strong><span data-i18n="impressum.registered_office">{{ _('impressum.registered_office') }}</span></strong><span data-i18n="impressum.insert_address">{{ _('impressum.insert_address') }}</span></p>
+    <p><strong><span data-i18n="impressum.phone_number">{{ _('impressum.phone_number') }}</span></strong><span data-i18n="impressum.insert_phone_number">{{ _('impressum.insert_phone_number') }}</span></p>
+    <p><strong><span data-i18n="impressum.support_email">{{ _('impressum.support_email') }}</span></strong> <a href="mailto:support@musicchaini3.com"><span data-i18n="impressum.support_musicchaini3_com">{{ _('impressum.support_musicchaini3_com') }}</span></a></p>
+    <p><strong><span data-i18n="impressum.newsletter_opt_in">{{ _('impressum.newsletter_opt_in') }}</span></strong> <a href="mailto:newsletter@musicchaini3.com"><span data-i18n="impressum.newsletter_musicchaini3_com">{{ _('impressum.newsletter_musicchaini3_com') }}</span></a></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_directors">{{ _('impressum.heading_directors') }}</span></h3>
+    <p><strong><span data-i18n="impressum.name">{{ _('impressum.name') }}</span></strong> <span data-i18n="impressum.insert_name_s">{{ _('impressum.insert_name_s') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_vat">{{ _('impressum.heading_vat') }}</span></h3>
+    <p><strong><span data-i18n="impressum.vat_id">{{ _('impressum.vat_id') }}</span></strong><span data-i18n="impressum.insert_vat_identification_number">{{ _('impressum.insert_vat_identification_number') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_responsible">{{ _('impressum.heading_responsible') }}</span></h3>
+    <p>
+        <span data-i18n="impressum.body_responsible_content">{{ _('impressum.body_responsible_content') }}</span>
+        <a href="mailto:support@musicchaini3.com"><span data-i18n="impressum.support_musicchaini3_com">{{ _('impressum.support_musicchaini3_com') }}</span></a>.
+        <span data-i18n="impressum.body_responsible_newsletter">{{ _('impressum.body_responsible_newsletter') }}</span>
+        <a href="mailto:newsletter@musicchaini3.com"><span data-i18n="impressum.newsletter_musicchaini3_com">{{ _('impressum.newsletter_musicchaini3_com') }}</span></a>.
+    </p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_disclaimer">{{ _('impressum.heading_disclaimer') }}</span></h3>
+    <p><span data-i18n="impressum.body_disclaimer">{{ _('impressum.body_disclaimer') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_ip">{{ _('impressum.heading_ip') }}</span></h3>
+    <p><span data-i18n="impressum.all_content_provided_on_musicchain_including_text_images">{{ _('impressum.all_content_provided_on_musicchain_including_text_images') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="impressum.heading_privacy">{{ _('impressum.heading_privacy') }}</span></h3>
+    <p>
+        <span data-i18n="impressum.body_privacy_policy_lead">{{ _('impressum.body_privacy_policy_lead') }}</span>
+        <a href="{{ url_for('dataprivacy.dataprivacy') }}" class="FD-Link underlined p-c-orange"><span data-i18n="impressum.dataprivacy">{{ _('impressum.dataprivacy') }}</span></a>
+        <span data-i18n="impressum.body_privacy_policy_tail">{{ _('impressum.body_privacy_policy_tail') }}</span>
+    </p>
+    </br>
+
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+h1 {
+    color: red !important;
+}
+
+.p-c-yellow {
+    color: yellow !important;
+}

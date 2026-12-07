@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}ad_settings{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114settings">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261114settings">
+{% endblock %}
+
+{% block title %}⚙️ Advertising Settings</div>
+{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold mb-4"><span data-i18n="ad_settings.text_2xl_font_bold_mb_4">{{ _('ad_settings.text_2xl_font_bold_mb_4') }}</span></h1>
+
+  <form method="POST" action="/advertising/settings/update" class="space-y-4">
+    <div>
+      <label class="block font-medium"><span data-i18n="ad_settings.block_font_medium">{{ _('ad_settings.block_font_medium') }}</span></label>
+      <input type="text" name="brand_name" value="{{ advertiser.brand_name }}" class="input">
+    </div>
+
+    <div>
+      <label class="block font-medium"><span data-i18n="ad_settings.block_font_medium">{{ _('ad_settings.block_font_medium') }}</span></label>
+      <input type="url" name="website" value="{{ advertiser.website }}" class="input">
+    </div>
+
+    <div>
+      <label class="block font-medium"><span data-i18n="ad_settings.block_font_medium">{{ _('ad_settings.block_font_medium') }}</span></label>
+      <input type="email" name="contact_email" value="{{ advertiser.contact_email }}" class="input">
+    </div>
+
+    <div>
+      <label class="block font-medium"><span data-i18n="ad_settings.block_font_medium">{{ _('ad_settings.block_font_medium') }}</span></label>
+      <textarea name="description" class="input h-32">{{ advertiser.description }}</textarea>
+    </div>
+
+    <div class="flex justify-between items-center mt-4">
+      <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"><span data-i18n="ad_settings.save_settings">{{ _('ad_settings.save_settings') }}</span></button>
+
+      {% if not advertiser.verified %}
+        <span class="text-yellow-400 text-sm"><span data-i18n="ad_settings.awaiting_verification">{{ _('ad_settings.awaiting_verification') }}</span></span>
+      {% else %}
+        <span class="text-green-400 text-sm"><span data-i18n="ad_settings.verified_advertiser">{{ _('ad_settings.verified_advertiser') }}</span></span>
+      {% endif %}
+    </div>
+  </form>
+</div></div>
+
+{% endblock %}

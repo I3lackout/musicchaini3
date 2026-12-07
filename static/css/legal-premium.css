@@ -1,0 +1,296 @@
+/* Premium legal/info pages — shared wrapper styles (musicchaini3) */
+
+.legal-premium {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  color: #e8e8f0;
+}
+
+.legal-premium > h1,
+.legal-premium h1 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background:
+    radial-gradient(900px 320px at 85% -20%, rgba(255, 32, 32, 0.14), transparent 60%),
+    radial-gradient(700px 320px at 5% 120%, rgba(0, 229, 255, 0.10), transparent 60%),
+    #0b0b10;
+  position: relative;
+  overflow: hidden;
+}
+
+.legal-premium > h1::after,
+.legal-premium h1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.legal-premium .mc-legal-effective-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9a9ab0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  margin: 0.75rem 0 0;
+}
+
+.legal-premium .mc-legal-effective-date strong {
+  color: #00e5ff;
+  font-weight: 600;
+}
+
+.legal-premium section,
+.legal-premium .cookie-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #101018;
+  padding: 1.5rem 1.75rem;
+  margin: 1.25rem 0;
+}
+
+.legal-premium h2,
+.legal-premium h3,
+.legal-premium .Footer-Heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legal-premium h2::before,
+.legal-premium h3::before,
+.legal-premium .Footer-Heading::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff2020, #ff6b7a);
+  box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+  flex-shrink: 0;
+}
+
+.legal-premium p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #b8b8cc;
+  margin: 0 0 0.75rem;
+}
+
+.legal-premium p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-premium ul {
+  list-style: none;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.legal-premium ul li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #b8b8cc;
+}
+
+.legal-premium ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #00e5ff, #00b8d4);
+  transform: rotate(45deg);
+}
+
+.legal-premium ul li strong {
+  color: #ffffff;
+}
+
+.legal-premium a {
+  color: #00e5ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.legal-premium a:hover {
+  color: #7df3ff;
+  border-bottom-color: #00e5ff;
+}
+
+.legal-premium strong {
+  color: #ffffff;
+}
+
+/* Forms (bug report, feature request) */
+.legal-premium form,
+.legal-premium .feature-request-page form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.legal-premium label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9a9ab0;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.legal-premium input[type='text'],
+.legal-premium input[type='email'],
+.legal-premium textarea,
+.legal-premium select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b0b10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #f0f0f8;
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.legal-premium input:focus,
+.legal-premium textarea:focus,
+.legal-premium select:focus {
+  outline: none;
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+}
+
+.legal-premium button[type='submit'],
+.legal-premium input[type='submit'] {
+  justify-self: start;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0b0b10;
+  background: linear-gradient(135deg, #ff2020, #ff6b7a);
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.legal-premium button[type='submit']:hover,
+.legal-premium input[type='submit']:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Blog posts */
+.legal-premium .blog-posts {
+  display: grid;
+  gap: 1rem;
+}
+
+.legal-premium .blog-post {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #12121c 0%, #0d0d14 100%);
+  padding: 1.25rem 1.4rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.legal-premium .blog-post:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Email address lists (shared partial) */
+.legal-premium .mc-legal-emails {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.legal-premium .mc-legal-emails li {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #b8b8cc;
+}
+
+.legal-premium .mc-legal-emails li strong {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.legal-premium .mc-legal-emails a {
+  color: #00e5ff;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.legal-premium .mc-legal-emails-heading {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7a7a92;
+}
+
+.legal-premium .mc-legal-emails--secondary li {
+  background: transparent;
+  border-style: dashed;
+}
+
+.legal-premium .mc-legal-emails-note {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #7a7a92;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .legal-premium {
+    padding: 1rem 0.75rem 3rem;
+  }
+  .legal-premium > h1,
+  .legal-premium h1 {
+    padding: 1.4rem 1.2rem;
+  }
+  .legal-premium section {
+    padding: 1.15rem 1.1rem;
+  }
+}

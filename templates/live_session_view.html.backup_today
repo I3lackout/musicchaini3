@@ -1,0 +1,678 @@
+{% extends 'base.html' %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_view.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/automation_panel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/csp_fixes.css') }}">
+{% endblock %}
+
+{% block additional_scripts %}
+{{ super() }}
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/live_socket.js') }}"></script>
+<script src="{{ url_for('static', filename='js/screen_share_debug.js') }}"></script>
+<script src="{{ url_for('static', filename='js/webrtc_connection_test.js') }}"></script>
+<script src="{{ url_for('static', filename='js/live_session_webrtc.js') }}?v=20260309-2"></script>
+<script src="{{ url_for('static', filename='js/webrtc_screen_share.js') }}?v=20260309-2"></script>
+<script src="{{ url_for('static', filename='js/host_screen_share_manager.js') }}"></script>
+<script src="{{ url_for('static', filename='js/viewer_webrtc.js') }}"></script>
+<script src="{{ url_for('static', filename='js/live_session_view.js') }}?v=20260311-1"></script>
+<script src="{{ url_for('static', filename='js/automation_panel.js') }}?v=20260309-2"></script>
+<script src="/static/js/live_session_viewer_db.js"></script>
+<script src="/static/js/webrtc_db_integration.js"></script>
+<script src="{{ url_for('static', filename='js/live_session_config.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<!-- DEBUG: This is live_session_view.html (CSP-safe version) -->
+
+<!-- Live Session Configuration Meta Tags -->
+<meta name="session-id" content="{{ session.id }}">
+<meta name="current-username" content="{{ (current_user.username if current_user.is_authenticated else 'Viewer') }}">
+<meta name="current-user-id" content="{{ (current_user.id if current_user.is_authenticated else 'null') }}">
+<meta name="display-name" content="{{ (current_user.username if current_user.is_authenticated else 'Viewer') }}">
+<meta name="is-host" content="{{ 'true' if is_host else 'false' }}">
+
+<!-- Live Session Endpoints (JSON) -->
+<meta name="live-session-endpoints" content='{
+    "id": {{ session.id|tojson }},
+    "endBroadcastUrl": {{ url_for('live_session_end_broadcast', session_id=session.id)|tojson }},
+    "sendGiftUrl": {{ url_for('live_session_send_gift', session_id=session.id)|tojson }}
+}'>
+
+<!-- Debug Information Meta Tags -->
+<meta name="debug-session-id" content="{{ session.id }}">
+<meta name="debug-session-host-id" content="{{ session.host_id }}">
+<meta name="debug-current-user-id" content="{{ current_user.id }}">
+<meta name="debug-session-is-active" content="{{ session.is_active }}">
+
+<!-- CSRF Token for external JavaScript -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        {% if selected_session %}
+        <a href="{{ url_for('live_session_view', session_id=selected_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% elif live_sessions %}
+        <a href="{{ url_for('live_session_view', session_id=live_sessions[0].id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('live_session_create_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Create-First-Session" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+
+<div class="live-session-view">
+    <header class="live-header">
+        <div class="session-info">
+            <h1 class="session-title">{{ session.title }}</h1>
+            <div class="session-meta">
+                <span class="meta-item">
+                    🎥 Host: <strong>{{ host_user.username if host_user else 'Unknown' }}</strong>
+                </span>
+                <span class="meta-item">
+                    📋 {{ session.session_type or 'Live Session' }}
+                </span>
+                <span class="meta-item">
+                    👥 <span id="viewerCount">{{ session.viewers_count or 0 }}</span> viewers
+                </span>
+                <span class="meta-item live-indicator">
+                    🔴 LIVE
+                </span>
+            </div>
+        </div>
+        <div class="session-actions">
+            {% if session.is_active and session.host_id == current_user.id %}
+            <button id="toggleBroadcast" class="btn btn-danger">
+                ⏹️ End Broadcast
+            </button>
+            {% elif session.is_active %}
+            <a href="#" id="joinLiveBtn" class="join-live-btn">
+                🎥 Join Live
+            </a>
+            {% endif %}
+            <button id="toggleFullscreen" class="btn btn-secondary">
+                🖥️ Fullscreen
+            </button>
+            <button id="shareSession" class="btn btn-primary">
+                📤 Share
+            </button>
+            <!-- Automation Toggle -->
+            <button id="toggleAutomation" class="btn btn-automation">
+                🤖 Automation
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="live-main">
+        <!-- Video Section -->
+        <section class="video-section">
+            <div class="video-container">
+                <video id="hostVideo" class="video-element" autoplay muted playsinline></video>
+                <div class="video-overlay">
+                    <div class="video-label">🎥 {{ host_user.username if host_user else 'Unknown' }}</div>
+                    <div class="video-controls">
+                        <button id="toggleMute" class="control-btn">🔊</button>
+                        <button id="toggleVideo" class="control-btn">📹</button>
+                        {% if is_host %}
+                        <button id="endBroadcastBtn" class="control-btn">🛑</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screen Share -->
+            <div id="screenShareContainer" class="video-container">
+                <video id="screenShareVideo" autoplay playsinline class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🖥️ Screen Share</div>
+                </div>
+            </div>
+            
+            <!-- Viewer Remote Video (for receiving host stream) -->
+            <div id="viewerRemoteContainer" class="video-container">
+                <video id="viewerRemoteVideo" playsinline controls class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🎥 Live Stream</div>
+                </div>
+            </div>
+            
+            <!-- Viewer Remote Screen Share (for receiving host screen share) -->
+            <div id="viewerScreenContainer" class="video-container">
+                <video id="viewerScreenVideo" autoplay playsinline muted class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🖥️ Host Screen Share</div>
+                </div>
+            </div>
+            
+            <!-- WebRTC Screen Share Elements -->
+            <div id="localScreenShareContainer" class="video-container">
+                <video id="localScreenShareVideo" autoplay playsinline muted class="video-element"></video>
+                <div class="video-overlay">
+                    <div class="screen-label">🖥️ Your Screen Share</div>
+                </div>
+            </div>
+            
+            <!-- Embedded Live Session Iframes -->
+            <div id="embeddedSessionContainer" class="video-container">
+                <iframe 
+                    id="embeddedSessionFrame"
+                    src=""
+                    width="100%"
+                    height="480"
+                    frameborder="0"
+                    allow="camera; microphone; display-capture; fullscreen; autoplay"
+                    title="Embedded Live Session">
+                </iframe>
+                <div class="video-overlay">
+                    <div class="screen-label">📺 Embedded Session</div>
+                </div>
+            </div>
+            
+            <!-- Guest Stream Iframe -->
+            <div id="guestStreamContainer" class="video-container">
+                <iframe 
+                    id="guestStreamFrame"
+                    src=""
+                    width="100%"
+                    height="360"
+                    frameborder="0"
+                    allow="camera; microphone; display-capture; fullscreen; autoplay"
+                    title="Guest Stream">
+                </iframe>
+                <div class="video-overlay">
+                    <div class="screen-label">🎥 Guest Stream</div>
+                </div>
+            </div>
+            
+            <div id="remoteScreenShareContainer" class="video-container">
+                <h4>📺 Remote Screen Shares</h4>
+                <div id="remoteScreenShareList">
+                    <!-- Remote screen shares will be added here dynamically -->
+                </div>
+            </div>
+            
+            <!-- Broadcast Controls (for host) -->
+            {% if session.is_active and session.host_id == current_user.id %}
+            <div class="broadcast-controls">
+                <div class="device-select-group">
+                    <label>📹 Camera:</label>
+                    <select id="cameraSelect" class="form-select">
+                        <option value="">Select Camera</option>
+                    </select>
+                    <span class="device-indicator" id="cameraIndicator"></span>
+                    <span class="device-status" id="cameraStatus">No camera selected</span>
+                </div>
+                
+                <div class="device-select-group">
+                    <label>🎤 Microphone:</label>
+                    <select id="micSelect" class="form-select">
+                        <option value="">Select Microphone</option>
+                    </select>
+                    <span class="device-indicator" id="micIndicator"></span>
+                    <span class="device-status" id="micStatus">No microphone selected</span>
+                </div>
+                
+                <div class="control-row">
+                    <button id="toggleCamera" class="btn btn-success">📹 Start Camera</button>
+                    <button id="toggleMicrophone" class="btn btn-success">🎤 Start Mic</button>
+                </div>
+            </div>
+            <div class="control-group">
+                <button id="toggleScreenShare" class="btn btn-info">🖥️ Share Screen</button>
+                <button id="recordSession" class="btn btn-warning">⏺️ Record</button>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Chat Section -->
+        <section class="chat-section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>💬 Live Chat</h3>
+                    <span id="onlineCount">0 online</span>
+                </div>
+                
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message system">
+                        🎉 Welcome to the live session! Chat is now active.
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Type a message..." maxlength="500">
+                        <button id="sendMessageBtn" class="btn btn-primary">Send</button>
+                    </div>
+                    {% if is_host %}
+                    <div class="host-controls">
+                        <button id="endBroadcastBtn" class="btn btn-danger">
+                            🛑 End Broadcast
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Participants -->
+            <div class="participants-container">
+                <div class="participants-header">
+                    <h4>👥 Participants</h4>
+                    <span id="participantCount">0</span>
+                </div>
+                <div id="participantsList" class="participants-list">
+                    <!-- Participants will be dynamically added here -->
+                </div>
+                
+                <!-- Enhanced Tip Menu -->
+                <div class="tip-menu-container">
+                    <div class="tip-menu-header">
+                        <h4>💝 Support the Stream</h4>
+                    </div>
+                    
+                    <!-- Love Section -->
+                    <div class="tip-action-section">
+                        <div class="tip-action-header">
+                            <span class="tip-action-icon">💝</span>
+                            <span class="tip-action-title">Send Love</span>
+                        </div>
+                        <div class="tip-options">
+                            <div class="tip-resource-selector">
+                                <label>Resource:</label>
+                                <select id="loveResource" class="resource-select">
+                                    <option value="MCCC">MCCC</option>
+                                    <option value="FUEL">FUEL</option>
+                                    <option value="GAS">GAS</option>
+                                </select>
+                            </div>
+                            <div class="tip-amount-options">
+                                <button class="tip-amount-btn" data-action="love" data-amount="1" data-multiplier="1">1x</button>
+                                <button class="tip-amount-btn" data-action="love" data-amount="5" data-multiplier="1">5x</button>
+                                <button class="tip-amount-btn" data-action="love" data-amount="10" data-multiplier="1">10x</button>
+                                <button class="tip-amount-btn" data-action="love" data-amount="1" data-multiplier="1.1">1.1x</button>
+                                <button class="tip-amount-btn" data-action="love" data-amount="1" data-multiplier="0.9">0.9x</button>
+                            </div>
+                            <div class="custom-tip-row">
+                                <input type="number" id="loveCustomAmount" placeholder="Custom amount" min="1" step="1">
+                                <input type="number" id="loveCustomMultiplier" placeholder="Multiplier" min="0.1" step="0.1" value="1">
+                                <button id="sendLoveCustom" class="btn btn-love">Send Love</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Boost Section -->
+                    <div class="tip-action-section">
+                        <div class="tip-action-header">
+                            <span class="tip-action-icon">🚀</span>
+                            <span class="tip-action-title">Send Boost</span>
+                        </div>
+                        <div class="tip-options">
+                            <div class="tip-resource-selector">
+                                <label>Resource:</label>
+                                <select id="boostResource" class="resource-select">
+                                    <option value="MCCC">MCCC</option>
+                                    <option value="FUEL">FUEL</option>
+                                    <option value="GAS">GAS</option>
+                                </select>
+                            </div>
+                            <div class="tip-amount-options">
+                                <button class="tip-amount-btn" data-action="boost" data-amount="5" data-multiplier="1">5x</button>
+                                <button class="tip-amount-btn" data-action="boost" data-amount="10" data-multiplier="1">10x</button>
+                                <button class="tip-amount-btn" data-action="boost" data-amount="25" data-multiplier="1">25x</button>
+                                <button class="tip-amount-btn" data-action="boost" data-amount="10" data-multiplier="1.2">1.2x</button>
+                                <button class="tip-amount-btn" data-action="boost" data-amount="10" data-multiplier="0.8">0.8x</button>
+                            </div>
+                            <div class="custom-tip-row">
+                                <input type="number" id="boostCustomAmount" placeholder="Custom amount" min="1" step="1">
+                                <input type="number" id="boostCustomMultiplier" placeholder="Multiplier" min="0.1" step="0.1" value="1">
+                                <button id="sendBoostCustom" class="btn btn-boost">Send Boost</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip Section -->
+                    <div class="tip-action-section">
+                        <div class="tip-action-header">
+                            <span class="tip-action-icon">💰</span>
+                            <span class="tip-action-title">Send Tip</span>
+                        </div>
+                        <div class="tip-options">
+                            <div class="tip-resource-selector">
+                                <label>Resource:</label>
+                                <select id="tipResource" class="resource-select">
+                                    <option value="MCCC">MCCC</option>
+                                    <option value="FUEL">FUEL</option>
+                                    <option value="GAS">GAS</option>
+                                </select>
+                            </div>
+                            <div class="tip-amount-options">
+                                <button class="tip-amount-btn" data-action="tip" data-amount="1" data-multiplier="1">1 MCCC</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="5" data-multiplier="1">5 MCCC</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="10" data-multiplier="1">10 MCCC</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="25" data-multiplier="1">25 MCCC</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="50" data-multiplier="1">50 MCCC</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="10" data-multiplier="1.5">1.5x</button>
+                                <button class="tip-amount-btn" data-action="tip" data-amount="10" data-multiplier="0.7">0.7x</button>
+                            </div>
+                            <div class="custom-tip-row">
+                                <input type="number" id="tipCustomAmount" placeholder="Custom amount" min="1" step="1">
+                                <input type="number" id="tipCustomMultiplier" placeholder="Multiplier" min="0.1" step="0.1" value="1">
+                                <button id="sendTipCustom" class="btn btn-tip">Send Tip</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip Message -->
+                    <div class="tip-message-section">
+                        <textarea id="tipMessage" placeholder="Add a message (optional)" maxlength="200"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Session Info -->
+    <div class="session-info-bar">
+        <div class="info-item">
+            <span class="label">📊 Quality</span>
+            <span id="qualityIndicator" class="value">HD</span>
+        </div>
+        <div class="info-item">
+            <span class="label">⏱️ Duration</span>
+            <span id="sessionDuration" class="value">00:00:00</span>
+        </div>
+        <div class="info-item">
+            <span class="label">🎵 Track</span>
+            <span id="currentTrack" class="value">No track playing</span>
+        </div>
+        <div class="info-item">
+            <span class="label">💰 Tips</span>
+            <span id="tipCount" class="value">0 MCCC</span>
+        </div>
+    </div>
+</div>
+
+<!-- 🤖 Automation Panel -->
+<div id="automationPanel" class="automation-panel">
+    <div class="automation-header">
+        <h3>🤖 Automation Control</h3>
+        <button id="closeAutomationPanel" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="automation-content">
+        <!-- Quick Actions -->
+        <div class="automation-section">
+            <h4>⚡ Quick Actions</h4>
+            <div class="automation-buttons">
+                <button id="autoStartStream" class="btn btn-automation">
+                    🚀 Auto Start Stream
+                </button>
+                <button id="autoSetupOBS" class="btn btn-automation">
+                    🎥 Setup OBS Scenes
+                </button>
+                <button id="autoLoadContent" class="btn btn-automation">
+                    📁 Load Content Queue
+                </button>
+                <button id="autoStartMonitoring" class="btn btn-automation">
+                    📊 Start Monitoring
+                </button>
+            </div>
+        </div>
+
+        <!-- Workflow Templates -->
+        <div class="automation-section">
+            <h4>📋 Workflow Templates</h4>
+            <div class="workflow-selector">
+                <select id="workflowTemplate" class="form-select">
+                    <option value="">Select Workflow...</option>
+                    <option value="daily_show">🎵 Daily Music Show</option>
+                    <option value="weekly_podcast">🎙️ Weekly Podcast</option>
+                    <option value="dj_set">🎧 DJ Set</option>
+                    <option value="tutorial">📚 Tutorial Session</option>
+                    <option value="emergency">🚨 Emergency Stream</option>
+                </select>
+                <button id="executeWorkflow" class="btn btn-primary">
+                    ▶️ Execute Workflow
+                </button>
+            </div>
+        </div>
+
+        <!-- OBS Control -->
+        <div class="automation-section">
+            <h4>🎥 OBS Studio Control</h4>
+            <div class="obs-controls">
+                <!-- Source Switching -->
+                <div class="control-row">
+                    <label>Video Source:</label>
+                    <div class="source-buttons">
+                        <button id="switchToWebcam" class="btn btn-outline source-btn" data-source="webcam">
+                            📹 Webcam
+                        </button>
+                        <button id="switchToOBS" class="btn btn-outline source-btn" data-source="obs">
+                            🎥 OBS Virtual Camera
+                        </button>
+                        <button id="switchToScreenShare" class="btn btn-outline source-btn" data-source="screen">
+                            🖥️ Screen Share
+                        </button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span id="currentSourceStatus" class="source-status">Current: None</span>
+                </div>
+                
+                <!-- Scene Control -->
+                <div class="control-row">
+                    <label>Scene:</label>
+                    <select id="obsSceneSelect" class="form-select">
+                        <option value="Starting Soon">Starting Soon</option>
+                        <option value="Live Performance">Live Performance</option>
+                        <option value="Chat Overlay">Chat Overlay</option>
+                        <option value="Ending Soon">Ending Soon</option>
+                    </select>
+                    <button id="switchOBSScene" class="btn btn-secondary">
+                        🔄 Switch Scene
+                    </button>
+                </div>
+                <div class="control-row">
+                    <button id="startOBSStream" class="btn btn-success">
+                        ▶️ Start OBS Stream
+                    </button>
+                    <button id="stopOBSStream" class="btn btn-danger">
+                        ⏹️ Stop OBS Stream
+                    </button>
+                    <button id="startOBSRecording" class="btn btn-warning">
+                        ⏺️ Start Recording
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Pipeline -->
+        <div class="automation-section">
+            <h4>📁 Content Pipeline</h4>
+            <div class="content-controls">
+                <div class="control-row">
+                    <label>Playlist:</label>
+                    <select id="playlistSelect" class="form-select">
+                        <option value="">Select Playlist...</option>
+                        <option value="daily_show">Daily Show Playlist</option>
+                        <option value="dj_set">DJ Set Playlist</option>
+                        <option value="podcast">Podcast Playlist</option>
+                    </select>
+                    <button id="loadPlaylist" class="btn btn-secondary">
+                        📂 Load Playlist
+                    </button>
+                </div>
+                <div class="control-row">
+                    <button id="processMedia" class="btn btn-info">
+                        ⚙️ Process Media Files
+                    </button>
+                    <button id="generatePreview" class="btn btn-info">
+                        🖼️ Generate Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monitoring -->
+        <div class="automation-section">
+            <h4>📊 Monitoring & Analytics</h4>
+            <div class="monitoring-controls">
+                <div class="control-row">
+                    <button id="toggleRealTimeMonitoring" class="btn btn-success">
+                        📈 Real-time Monitoring
+                    </button>
+                    <button id="generateReport" class="btn btn-secondary">
+                        📋 Generate Report
+                    </button>
+                </div>
+                <div class="control-row">
+                    <label>Alerts:</label>
+                    <div class="alert-settings">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertHighViewers" checked>
+                            High Viewer Count
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertStreamQuality" checked>
+                            Stream Quality Issues
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alertTipsSpike" checked>
+                            Tips Spike
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduled Sessions -->
+        <div class="automation-section">
+            <h4>📅 Scheduled Sessions</h4>
+            <div class="schedule-controls">
+                <div class="control-row">
+                    <label>Template:</label>
+                    <select id="scheduleTemplate" class="form-select">
+                        <option value="daily_show">Daily Show</option>
+                        <option value="weekly_podcast">Weekly Podcast</option>
+                        <option value="dj_set">DJ Set</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label>Date & Time:</label>
+                    <input type="datetime-local" id="scheduleDateTime" class="form-control">
+                    <button id="scheduleSession" class="btn btn-primary">
+                        📅 Schedule Session
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation Status -->
+        <div class="automation-section">
+            <h4>🔧 System Status</h4>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="status-label">OBS Connection:</span>
+                    <span id="obsStatus" class="status-value">🔴 Disconnected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Content Pipeline:</span>
+                    <span id="pipelineStatus" class="status-value">🔴 Inactive</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Monitoring:</span>
+                    <span id="monitoringStatus" class="status-value">🔴 Inactive</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Database:</span>
+                    <span id="databaseStatus" class="status-value">🟢 Connected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Automation Status Indicator -->
+<div id="automationStatus" class="automation-status">
+    <span class="status-dot"></span>
+    <span class="status-text">Automation</span>
+</div>
+
+<!-- Emoji Picker Modal -->
+<div id="emojiPicker" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4>Choose Emoji</h4>
+            <button id="closeEmojiPicker" class="close-btn">&times;</button>
+        </div>
+        <div class="emoji-grid">
+            <!-- Emojis will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Additional elements needed by JavaScript -->
+<div id="hostContainer" class="hidden"></div>
+
+<!-- Device status labels -->
+<span id="selectedCameraLabel" class="hidden"></span>
+<span id="selectedMicLabel" class="hidden"></span>
+
+<!-- Emoji and gift controls -->
+<button id="toggleEmoji" class="hidden">😊</button>
+<button id="toggleGift" class="hidden">🎁</button>
+<button id="clearChat" class="hidden">🗑️</button>
+
+<!-- Gift modal elements -->
+<div id="giftModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4>Send Gift</h4>
+            <button id="closeGiftModal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Gift functionality coming soon!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Additional video element for fallback -->
+<video id="viewerVideo" class="hidden" autoplay playsinline></video>
+
+<!-- Automation Manager Script -->
+<script src="{{ url_for('static', filename='js/automation_manager.js') }}"></script>
+
+{% endblock %}

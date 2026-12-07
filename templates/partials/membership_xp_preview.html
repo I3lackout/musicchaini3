@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/premium_progression.css', v=1) }}">
+<section class="membership-xp-preview"
+  data-membership-xp="{{ url_for('i3ank.membership_xp_preview_api') }}"
+  {% if xp_snapshot is defined %}data-xp-snapshot='{{ xp_snapshot|tojson }}'{% endif %}>
+  <h2 class="premium-heading">Membership XP preview</h2>
+  <p class="premium-xp-stage" data-xp-stage hidden></p>
+  <p role="status">Loading your XP preview…</p>
+  <div class="premium-xp-progress" hidden>
+    <progress aria-label="Stage activity XP"></progress>
+    <div class="premium-xp-meter" aria-hidden="true"><span></span></div>
+  </div>
+  <dl hidden></dl>
+  {% if xp_snapshot is not defined %}
+    <p><a href="{{ url_for('i3ank.i3ank_page') }}#ithree-engine-summary">Explore the ITHREE engine</a></p>
+  {% endif %}
+</section>
+<script src="{{ url_for('static', filename='js/membership_xp_preview.js', v=6) }}" defer></script>

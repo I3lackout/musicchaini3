@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile_app_landing.css') }}?v=20260623b">
+</head>
+<body class="mc-app-landing">
+  <main class="mc-app-shell">
+    <header class="mc-app-hero">
+      <img src="{{ url_for('static', filename='img/DApp-musicchaini3-20261104.png') }}" alt="" class="mc-app-icon" width="72" height="72">
+      <h1><span data-i18n="apk_unavailable.android_apk_not_ready">{{ _('apk_unavailable.android_apk_not_ready') }}</span></h1>
+      <p class="mc-app-tagline"><span data-i18n="apk_unavailable.the_install_file_has_not_been_published_to_the_server_ye">{{ _('apk_unavailable.the_install_file_has_not_been_published_to_the_server_ye') }}</span></p>
+    </header>
+    <section class="mc-app-install-help">
+      <p>Expected path: <code>static/downloads/musicchaini3mobile.apk</code></p>
+      <p><span data-i18n="apk_unavailable.build_with_expo_eas_copy_the_apk_into_that_folder_then_r">{{ _('apk_unavailable.build_with_expo_eas_copy_the_apk_into_that_folder_then_r') }}</span></p>
+    </section>
+    <a href="/app" class="mc-app-btn mc-app-btn-primary"><span data-i18n="apk_unavailable.back_to_app_page">{{ _('apk_unavailable.back_to_app_page') }}</span></a>
+  </main>
+</body>
+</html>

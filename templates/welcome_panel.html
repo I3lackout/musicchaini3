@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome_panel.css') }}">
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="music-notes">
+                <span class="note">♪</span>
+                <span class="note">♫</span>
+                <span class="note">♬</span>
+                <span class="note">♩</span>
+                <span class="note">♪</span>
+                <span class="note">♫</span>
+            </div>
+            <div class="blockchain-nodes">
+                <div class="node node-1"></div>
+                <div class="node node-2"></div>
+                <div class="node node-3"></div>
+                <div class="node node-4"></div>
+                <div class="node node-5"></div>
+            </div>
+        </div>
+
+        <!-- Main Welcome Panel -->
+        <div class="welcome-panel">
+            <div class="logo-container">
+                <div class="musicchain-logo">
+                    <div class="logo-ring"></div>
+                    <div class="logo-note">♫</div>
+                    <div class="logo-chain"></div>
+                </div>
+                <h1 class="brand-name"><span data-i18n="welcome_panel.musicchain">{{ _('welcome_panel.musicchain') }}</span></h1>
+            </div>
+
+            <div class="welcome-content">
+                <h2 class="welcome-title"><span data-i18n="welcome_panel.welcome_to_the_future_of_music">{{ _('welcome_panel.welcome_to_the_future_of_music') }}</span></h2>
+                <p class="welcome-subtitle"><span data-i18n="welcome_panel.experience_music_like_never_before_on_the_blockchain">{{ _('welcome_panel.experience_music_like_never_before_on_the_blockchain') }}</span></p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎵</div>
+                        <h3><span data-i18n="welcome_panel.decentralized_music">{{ _('welcome_panel.decentralized_music') }}</span></h3>
+                        <p><span data-i18n="welcome_panel.own_your_music_collection_on_the_blockchain">{{ _('welcome_panel.own_your_music_collection_on_the_blockchain') }}</span></p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⛓️</div>
+                        <h3><span data-i18n="welcome_panel.blockchain_powered">{{ _('welcome_panel.blockchain_powered') }}</span></h3>
+                        <p><span data-i18n="welcome_panel.secure_transparent_and_immutable">{{ _('welcome_panel.secure_transparent_and_immutable') }}</span></p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎧</div>
+                        <h3><span data-i18n="welcome_panel.smart_streaming">{{ _('welcome_panel.smart_streaming') }}</span></h3>
+                        <p><span data-i18n="welcome_panel.ai_powered_recommendations_just_for_you">{{ _('welcome_panel.ai_powered_recommendations_just_for_you') }}</span></p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="primary-btn" onclick="startJourney()">
+                        <span class="btn-text"><span data-i18n="welcome_panel.start_your_journey">{{ _('welcome_panel.start_your_journey') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <a href="/login" class="secondary-btn" onclick="goToLogin(); return false;">
+                        <span class="btn-text"><span data-i18n="welcome_panel.log_in">{{ _('welcome_panel.log_in') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <p class="skip-text">or <a href="https://musicchaini3.com/index" onclick="skipWelcome()"><span data-i18n="welcome_panel.continue_as_guest">{{ _('welcome_panel.continue_as_guest') }}</span></a></p>
+                </div>
+            </div>
+
+            <div class="progress-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-disc disc-1"></div>
+            <div class="floating-disc disc-2"></div>
+            <div class="floating-disc disc-3"></div>
+            <div class="sound-wave wave-1"></div>
+            <div class="sound-wave wave-2"></div>
+            <div class="sound-wave wave-3"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/welcome_panel.js') }}"></script>
+</body>
+</html>

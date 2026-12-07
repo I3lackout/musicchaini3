@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}reposts{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.listenings">{{ _('reposts.listenings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.followings">{{ _('reposts.followings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.likenings">{{ _('reposts.likenings') }}</span></a>
+    <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.repostings">{{ _('reposts.repostings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.downloadings">{{ _('reposts.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="reposts.commentings">{{ _('reposts.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="reposts.listened">{{ _('reposts.listened') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="reposts.followed">{{ _('reposts.followed') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="reposts.liked">{{ _('reposts.liked') }}</span></a>
+    <a href="{{ url_for('reposted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="reposts.reposted">{{ _('reposts.reposted') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="reposts.downloaded">{{ _('reposts.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="reposts.commented">{{ _('reposts.commented') }}</span></a>
+</div>
+    <h1>Tracks Reposted by Others from {{ user.username }}</h1>
+    <div class="PMC">
+        {% if reposted_tracks_by_others %}
+            {% for item in reposted_tracks_by_others %}
+            <div class="track">
+                <span>
+                    <!-- Track Image -->
+                    <img src="{{ url_for('static', filename='uploads/' ~ (item.track.track_image_filename or 'default_image.png')) }}" alt="Track Image">
+                    <p class="Genre"><span data-i18n="reposts.genre">{{ _('reposts.genre') }}</span></p>
+                </span>
+                <div class="PMC-Header">
+                    <p class="Artist">
+                        <a href="{{ url_for('profile', username=item.track.artist) }}" style="color: red;">
+                            {{ item.track.artist }}
+                        </a>
+                    </p>
+                    <p class="Title"><span data-i18n="reposts.title">{{ _('reposts.title') }}</span></p>
+                </div>
+                <div class="PMC-Body">
+                    <!-- Add additional track details and controls here -->
+                    <p>Reposted by: <a href="{{ url_for('profile', username=item.reposted_by.username) }}">{{ item.reposted_by.username }}</a></p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No tracks from {{ user.username }} have been reposted by others.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% macro analytics_secondary_nav(user=None, default_track=None) %}
+  <nav id="SecondaryNavigation2" class="user-secondary-nav user-secondary-nav--red">
+    <div class="user-secondary-nav__inner">
+      <a href="{{ url_for('start', username=user.username) if user else '#' }}" title="User Analytics">
+        <img src="{{ url_for('static', filename='img/donut_chart.png') }}" alt="Analytics">
+      </a>
+      <a href="{% if user %}{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}{% else %}#{% endif %}" title="Uploads">
+        <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" alt="Uploads">
+      </a>
+      <a href="{% if user %}{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}{% else %}#{% endif %}" title="T-Interactions">
+        <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" alt="T-Interactions">
+      </a>
+      <a href="{% if user %}{{ url_for('PInteractions', user_id=user.id, username=user.username) }}{% else %}#{% endif %}" title="P-Interactions">
+        <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" alt="P-Interactions">
+      </a>
+      <a href="{% if user %}{{ url_for('SInteractions', user_id=user.id) }}{% else %}#{% endif %}" title="S-Interactions">
+        <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" alt="S-Interactions">
+      </a>
+      <a href="{% if user %}{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}{% else %}#{% endif %}" title="Advertising Analytics">
+        <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" alt="Advertising Analytics">
+      </a>
+    </div>
+  </nav>
+{% endmacro %}
+
+{% macro user_management_nav(user=None) %}
+  <nav class="user-secondary-nav user-secondary-nav--purple">
+    <div class="user-secondary-nav__inner">
+      <a href="{{ url_for('profilesettings') if user else '#' }}" title="Profile Settings">
+        <img src="{{ url_for('static', filename='img/profile.png') }}" alt="Profile">
+        <span><span data-i18n="_user_secondary_nav.profile">{{ _('_user_secondary_nav.profile') }}</span></span>
+      </a>
+      <a href="{{ url_for('change_password') if user else '#' }}" title="Change Password">
+        <img src="{{ url_for('static', filename='img/key.png') }}" alt="Password">
+        <span><span data-i18n="_user_secondary_nav.password">{{ _('_user_secondary_nav.password') }}</span></span>
+      </a>
+      <a href="{{ url_for('change_email') if user else '#' }}" title="Change Email">
+        <img src="{{ url_for('static', filename='img/email.png') }}" alt="Email">
+        <span><span data-i18n="_user_secondary_nav.email">{{ _('_user_secondary_nav.email') }}</span></span>
+      </a>
+      <a href="{{ url_for('enable_2fa') if user else '#' }}" title="Enable 2FA">
+        <img src="{{ url_for('static', filename='img/shield.png') }}" alt="2FA">
+        <span><span data-i18n="_user_secondary_nav.2fa">{{ _('_user_secondary_nav.2fa') }}</span></span>
+      </a>
+      {% if user %}
+      <a href="{{ url_for('delete_account_page') }}" title="Delete Account" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+        <img src="{{ url_for('static', filename='img/delete_account.svg') }}" alt="Delete Account">
+        <span><span data-i18n="_user_secondary_nav.delete">{{ _('_user_secondary_nav.delete') }}</span></span>
+      </a>
+      {% endif %}
+    </div>
+  </nav>
+{% endmacro %}
+
+{% macro stalk_tool_nav(user=None) %}
+  <nav class="user-secondary-nav user-secondary-nav--orange">
+    <div class="user-secondary-nav__inner">
+      <a href="{{ url_for('stalk_bp.hub') }}" title="Creator Stalker">
+        <img src="{{ url_for('static', filename='img/feed.png') }}" alt="Stalk Hub">
+        <span><span data-i18n="_user_secondary_nav.stalk_hub">{{ _('_user_secondary_nav.stalk_hub') }}</span></span>
+      </a>
+      {% if user %}
+        <a href="{{ url_for('stalk_bp.creator_tracks', target_id=user.id) }}" title="Target Creator Feed">
+          <img src="{{ url_for('static', filename='img/profile.png') }}" alt="Target Feed">
+          <span><span data-i18n="_user_secondary_nav.target_feed">{{ _('_user_secondary_nav.target_feed') }}</span></span>
+        </a>
+      {% endif %}
+      <a href="{{ url_for('favourite_recordings') }}" title="{{ _('_user_secondary_nav.favourites') }}">
+        <img src="{{ url_for('static', filename='img/favourites.png') }}" alt="Favourites">
+        <span><span data-i18n="_user_secondary_nav.favourites">{{ _('_user_secondary_nav.favourites') }}</span></span>
+      </a>
+      <a href="{{ url_for('notifications') }}" title="{{ _('_user_secondary_nav.notifications') }}">
+        <img src="{{ url_for('static', filename='img/notifications.png') }}" alt="Notifications">
+        <span><span data-i18n="_user_secondary_nav.notifications">{{ _('_user_secondary_nav.notifications') }}</span></span>
+      </a>
+    </div>
+  </nav>
+{% endmacro %}

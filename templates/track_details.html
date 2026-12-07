@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}track_details{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<h1>{{ title }}</h1>
+<div class="PMC">
+    <!-- Tracks -->
+    {% for track in tracks_data %}
+    <div class="track">
+        <span>
+            <img src="{{ url_for('static', filename=track.track_image_filename) }}" alt="Track Image">
+            <p class="Genre"><span data-i18n="track_details.genre">{{ _('track_details.genre') }}</span></p>
+        </span>
+        <div class="PMC-Header">
+            <p class="Artist"><span data-i18n="track_details.artist">{{ _('track_details.artist') }}</span></p>
+            <p class="Title"><span data-i18n="track_details.title">{{ _('track_details.title') }}</span></p>
+        </div>
+        <div class="PMC-Body">
+            <ul>
+                <li>
+                    <audio id="audio-{{ track.id }}" controlsList="nodownload" data-audio-id="{{ track.id }}">
+                        <source src="{{ url_for('static', filename=track.audio_filename) }}" class="MusicPlayer">
+                        Your browser does not support the audio element.
+                    </audio>
+                    
+                    <div class="player-controls">
+                        <button class="play-button" data-track-id="{{ track.id }}" data-audio-id="audio-{{ track.id }}"><span data-i18n="track_details.play">{{ _('track_details.play') }}</span></button>
+                        <button class="pause-button" data-track-id="{{ track.id }}" data-audio-id="audio-{{ track.id }}"><span data-i18n="track_details.pause">{{ _('track_details.pause') }}</span></button>
+                        <input type="range" class="seek-bar" value="0" max="100" data-audio-id="audio-{{ track.id }}">
+                    </div>
+                    <button class="like-button" data-track-id="{{ track.id }}"><span data-i18n="track_details.like">{{ _('track_details.like') }}</span></button>
+                    <button class="boost-button" data-track-id="{{ track.id }}"><span data-i18n="track_details.boost">{{ _('track_details.boost') }}</span></button>
+                    <button class="follow-button" data-user-id="{{ track.user_id }}">{{ 'Follow' if not track.is_following else 'Unfollow' }}</button>
+                    <button class="download-button" data-filename="{{ track.audio_filename }}"><span data-i18n="track_details.download">{{ _('track_details.download') }}</span></button>
+                    <button class="comment-button" data-track-id="{{ track.id }}"><span data-i18n="track_details.comment">{{ _('track_details.comment') }}</span></button>
+                </li>
+                <p class="Description">{{ track.description | nl2br }}</p>
+            </ul>
+        </div>
+        <center>
+            <div class="PMC-Footer">
+                <a href=""><p>Listenings: {{ track.listenings }}</p></a>
+                <a href=""><p>Likes: {{ track.total_likes }}</p></a>
+                <a href=""><p>Boosts: {{ track.total_boosts }}</p></a>
+                <a href=""><p>Downloads: {{ track.downloads_count }}</p></a>
+                <a href=""><p>Comments: {{ track.comments_count }}</p></a>
+                <br><br>
+            </div>
+            </center>
+            </div>
+            </div>
+        {% endblock %}

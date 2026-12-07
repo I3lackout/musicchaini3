@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}listenigs{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<style>
+    table {
+        font-family: monospace !important;
+        font-size: 18px !important;
+    }
+</style>
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.listenings">{{ _('listenigs.listenings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.likenings">{{ _('listenigs.likenings') }}</span></a>
+    <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.boostings">{{ _('listenigs.boostings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.followings">{{ _('listenigs.followings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.downloadings">{{ _('listenigs.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="listenigs.commentings">{{ _('listenigs.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="listenigs.listened">{{ _('listenigs.listened') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="listenigs.liked">{{ _('listenigs.liked') }}</span></a>
+    <a href="{{ url_for('reposted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="listenigs.boosted">{{ _('listenigs.boosted') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="listenigs.followed">{{ _('listenigs.followed') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="listenigs.downloaded">{{ _('listenigs.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="listenigs.commented">{{ _('listenigs.commented') }}</span></a>
+</div>
+
+
+<h1>{{ title }}</h1>
+<br>
+<form method="get" action="{{ url_for('user_listenings', username=user.username) }}">
+    <input type="text" name="search_query" style="width: 513px;padding: 13px; margin: 31px 513px; color: rgb(0, 255, 0); border: 5px solid rgb(0, 255, 0); background-color: black; font-family:'Courier New', Courier, monospace;" placeholder="Search..." value="{{ search_query }}">
+    <select name="filter_by">
+        <option value="username" {% if request.args.get('filter_by') == 'username' %}selected{% endif %}><span data-i18n="listenigs.username">{{ _('listenigs.username') }}</span></option>
+        <option value="genre" {% if request.args.get('filter_by') == 'genre' %}selected{% endif %}><span data-i18n="listenigs.genre">{{ _('listenigs.genre') }}</span></option>
+        <option value="trackname" {% if request.args.get('filter_by') == 'trackname' %}selected{% endif %}><span data-i18n="listenigs.track_title">{{ _('listenigs.track_title') }}</span></option>
+        <option value="user_id" {% if request.args.get('filter_by') == 'user_id' %}selected{% endif %}><span data-i18n="listenigs.user_id">{{ _('listenigs.user_id') }}</span></option>
+    </select>
+    <button type="submit"><span data-i18n="listenigs.search">{{ _('listenigs.search') }}</span></button>
+</form>
+<br>
+{% if listenings_tracks %}
+    <table border="2" cellspacing="5" cellpadding="5" style="border-collapse: separate; border-spacing: 10px;" class="TrackListenedClass">
+        <thead>
+            <tr>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.track_id">{{ _('listenigs.track_id') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.listen_id">{{ _('listenigs.listen_id') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.listened_by">{{ _('listenigs.listened_by') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.user_balance">{{ _('listenigs.user_balance') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.user_given_listenings">{{ _('listenigs.user_given_listenings') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.user_given_playtime">{{ _('listenigs.user_given_playtime') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.track_total_listenings">{{ _('listenigs.track_total_listenings') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.track_total_playtime">{{ _('listenigs.track_total_playtime') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.creator_name">{{ _('listenigs.creator_name') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.creator_balance">{{ _('listenigs.creator_balance') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.track_title">{{ _('listenigs.track_title') }}</span></th>
+                <th style="border: 3.1px solid white; color: yellow;"><span data-i18n="listenigs.genre">{{ _('listenigs.genre') }}</span></th>
+            </tr>
+        </thead>
+        <tbody class="centered">
+            {% for track in listenings_tracks %}
+                <tr>
+                    <td style="border: 3.1px solid rgb(255, 81, 0);"><span style="color: rgb(255, 81, 0);">{{ track.track_id }}</span></td>
+                    <td style="border: 5px solid rgb(255, 0, 0);"><span style="color: rgb(255, 0, 0);">{{ loop.index }}</span></td>
+                    <td style="border: 5px solid rgb(255, 81, 0);">
+                        <a href="{{ url_for('user', username=track.listener_username, user_id=user.id) }}" style="color: rgb(255, 81, 0); text-decoration: underline;" class="underlined">
+                            {{ track.listener_username }}
+                        </a>
+                    </td>
+                    <td style="color:rgb(0, 255, 255); border: 3.1px solid rgb(0, 255, 255);">
+                        <a href="{{ url_for('musicchain') }}" style="color:rgb(0, 255, 255); text-decoration: underline;" class="underlined">
+                            🔥🔥🔥
+                            💎+{{ '%.10f' | format(track.rewards.listener.mccc) }} McCC & 
+                            {{ '%.10f' | format(track.rewards.listener.fuel) }}⛽ FUEL & 
+                            🛢️+{{ '%.10f' | format(track.rewards.listener.gas) }} GAS
+                            🔥🔥🔥
+                        </a>
+                    </td>
+                    <td style="border:3.1px solid rgb(0, 255, 0);">
+                        <a href="{{ url_for('creators') }}" style="color: rgb(0, 255, 0); text-decoration: underline;" class="underlined">
+                            <span style="text-align: center; color: rgb(0, 255, 0);">
+                                {{ track.user_total_given_listenings }}
+                            </span>
+                        </a>
+                    </td>
+                    <td style="border:3.1px solid rgb(0, 255, 0);">
+                        <a href="{{ url_for('creators') }}" style="color: rgb(0, 255, 0); text-decoration: underline;" class="underlined">
+                            <span style="text-align: center; color: rgb(0, 255, 0);">
+                                {{ track.user_total_given_playtime | default(0) | format_time }}
+                            </span>
+                        </td>
+                    <td style="border:3.1px solid rgb(0, 255, 0);">
+                        <a href="{{ url_for('creators') }}" style="color: rgb(0, 255, 0);" class="underlined">
+                            <span style="text-align: center; color: rgb(0, 255, 0); text-decoration: underline;" class="underlined">
+                                {{ track.track_total_listenings }}
+                            </span>
+                        </a>
+                    </td>
+                    <td style="border:3.1px solid rgb(0, 255, 0);">
+                        <a href="{{ url_for('creators') }}" style="color: rgb(0, 255, 0); text-decoration: underline;" class="underlined">
+                            <span style="text-align: center; color: rgb(0, 255, 0);">
+                                {{ track.track_playtime | format_time }}
+                            </span>
+                        </a>
+                    </td>
+                    <td style="border: 5px solid rgb(255, 0, 0);"><span style="text-align: center; color: rgb(255, 0, 0)">
+                        <a href="{{ url_for('user', username=track.artistname, user_id=user.id) }}" style="color: rgb(255, 0, 0); text-decoration: underline;" class="underlined">
+                            {{ track.artistname }}
+                        </a>
+                    </td>
+                    <td style="color:rgb(0, 255, 255); border: 3.1px solid rgb(0, 255, 255);">
+                        <a href="{{ url_for('musicchain') }}" style="color:rgb(0, 255, 255); text-decoration: underline;" class="underlined">
+                            🔥🔥🔥
+                            💎+{{ '%.10f' | format(track.rewards.creator.mccc) }} McCC & 
+                            +⛽{{ '%.10f' | format(track.rewards.creator.fuel) }} FUEL & 
+                            {{ '%.10f' | format(track.rewards.creator.gas) }}🛢️ GAS
+                            🔥🔥🔥
+                        </a>
+                    </td>
+                    <td style="border: 3.1px solid red;">
+                        <a href="{{ url_for('track', track_id=track.track_id, track_title=track.track_title|urlencode) }}" style="color: #ff0000; text-decoration: underline;" class="underlined">
+                            {{ track.track_title }}
+                        </a>
+                    </td>
+                    <td style="border: 3.1px solid yellow;"><span style="text-align: center; color: yellow;">
+                        <a href="{{ url_for('tracks_by_genre', track_genre=track.track_genre|urlencode, track_id=track.track_id) }}" style="color: yellow; text-decoration: underline;" class="underlined">
+                            {{ track.genre }}
+                        </a>
+                    </span></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p><span data-i18n="listenigs.no_listenings_found">{{ _('listenigs.no_listenings_found') }}</span></p>  <!-- Debug message -->
+{% endif %}
+
+{% endblock %}

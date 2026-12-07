@@ -1,0 +1,170 @@
+/**
+ * Shared mobile track-block card styling (user profile + track blockchain)
+ */
+
+body.mc-mobile-web .user-track-block,
+body.mc-mobile-web .track-block.user-track-block,
+body.mc-mobile-web .track-block {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px !important;
+  padding: 14px 12px !important;
+  border: 2px solid rgba(218, 165, 32, 0.65) !important;
+  border-left: 2px solid rgba(218, 165, 32, 0.65) !important;
+  border-radius: 14px !important;
+  background: rgba(24, 18, 8, 0.92) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+  box-sizing: border-box;
+}
+
+body.mc-mobile-web .user-track-block .track-header h3,
+body.mc-mobile-web .user-track-block h3,
+body.mc-mobile-web .track-block .track-header h2,
+body.mc-mobile-web .track-block .track-header h3 {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+  word-break: break-word;
+  text-align: center;
+}
+
+body.mc-mobile-web .font-size-23-px-mono,
+body.mc-mobile-web .code-tb,
+body.mc-mobile-web .code-tb-1,
+body.mc-mobile-web .code-tb-2,
+body.mc-mobile-web .code-tb2,
+body.mc-mobile-web .code-tb-3 {
+  font-size: 0.78rem !important;
+  line-height: 1.4 !important;
+  word-break: break-all;
+  white-space: normal;
+  display: inline;
+}
+
+body.mc-mobile-web .code-tb {
+  font-size: 0.95rem !important;
+}
+
+body.mc-mobile-web .user-track-block ul,
+body.mc-mobile-web .track-block ul {
+  padding-left: 1.1rem;
+  margin: 8px auto;
+  text-align: left;
+  display: inline-block;
+}
+
+body.mc-mobile-web .user-track-block .track-links,
+body.mc-mobile-web .track-block .track-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+body.mc-mobile-web .user-track-block .TB-Link,
+body.mc-mobile-web .track-block .TB-Link {
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 10px 12px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+body.mc-mobile-web #trackblocks-section,
+body.mc-mobile-web .user-trackblocks-section {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 16px auto !important;
+  padding: 0 !important;
+  overflow-x: clip;
+  text-align: center;
+}
+
+body.mc-mobile-web .trackblocks-title {
+  font-size: clamp(1rem, 4.2vw, 1.25rem) !important;
+  text-align: center;
+  margin: 12px 0;
+}
+
+/* Shared mobile panel shell (track blockchain stats + user profile sections) */
+body.mc-mobile-web .user-profile-page .Generations,
+body.mc-mobile-web .user-profile-page #User-Stats,
+body.mc-mobile-web .user-profile-page .Counts1,
+body.mc-mobile-web .user-profile-page .Counts2,
+body.mc-mobile-web .user-profile-page #pinteraction-feedback,
+body.mc-mobile-web .user-profile-page .biography,
+body.mc-mobile-web .user-profile-page .smooth-jump-nav,
+body.mc-mobile-web .user-profile-page #smooth-jump-nav,
+body.mc-mobile-web .user-profile-page .Social-Icons-Wrapper,
+body.mc-mobile-web .user-profile-page .user-economic-fingerprint,
+body.mc-mobile-web .user-profile-page .Track-Count-Wrapper1,
+body.mc-mobile-web .user-profile-page .Track-Count-Wrapper2,
+body.mc-mobile-web .user-profile-page .Track-Count-Wrapper3,
+body.mc-mobile-web .user-profile-page #Profile-Navigation4,
+body.mc-mobile-web .user-profile-page #Profile-Navigation5 {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px !important;
+  padding: 14px 12px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 165, 0, 0.35) !important;
+  background: rgba(6, 9, 18, 0.9) !important;
+  box-shadow: 0 0 14px rgba(255, 165, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+  box-sizing: border-box;
+  text-align: center !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  opacity: 1 !important;
+}
+
+/* PMC library tracks — same card shell as track-block */
+body.mc-mobile-web .user-profile-page .track {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px !important;
+  padding: 14px 12px !important;
+  border: 2px solid rgba(218, 165, 32, 0.65) !important;
+  border-left: 2px solid rgba(218, 165, 32, 0.65) !important;
+  border-radius: 14px !important;
+  background: rgba(24, 18, 8, 0.92) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+  box-sizing: border-box;
+  text-align: center;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+body.mc-mobile-web .user-profile-page .PMC,
+body.mc-mobile-web .user-profile-page .PMC-Body,
+body.mc-mobile-web .user-profile-page .user-profile-track-field,
+body.mc-mobile-web .user-profile-page .track-thermo-field,
+body.mc-mobile-web .user-profile-page .mc-energy-field,
+body.mc-mobile-web .user-profile-page .mc-analytics-dashboard,
+body.mc-mobile-web .user-profile-page .track-soul-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+body.mc-mobile-web .user-profile-page .video-container,
+body.mc-mobile-web .user-profile-page .video-container video,
+body.mc-mobile-web .user-profile-page .waveform-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-inline: auto !important;
+}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}charts{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/charts.css') }}">
+
+{% include 'partials/library_hub_nav.html' %}
+
+<h1>{{ title }}</h1>
+<br>
+
+<!-- Chart Containers -->
+<div id="chart-container">
+    <h2>General</h2>
+    <div id="Chart-Size">
+        <canvas id="topTracksChart" width="280" height="75"></canvas>
+    </div>
+    <br><br>
+    <h2>Top Playtime</h2>
+    <div id="Chart-Size">
+        <canvas id="topPlaytimeChart" width="280" height="75"></canvas>
+    </div>
+    <br><br>
+    <h2>Top Interaction</h2>
+    <div id="Chart-Size">
+        <canvas id="topInteractionChart" width="280" height="75"></canvas>
+    </div>
+    <br><br>
+    <h2>Top McCC</h2>
+    <div id="Chart-Size">
+        <canvas id="topMcccChart" width="280" height="75"></canvas>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}?v=20261115"></script>
+{% endblock %}

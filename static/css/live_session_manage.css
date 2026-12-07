@@ -1,0 +1,455 @@
+/* Live Session Management Styles - Following Advertising Management Pattern */
+
+/* Main Container */
+.live-manage-container {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2A2A3E 100%);
+    min-height: 100vh;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated Background */
+.live-manage-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #FF6B35, #F7931E, #FFC107);
+    opacity: 0.05;
+    animation: managePulse 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes managePulse {
+    0%, 100% { opacity: 0.05; }
+    50% { opacity: 0.12; }
+}
+
+/* Page Header */
+.manage-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.manage-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF6B35, #F7931E, #FFC107);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+/* Management Layout */
+.management-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Sessions Management Panel */
+.sessions-panel {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    position: relative;
+}
+
+.sessions-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FF6B35, #F7931E, #FFC107);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Panel Header */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FF6B35;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Action Buttons */
+.panel-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-manage {
+    background: linear-gradient(135deg, #FF6B35, #F7931E);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-manage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-manage:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+}
+
+.btn-manage:hover::before {
+    left: 100%;
+}
+
+.btn-manage.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-manage.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 107, 53, 0.5);
+}
+
+/* Sessions Table - Following Advertising Style */
+.sessions-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(20, 15, 5, 0.93);
+    border: 1px solid rgba(255, 107, 53, 0.9);
+    border-radius: 18px;
+    overflow: hidden;
+    
+    /* Orange glow effect */
+    box-shadow:
+        0 0 10px rgba(255, 107, 53, 0.6),
+        0 0 20px rgba(255, 107, 53, 0.4),
+        inset 0 0 15px rgba(255, 107, 53, 0.25);
+    
+    color: #fff8e1;
+    font-family: 'Share Tech Mono', monospace;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.sessions-table:hover {
+    border-color: #FF6B35;
+    box-shadow:
+        0 0 15px rgba(255, 107, 53, 0.8),
+        0 0 30px rgba(255, 107, 53, 0.6),
+        inset 0 0 20px rgba(255, 107, 53, 0.35);
+}
+
+/* Table Header */
+.sessions-table th {
+    background: linear-gradient(90deg, #3b1c00, #1a0c00);
+    color: #ffcc80;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.07em;
+    padding: 0.85rem;
+    border-bottom: 2px solid rgba(255, 107, 53, 0.5);
+    text-align: center;
+}
+
+/* Table Cells */
+.sessions-table td {
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px solid rgba(255, 107, 53, 0.25);
+    vertical-align: middle;
+    font-size: 0.92rem;
+    color: #fff3e0;
+    text-align: center;
+}
+
+/* Table Row Hover */
+.sessions-table tbody tr:hover {
+    background: rgba(255, 107, 53, 0.1);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-live {
+    background: #DC3545;
+    color: white;
+    animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.status-scheduled {
+    background: #F7931E;
+    color: white;
+}
+
+.status-ended {
+    background: #6c757d;
+    color: white;
+}
+
+/* Session Actions */
+.session-actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-action {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-join {
+    background: linear-gradient(135deg, #28A745, #20c997);
+    color: white;
+}
+
+.btn-join:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+}
+
+.btn-end {
+    background: linear-gradient(135deg, #DC3545, #c82333);
+    color: white;
+}
+
+.btn-end:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+.btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+.btn-duplicate {
+    background: linear-gradient(135deg, #6f42c1, #5a32a3);
+    color: white;
+}
+
+.btn-duplicate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(111, 66, 193, 0.3);
+}
+
+/* Sidebar */
+.management-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Quick Stats Card */
+.quick-stats {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.stats-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #FF6B35;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #f8f9fa;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    color: #FFC107;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Quick Actions Card */
+.quick-actions {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.action-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.action-item {
+    margin-bottom: 0.75rem;
+}
+
+.action-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #f8f9fa;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.action-link:hover {
+    background: rgba(255, 107, 53, 0.1);
+    border-color: rgba(255, 107, 53, 0.3);
+    transform: translateX(5px);
+}
+
+.action-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* Empty State */
+.empty-sessions {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #f8f9fa;
+    opacity: 0.7;
+}
+
+.empty-sessions h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #FF6B35;
+}
+
+.empty-sessions p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .management-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .management-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .sessions-table {
+        font-size: 0.8rem;
+    }
+    
+    .sessions-table th,
+    .sessions-table td {
+        padding: 0.5rem 0.3rem;
+    }
+    
+    .session-actions-cell {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .btn-action {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .management-sidebar {
+        grid-template-columns: 1fr;
+    }
+}

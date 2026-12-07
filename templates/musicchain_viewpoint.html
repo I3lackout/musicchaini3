@@ -1,0 +1,571 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+<div class="musicchain-viewpoint">
+  <header class="musicchain-viewpoint__header">
+    <div class="musicchain-viewpoint__logo">
+      <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}" alt="MusicChain Logo">
+    </div>
+    <h1 class="musicchain-viewpoint__title"><span data-i18n="musicchain_viewpoint.musicchain_viewpoint_title">{{ _('musicchain_viewpoint.musicchain_viewpoint_title') }}</span></h1>
+    <p class="musicchain-viewpoint__subtitle"><span data-i18n="musicchain_viewpoint.musicchain_viewpoint_subtitle">{{ _('musicchain_viewpoint.musicchain_viewpoint_subtitle') }}</span></p>
+    <div class="musicchain-viewpoint__controlled-by">
+      <span class="musicchain-viewpoint__label"><span data-i18n="musicchain_viewpoint.controlled_by">{{ _('musicchain_viewpoint.controlled_by') }}</span></span>
+      <a href="{{ url_for('user', username='I3LACKOUT', user_id=1) }}" class="musicchain-viewpoint__controller"><span data-i18n="musicchain_viewpoint.i3lackout">{{ _('musicchain_viewpoint.i3lackout') }}</span></a>
+    </div>
+  </header>
+
+  <!-- 🔥 MEGA-BOOSTINGS Section -->
+  <section class="musicchain-viewpoint__section">
+    <h2 class="musicchain-viewpoint__section-title"><span data-i18n="musicchain_viewpoint.mega_boostings_for_rare_places">{{ _('musicchain_viewpoint.mega_boostings_for_rare_places') }}</span></h2>
+    <p class="musicchain-viewpoint__section-desc"><span data-i18n="musicchain_viewpoint.musicchain_viewpoint_section_desc">{{ _('musicchain_viewpoint.musicchain_viewpoint_section_desc') }}</span></p>
+    
+    <div class="mega-boostings-grid">
+      <div class="mega-boost-card mega-boost-card--legendary">
+        <div class="mega-boost-card__rarity">LEGENDARY</div>
+        <div class="mega-boost-card__icon">💎</div>
+        <h3 class="mega-boost-card__title"><span data-i18n="musicchain_viewpoint.mega_boost_card_title">{{ _('musicchain_viewpoint.mega_boost_card_title') }}</span></h3>
+        <div class="mega-boost-card__multiplier">1000x Boost</div>
+        <p class="mega-boost-card__description"><span data-i18n="musicchain_viewpoint.mega_boost_card_description">{{ _('musicchain_viewpoint.mega_boost_card_description') }}</span></p>
+        <div class="mega-boost-card__stats">
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">1</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.available">{{ _('musicchain_viewpoint.available') }}</span></span>
+          </div>
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">∞</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.multiplier">{{ _('musicchain_viewpoint.multiplier') }}</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-boost-card mega-boost-card--epic">
+        <div class="mega-boost-card__rarity">EPIC</div>
+        <div class="mega-boost-card__icon">🌟</div>
+        <h3 class="mega-boost-card__title"><span data-i18n="musicchain_viewpoint.mega_boost_card_title">{{ _('musicchain_viewpoint.mega_boost_card_title') }}</span></h3>
+        <div class="mega-boost-card__multiplier">500x Boost</div>
+        <p class="mega-boost-card__description"><span data-i18n="musicchain_viewpoint.mega_boost_card_description">{{ _('musicchain_viewpoint.mega_boost_card_description') }}</span></p>
+        <div class="mega-boost-card__stats">
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">3</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.available">{{ _('musicchain_viewpoint.available') }}</span></span>
+          </div>
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">500x</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.multiplier">{{ _('musicchain_viewpoint.multiplier') }}</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-boost-card mega-boost-card--rare">
+        <div class="mega-boost-card__rarity">RARE</div>
+        <div class="mega-boost-card__icon">⚡</div>
+        <h3 class="mega-boost-card__title"><span data-i18n="musicchain_viewpoint.mega_boost_card_title">{{ _('musicchain_viewpoint.mega_boost_card_title') }}</span></h3>
+        <div class="mega-boost-card__multiplier">100x Boost</div>
+        <p class="mega-boost-card__description"><span data-i18n="musicchain_viewpoint.mega_boost_card_description">{{ _('musicchain_viewpoint.mega_boost_card_description') }}</span></p>
+        <div class="mega-boost-card__stats">
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">10</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.available">{{ _('musicchain_viewpoint.available') }}</span></span>
+          </div>
+          <div class="mega-boost-card__stat">
+            <span class="mega-boost-card__stat-value">100x</span>
+            <span class="mega-boost-card__stat-label"><span data-i18n="musicchain_viewpoint.multiplier">{{ _('musicchain_viewpoint.multiplier') }}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧵 MusicChain Thread Section -->
+  <section class="musicchain-viewpoint__section">
+    <h2 class="musicchain-viewpoint__section-title"><span data-i18n="musicchain_viewpoint.musicchain_public_thread">{{ _('musicchain_viewpoint.musicchain_public_thread') }}</span></h2>
+    <p class="musicchain-viewpoint__section-desc"><span data-i18n="musicchain_viewpoint.musicchain_viewpoint_section_desc">{{ _('musicchain_viewpoint.musicchain_viewpoint_section_desc') }}</span></p>
+    
+    <div class="musicchain-thread-container">
+      <div class="musicchain-thread-posts">
+        <div class="thread-post thread-post--musicchain">
+          <div class="thread-post__header">
+            <div class="thread-post__avatar">
+              <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}" alt="MusicChain">
+            </div>
+            <div class="thread-post__meta">
+              <span class="thread-post__author"><span data-i18n="musicchain_viewpoint.musicchain">{{ _('musicchain_viewpoint.musicchain') }}</span></span>
+              <span class="thread-post__badge"><span data-i18n="musicchain_viewpoint.system">{{ _('musicchain_viewpoint.system') }}</span></span>
+              <span class="thread-post__timestamp"><span data-i18n="musicchain_viewpoint.just_now">{{ _('musicchain_viewpoint.just_now') }}</span></span>
+            </div>
+          </div>
+          <div class="thread-post__content">
+            <p><span data-i18n="musicchain_viewpoint.welcome_to_the_musicchain_viewpoint_this_is_where_the_bl">{{ _('musicchain_viewpoint.welcome_to_the_musicchain_viewpoint_this_is_where_the_bl') }}</span></p>
+            <p><span data-i18n="musicchain_viewpoint.from_here_you_can_discover_rare_places_with_mega_boostin">{{ _('musicchain_viewpoint.from_here_you_can_discover_rare_places_with_mega_boostin') }}</span></p>
+          </div>
+          <div class="thread-post__actions">
+            <button class="thread-post__action" onclick="likePost(this)">
+              <span>👍</span> Like
+            </button>
+            <button class="thread-post__action" onclick="replyPost(this)">
+              <span>💬</span> Reply
+            </button>
+            <button class="thread-post__action" onclick="boostPost(this)">
+              <span>🔋</span> Boost
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="thread-compose">
+        <textarea id="thread-input" placeholder="Join the MusicChain thread..."></textarea>
+        <div class="thread-compose__actions">
+          <button class="thread-compose__btn thread-compose__btn--mega-boost" onclick="postWithMegaBoost()"><span data-i18n="musicchain_viewpoint.thread_compose_btn_thread_compose_btn_mega_boost_o">{{ _('musicchain_viewpoint.thread_compose_btn_thread_compose_btn_mega_boost_o') }}</span></button>
+          <button class="thread-compose__btn thread-compose__btn--normal" onclick="postNormal()"><span data-i18n="musicchain_viewpoint.thread_compose_btn_thread_compose_btn_normal_oncli">{{ _('musicchain_viewpoint.thread_compose_btn_thread_compose_btn_normal_oncli') }}</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📊 MusicChain Metrics -->
+  <section class="musicchain-viewpoint__section">
+    <h2 class="musicchain-viewpoint__section-title"><span data-i18n="musicchain_viewpoint.blockchain_metrics">{{ _('musicchain_viewpoint.blockchain_metrics') }}</span></h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-card__value">{{ total_tracks or 0 }}</div>
+        <div class="metric-card__label">Total Tracks</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__value">{{ total_blocks or 0 }}</div>
+        <div class="metric-card__label">Blocks Mined</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__value">{{ total_transactions or 0 }}</div>
+        <div class="metric-card__label">Transactions</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__value">{{ active_users or 0 }}</div>
+        <div class="metric-card__label">Active Users</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.musicchain-viewpoint {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.musicchain-viewpoint__header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 3rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #333;
+  border-radius: 16px;
+}
+
+.musicchain-viewpoint__logo img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  border: 4px solid #667eea;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+}
+
+.musicchain-viewpoint__title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.musicchain-viewpoint__subtitle {
+  font-size: 1.25rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.musicchain-viewpoint__controlled-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid #667eea;
+  border-radius: 9999px;
+}
+
+.musicchain-viewpoint__label {
+  color: #888;
+  font-size: 0.875rem;
+}
+
+.musicchain-viewpoint__controller {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.musicchain-viewpoint__controller:hover {
+  color: #764ba2;
+}
+
+.musicchain-viewpoint__section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.musicchain-viewpoint__section-title {
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.musicchain-viewpoint__section-desc {
+  color: #888;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* MEGA-BOOSTINGS Grid */
+.mega-boostings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.mega-boost-card {
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.mega-boost-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.mega-boost-card--legendary {
+  border-color: #ffd700;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.3);
+}
+
+.mega-boost-card--epic {
+  border-color: #a855f7;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.3);
+}
+
+.mega-boost-card--rare {
+  border-color: #3b82f6;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
+}
+
+.mega-boost-card__rarity {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.mega-boost-card--legendary .mega-boost-card__rarity {
+  color: #ffd700;
+}
+
+.mega-boost-card--epic .mega-boost-card__rarity {
+  color: #a855f7;
+}
+
+.mega-boost-card--rare .mega-boost-card__rarity {
+  color: #3b82f6;
+}
+
+.mega-boost-card__icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.mega-boost-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.mega-boost-card__multiplier {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.mega-boost-card__description {
+  color: #aaa;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.mega-boost-card__stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+}
+
+.mega-boost-card__stat {
+  text-align: center;
+}
+
+.mega-boost-card__stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+}
+
+.mega-boost-card__stat-label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Thread Section */
+.musicchain-thread-container {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.thread-post {
+  background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.thread-post--musicchain {
+  border-color: #667eea;
+  box-shadow: 0 0 16px rgba(102, 126, 234, 0.2);
+}
+
+.thread-post__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.thread-post__avatar img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #667eea;
+}
+
+.thread-post__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.thread-post__author {
+  font-weight: 700;
+  color: #fff;
+}
+
+.thread-post__badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: #667eea;
+  color: #fff;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.thread-post__timestamp {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.thread-post__content {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.thread-post__content p {
+  margin-bottom: 0.5rem;
+}
+
+.thread-post__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.thread-post__action {
+  padding: 0.5rem 1rem;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid #667eea;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 0.875rem;
+}
+
+.thread-post__action:hover {
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.thread-compose {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #333;
+}
+
+.thread-compose textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+.thread-compose textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.thread-compose__actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.thread-compose__btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.thread-compose__btn--mega-boost {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  color: #fff;
+}
+
+.thread-compose__btn--mega-boost:hover {
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+  transform: scale(1.05);
+}
+
+.thread-compose__btn--normal {
+  background: #333;
+  color: #fff;
+}
+
+.thread-compose__btn--normal:hover {
+  background: #444;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.metric-card__value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+}
+
+.metric-card__label {
+  font-size: 0.875rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+</style>
+
+<script>
+function likePost(button) {
+  button.classList.toggle('active');
+  const span = button.querySelector('span');
+  if (button.classList.contains('active')) {
+    span.textContent = '❤️';
+  } else {
+    span.textContent = '👍';
+  }
+}
+
+function replyPost(button) {
+  const input = document.getElementById('thread-input');
+  input.focus();
+  input.placeholder = 'Replying to MusicChain...';
+}
+
+function boostPost(button) {
+  button.classList.toggle('active');
+  const span = button.querySelector('span');
+  if (button.classList.contains('active')) {
+    span.textContent = '🔋🔋';
+  } else {
+    span.textContent = '🔋';
+  }
+}
+
+function postWithMegaBoost() {
+  const input = document.getElementById('thread-input');
+  if (input.value.trim()) {
+    alert('🔥 Posted with MEGA-BOOST! Your message will be amplified across the blockchain!');
+    input.value = '';
+  }
+}
+
+function postNormal() {
+  const input = document.getElementById('thread-input');
+  if (input.value.trim()) {
+    alert('📝 Posted to MusicChain thread!');
+    input.value = '';
+  }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,42 @@
+/**
+ * Mobile overrides for top_chainers
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web h1 {
+  font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+  word-break: break-word;
+}
+
+body.mc-mobile-web .container,
+body.mc-mobile-web main .container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web form {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.mc-mobile-web .btn,
+body.mc-mobile-web button[type="submit"] {
+  max-width: 100%;
+}
+
+body.mc-mobile-web .top-chainers-table-scroll {
+  width: 98.5% !important;
+  max-width: 98.5vw !important;
+  margin-right: 1.5vw !important;
+}
+
+body.mc-mobile-web .top-chainers-table-scroll .top-chainers-table,
+body.mc-mobile-web .top-chainers-table-scroll #ArtistTableBody {
+  display: table !important;
+  table-layout: fixed !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  font-size: clamp(0.58rem, 2.6vw, 0.8em) !important;
+}

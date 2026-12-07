@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Creator Stalker | MusicChain-i3{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stalk_hub.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/stalk_hub.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon"
+                 alt="Feed" title="Feed" width="30" height="28">
+        </a>
+
+        <!-- Feed-Icon Page Link -->
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon"
+                 alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon"
+                 alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+
+        <!-- Profile Picture Upload -->
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon"
+                 alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+
+        <!-- Background Picture Upload -->
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon"
+                 alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon"
+                 alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+<title>🕵️‍♂️✨ MusicChain - Stalk Hub ✨</title>
+  <br>
+  <nav class="stalk-nav stalk-nav--orange">
+    <a href="#target-feed">
+      <span>Target Feed Hub</span>
+    </a>
+    <a href="#stalk-news">
+      <span>New Upload Alerts</span>
+    </a>
+    <a href="#favorite-alerts">
+      <span>Favourite Creator Messages</span>
+    </a>
+    <a href="#stalk-form">
+      <span>Track New Profile</span>
+    </a>
+  </nav>
+
+  <section class="stalk-hub__panel" id="stalk-form">
+    <h2>Stalk someone new</h2>
+    <form action="{{ url_for('stalk_bp.hub') }}" method="post" class="stalk-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="add">
+      <input type="text" name="username" placeholder="Artist username" required>
+      <button type="submit">Start stalking</button>
+    </form>
+    <p class="stalk-hub__hint">
+      A PInteraction “Favourite” plus “Stalk” automatically upgrades to a follow. Use the selector on their profile, then we’ll unlock focused alerts and follow relations for both of you.
+    </p>
+  </section>
+
+  <section class="stalk-hub__panel">
+    <h2>Your stalked creators</h2>
+    {% if stalks %}
+      <div class="stalk-list">
+        {% for stalk, user in stalks %}
+          <article class="stalk-card">
+            <div>
+              <strong><a href="{{ url_for('user', username=user.username if user else 'Unknown', user_id=user.id if user else stalk.target_user_id) }}">{{ user.username if user else 'Unknown' }}</a></strong>
+              <span>since {{ stalk.timestamp.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <div class="stalk-card__actions">
+              <a href="{{ url_for('stalk_bp.creator_tracks', target_id=user.id if user else stalk.target_user_id) }}">View latest</a>
+              <a href="{{ url_for('stalk_bp.creator_favorites', target_id=user.id if user else stalk.target_user_id) }}">Favorite tracks</a>
+              <form action="{{ url_for('stalk_bp.hub') }}" method="post">
+                <input type="hidden" name="action" value="remove">
+                <input type="hidden" name="stalk_id" value="{{ stalk.id }}">
+                <button type="submit" class="btn-link">Stop stalking</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint">You are not stalking anyone yet. Add an artist to get personalized news.</p>
+    {% endif %}
+  </section>
+
+  <div id="target-feed"></div>
+  <section class="stalk-hub__panel" id="stalk-news">
+    <h2>Latest alerts</h2>
+    {% if recent_tracks %}
+      <div class="stalk-news-grid">
+        {% for track in recent_tracks %}
+          <article class="stalk-card">
+            <h3>{{ track.title }}</h3>
+            <p>by <a href="{{ url_for('stalk_bp.creator_tracks', target_id=track.user_id) }}">{{ track.user.username }}</a></p>
+            <p class="stalk-card__meta">{{ track.uploaded_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint">No new uploads in the last 21 days from your watch list.</p>
+    {% endif %}
+  </section>
+
+  <section class="stalk-hub__panel" id="favorite-alerts">
+    <h2>Favourite creator alerts</h2>
+    <p class="stalk-hub__hint">Favourites trigger alerts when new uploads, live sessions, or advertising campaigns drop.</p>
+    {% if favorite_creators %}
+      <div class="stalk-list">
+        {% for creator in favorite_creators %}
+          <article class="stalk-card">
+            <div>
+              <strong><a class="stalk-card__name" href="{{ url_for('user', username=creator.username, user_id=creator.id) }}">{{ creator.username }}</a></strong>
+              <span>{{ creator.count }} favourites tracked</span>
+            </div>
+            <div class="stalk-card__actions">
+              <a href="{{ url_for('stalk_bp.creator_tracks', target_id=creator.id) }}">Latest uploads</a>
+              <a href="{{ url_for('stalk_bp.creator_favorites', target_id=creator.id) }}">Favourite list</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint">Mark some tracks as favourites to start receiving targeted alerts.</p>
+    {% endif %}
+    {% if favorite_alerts %}
+      <div class="stalk-news-grid">
+        {% for alert in favorite_alerts %}
+          <article class="stalk-card">
+            <h3>{{ alert.title }}</h3>
+            <p class="stalk-card__meta">
+              by <a href="{{ url_for('user', username=alert.user.username, user_id=alert.user_id) }}">{{ alert.user.username }}</a>
+            </p>
+            <p class="stalk-card__meta">{{ alert.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="stalk-hub__panel" id="follow-section">
+    <h2>Follow insights</h2>
+    <p class="stalk-hub__hint">Who follows, stalks, and shares favourites with you.</p>
+    <div class="follow-grid">
+      <div class="follow-card">
+        <h3>Followers</h3>
+        {% if followers %}
+          <ul>
+            {% for follower, user in followers %}
+              <li>{{ user.username if user else 'Unknown' }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No followers yet.</p>
+        {% endif %}
+      </div>
+      <div class="follow-card">
+        <h3>Stalkers</h3>
+        {% if stalking_current %}
+          <ul>
+            {% for stalker, user in stalking_current %}
+              <li>{{ user.username if user else 'Unknown' }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>You have no active stalkers.</p>
+        {% endif %}
+      </div>
+      <div class="follow-card">
+        <h3>Shared favourites</h3>
+        {% if shared_favorites %}
+          <ul>
+            {% for row in shared_favorites %}
+              <li>{{ row.username }} ({{ row.count }} shared)</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No shared favourite collectors.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

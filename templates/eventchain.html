@@ -1,0 +1,421 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}mc-eventchain-page{% endblock %}
+
+{% block additional_head %}
+{{ super() }}
+<style>
+.ec-shell {
+  max-width: 1120px;
+  margin: 24px auto 64px;
+  padding: 0 16px;
+  color: #e8f7fa;
+}
+body.mc-app-embed.mc-eventchain-page .ec-shell {
+  margin-top: 12px;
+}
+.ec-hero {
+  background: linear-gradient(135deg, #081c27 0%, #0d2b3a 100%);
+  border: 1px solid #17495a;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.ec-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  color: #00ffff;
+}
+.ec-sub {
+  margin: 0;
+  color: #b9d5dd;
+  font-size: 0.96rem;
+}
+.ec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.ec-card {
+  background: #081c27;
+  border: 1px solid #17495a;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.ec-card h2, .ec-card h3 {
+  margin: 0 0 12px;
+  color: #effcff;
+  font-size: 1.1rem;
+}
+.ec-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(0, 255, 255, 0.14);
+  color: #00ffff;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+}
+.ec-pill.ok {
+  background: rgba(56, 161, 105, 0.2);
+  color: #77dca2;
+  border-color: rgba(119, 220, 162, 0.4);
+}
+.ec-pill.warn {
+  background: rgba(245, 101, 101, 0.18);
+  color: #ff8f8f;
+  border-color: rgba(255, 143, 143, 0.35);
+}
+.ec-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(23, 73, 90, 0.55);
+  font-size: 0.9rem;
+}
+.ec-kv:last-child { border-bottom: none; }
+.ec-k { color: #9fc4cf; }
+.ec-v { color: #effcff; font-weight: 600; text-align: right; }
+.ec-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.ec-badge-item {
+  background: #0c2531;
+  border: 1px solid #1b5365;
+  border-radius: 12px;
+  padding: 14px;
+}
+.ec-badge-code {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffd166;
+}
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #00ffff;
+  background: rgba(0, 255, 255, 0.15);
+  color: #effcff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ec-btn:hover { background: rgba(0, 255, 255, 0.26); }
+.ec-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.ec-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+}
+.ec-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfe7ee;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.ec-msg {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #77dca2;
+}
+.ec-msg.err { color: #ff8f8f; }
+.ec-table-wrap { overflow-x: auto; margin-top: 10px; }
+.ec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.ec-table th, .ec-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(23, 73, 90, 0.55);
+}
+.ec-table th { color: #9fc4cf; font-weight: 700; }
+.ec-hash {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #7dd3fc;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ec-shell">
+  <section class="ec-hero">
+    <h1>⛓️ <span data-i18n="eventchain.title">{{ _('eventchain.title', default='EventChain') }}</span></h1>
+    <p class="ec-sub">
+      Genesis Waves, numbered Creator Genesis Badges (GC-0001..GC-{{ "%04d"|format(eventchain.creator_genesis_cap) }}), Trading Gate &amp; immutable Hash-Chain Audit Journal.
+      {% if eventchain.target_user %}
+        — Profile: <strong>@{{ eventchain.target_user.username }}</strong>
+      {% endif %}
+    </p>
+  </section>
+
+  <div class="ec-grid">
+    <section class="ec-card">
+      <h3>🌊 Genesis Wave Schedule</h3>
+      {% set cg = eventchain.genesis_schedule.creator_genesis %}
+      {% set cbg = eventchain.genesis_schedule.contributor_genesis %}
+      {% set ag = eventchain.genesis_schedule.activist_genesis %}
+      {% set community = eventchain.genesis_schedule.community_launch %}
+      <div class="ec-kv">
+        <span class="ec-k">Creator Genesis</span>
+        <span class="ec-v">{% if cg.is_completed %}Completed ({{ cg.duration_days }} / {{ cg.duration_days }}d){% else %}Day {{ cg.current_day }} / {{ cg.duration_days }}d ({{ cg.days_remaining }}d left){% endif %} · {{ eventchain.creator_genesis_issued }} / {{ eventchain.creator_genesis_cap }} issued</span>
+      </div>
+      <div class="ec-kv">
+        <span class="ec-k">Contributor Genesis</span>
+        <span class="ec-v">{% if community.threshold_met %}Ready for launch — creator threshold reached{% else %}Upcoming — launch at {{ community.creator_threshold }} creators{% endif %}</span>
+      </div>
+      <div class="ec-kv">
+        <span class="ec-k">Activist Genesis</span>
+        <span class="ec-v">{% if community.threshold_met %}Ready for launch — creator threshold reached{% else %}Upcoming — launch at {{ community.creator_threshold }} creators{% endif %}</span>
+      </div>
+      <div class="ec-kv">
+        <span class="ec-k">Published creators</span>
+        <span class="ec-v">{% if community.published_creator_count is not none %}{{ community.published_creator_count }} / {{ community.creator_threshold }}{% else %}Count temporarily unavailable{% endif %} · each creator needs at least one published track</span>
+      </div>
+      <p style="color: #b9d8e4; line-height: 1.5;">Creator Genesis continues. Contributor and Activist day counters begin at actual event launch; both events are not open for claims yet.</p>
+      <div class="ec-kv">
+        <span class="ec-k">Collections</span>
+        <span class="ec-v">{{ eventchain.genesis_schedule.collections | join(', ') }}</span>
+      </div>
+    </section>
+
+    <section class="ec-card">
+      <h3>⚖️ Trading Event Gate</h3>
+      <p>
+        {% if eventchain.trading_gate.passed %}
+          <span class="ec-pill ok">OPEN · Gate Passed</span>
+        {% else %}
+          <span class="ec-pill warn">LOCKED · Preconditions Pending</span>
+        {% endif %}
+      </p>
+      <div class="ec-kv">
+        <span class="ec-k">Completed Genesis Blocks</span>
+        <span class="ec-v">{{ eventchain.trading_gate.completed_genesis_blocks }} / 3</span>
+      </div>
+      <div class="ec-kv">
+        <span class="ec-k">Event Window</span>
+        {% set te = eventchain.trading_event_config %}
+        <span class="ec-v">{% if not eventchain.trading_gate.passed %}Day 0 / {{ te.duration_days }}d (locked){% elif te.is_completed %}Completed ({{ te.duration_days }} / {{ te.duration_days }}d){% else %}Day {{ te.current_day }} / {{ te.duration_days }}d ({{ te.days_remaining }}d left){% endif %} · max {{ te.max_incentivized_per_window }} / {{ te.rolling_window_days }}d</span>
+      </div>
+      {% if eventchain.trading_gate.reasons %}
+        <ul style="margin:10px 0 0 18px; padding:0; color:#ffb4b4; font-size:0.84rem;">
+          {% for reason in eventchain.trading_gate.reasons %}
+            <li>{{ reason }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="ec-card" style="margin-bottom:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <h2 style="margin:0;">🏅 EventChain Badges</h2>
+      {% if eventchain.is_owner and eventchain.can_claim_creator_genesis %}
+        <button type="button" class="ec-btn" id="ec-claim-btn">Claim Creator Genesis Badge</button>
+      {% elif eventchain.is_owner and not eventchain.badges and eventchain.track_count == 0 %}
+        <span class="ec-pill">Upload 1 track to unlock Creator Genesis</span>
+      {% endif %}
+    </div>
+
+    {% if eventchain.badges %}
+      <div class="ec-badge-grid" id="ec-badge-grid">
+        {% for b in eventchain.badges %}
+          <div class="ec-badge-item">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="ec-badge-code">{{ b.badge_code }}</span>
+              {% if b.is_featured %}<span class="ec-pill ok">Featured</span>{% endif %}
+            </div>
+            <div style="color:#9fc4cf; font-size:0.84rem; margin-top:4px;">{{ b.collection_slug }} · #{{ b.serial_number }}</div>
+            {% if eventchain.is_owner %}
+              <label class="ec-check" style="margin-top:10px;">
+                <input type="checkbox" class="ec-featured-cb" value="{{ b.id }}" {% if b.is_featured %}checked{% endif %}>
+                Featured (max {{ eventchain.max_featured_badges }})
+              </label>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if eventchain.is_owner %}
+        {% set first_badge = eventchain.badges[0] %}
+        <div class="ec-controls">
+          <label class="ec-check">
+            <input type="checkbox" id="ec-show-musicchain" {% if first_badge.show_in_musicchain %}checked{% endif %}>
+            Show in MusicChain Profile
+          </label>
+          <label class="ec-check">
+            <input type="checkbox" id="ec-show-stream" {% if first_badge.show_in_stream %}checked{% endif %}>
+            Show in Stream
+          </label>
+          <button type="button" class="ec-btn" id="ec-save-featured">Save Badge Display</button>
+        </div>
+      {% endif %}
+    {% else %}
+      <p style="color:#9fc4cf; margin:12px 0 0;">No EventChain badges issued yet for this profile.</p>
+    {% endif %}
+    <div id="ec-status-msg" class="ec-msg" hidden></div>
+  </section>
+
+  <section class="ec-card" style="margin-bottom:20px;">
+    <h2>📈 Trading Event Participations ({{ eventchain.participations | length }})</h2>
+    {% if eventchain.participations %}
+      <div class="ec-table-wrap">
+        <table class="ec-table">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Trade</th>
+              <th>McCC</th>
+              <th>FUEL</th>
+              <th>GAS</th>
+              <th>Burn McCC</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in eventchain.participations %}
+              <tr>
+                <td>{{ p.event_id }}</td>
+                <td class="ec-hash">{{ p.trade_id }}</td>
+                <td>{{ p.mccc_reward }}</td>
+                <td>{{ p.fuel_reward }}</td>
+                <td>{{ p.gas_reward }}</td>
+                <td>{{ p.burn_mccc }}</td>
+                <td>{{ p.created_at or '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color:#9fc4cf; margin:0;">No incentivized Trading Event participations recorded yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="ec-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h2 style="margin:0;">🔐 EventChain Audit Journal</h2>
+      {% if eventchain.audit_journal.chain_valid %}
+        <span class="ec-pill ok">Hash Chain Verified</span>
+      {% else %}
+        <span class="ec-pill warn">Hash Chain Mismatch</span>
+      {% endif %}
+    </div>
+    {% if eventchain.audit_journal.entries %}
+      <div class="ec-table-wrap">
+        <table class="ec-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Event Type</th>
+              <th>Actor</th>
+              <th>Entry Hash</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in eventchain.audit_journal.entries %}
+              <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.event_type }}</td>
+                <td>#{{ e.actor_user_id }}</td>
+                <td class="ec-hash">{{ e.entry_hash[:16] }}…</td>
+                <td>{{ e.created_at or '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color:#9fc4cf; margin:12px 0 0;">Audit journal is ready and awaiting the first EventChain event.</p>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+(function () {
+  const msgEl = document.getElementById('ec-status-msg');
+  const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+  const headers = { 'Content-Type': 'application/json' };
+  if (csrfMeta && csrfMeta.content) headers['X-CSRFToken'] = csrfMeta.content;
+
+  function showMsg(text, isErr) {
+    if (!msgEl) return;
+    msgEl.hidden = false;
+    msgEl.textContent = text;
+    msgEl.className = isErr ? 'ec-msg err' : 'ec-msg';
+  }
+
+  const claimBtn = document.getElementById('ec-claim-btn');
+  if (claimBtn) {
+    claimBtn.addEventListener('click', async function () {
+      claimBtn.disabled = true;
+      try {
+        const res = await fetch('/api/eventchain/claim-creator-genesis', { method: 'POST', headers });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showMsg(data.error || 'Claim failed.', true);
+          claimBtn.disabled = false;
+          return;
+        }
+        showMsg('Issued badge ' + data.badge_code + '!', false);
+        setTimeout(() => window.location.reload(), 650);
+      } catch (err) {
+        showMsg('Network error while claiming badge.', true);
+        claimBtn.disabled = false;
+      }
+    });
+  }
+
+  const saveBtn = document.getElementById('ec-save-featured');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', async function () {
+      const checked = Array.from(document.querySelectorAll('.ec-featured-cb:checked')).map((el) => Number(el.value));
+      if (checked.length > {{ eventchain.max_featured_badges }}) {
+        showMsg('Select at most {{ eventchain.max_featured_badges }} featured badges.', true);
+        return;
+      }
+      saveBtn.disabled = true;
+      try {
+        const res = await fetch('/api/eventchain/featured', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            badge_ids: checked,
+            show_in_musicchain: Boolean(document.getElementById('ec-show-musicchain')?.checked),
+            show_in_stream: Boolean(document.getElementById('ec-show-stream')?.checked),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showMsg(data.error || 'Could not save badge settings.', true);
+        } else {
+          showMsg(data.message || 'Saved.', false);
+          setTimeout(() => window.location.reload(), 550);
+        }
+      } catch (err) {
+        showMsg('Network error while saving.', true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

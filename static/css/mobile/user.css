@@ -1,0 +1,306 @@
+/**
+ * Mobile overrides for user profile — mirrors track_blockchain mobile layout
+ */
+@import url('track_blocks_shell.css');
+@import url('pmc_tinteraction_fields.css?v=20261028rows');
+
+/* Page shell (same pattern as track_blockchain.css) */
+body.mc-mobile-web:has(.user-profile-page) #smoothScroll.container,
+body.mc-mobile-web:has(.user-profile-page) .container.bg-gray-900 {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-inline: var(--mc-mobile-gutter, 10px) !important;
+}
+
+body.mc-mobile-web:has(.user-profile-page) #smoothScroll .max-w-6xl,
+body.mc-mobile-web:has(.user-profile-page) .max-w-6xl.mx-auto {
+  padding: 0 !important;
+}
+
+body.mc-mobile-web:has(.user-profile-page) main,
+body.mc-mobile-web:has(.user-profile-page) main center,
+body.mc-mobile-web:has(.user-profile-page) .mc-i18n-content,
+body.mc-mobile-web .user-profile-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+body.mc-mobile-web:has(.user-profile-page) {
+  max-width: 100% !important;
+  width: 100% !important;
+  transform: none !important;
+  zoom: 1 !important;
+}
+
+body.mc-mobile-web .user-profile-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: clip;
+  padding: 0 !important;
+}
+
+body.mc-mobile-web .user-profile-page .Headline-Div,
+body.mc-mobile-web .user-profile-page .Headline {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 10px 0 !important;
+  text-align: center !important;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+}
+
+/* Hero */
+body.mc-mobile-web .user-profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 0;
+  position: relative;
+}
+
+body.mc-mobile-web .Profile-Background-Picture {
+  position: relative;
+  top: 0;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: clamp(140px, 42vw, 240px);
+  margin: 0 auto 14px !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.mc-mobile-web .Profile-Background-Picture .BackgroundPicture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.mc-mobile-web .Profile-Background-Overlay {
+  left: 0 !important;
+}
+
+body.mc-mobile-web .Profile-Picture,
+body.mc-mobile-web .ProfilePictureWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  top: 0;
+  margin-top: -58px;
+  width: 100%;
+  z-index: 2;
+}
+
+body.mc-mobile-web .ProfilePicture,
+body.mc-mobile-web .ProfilePictureWrapper img {
+  position: relative;
+  top: auto !important;
+  left: auto !important;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+/* Section wrappers */
+body.mc-mobile-web .user-profile-balances,
+body.mc-mobile-web .user-profile-stats-grid,
+body.mc-mobile-web .user-profile-nav,
+body.mc-mobile-web .user-profile-jump {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 0 !important;
+}
+
+body.mc-mobile-web .user-profile-stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+body.mc-mobile-web .user-profile-page .Counts1,
+body.mc-mobile-web .user-profile-page .Counts2 {
+  display: contents;
+}
+
+body.mc-mobile-web .user-profile-page .Counts1 > br {
+  display: none;
+}
+
+/* Nav links — 2-col grid like chain explorer */
+body.mc-mobile-web .user-profile-page #Profile-Navigation4,
+body.mc-mobile-web .user-profile-page #Profile-Navigation5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+body.mc-mobile-web .user-profile-page #Profile-Navigation4 a,
+body.mc-mobile-web .user-profile-page #Profile-Navigation5 a,
+body.mc-mobile-web .user-profile-page .Profile-Link,
+body.mc-mobile-web .user-profile-page .Profile-Link2 {
+  flex: 1 1 calc(50% - 8px);
+  min-width: 0;
+  text-align: center;
+  margin: 0 !important;
+}
+
+body.mc-mobile-web .user-profile-page .Social-Icons-Wrapper ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+body.mc-mobile-web .user-profile-page .Social-Icons1,
+body.mc-mobile-web .user-profile-page .Social-Icons2,
+body.mc-mobile-web .user-profile-page .Social-Icons3,
+body.mc-mobile-web .user-profile-page .Social-Icons4,
+body.mc-mobile-web .user-profile-page .Social-Icons5,
+body.mc-mobile-web .user-profile-page .Social-Icons6,
+body.mc-mobile-web .user-profile-page .Social-Icons7,
+body.mc-mobile-web .user-profile-page .Social-Icons8,
+body.mc-mobile-web .user-profile-page .Social-Icons9,
+body.mc-mobile-web .user-profile-page .Social-Icons10,
+body.mc-mobile-web .user-profile-page .Social-Icons11,
+body.mc-mobile-web .user-profile-page .Social-Icons12,
+body.mc-mobile-web .user-profile-page .Social-Icons13 {
+  position: static !important;
+  width: 40px;
+  height: 40px;
+}
+
+body.mc-mobile-web .user-profile-page .jump-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+body.mc-mobile-web .user-profile-page .jump-btn,
+body.mc-mobile-web .jump-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  font-size: 0.9rem !important;
+  border-radius: 10px;
+}
+
+body.mc-mobile-web .user-profile-page #pinteraction-type,
+body.mc-mobile-web .user-profile-page #pinteraction-button {
+  position: static !important;
+  width: 100% !important;
+  margin: 8px 0 0 !important;
+}
+
+body.mc-mobile-web .user-profile-page #pinteraction-feedback::after {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+/* Tracks + followers sections */
+body.mc-mobile-web .user-profile-page #tracks-section.Tracks,
+body.mc-mobile-web .user-profile-page #followers-section,
+body.mc-mobile-web .user-profile-page #followers-section.followers-section {
+  position: static !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 16px !important;
+  padding: 0 !important;
+}
+
+body.mc-mobile-web .user-profile-page .Track-List,
+body.mc-mobile-web .user-profile-page .PMC-Header,
+body.mc-mobile-web .user-profile-page #tracks-section h1 {
+  text-align: center;
+  font-size: clamp(1rem, 4.2vw, 1.25rem) !important;
+}
+
+body.mc-mobile-web .user-profile-page .inline-keyboard-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 12px;
+}
+
+body.mc-mobile-web .user-profile-page .track img,
+body.mc-mobile-web .user-profile-page .PMC img {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+body.mc-mobile-web .user-profile-page .uef-row {
+  grid-template-columns: minmax(0, 5.5rem) 1fr minmax(0, 2.5rem);
+  gap: 6px;
+  font-size: 0.82rem;
+  text-align: left;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+body.mc-mobile-web .user-profile-page .biography-I,
+body.mc-mobile-web .user-profile-page p,
+body.mc-mobile-web .user-profile-page .font-size-23-px-mono {
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+  word-break: break-word;
+}
+
+body.mc-mobile-web .user-profile-page .followers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+body.mc-mobile-web .user-profile-page .follower-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+  padding: 14px 12px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 165, 0, 0.35) !important;
+  box-sizing: border-box;
+}
+
+/* Kill late-loaded profile.css / user.css / pmc.css desktop bleed on mobile web */
+body.mc-mobile-web .user-profile-page .Tracks,
+body.mc-mobile-web .user-profile-page #trackblocks-section,
+body.mc-mobile-web .user-profile-page .biography,
+body.mc-mobile-web .user-profile-page .smooth-jump-nav,
+body.mc-mobile-web .user-profile-page .user-track-block {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body.mc-mobile-web .user-profile-page .lg {
+  display: none;
+}

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}advertising_create{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_create.css') }}">
+
+<!-- Cyan glow divs with inline styles -->
+<div style="position: fixed; top: 0; left: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at left center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+<div style="position: fixed; top: 0; right: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at right center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+
+<style>
+@keyframes cyanPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+</style>
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising" title="Advertising" width="30" height="28">
+        </a>
+
+        <span class="Profile-Information-Icon disabled" title="Open an ad to view it">
+            <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising Active" width="30" height="28">
+        </span>
+
+        <a href="{{ url_for('advertising_manage') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Manage" title="Advertising-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_create') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Create" title="Advertising-Create" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_settings') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Settings" title="Advertising-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_exchange') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4" id="adCreateContainer" data-reward-modes='{{ reward_modes|tojson|safe }}'>
+  <h2><span data-i18n="advertising_create.create_new_advertising_campaign">{{ _('advertising_create.create_new_advertising_campaign') }}</span></h2>
+  <br>
+  <form id="createAdForm" method="POST" action="{{ url_for('create_advertising_campaign') }}" enctype="multipart/form-data">
+   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-group font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_create.title">{{ _('advertising_create.title') }}</span></label>
+      <input class="form-control font-size-19-px-mono p-c-green" name="title" required>
+    </div>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_create.ad_type">{{ _('advertising_create.ad_type') }}</span></label>
+      <select class="form-select font-size-19-px-mono p-c-green" name="ad_type">
+        <option value="video" class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.video">{{ _('advertising_create.video') }}</span></option>
+        <option value="audio" class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.audio">{{ _('advertising_create.audio') }}</span></option>
+        <option value="banner" class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.banner">{{ _('advertising_create.banner') }}</span></option>
+      </select>
+    </div>
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+    <label>Upload Creative <span class="text-muted"><span data-i18n="advertising_create.optional">{{ _('advertising_create.optional') }}</span></span></label>
+    <input type="file" class="form-control font-size-19-px-mono p-c-green" name="creative" id="creativeInput"
+            accept="video/*,audio/*,image/*">
+    <small class="form-text text-muted">
+        Drop a file to host it directly on MusicChain. Accepted formats:
+        <strong><span data-i18n="advertising_create.video">{{ _('advertising_create.video') }}</span></strong> (MP4, WebM, MOV, MKV, AVI), 
+        <strong><span data-i18n="advertising_create.audio">{{ _('advertising_create.audio') }}</span></strong> (MP3, WAV, OGG, M4A, OPUS),
+        <strong><span data-i18n="advertising_create.banner">{{ _('advertising_create.banner') }}</span></strong> (JPG, PNG, GIF, WebP).
+        Uploading overrides the Creative URL field.
+    </small>
+    </div>
+
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+        <label><span data-i18n="advertising_create.creative_url_hosted">{{ _('advertising_create.creative_url_hosted') }}</span></label>
+        <input
+            type="text"
+            class="form-control font-size-19-px-mono p-c-green"
+            name="creative_url"
+            id="creativeUrlInput"
+            placeholder="https://musicchain-hosted.example/ad.mp4 or /advertising/media/xxxx.m4a">
+        <small class="form-text text-muted">
+            Only hosted or converted assets are supported here.
+            Use the <strong>“Import External Media”</strong> tool below to convert and host media on MusicChain.
+        </small>
+        </div>
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <label>Poster / Cover Image <span class="text-muted font-size-23-px-mono p-c-green"><span data-i18n="advertising_create.optional">{{ _('advertising_create.optional') }}</span></span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green" name="poster_image" accept="image/png,image/jpeg,image/gif,image/webp">
+      <small class="form-text text-muted">
+        Displayed across listings and used as poster art for video ads. Provide a URL instead if you already host it.
+      </small>
+      <input type="url" class="form-control mt-2 font-size-19-px-mono p-c-green" name="poster_image_url" placeholder="https://example.com/poster.png">
+    </div>
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <label>Audio Background Image <span class="text-muted font-size-23-px-mono p-c-green"><span data-i18n="advertising_create.optional">{{ _('advertising_create.optional') }}</span></span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green" name="audio_background" accept="image/png,image/jpeg,image/gif,image/webp">
+      <small class="form-text text-muted">
+        Shown behind the audio player for audio-only ads. Hosted URL also supported.
+      </small>
+      <input type="url" class="form-control mt-2 font-size-19-px-mono p-c-green" name="audio_background_url" placeholder="https://example.com/background.jpg">
+    </div>
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <label>Description <span class="text-muted font-size-23-px-mono p-c-green"><span data-i18n="advertising_create.optional">{{ _('advertising_create.optional') }}</span></span></label>
+      <textarea class="form-control font-size-19-px-mono p-c-green" name="description" rows="4" placeholder="Highlight what viewers should know..."></textarea>
+      <small class="form-text text-muted"><span data-i18n="advertising_create.keep_it_concise_this_text_appears_next_to_your_campaign">{{ _('advertising_create.keep_it_concise_this_text_appears_next_to_your_campaign') }}</span></small>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-6 font-size-23-px-mono p-c-orange">
+        <label>Ad Genre <span class="text-muted font-size-23-px-mono p-c-green"><span data-i18n="advertising_create.e_g_beauty_shopping_podcast">{{ _('advertising_create.e_g_beauty_shopping_podcast') }}</span></span></label>
+        <input type="text" class="form-control font-size-19-px-mono p-c-green" name="ad_genre" maxlength="80" placeholder="Beauty">
+      </div>
+      <div class="col-md-6 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label>Ad Subgenre <span class="text-muted font-size-23-px-mono p-c-green"><span data-i18n="advertising_create.e_g_cosmetic_skin">{{ _('advertising_create.e_g_cosmetic_skin') }}</span></span></label>
+        <input type="text" class="form-control font-size-19-px-mono p-c-green" name="ad_subgenre" maxlength="120" placeholder="Cosmetic | Skin">
+      </div>
+    </div>
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_create.reward_mode">{{ _('advertising_create.reward_mode') }}</span></label>
+      <select class="form-select font-size-19-px-mono p-c-green" name="reward_mode" id="rewardModeSelect">
+        {% for key, meta in reward_modes.items() %}
+          <option value="{{ key }}" class="font-size-19-px-mono p-c-green">{{ meta.label }}</option>
+        {% endfor %}
+      </select>
+      <small class="form-text text-muted font-size-23-px-mono p-c-orange"><span data-i18n="advertising_create.choose_which_resources_the_campaign_will_distribute">{{ _('advertising_create.choose_which_resources_the_campaign_will_distribute') }}</span></small>
+    </div>
+    <div class="row mt-2">
+      <div class="col-md-4 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.reward_mccc_sec">{{ _('advertising_create.reward_mccc_sec') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="reward_mccc" value="0.000001" data-resource="mccc">
+      </div>
+      <div class="col-md-4 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.reward_fuel_sec">{{ _('advertising_create.reward_fuel_sec') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="reward_fuel" value="0.0" data-resource="fuel">
+      </div>
+      <div class="col-md-4 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.reward_gas_sec">{{ _('advertising_create.reward_gas_sec') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="reward_gas" value="0.0" data-resource="gas">
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-4 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.budget_mccc">{{ _('advertising_create.budget_mccc') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="budget_mccc" value="1.0" data-budget="mccc">
+      </div>
+      <div class="col-md-4 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.budget_fuel">{{ _('advertising_create.budget_fuel') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="budget_fuel" value="0.0" data-budget="fuel">
+      </div>
+      <div class="col-md-4 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.budget_gas">{{ _('advertising_create.budget_gas') }}</span></label>
+        <input type="number" step="0.000001" class="form-control font-size-23-px-mono p-c-green" name="budget_gas" value="0.0" data-budget="gas">
+      </div>
+    </div>
+    <div class="alert alert-info mt-3 font-size-23-px-mono p-c-orange">
+      <strong class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.aia_rewards">{{ _('advertising_create.aia_rewards') }}</span></strong> viewers earn approximately {{ "%.2f"|format(aia_points_per_second * 60) }} AdInteraction Points per minute watched. Minimum engagement is {{ aia_min_seconds }} seconds.
+    </div>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label class="font-size-19-px-mono p-c-green"><span data-i18n="advertising_create.max_views">{{ _('advertising_create.max_views') }}</span></label>
+      <input type="number" class="form-control font-size-23-px-mono p-c-green" name="max_views" value="1000">
+    </div>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_create.duration_days">{{ _('advertising_create.duration_days') }}</span></label>
+      <input type="number" class="form-control font-size-23-px-mono p-c-green" name="duration_days" value="30">
+    </div>
+    <br>
+    <button type="submit" class="btnbtn-success"><span data-i18n="advertising_create.create_campaign">{{ _('advertising_create.create_campaign') }}</span></button>
+  </form>
+  <br>
+  <hr class="mt-5 mb-4">
+  <div class="card">
+    <div class="card-body">
+      <h3 class="card-title font-size-23-px-mono p-c-orange"><span data-i18n="advertising_create.import_external_media">{{ _('advertising_create.import_external_media') }}</span></h3>
+      <p class="text-muted mb-3 font-size-23-px-mono p-c-orange">
+        Paste a supported link and we will download & convert it into a MusicChain-hosted asset.<br>
+        <strong><span data-i18n="advertising_create.works_with">{{ _('advertising_create.works_with') }}</span></strong> YouTube, Vimeo, SoundCloud, Mixcloud, Twitter/X, TikTok and most other open media platforms.
+        Premium/DRM services (Spotify, Deezer, Apple Music, …) require manual uploads instead.
+      </p>
+      <form id="mediaImportForm" class="row g-2 font-size-23-px-mono p-c-orange">
+        <div class="col-md-9">
+          <input type="url" class="form-control font-size-19-px-mono p-c-green" id="mediaImportUrl" placeholder="https://example.com/your-media" required>
+        </div>
+        <div class="col-md-3 font-size-23-px-mono p-c-orange">
+        <br>
+          <button type="submit" class="btnbtn-success"><span data-i18n="advertising_create.convert_host">{{ _('advertising_create.convert_host') }}</span></button>
+        </div>
+        <br>
+      </form>
+      <div id="mediaImportStatus" class="small text-muted mt-2 font-size-19-px-mono p-c-yellow"></div>
+    </div>
+  </div>
+  </div>
+{% endblock %}
+
+{% block additional_scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/advertising_create.js') }}"></script>
+{% endblock %}

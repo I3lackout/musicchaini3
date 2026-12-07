@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}metrics{% endblock %}
+
+{% block content %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        
+        <a href="{{ url_for('insights') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/insight.png') }}" class="Insights" alt="Insights" title="Insights" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('insights_diary') }}" id="InsightsDiary">
+            <img src="{{ url_for('static', filename='img/diary.png') }}" class="Insights" alt="Daily Diary" title="Daily Diary" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('effectificienty.effectificienty') }}" id="Effectificienty">
+            <img src="{{ url_for('static', filename='img/visionary_aspiration.png') }}" class="Effectificienty" alt="Effectificienty" title="Effectificienty" width="30px" height="28px">
+        </a>
+        <a href="{{ url_for('ki_district.district_home') }}" class="ki-district-nav-link" title="KI">KI</a>
+    </div>
+</nav>
+<br>
+<h1 class="effectificient">Effectificient</h1>
+
+<canvas id="progressChart" width="400" height="200"></canvas>
+
+<nav class="effectificienty-inline-nav" aria-label="Effectificienty sub charts">
+    <span class="effectificienty-inline-label">[inline]</span>
+    <a href="{{ url_for('effectivity.effectivity') }}" class="effectificienty-inline-link">Effectiv</a>
+    <a href="{{ url_for('efficienz.efficienz') }}" class="effectificienty-inline-link">Efficient-Canvas</a>
+</nav>
+
+<section id="effectiv-canvas" class="musicchain-effectificienty-canvas effectificienty-sub-canvas">
+    <h2 class="effectificient-sub effectificient-sub--effectivity"><span data-i18n="effectificienty.chart_effectivity">{{ _('effectificienty.chart_effectivity') }}</span></h2>
+    <canvas id="effectivCanvas" width="400" height="200"></canvas>
+</section>
+
+<section id="efficient-canvas" class="musicchain-effectificienty-canvas effectificienty-sub-canvas">
+    <h2 class="effectificient-sub effectificient-sub--efficienz"><span data-i18n="effectificienty.chart_efficienz">{{ _('effectificienty.chart_efficienz') }}</span></h2>
+    <canvas id="efficientCanvas" width="400" height="200"></canvas>
+</section>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261115ki">
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/effectificienty_charts.js') }}"></script>
+
+{% endblock %}
+

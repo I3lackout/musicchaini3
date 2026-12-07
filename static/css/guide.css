@@ -1,0 +1,143 @@
+.guide-hub {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.guide-header {
+  text-align: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.guide-subtitle {
+  color: #888;
+  margin: 0.35rem 0 0;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 180px 1fr 220px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+  .guide-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+.guide-nav {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.guide-nav-link {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+.guide-nav-link:hover,
+.guide-nav-link.is-active {
+  background: rgba(255, 152, 0, 0.12);
+  color: #ffb74d;
+}
+
+.guide-main {
+  min-width: 0;
+}
+
+.guide-intro,
+.guide-layer {
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.guide-layer h2,
+.guide-intro h2 {
+  margin: 0 0 0.75rem;
+  color: #ffb74d;
+  font-size: 1.1rem;
+}
+
+.guide-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  color: #7df9ff;
+}
+
+.guide-body {
+  color: #ccc;
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+
+.guide-live-insert {
+  margin: 0.65rem 0 0;
+  padding: 0.55rem 0.75rem;
+  background: rgba(125, 249, 255, 0.08);
+  border-left: 3px solid #7df9ff;
+  color: #bdefff;
+  font-size: 0.85rem;
+}
+
+.guide-live {
+  position: sticky;
+  top: 1rem;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.guide-live h2 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  color: #ffb74d;
+}
+
+.guide-live-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guide-live-list li {
+  font-size: 0.82rem;
+  color: #bbb;
+  margin-bottom: 0.45rem;
+}
+
+.guide-role-list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+  color: #ddd;
+}
+
+.guide-muted {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.guide-muted a {
+  color: #7df9ff;
+}
+
+.chain-nav-link[href="/guide/"].is-active,
+a.chain-nav-link.is-active[href="/guide/"] {
+  color: #ffb74d;
+}

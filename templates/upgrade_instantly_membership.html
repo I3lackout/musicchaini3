@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}upgrade_instantly_membership{% endblock %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<section class="upgrade-instantly">
+  <h1><span data-i18n="upgrade_instantly_member.upgrade_instantly_membership">{{ _('upgrade_instantly_member.upgrade_instantly_membership') }}</span></h1>
+  <p class="lead">
+    Unlock <strong><span data-i18n="upgrade_instantly_member.diamond_saphir">{{ _('upgrade_instantly_member.diamond_saphir') }}</span></strong> instantly by staking <strong>{{ itc_cost }}</strong> ITC
+    (≈ {{ fiat_amount }} €) when your off-chain reach and on-chain impact meet the thresholds.
+  </p>
+
+  <div class="requirements">
+    <h2><span data-i18n="upgrade_instantly_member.eligibility_snapshot">{{ _('upgrade_instantly_member.eligibility_snapshot') }}</span></h2>
+    <ul>
+      <li>Followers across platforms: need ≥ {{ min_followers }} — you report {{ metrics.profile_followers + metrics.track_followers }} combined.</li>
+      <li>Total listenings (last 90 days): need ≥ {{ min_listenings }} — you have {{ metrics.total_listenings }}.</li>
+      <li>Track uploads: need ≥ {{ min_uploads }} — you have {{ current_user.total_uploads or 0 }}.</li>
+      <li>On-chain listenings: need ≥ {{ onchain_listenings }} — you have {{ onchain_snapshot.listenings }}.</li>
+      <li>On-chain interactions: need ≥ {{ onchain_interactions }} — you have {{ onchain_snapshot.interactions }}.</li>
+      <li>On-chain playtime: need ≥ {{ onchain_playtime }} seconds — you have {{ onchain_snapshot.playtime_seconds|round(0) }} seconds.</li>
+    </ul>
+    {% if qualified %}
+      <p class="status success"><span data-i18n="upgrade_instantly_member.status_success">{{ _('upgrade_instantly_member.status_success') }}</span></p>
+    {% else %}
+      <p class="status warning"><span data-i18n="upgrade_instantly_member.status_warning">{{ _('upgrade_instantly_member.status_warning') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="action">
+    <h2><span data-i18n="upgrade_instantly_member.submit_upgradeinstantly_contract">{{ _('upgrade_instantly_member.submit_upgradeinstantly_contract') }}</span></h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label for="platforms"></label>
+      <textarea id="platforms" name="platforms" rows="3" placeholder="https://instagram.com/creator, https://youtube.com/@creator"></textarea>
+      <button type="submit" class="btn btn-primary" {% if not qualified %}disabled{% endif %}>
+        Send UpgradeInstantly Contract Request
+      </button>
+    </form>
+    {% if not qualified %}
+      <small class="note"><span data-i18n="upgrade_instantly_member.form_is_disabled_until_the_thresholds_are_met">{{ _('upgrade_instantly_member.form_is_disabled_until_the_thresholds_are_met') }}</span></small>
+    {% endif %}
+  </div>
+
+  <div class="history">
+    <h2><span data-i18n="upgrade_instantly_member.recent_upgradeinstantly_contracts">{{ _('upgrade_instantly_member.recent_upgradeinstantly_contracts') }}</span></h2>
+    {% if contracts %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th><span data-i18n="upgrade_instantly_member.id">{{ _('upgrade_instantly_member.id') }}</span></th>
+            <th><span data-i18n="upgrade_instantly_member.tier">{{ _('upgrade_instantly_member.tier') }}</span></th>
+            <th><span data-i18n="upgrade_instantly_member.status">{{ _('upgrade_instantly_member.status') }}</span></th>
+            <th><span data-i18n="upgrade_instantly_member.itc">{{ _('upgrade_instantly_member.itc') }}</span></th>
+            <th><span data-i18n="upgrade_instantly_member.fiat">{{ _('upgrade_instantly_member.fiat') }}</span></th>
+            <th><span data-i18n="upgrade_instantly_member.completed">{{ _('upgrade_instantly_member.completed') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for contract in contracts %}
+            <tr>
+              <td>{{ contract.id }}</td>
+              <td>{{ contract.target_tier }}</td>
+              <td>{{ contract.status }}</td>
+              <td>{{ contract.itc_cost }}</td>
+              <td>{{ contract.fiat_amount_eur }}</td>
+              <td>{{ contract.completed_at or "pending" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p><span data-i18n="upgrade_instantly_member.no_upgradeinstantly_contracts_recorded_yet">{{ _('upgrade_instantly_member.no_upgradeinstantly_contracts_recorded_yet') }}</span></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

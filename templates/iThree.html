@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}iThree{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="mc-whitepaper-viewport">
+<article class="mc-whitepaper" aria-label="MusicChain Whitepaper">
+
+<h1>🔥 {{ title }} 🔥 </h1>
+<br>
+<h2><span data-i18n="iThree.musicchain_whitepaper">{{ _('iThree.musicchain_whitepaper') }}</span></h2>
+<br>
+
+<h2><span data-i18n="iThree.1_executive_summary">{{ _('iThree.1_executive_summary') }}</span></h2>
+<p><span data-i18n="iThree.musicchain_is_a_decentralized_music_engagement_platform">{{ _('iThree.musicchain_is_a_decentralized_music_engagement_platform') }}</span></p>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.2_problem_statement">{{ _('iThree.2_problem_statement') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.centralized_control_limits_creator_freedom_and_fan_engag">{{ _('iThree.centralized_control_limits_creator_freedom_and_fan_engag') }}</span></li>
+    <li><span data-i18n="iThree.no_recognition_for_passive_or_active_support_from_listen">{{ _('iThree.no_recognition_for_passive_or_active_support_from_listen') }}</span></li>
+    <li><span data-i18n="iThree.fan_interaction_is_underutilized_and_unrewarded">{{ _('iThree.fan_interaction_is_underutilized_and_unrewarded') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.3_the_musicchain_solution">{{ _('iThree.3_the_musicchain_solution') }}</span></h2>
+<ul>
+    <li><strong><span data-i18n="iThree.musicchaincoin_mccc">{{ _('iThree.musicchaincoin_mccc') }}</span></strong><span data-i18n="iThree.a_utility_token_powering_interactions_and_progression">{{ _('iThree.a_utility_token_powering_interactions_and_progression') }}</span></li>
+    <li><strong><span data-i18n="iThree.per_second_reward_system">{{ _('iThree.per_second_reward_system') }}</span></strong><span data-i18n="iThree.tracks_time_spent_and_engagement_to_issue_real_rewards">{{ _('iThree.tracks_time_spent_and_engagement_to_issue_real_rewards') }}</span></li>
+    <li><strong><span data-i18n="iThree.interaction_economy">{{ _('iThree.interaction_economy') }}</span></strong><span data-i18n="iThree.fans_engage_using_huggs_boosts_peeks_and_more">{{ _('iThree.fans_engage_using_huggs_boosts_peeks_and_more') }}</span></li>
+    <li><strong><span data-i18n="iThree.membership_tiers">{{ _('iThree.membership_tiers') }}</span></strong><span data-i18n="iThree.iron_to_diamond_progression_for_fans_and_creators">{{ _('iThree.iron_to_diamond_progression_for_fans_and_creators') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.4_platform_features">{{ _('iThree.4_platform_features') }}</span></h2>
+<h3><span data-i18n="iThree.4_1_streaming_playback">{{ _('iThree.4_1_streaming_playback') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.waveform_based_audio_player_with_real_time_logging">{{ _('iThree.waveform_based_audio_player_with_real_time_logging') }}</span></li>
+    <li><span data-i18n="iThree.video_support_and_autoplay_chaining_for_immersive_experi">{{ _('iThree.video_support_and_autoplay_chaining_for_immersive_experi') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.4_2_track_economy">{{ _('iThree.4_2_track_economy') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.classify_tracks_songs_vs_mixes_based_on_duration">{{ _('iThree.classify_tracks_songs_vs_mixes_based_on_duration') }}</span></li>
+    <li><span data-i18n="iThree.track_level_and_user_level_stats_listenings_playtime_cur">{{ _('iThree.track_level_and_user_level_stats_listenings_playtime_cur') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.4_3_user_interactions">{{ _('iThree.4_3_user_interactions') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.huggs_like">{{ _('iThree.huggs_like') }}</span></li>
+    <li><span data-i18n="iThree.boosts_boost">{{ _('iThree.boosts_boost') }}</span></li>
+    <li><span data-i18n="iThree.peeks_view_silently">{{ _('iThree.peeks_view_silently') }}</span></li>
+    <li><span data-i18n="iThree.mindblowns_inspired_by">{{ _('iThree.mindblowns_inspired_by') }}</span></li>
+    <li><span data-i18n="iThree.collabwishes_collaboration_wish">{{ _('iThree.collabwishes_collaboration_wish') }}</span></li>
+    <li><span data-i18n="iThree.weekly_cap_of_3_interactions_per_type_per_user">{{ _('iThree.weekly_cap_of_3_interactions_per_type_per_user') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h3><span data-i18n="iThree.4_4_rewards">{{ _('iThree.4_4_rewards') }}</span></h3>
+<ul>
+    <li><strong><span data-i18n="iThree.listeners">{{ _('iThree.listeners') }}</span></strong><span data-i18n="iThree.mccc_gas_fuel_earned_per_second">{{ _('iThree.mccc_gas_fuel_earned_per_second') }}</span></li>
+    <li><strong><span data-i18n="iThree.creators">{{ _('iThree.creators') }}</span></strong><span data-i18n="iThree.accumulate_rewards_from_listenership">{{ _('iThree.accumulate_rewards_from_listenership') }}</span></li>
+    <li><strong><span data-i18n="iThree.musicchain">{{ _('iThree.musicchain') }}</span></strong><span data-i18n="iThree.sustainable_treasury_cut">{{ _('iThree.sustainable_treasury_cut') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.5_tokenomics">{{ _('iThree.5_tokenomics') }}</span></h2>
+<h3><span data-i18n="iThree.5_1_musicchaincoin_mccc">{{ _('iThree.5_1_musicchaincoin_mccc') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.used_for_tier_unlocks_purchases_governance_exclusive_fea">{{ _('iThree.used_for_tier_unlocks_purchases_governance_exclusive_fea') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.5_2_interactions">{{ _('iThree.5_2_interactions') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.buy_in_packs_13_130_etc_or_earn_via_engagement">{{ _('iThree.buy_in_packs_13_130_etc_or_earn_via_engagement') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.5_3_revenue">{{ _('iThree.5_3_revenue') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.in_app_purchases_membership_subscriptions_brand_collabor">{{ _('iThree.in_app_purchases_membership_subscriptions_brand_collabor') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.6_membership_system">{{ _('iThree.6_membership_system') }}</span></h2>
+<h3><span data-i18n="iThree.6_1_tiers">{{ _('iThree.6_1_tiers') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.iron_bronze_silver_gold_platinum_emerald_diamond">{{ _('iThree.iron_bronze_silver_gold_platinum_emerald_diamond') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.6_2_user_roles">{{ _('iThree.6_2_user_roles') }}</span></h3>
+<ul>
+    <li><strong><span data-i18n="iThree.fan">{{ _('iThree.fan') }}</span></strong><span data-i18n="iThree.interacts_only">{{ _('iThree.interacts_only') }}</span></li>
+    <li><strong><span data-i18n="iThree.creator">{{ _('iThree.creator') }}</span></strong><span data-i18n="iThree.uploads_tracks">{{ _('iThree.uploads_tracks') }}</span></li>
+    <li><strong><span data-i18n="iThree.contributor">{{ _('iThree.contributor') }}</span></strong><span data-i18n="iThree.combines_both">{{ _('iThree.combines_both') }}</span></li>
+</ul>
+<h3><span data-i18n="iThree.6_3_challenge_system">{{ _('iThree.6_3_challenge_system') }}</span></h3>
+<ul>
+    <li><span data-i18n="iThree.progress_via_listening_minutes_interactions_uploads">{{ _('iThree.progress_via_listening_minutes_interactions_uploads') }}</span></li>
+    <li><span data-i18n="iThree.progress_bars_badge_titles_like_silver_hugger_or_gold_pr">{{ _('iThree.progress_bars_badge_titles_like_silver_hugger_or_gold_pr') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.7_economy">{{ _('iThree.7_economy') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.cash_visit_generations_for_resources">{{ _('iThree.cash_visit_generations_for_resources') }}</span></li>
+    <li><span data-i18n="iThree.listening_listened_gains">{{ _('iThree.listening_listened_gains') }}</span></li>
+    <li><span data-i18n="iThree.trading_shopping">{{ _('iThree.trading_shopping') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.8_blockchain">{{ _('iThree.8_blockchain') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.1_under_a_nearly_not_even_different_blockchain_then_usua">{{ _('iThree.1_under_a_nearly_not_even_different_blockchain_then_usua') }}</span></li>
+    <li><span data-i18n="iThree.2_penta_blockchain_from_the_five_resource_sources">{{ _('iThree.2_penta_blockchain_from_the_five_resource_sources') }}</span></li>
+    <li><span data-i18n="iThree.3_i3lockchain_for_generating_itc_s_ithree_coin">{{ _('iThree.3_i3lockchain_for_generating_itc_s_ithree_coin') }}</span></li>
+    <br>
+    <li><span data-i18n="iThree.4_track_blockchain_for_highest_optimization">{{ _('iThree.4_track_blockchain_for_highest_optimization') }}</span></li>   
+</ul>
+<h2><span data-i18n="iThree.9_community_governance">{{ _('iThree.9_community_governance') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.dao_model_planned_for_governance_and_feature_voting">{{ _('iThree.dao_model_planned_for_governance_and_feature_voting') }}</span></li>
+    <li><span data-i18n="iThree.voting_rights_unlocked_via_mccc_staking_or_higher_tiers">{{ _('iThree.voting_rights_unlocked_via_mccc_staking_or_higher_tiers') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.10_technical_architecture">{{ _('iThree.10_technical_architecture') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.frontend_html_js_wavesurfer_js">{{ _('iThree.frontend_html_js_wavesurfer_js') }}</span></li>
+    <li><span data-i18n="iThree.backend_flask_sqlalchemy">{{ _('iThree.backend_flask_sqlalchemy') }}</span></li>
+    <li><span data-i18n="iThree.live_stats_and_reward_logging_websocket_planned">{{ _('iThree.live_stats_and_reward_logging_websocket_planned') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.11_roadmap">{{ _('iThree.11_roadmap') }}</span></h2>
+<ul>
+    <li><strong><span data-i18n="iThree.phase_1">{{ _('iThree.phase_1') }}</span></strong><span data-i18n="iThree.mvp_basic_streaming_and_interactions">{{ _('iThree.mvp_basic_streaming_and_interactions') }}</span></li>
+    <li><strong><span data-i18n="iThree.phase_2">{{ _('iThree.phase_2') }}</span></strong><span data-i18n="iThree.economy_mccc_shop">{{ _('iThree.economy_mccc_shop') }}</span></li>
+    <li><strong><span data-i18n="iThree.phase_3">{{ _('iThree.phase_3') }}</span></strong><span data-i18n="iThree.membership_system">{{ _('iThree.membership_system') }}</span></li>
+    <li><strong><span data-i18n="iThree.phase_4">{{ _('iThree.phase_4') }}</span></strong><span data-i18n="iThree.mobile_app_video_support">{{ _('iThree.mobile_app_video_support') }}</span></li>
+    <li><strong><span data-i18n="iThree.phase_5">{{ _('iThree.phase_5') }}</span></strong><span data-i18n="iThree.governance_dao">{{ _('iThree.governance_dao') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.12_legal_compliance">{{ _('iThree.12_legal_compliance') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.respect_licensing_laws_and_rights_of_uploaded_content">{{ _('iThree.respect_licensing_laws_and_rights_of_uploaded_content') }}</span></li>
+    <li><span data-i18n="iThree.kyc_for_withdrawals_if_applicable">{{ _('iThree.kyc_for_withdrawals_if_applicable') }}</span></li>
+    <li><span data-i18n="iThree.privacy_first_design_no_third_party_data_selling">{{ _('iThree.privacy_first_design_no_third_party_data_selling') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.13_copyright">{{ _('iThree.13_copyright') }}</span></h2>
+<ul>
+    <li><span data-i18n="iThree.musicchaini3_musicchain_ithree_from_ithree_i3lackout">{{ _('iThree.musicchaini3_musicchain_ithree_from_ithree_i3lackout') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="iThree.appendices">{{ _('iThree.appendices') }}</span></h2>
+<ul>
+    <li><strong><span data-i18n="iThree.a">{{ _('iThree.a') }}</span></strong><span data-i18n="iThree.interaction_types">{{ _('iThree.interaction_types') }}</span></li>
+    <li><strong><span data-i18n="iThree.b">{{ _('iThree.b') }}</span></strong><span data-i18n="iThree.membership_criteria">{{ _('iThree.membership_criteria') }}</span></li>
+    <li><strong><span data-i18n="iThree.c">{{ _('iThree.c') }}</span></strong><span data-i18n="iThree.token_distribution">{{ _('iThree.token_distribution') }}</span></li>
+    <li><strong><span data-i18n="iThree.d">{{ _('iThree.d') }}</span></strong><span data-i18n="iThree.example_user_journeys">{{ _('iThree.example_user_journeys') }}</span></li>
+</ul>
+<br>
+<hr>
+<br>
+</article>
+</div>
+{% endblock %}

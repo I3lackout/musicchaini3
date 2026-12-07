@@ -1,0 +1,113 @@
+{# Settings sub-navigation — drop flaticon at static/img/verified.png #}
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('user', username=current_user.username, user_id=current_user.id) }}" id="Back-To-Profile" title="Back to your profile">
+            <img src="{{ url_for('static', filename='img/profile.png') }}" class="Back-To-Profile-Icon"
+                 alt="Back to profile" title="Back to your profile" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('settings') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/setting.png') }}" class="Profile-Information-Icon"
+                 alt="Settings" title="Settings" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('upload_profile_picture_page') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/profilepicture.png') }}"
+                class="Upload-ProfilePicture"
+                alt="Upload Profile Picture" title="Upload Profile Picture"
+                width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('upload_background_picture_page') }}" id="Upload-Background-Picture">
+            <img src="{{ url_for('static', filename='img/background_picture.png') }}"
+                class="Upload-Background-Picture"
+                alt="Upload Background Picture" title="Upload Background Picture"
+                width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('profile_information') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/profile-information.png') }}" class="Profile-Information-Icon"
+                 alt="Profile-Information" title="Profile-Information" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('biography') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/biography.png') }}" class="Biography"
+                 alt="Biography" title="Biography" width="30" height="28">
+        </a>
+
+        <a href="{{ safe_url_for('creator_identity_settings') }}" id="Creator-Identity" title="Creator Identity Verification">
+            <img src="{{ url_for('static', filename='img/verified.png') }}" class="Creator-Identity-Icon"
+                 alt="Creator Identity" title="Creator Identity Verification" width="30" height="28">
+        </a>
+
+        <a href="{{ safe_url_for('profile_visibility_settings') }}" id="Profile-Visibility" title="Profile &amp; Membership Visibility">
+            <span class="settings-subnav-emoji" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;font-size:18px;vertical-align:middle;">👁️</span>
+        </a>
+
+        <a href="{{ safe_url_for('moderation.safety_settings_page') }}" id="Safety-Moderation" title="Safety, Moderation &amp; Blocked Users">
+            <span class="settings-subnav-emoji" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;font-size:18px;vertical-align:middle;">🛡️</span>
+        </a>
+
+        <a href="{{ url_for('change_email') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/change_email.png') }}" class="Biography"
+                 alt="Change-Email" title="Change-Email" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('change_password') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/refreshpw.png') }}" class="Biography"
+                 alt="Change-Password" title="Change-Password" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('enable_2fa') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/2fa.png') }}" class="Biography"
+                 alt="2FA" title="2FA" width="30" height="28">
+        </a>
+
+        {% if current_user.is_authenticated and current_user.phone_number %}
+        <a href="{{ url_for('change_phone') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/phone.png') }}" class="Biography"
+                alt="Change-Phone" title="Change-Phone" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('add_phone') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/phone.png') }}" class="Biography"
+                alt="Add-Phone" title="Add-Phone" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <!-- Telegram Channel & Community Link -->
+        <a href="https://t.me/musicchaini3" target="_blank" rel="noopener noreferrer" id="Telegram-Nav">
+            <img src="{{ url_for('static', filename='img/telegram.png') }}" class="Telegram-Icon"
+                alt="Telegram" title="Telegram Community" width="30" height="28">
+        </a>
+
+        <a href="{{ safe_url_for('notifications.notification_settings') }}" id="Notification-Settings" title="Notification Settings">
+            <img src="{{ url_for('static', filename='img/notification.png') }}" class="Notification-Settings-Icon"
+                 alt="Notification Settings" title="Notification Settings" width="30" height="28">
+        </a>
+
+        {% set _edit_track_href = url_for('edit_track', track_id=track.id) if (track is defined and track) else safe_url_for('edit_track') %}
+        <a href="{{ _edit_track_href }}" id="Track-Edit">
+            <img src="{{ url_for('static', filename='img/record.png') }}" class="Track-Edit"
+                 alt="Track-Edit" title="Track-Edit" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('delete_account') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/warning.png') }}" class="Delete-Acoount"
+                alt="Delete-Acoount" title="Delete-Acoount" width="30" height="28">
+        </a>
+        <br>
+    </div>
+
+    {% if success_message is defined and success_message %}
+    <div class="alert alert-success" style="color: rgb(0, 255, 0);">
+        {{ success_message }}
+    </div>
+    {% elif error_message is defined and error_message %}
+    <div class="alert alert-danger" style="color: red;">
+        {{ error_message }}
+    </div>
+    {% endif %}
+</nav>

@@ -1,0 +1,61 @@
+{# TFPS + Track Soul + Economy + analytics — below PMC player shell #}
+{% set tid = track_id %}
+{% set row = totals or {} %}
+{% set soul_row = soul if soul is defined else none %}
+{% set soul_present_row = soul_present if soul_present is defined else none %}
+{% set energy_row = energy_proof if energy_proof is defined else none %}
+{% set mccc_val = mccc_display if mccc_display is defined else none %}
+
+<div class="track-thermo-field user-profile-track-field" data-track-id="{{ tid }}">
+  {% set fp = row.get('field_pressure') %}
+  {% if fp %}
+  <div>
+    <h3><a href="/live-313/matrix?track_id={{ tid }}">🌌 TFPS (Field Pressure v{{ fp.get('field_pressure_version', 1) }})</a></h3>
+    <ul>
+      <li class="p-c-white"><code class="code-tb-3">as_of: {{ fp.get('as_of', fp.get('day_label')) }}</code></li>
+      {% include 'partials/tfps_metrics.html' %}
+    </ul>
+    {% if show_efficiency and efficiency_base %}
+      {% set eff = (efficiency_mccc / efficiency_base) if efficiency_base else 0 %}
+      <p class="p-c-green font-size-23-px-mono">
+        Efficiency: <code class="code-tb">{{ "%.2f"|format(eff * 100) }}%</code>
+      </p>
+    {% endif %}
+  </div>
+  <hr>
+  {% endif %}
+
+  {% set soul = soul_row %}
+  {% set soul_present = soul_present_row %}
+  {% set energy_proof = energy_row %}
+  {% include 'partials/track_soul_panel.html' %}
+  <hr>
+
+  <div>
+    <h3>💸 Economy</h3>
+    <ul>
+      {% if mccc_val is not none %}
+      <li class="mccc-c"><code class="code-tb-3">💎 MCCC: {{ mccc_val }}</code></li>
+      {% endif %}
+      {% if fuel_display is defined %}
+      <li class="fuel-c"><code class="code-tb-3">⛽ Fuel: {{ fuel_display }}</code></li>
+      {% elif row.get('fuel') is not none %}
+      <li class="fuel-c"><code class="code-tb-3">⛽ Fuel: {{ row.get('fuel') }}</code></li>
+      {% endif %}
+      {% if gas_display is defined %}
+      <li class="gas-c"><code class="code-tb-3">🛢️ Gas: {{ gas_display }}</code></li>
+      {% elif row.get('gas') is not none %}
+      <li class="gas-c"><code class="code-tb-3">🛢️ Gas: {{ row.get('gas') }}</code></li>
+      {% endif %}
+    </ul>
+    {% if not soul_row and energy_row %}
+    {% include 'partials/mc_energy_field.html' ignore missing %}
+    {% endif %}
+    <p class="p-c-white soul-panel-note">
+      <a href="/api/track/{{ tid }}/energy/proof">energy/proof</a>
+      · <a href="/live-313/matrix?track_id={{ tid }}">Live-313</a>
+    </p>
+    {% set track_id = tid %}
+    {% include 'partials/mc_analytics_dashboard.html' %}
+  </div>
+</div>

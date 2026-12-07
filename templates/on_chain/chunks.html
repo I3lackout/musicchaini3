@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="chunks.blockchain_chunks">{{ _('chunks.blockchain_chunks') }}</span></h2>
+    <p><span data-i18n="chunks.information_about_blockchain_chunks_and_data_partitions">{{ _('chunks.information_about_blockchain_chunks_and_data_partitions') }}</span></p>
+    
+    <div class="chunk-info">
+        <h3><span data-i18n="chunks.chunk_statistics">{{ _('chunks.chunk_statistics') }}</span></h3>
+        <p><span data-i18n="chunks.total_chunks_156">{{ _('chunks.total_chunks_156') }}</span></p>
+        <p><span data-i18n="chunks.active_chunks_142">{{ _('chunks.active_chunks_142') }}</span></p>
+        <p><span data-i18n="chunks.chunk_size_1mb_average">{{ _('chunks.chunk_size_1mb_average') }}</span></p>
+    </div>
+    
+    <div class="chunk-details">
+        <h3><span data-i18n="chunks.recent_chunks">{{ _('chunks.recent_chunks') }}</span></h3>
+        <ul>
+            <li><span data-i18n="chunks.chunk_156_2_minutes_ago">{{ _('chunks.chunk_156_2_minutes_ago') }}</span></li>
+            <li><span data-i18n="chunks.chunk_155_5_minutes_ago">{{ _('chunks.chunk_155_5_minutes_ago') }}</span></li>
+            <li><span data-i18n="chunks.chunk_154_8_minutes_ago">{{ _('chunks.chunk_154_8_minutes_ago') }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

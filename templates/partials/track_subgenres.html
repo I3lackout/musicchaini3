@@ -1,0 +1,4 @@
+{% set genre_details = track.classification | default({}, true) %}
+{% for subgenre in [genre_details.get('subgenre'), genre_details.get('third_subgenre')] if subgenre %}
+ - <a href="{{ url_for('search', q=subgenre, category='tracks') }}">{{ subgenre }}</a>
+{% endfor %}

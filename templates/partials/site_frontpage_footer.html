@@ -1,0 +1,27 @@
+<footer class="frontpage-footer" style="background-image: url('{{ url_for('static', filename='img/musicchaini3_footer_background.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; width: 100%; border-top: 2px solid rgba(255, 109, 0, 0.8);">
+    <center>
+        <li class="Backpage-Nav">
+            <a href="{{ url_for('backpage.backpage') }}" class="btn btn-primary" id="Backpage-Link">{{ _chrome('footer.backpage') }}</a>
+        </li>
+        </br>
+        </br>
+    </center>
+
+    <div id="library0px">
+        {% if users %}
+        {% for user in users %}
+            <a href="{{ url_for('specifictracks', username=user.username) }}" id="Profile-Link">{{ _chrome('footer.specific_tracks') }}</a>
+            <a href="{{ url_for('likedtracks', username=user.username) }}" id="Profile-Link">{{ _chrome('footer.liked_tracks') }}</a>
+            <a href="{{ url_for('tracks') }}" id="Profile-Link">{{ _chrome('footer.tracks') }}</a>
+            <a href="{{ url_for('feature_request') }}" id="Profile-Link">{{ _chrome('footer.feature_request') }}</a>
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% if track %}
+        <a href="{{ url_for('boost_track', track_id=track['id']) }}" class="boost-btn"></a>
+        {% endif %}
+        {% if user is defined and user %}
+        <a href="{{ url_for('upload_track', username=user.username) }}" id="Profile-Link"></a>
+        {% endif %}
+    </div>
+</footer>

@@ -1,0 +1,459 @@
+/*.success-msg {
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.error-msg {
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* === MOBILE ONLY STYLING === */
+@media (max-width: 767px) {
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* dark bg looks better on mobile */
+    color: #fff;
+    font-size: 16px !important;
+  }
+
+  .Headline {
+    font-size: 1.6rem;
+    margin: 10px 0;
+    text-align: center;
+    display: block;
+  }
+
+  p {
+    display: block;
+  }
+
+  .Profile-Background-Picture {
+    display: none;
+  }
+  .Profile-Background-Overlay {
+    display: none;
+  }
+
+  .Profile-Picture {
+    justify-content: center;
+    display: block;
+  }
+  .ProfilePictureWrapper img,
+  .ProfilePicture {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: block;
+  }
+
+  #pinteraction-container,
+  #User-Stats,
+  .Counts1, .Counts2,
+  .Generations,
+  #pinteraction-history,
+  .Social-Icons-Wrapper,
+  #Profile-Navigation4,
+  #Profile-Navigation5,
+  #pinteraction-feedback,
+  .biography {
+    display: block;
+    width: 94%;
+    margin: 15px auto;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(20,20,20,0.8);
+    text-align: center !important;
+    font-size: 16px;
+  }
+
+  #pinteraction-type, #pinteraction-button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 5px solid rgb(255, 106, 0);
+    background: rgb(0, 255, 0);
+  }
+
+  #pinteraction-button {
+    background: rgb(0, 255, 0);
+    color: #fff;
+    font-weight: bold;
+        border: 5px solid rgb(255, 106, 0);
+  }
+
+  .Track-Count {
+    margin: 4px 0;
+  }
+
+  .Social-Icons-Wrapper ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 0;
+    justify-content: center;
+  }
+  .Social-Icons-Wrapper li {
+    list-style: none;
+  }
+  .Social-Icons-Wrapper img {
+    width: 32px;
+    height: 32px;
+  }
+
+  #Profile-Navigation4, #Profile-Navigation5 {
+    text-align: center;
+  }
+  #Profile-Navigation4 a, #Profile-Navigation5 a {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 10px;
+    background: #222;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .biography-I {
+    margin: 6px 0;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+/* Hide on desktop */
+.mobile-only-pmc {
+  display: none;
+}
+
+/* === MOBILE ONLY STYLING FOR PMC === */
+@media (max-width: 767px) {
+    .PMC {
+        display: none;
+    }
+  .mobile-only-pmc {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    background: #000;
+    color: #fff;
+  }
+
+  .Track-List {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .track {
+    background: rgba(25, 25, 25, 0.9);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+
+  .track img {
+    width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .PMC-Header {
+    margin: 0px 0;
+    text-align: center;
+  }
+  .PMC-Header p {
+    margin: 0px 0;
+  }
+
+  .PMC-Body {
+    margin-top: 10px;
+  }
+
+  /* Responsive video */
+  .video-container {
+    width: 100%;
+    height: auto;
+  }
+  .video-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  /* Waveform */
+  .waveform-container {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  /* Playtime */
+  .playtime-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 0.9rem;
+  }
+
+  /* Controls */
+  .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .player-controls button {
+    flex: 1 1 45%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    color: #fff;
+    background: #ff8c00;
+  }
+
+  .like-button, .repost-button, .follow-button,
+  .download-button, .comment-button, .favourite, .unfavourite {
+    display: inline-block;
+    width: 48%;
+    margin: 0px 0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: none;
+    background: #222;
+    color: yellow;
+  }
+
+  /* Footer */
+  .PMC-Footer {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .Footer-Button2 {
+    display: inline-block;
+    margin: 0px 0px;
+    padding: 0px 0px;
+    border-radius: 6px;
+    background: #111;
+    color: #0f0;
+  }
+
+}
+/* Fixed footer player */
+@media (max-width: 767px) {
+.footer-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-top: 2px solid #333;
+  z-index: 9999;
+}
+
+/* Track info */
+.footer-track-info {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.footer-track-info .title {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ff5100;
+}
+.footer-track-info .artist {
+  font-size: 0.85rem;
+  color: #0f0;
+}
+
+/* Controls */
+.footer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.footer-controls button {
+  background: #222;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Progress bar */
+.progress-container {
+  width: 90%;
+  margin: 8px auto;
+}
+.progress-container input[type=range] {
+  width: 100%;
+}
+}
+/* Hide the big PMC audio/video players */
+@media (max-width: 767px) {
+  .mobile-only-pmc .PMC-Body video,
+  .mobile-only-pmc .PMC-Body audio,
+  .mobile-only-pmc .waveform-container {
+    display: none !important;
+  }
+}
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

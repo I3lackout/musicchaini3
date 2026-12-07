@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}advertising_exchange{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_exchange.css') }}">
+
+<!-- Cyan glow divs at body level with inline styles -->
+<div style="position: fixed; top: 0; left: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at left center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+<div style="position: fixed; top: 0; right: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at right center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+
+<style>
+@keyframes cyanPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+</style>
+
+<nav id="SecondaryNavigation">
+  <div id="ProfileSettings-Buttons">
+    <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+    </a>
+
+    <a href="{{ url_for('advertising') }}">
+      <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+           alt="Advertising" title="Advertising" width="30" height="28">
+    </a>
+
+    <span class="Profile-Information-Icon disabled" title="Advertising Exchange">
+      <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+           alt="Advertising Active" width="30" height="28">
+    </span>
+
+    <a href="{{ url_for('advertising_manage') }}">
+      <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+           alt="Manage Ads" title="Manage Ads" width="30" height="28">
+    </a>
+
+    <a href="{{ url_for('advertising_create') }}">
+      <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+           alt="Create Ad" title="Create Ad" width="30" height="25">
+    </a>
+
+    <a href="{{ url_for('advertising_settings') }}">
+      <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+           alt="Settings" title="Settings" width="30" height="25">
+    </a>
+
+    <a href="{{ url_for('advertising_exchange') }}">
+      <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+           alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+    </a>
+  </div>
+</nav>
+
+<h1 class="advertising-exchange">{{ title | default('MusicChain - Advertising-Exchange', true) }}</h1>
+
+<div class="container-exchange mt-4" style="border: 31px outset rgba(50, 255, 126, 0.5) !important;">
+  <h2 class="text-center"><span data-i18n="advertising_exchange.aia_exchange_heading">{{ _('advertising_exchange.aia_exchange_heading') }}</span></h2>
+  <br>
+  {% set token_order = ['mccc', 'fuel', 'gas'] %}
+  {% set token_labels = {'mccc': 'McCC', 'fuel': 'Fuel', 'gas': 'Gas'} %}
+  {% set token_emojis = {'mccc': '💎', 'fuel': '⛽', 'gas': '🛢️'} %}
+
+  <div class="row">
+    <!-- Viewer AIA -->
+    <div class="col-md-6">
+      <div class="card-exchange border-success">
+        <h4><span data-i18n="advertising_exchange.viewer_aia">{{ _('advertising_exchange.viewer_aia') }}</span></h4>
+        <p class="aia-value text-success">{{ "%.2f"|format(viewer_aia) }} AIA</p>
+
+        <div class="progress-wrapper">
+          <div class="progress-bar" style="width: {{ viewer_progress }}%;">
+            {{ "%.0f"|format(viewer_progress) }}%
+          </div>
+        </div>
+
+        <p class="hint"><span data-i18n="advertising_exchange.earned_by_watching_ads">{{ _('advertising_exchange.earned_by_watching_ads') }}</span></p>
+        <button id="exchange-viewer" class="btn-exchange green"
+                {% if viewer_aia < min_required %}disabled{% endif %}>
+          Exchange Viewer AIA (2/5 MCCC, 2/5 Fuel, 1/5 Gas)
+        </button>
+
+        {% if viewer_preview_per_exchange %}
+        <div class="preview-card">
+          <h5>Per {{ min_required|int }} AIA (Tier vs Iron)</h5>
+          {% for token in token_order %}
+            <div class="preview-row">
+              <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+              <span class="preview-net">{{ viewer_preview_per_exchange.formatted.net[token] }}</span>
+              <small class="base-note">🛠️ {{ viewer_preview_per_exchange.formatted.base[token] }}</small>
+              <small class="delta-note">Δ {{ viewer_preview_per_exchange.formatted.delta[token] }}</small>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if viewer_preview_total %}
+        <div class="preview-card total">
+          <h5>Ready To Exchange ({{ viewer_preview_total.count }}×)</h5>
+          <div class="itc-c">
+            Uses <span class="itc-c-span">{{ viewer_preview_total.used_aia|int }}</span> AIA
+          </div>
+          {% for token in token_order %}
+            <div class="preview-row">
+              <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+              <span class="preview-net">{{ viewer_preview_total.formatted.net[token] }}</span>
+              <small class="base-note">🛠️ {{ viewer_preview_total.formatted.base[token] }}</small>
+              <small class="delta-note">Δ {{ viewer_preview_total.formatted.delta[token] }}</small>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Creator AIA -->
+    <div class="col-md-6">
+      <div class="card-exchange border-warning">
+        <h4><span data-i18n="advertising_exchange.creator_aia">{{ _('advertising_exchange.creator_aia') }}</span></h4>
+        <p class="aia-value text-warning">{{ "%.2f"|format(creator_aia) }} AIA</p>
+
+        <div class="progress-wrapper">
+          <div class="progress-bar yellow" style="width: {{ creator_progress }}%;">
+            {{ "%.0f"|format(creator_progress) }}%
+          </div>
+        </div>
+
+        <p class="hint"><span data-i18n="advertising_exchange.earned_when_others_view_your_ads">{{ _('advertising_exchange.earned_when_others_view_your_ads') }}</span></p>
+        <button id="exchange-creator" class="btn-exchange yellow"
+                {% if creator_aia < min_required %}disabled{% endif %}>
+          Exchange Creator AIA (2/11 MCCC, 3/11 Fuel, 6/11 Gas)
+        </button>
+
+        {% if creator_preview_per_exchange %}
+        <div class="preview-card">
+          <h5>Per {{ min_required|int }} AIA (Tier vs Iron)</h5>
+          {% for token in token_order %}
+            <div class="preview-row">
+              <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+              <span class="preview-net">{{ creator_preview_per_exchange.formatted.net[token] }}</span>
+              <small class="base-note">🛠️ {{ creator_preview_per_exchange.formatted.base[token] }}</small>
+              <small class="delta-note">Δ {{ creator_preview_per_exchange.formatted.delta[token] }}</small>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if creator_preview_total %}
+        <div class="preview-card total">
+          <h5>Ready To Exchange ({{ creator_preview_total.count }}×)</h5>
+          <div class="itc-c">
+            Uses <span class="itc-c-span">{{ creator_preview_total.used_aia|int }}</span> AIA
+          </div>
+          {% for token in token_order %}
+            <div class="preview-row">
+              <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+              <span class="preview-net">{{ creator_preview_total.formatted.net[token] }}</span>
+              <small class="base-note">🛠️ {{ creator_preview_total.formatted.base[token] }}</small>
+              <small class="delta-note">Δ {{ creator_preview_total.formatted.delta[token] }}</small>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Exchange History -->
+  <div class="history-wrapper">
+    <h3 class="text-center"><span data-i18n="advertising_exchange.exchange_history">{{ _('advertising_exchange.exchange_history') }}</span></h3>
+    <div class="row">
+      <!-- Viewer History -->
+      <div class="col-md-6">
+        <div class="card-history">
+          <h4><span data-i18n="advertising_exchange.viewer_exchanges">{{ _('advertising_exchange.viewer_exchanges') }}</span></h4>
+          {% if viewer_exchanges %}
+            <table class="table-history">
+              <thead>
+                <tr><th><span data-i18n="advertising_exchange.date">{{ _('advertising_exchange.date') }}</span></th><th><span data-i18n="advertising_exchange.used">{{ _('advertising_exchange.used') }}</span></th><th><span data-i18n="advertising_exchange.mccc">{{ _('advertising_exchange.mccc') }}</span></th><th><span data-i18n="advertising_exchange.fuel">{{ _('advertising_exchange.fuel') }}</span></th><th><span data-i18n="advertising_exchange.gas">{{ _('advertising_exchange.gas') }}</span></th><th><span data-i18n="advertising_exchange.burned">{{ _('advertising_exchange.burned') }}</span></th></tr>
+              </thead>
+              <tbody>
+                {% for e in viewer_exchanges %}
+                  <tr>
+                    <td class="p-c-green-span">{{ e.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+                    <td class="itc-c-span">{{ "%.0f"|format(e.used_aia) }}</td>
+                    <td class="mccc-c-span">{{ "%.8f"|format(e.mccc_gain) }}</td>
+                    <td class="fuel-c-span">{{ "%.8f"|format(e.fuel_gain) }}</td>
+                    <td class="gas-c-span">{{ "%.8f"|format(e.gas_gain) }}</td>
+                    <td  class="burned p-c-red-span">{{ "%.8f"|format(e.burned_mccc + e.burned_fuel + e.burned_gas) }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p class="text-muted"><span data-i18n="advertising_exchange.no_viewer_exchanges">{{ _('advertising_exchange.no_viewer_exchanges') }}</span></p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Creator History -->
+      <div class="col-md-6">
+        <div class="card-history">
+          <h4><span data-i18n="advertising_exchange.creator_exchanges">{{ _('advertising_exchange.creator_exchanges') }}</span></h4>
+          {% if creator_exchanges %}
+            <table class="table-history">
+              <thead>
+                <tr><th><span data-i18n="advertising_exchange.date">{{ _('advertising_exchange.date') }}</span></th><th><span data-i18n="advertising_exchange.used">{{ _('advertising_exchange.used') }}</span></th><th><span data-i18n="advertising_exchange.mccc">{{ _('advertising_exchange.mccc') }}</span></th><th><span data-i18n="advertising_exchange.fuel">{{ _('advertising_exchange.fuel') }}</span></th><th><span data-i18n="advertising_exchange.gas">{{ _('advertising_exchange.gas') }}</span></th><th><span data-i18n="advertising_exchange.burned">{{ _('advertising_exchange.burned') }}</span></th></tr>
+              </thead>
+              <tbody>
+                {% for e in creator_exchanges %}
+                  <tr>
+                    <td class="p-c-green-span">{{ e.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+                    <td class="itc-c-span">{{ "%.0f"|format(e.used_aia) }}</td>
+                    <td class="mccc-c-span">{{ "%.8f"|format(e.mccc_gain) }}</td>
+                    <td class="fuel-c-span">{{ "%.8f"|format(e.fuel_gain) }}</td>
+                    <td class="gas-c-span">{{ "%.8f"|format(e.gas_gain) }}</td>
+                    <td class="burned p-c-red-span">{{ "%.8f"|format(e.burned_mccc + e.burned_fuel + e.burned_gas) }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p class="text-muted"><span data-i18n="advertising_exchange.no_creator_exchanges">{{ _('advertising_exchange.no_creator_exchanges') }}</span></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block additional_scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/advertising_exchange.js') }}"></script>
+{% endblock %}

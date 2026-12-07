@@ -1,0 +1,45 @@
+{% extends 'base4.html' %}
+
+{% block content %}
+
+<h1 id="ZeroB" class="backpage-title">
+    <center>
+        📚 <span data-i18n="backpage.title">{{ _('backpage.title') }}</span> 📚
+    </center>
+</h1>
+
+<section id="BackpageLab" class="BackpageLab">
+    <h2>iThreeLab — Live Hub (iThreeLab.com)</h2>
+    <div class="BackpageLab-viewport">
+        <iframe
+            id="backpage-ithreelab-iframe"
+            src="https://ithreelab.com/"
+            title="iThreeLab.com"
+            class="BackpageLab-frame"
+            allow="autoplay; encrypted-media"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+    </div>
+    <div class="BackpageLab-cta">
+        <a
+            href="https://ithreelab.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="Button-FP BackpageLab-btn"
+        >
+            Open iThreeLab.com
+        </a>
+    </div>
+</section>
+
+<br><br><br><br><br><br><br><br><br>
+
+<div id="Backpage" class="backpage-attraction">
+    <div class="BackpageBox-1 backpage-attraction-card" id="One">
+        <img src="/static/img/default_backpage_image.png" class="Backpage-Image" alt="{{ _('backpage.image_alt') }}"/>
+        <p class="BackpageBox-1 backpage-subheading"><span data-i18n="backpage.backpagebox_1">{{ _('backpage.backpagebox_1') }}</span></p>
+    </div>
+</div>
+
+{% endblock %}

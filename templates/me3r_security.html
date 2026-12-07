@@ -1,0 +1,105 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+  <section class="me3r-security-panel">
+    <header class="me3r-security-panel__header">
+      <h2><span data-i18n="me3r_security.security_events">{{ _('me3r_security.security_events') }}</span></h2>
+      <p><span data-i18n="me3r_security.here_you_can_monitor_waf_events_bans_and_unexpected_traf">{{ _('me3r_security.here_you_can_monitor_waf_events_bans_and_unexpected_traf') }}</span></p>
+    </header>
+
+    <div class="me3r-security-panel__tiles">
+      <article class="me3r-security-panel__tile">
+        <span><span data-i18n="me3r_security.total_events">{{ _('me3r_security.total_events') }}</span></span>
+        <strong>{{ security_summary.total or 0 }}</strong>
+      </article>
+      <article class="me3r-security-panel__tile severity-critical">
+        <span><span data-i18n="me3r_security.critical">{{ _('me3r_security.critical') }}</span></span>
+        <strong>{{ security_summary.critical or 0 }}</strong>
+      </article>
+      <article class="me3r-security-panel__tile severity-high">
+        <span><span data-i18n="me3r_security.high">{{ _('me3r_security.high') }}</span></span>
+        <strong>{{ security_summary.high or 0 }}</strong>
+      </article>
+      <article class="me3r-security-panel__tile severity-medium">
+        <span><span data-i18n="me3r_security.medium">{{ _('me3r_security.medium') }}</span></span>
+        <strong>{{ security_summary.medium or 0 }}</strong>
+      </article>
+      <article class="me3r-security-panel__tile severity-low">
+        <span><span data-i18n="me3r_security.low">{{ _('me3r_security.low') }}</span></span>
+        <strong>{{ security_summary.low or 0 }}</strong>
+      </article>
+    </div>
+
+    <div class="me3r-security-events">
+      <div class="me3r-security-events__header">
+        <h3><span data-i18n="me3r_security.recent_events">{{ _('me3r_security.recent_events') }}</span></h3>
+        <p><span data-i18n="me3r_security.recorded_by_the_waf_middleware_and_login_detectors_insid">{{ _('me3r_security.recorded_by_the_waf_middleware_and_login_detectors_insid') }}</span></p>
+      </div>
+
+      {% if security_events %}
+        <div class="me3r-security-events__list">
+          {% for event in security_events %}
+            <article class="me3r-security-event severity-{{ event.severity|lower if event.severity else 'info' }}">
+              <div class="me3r-security-event__meta">
+                <time datetime="{{ event.created_at.isoformat() if event.created_at else '' }}">
+                  {{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') if event.created_at else '—' }}
+                </time>
+                <span class="me3r-security-event__badge">{{ event.severity or 'info' }}</span>
+              </div>
+              <p class="me3r-security-event__reason">{{ event.reason or _('me3r_security.me3r_security_event_reason') }}</p>
+              <div class="me3r-security-event__details">
+                <span>{{ event.method }} {{ event.path }}</span>
+                <span>IP {{ event.ip or 'unknown' }}</span>
+                {% if event.user_id %}
+                  <span>User {{ event.user_id }}</span>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="me3r-security-events__empty"><span data-i18n="me3r_security.me3r_security_events_empty">{{ _('me3r_security.me3r_security_events_empty') }}</span></p>
+      {% endif %}
+    </div>
+
+    <div class="me3r-security-events" style="margin-top: 24px;">
+      <div class="me3r-security-events__header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3>🚩 UGC Moderation Reports (Desktop &amp; App)</h3>
+          <p>Review reported comments, tracks, users, live sessions &amp; chat messages connected to I3 Guardian.</p>
+        </div>
+        <select id="me3rReportStatusFilter" aria-label="Filter report status" style="background:#0c2531;color:#effcff;border:1px solid #1b5365;border-radius:8px;padding:6px 10px;">
+          <option value="open">Open</option>
+          <option value="reviewed_removed">Removed</option>
+          <option value="reviewed_dismissed">Dismissed</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div id="me3rModerationReports" class="me3r-security-events__list">Loading reports…</div>
+    </div>
+
+    <div class="me3r-security-events" style="margin-top: 24px;">
+      <div class="me3r-security-events__header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3>🛡️ I3 Guardian Active Sanctions &amp; Appeals</h3>
+          <p>Time-limited scope-specific enforcement and immutable audit trail (no balance confiscation).</p>
+        </div>
+        <a href="{{ url_for('me3r.me3r_guardian') }}" class="me3r-btn">Open Full Guardian &amp; Council Cockpit →</a>
+      </div>
+      <div id="me3rGuardianSanctions" class="me3r-security-events__list">Loading sanctions…</div>
+      <h4 style="margin-top:16px;">Pending Appeals</h4>
+      <div id="me3rGuardianAppeals" class="me3r-security-events__list">Loading appeals…</div>
+      <h4 style="margin-top:16px;">Recent I3 Guardian Audit Trail</h4>
+      <div id="me3rGuardianAudit" class="me3r-security-events__list">Loading audit trail…</div>
+    </div>
+  </section>
+  <style>
+    .me3r-mod-btn { padding: 6px 11px; border-radius: 7px; border: 1px solid #00ffff; background: rgba(0,255,255,0.14); color: #effcff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .me3r-mod-btn--warn { border-color: #ffaa00; background: rgba(255,170,0,0.16); }
+    .me3r-mod-btn--danger { border-color: #ff6b6b; background: rgba(255,107,107,0.18); color: #ff9c9c; }
+  </style>
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  <script src="{{ url_for('static', filename='js/me3r_security_moderation.js') }}?v=20261123me3r1" defer></script>
+{% endblock %}

@@ -1,0 +1,157 @@
+<!-- Resource Tracker Sidebar -->
+<div id="resource-tracker-sidebar" class="resource-tracker-sidebar">
+  <div class="resource-tracker-header">
+    <h3 data-i18n="library.listened_resources">{{ _('library.listened_resources') }}</h3>
+    <button id="resource-tracker-close" class="resource-tracker-close-btn" type="button" data-i18n-aria="library.close" aria-label="Close" data-action="boosted">×</button>
+  </div>
+
+  <div class="resource-tracker-content">
+    <div class="resource-item">
+      <span class="resource-icon">⛽</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+        <span class="resource-value" id="resource-fuel">0.000000</span>
+        <span class="resource-flow" id="resource-fuel-flow">-0.0000007/s ⛽</span>
+      </div>
+    </div>
+    
+    <div class="resource-item">
+      <span class="resource-icon">🛢️</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+        <span class="resource-value" id="resource-gas">0.000000</span>
+        <span class="resource-flow" id="resource-gas-flow">0.000000 🛢️</span>
+      </div>
+    </div>
+    
+    <div class="resource-item">
+      <span class="resource-icon">💎</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+        <span class="resource-value" id="resource-mccc">0.0000000000</span>
+        <span class="resource-flow" id="resource-mccc-flow">0.0000000000 💎</span>
+      </div>
+    </div>
+    
+    <!-- Real-time Resource Changes -->
+    <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #00d4ff; margin-bottom: 15px; text-align: center;" data-i18n="library.today_sessions_changes">{{ _('Today Session(s) Changes') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">⛽</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+          <span class="resource-value" id="session-fuel-change">-0.000000</span>
+          <span class="resource-flow" id="session-fuel-change-rate">-0.0000007/s ⛽</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">🛢️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+          <span class="resource-value" id="session-gas-change">+0.000000</span>
+          <span class="resource-flow" id="session-gas-change-rate"><span data-i18n="library.0_0000003_s">{{ _('library.0_0000003_s') }}</span></span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">💎</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+          <span class="resource-value" id="session-mccc-change">+0.0000000000</span>
+          <span class="resource-flow" id="session-mccc-change-rate"><span data-i18n="library.0_0000003521316_s">{{ _('library.0_0000003521316_s') }}</span></span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- User Stats -->
+    <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #667eea; margin-bottom: 15px; text-align: center;" data-i18n="library.generation_rate">{{ _('library.generation_rate') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">🎧</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.songs_listened">{{ _('library.songs_listened') }}</span>
+          <span class="resource-value" id="user-songs-listened">0</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">⛓️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.blockchain_commits">{{ _('library.blockchain_commits') }}</span>
+          <span class="resource-value" id="user-blockchain-commits">0</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Playtime Resources Button -->
+    <div class="resource-item" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <button id="playtime-resources-btn" class="playtime-resources-btn" style="
+        width: 100%;
+        background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(102,126,234,0.1));
+        border: 1px solid rgba(102,126,234,0.3);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        text-align: center;
+        transition: all 0.2s ease;
+        margin-bottom: 10px;
+      " onmouseover="this.style.background='linear-gradient(135deg, rgba(102,126,234,0.3), rgba(102,126,234,0.2))'" onmouseout="this.style.background='linear-gradient(135deg, rgba(102,126,234,0.2), rgba(102,126,234,0.1))'" data-i18n="library.calculate_playtime_resources" data-action="commented">⏱️ Calculate Playtime Resources</button>
+    </div>
+    
+    <!-- Calculate Playtime Resources Section -->
+    <div id="playtime-resources-section" class="playtime-resources-section" style="display: none; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #00d4ff; margin-bottom: 15px; text-align: center;" data-i18n="library.current_session_changes">{{ _('Current Session Changes') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">⛽</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+          <span class="resource-value" id="playtime-fuel">-0.000000</span>
+          <span class="resource-flow" id="playtime-fuel-flow">-0.0000007/s ⛽</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">🛢️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+          <span class="resource-value" id="playtime-gas">0.000000</span>
+          <span class="resource-flow" id="playtime-gas-flow">0.000000 🛢️</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">💎</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+          <span class="resource-value" id="playtime-mccc">0.0000000000</span>
+          <span class="resource-flow" id="playtime-mccc-flow">0.0000000000 💎</span>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 15px; padding: 10px; background: rgba(102,126,234,0.1); border-radius: 8px;">
+        <small style="color: #aaa;"><span data-i18n="library.current_session_playtime">{{ _('Current session playtime') }}</span></small><br>
+        <small id="playtime-total-time" style="color: #00d4ff; font-weight: bold;">0s</small><br>
+        <small id="current-tier" style="color: #ffa500; font-weight: bold;"><span data-i18n="library.tier_0_1_0x">{{ _('library.tier_0_1_0x') }}</span></small>
+      </div>
+    </div>
+    
+    <div class="resource-status">
+      <div class="status-indicator" id="resource-status-indicator"></div>
+      <span class="status-text" id="resource-status-text"><span data-i18n="library.loading">{{ _('library.loading') }}</span></span>
+    </div>
+    
+    <div class="resource-stats">
+      <div class="stat-item">
+        <span class="stat-label">Generation Rate:</span>
+        <span class="stat-value"><span data-i18n="library.every_1_sec">{{ _('library.every_1_sec') }}</span></span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label"><span data-i18n="library.playtime_tracking">{{ _('library.playtime_tracking') }}</span></span>
+        <span class="stat-value" id="playtime-status"><span data-i18n="library.inactive">{{ _('library.inactive') }}</span></span>
+      </div>
+    </div>
+  </div>
+</div>

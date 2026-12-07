@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block page_body_class %}mci3-premium page-upload-track{% endblock %}
+
+{% block mobile_page_css %}upload_track{% endblock %}
+
+{% block title %}Upload Track | MusicChain{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/upload_track.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124studio1">
+{% endblock %}
+
+{% block additional_scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/upload_track.js') }}?v=20261124pbmode" defer></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<div class="cyan-glow-left"></div>
+<div class="cyan-glow-right"></div>
+
+<h1 class="page-title"><span data-i18n="upload_track.upload_track_page_heading">{{ _('upload_track.upload_track_page_heading') }}</span></h1>
+<br>
+
+<div class="container mt-4" id="uploadTrackContainer">
+  <div class="mci3-legacy-banner" role="region" aria-label="Legacy Upload Chain Declaration Studio">
+    <div>
+      <h3>⛓️ Legacy Upload → Chain Entry Studio</h3>
+      <p>Have older uploads from before full chain indexing? Inspect and declare missing Gold ActionBlock, BlockModel, and TrackChain entries with zero balance mutation.</p>
+    </div>
+    <a class="mci3-gold-btn" href="{{ safe_url_for('legacy_chain.legacy_uploads_studio') }}">Open Legacy Chain Studio</a>
+  </div>
+
+  <h2><span data-i18n="upload_track.upload_your_track_to_musicchain">{{ _('upload_track.upload_your_track_to_musicchain') }}</span></h2>
+  <br>
+
+  {% if upload_error_message %}
+  <div class="alert alert-danger" role="alert" style="border:1px solid rgba(248,113,113,0.5); background:rgba(60,10,15,0.88); color:#fecaca;">
+    {{ upload_error_message }}
+  </div>
+  {% endif %}
+
+  {% if v12_eligibility and v12_eligibility.social_gate_enabled %}
+  <div class="alert {% if v12_eligibility.can_publish %}alert-info{% else %}alert-warning{% endif %}" role="status"
+       style="border:1px solid rgba(56,189,248,0.4); background:rgba(8,24,38,0.9); color:#e2e8f0;">
+    <strong>Creator Eligibility V1.2 — {{ v12_eligibility.state }} ({{ v12_eligibility.verified_social_count }}/{{ v12_eligibility.required_social_count }} Socials Verified)</strong>
+    <div style="margin-top:0.35rem; font-size:0.92rem;">
+      {% if v12_eligibility.can_publish %}
+        All 3 verified social platforms confirmed. Public release enabled.
+      {% else %}
+        {{ v12_eligibility.reason }}
+        <a href="{{ url_for('growth.creator_onboarding') }}#social-verification-v12" style="color:#38bdf8; font-weight:600;">Verify socials in Creator Onboarding</a>.
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if eligibility %}
+  <div class="alert {% if eligibility.can_upload %}alert-info{% else %}alert-warning{% endif %}" role="status"
+       style="border:1px solid rgba(0,255,255,0.35); background:rgba(0,20,30,0.85); color:#e8f7ff;">
+    <strong>Upload Eligibility — Level {{ eligibility.level }} ({{ eligibility.level_label }})</strong>
+    <div style="margin-top:0.35rem; font-size:0.95rem;">
+      Trust score: {{ '%.1f'|format(eligibility.trust_score|float) }}/100 ·
+      {% if eligibility.can_upload %}
+        {% if eligibility.draft_only %}
+          Uploads are saved as private drafts until Level 2 (Verified Creator).
+          {% if eligibility.daily_upload_limit %}Daily limit: {{ eligibility.daily_upload_limit }}.{% endif %}
+        {% else %}
+          Public uploads allowed.
+        {% endif %}
+      {% else %}
+        Uploads locked. Raise trust via verified email, account age, listening, and membership.
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <form id="uploadTrackForm" method="POST"
+        action="{{ url_for('upload_track', username=user.username) }}"
+        enctype="multipart/form-data"
+        {% if eligibility and not eligibility.can_upload %}aria-disabled="true" data-upload-locked="1"{% endif %}>
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.playback_mode">{{ _('upload_track.playback_mode') }}</span></label>
+      <div class="playback-mode-options" id="playbackModeOptions">
+        <label class="playback-mode-option">
+          <input type="radio" name="playback_mode" value="audio" checked>
+          <span><span data-i18n="upload_track.audio_only_mp3">{{ _('upload_track.audio_only_mp3') }}</span></span>
+        </label>
+        <label class="playback-mode-option">
+          <input type="radio" name="playback_mode" value="video">
+          <span><span data-i18n="upload_track.video_only_mp4">{{ _('upload_track.video_only_mp4') }}</span></span>
+        </label>
+        <label class="playback-mode-option">
+          <input type="radio" name="playback_mode" value="both">
+          <span><span data-i18n="upload_track.both_listener_chooses_at_playback">{{ _('upload_track.both_listener_chooses_at_playback') }}</span></span>
+        </label>
+      </div>
+      <small class="form-text text-muted playback-thermo-hint" id="playbackThermoHint">
+        Audio: audio file only (lower thermodynamic draw, baseline McCC). Video: video file only (higher FUEL use and more McCC; scales 720p → 4K). Both: upload audio + video, a video with audio, or audio with the I3 promo pack (full-length 9:16 video).
+      </small>
+    </div>
+
+    <div class="form-group font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.audio_file">{{ _('upload_track.audio_file') }}</span> <span class="text-muted font-size-19-px-mono"><span data-i18n="upload_track.optional">{{ _('upload_track.optional') }}</span></span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green"
+             name="audio" id="audio" accept="audio/*">
+    </div>
+
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.video_file">{{ _('upload_track.video_file') }}</span> <span class="text-muted font-size-19-px-mono"><span data-i18n="upload_track.optional">{{ _('upload_track.optional') }}</span></span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green"
+             name="video" id="video" accept="video/*">
+    </div>
+
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.track_cover_image">{{ _('upload_track.track_cover_image') }}</span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green"
+             name="track_image" accept="image/*">
+      <small class="form-text text-muted"><span data-i18n="upload_track.used_as_artwork_for_your_track">{{ _('upload_track.used_as_artwork_for_your_track') }}</span></small>
+    </div>
+
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.background_image">{{ _('upload_track.background_image') }}</span> <span class="text-muted font-size-19-px-mono"><span data-i18n="upload_track.optional">{{ _('upload_track.optional') }}</span></span></label>
+      <input type="file" class="form-control font-size-19-px-mono p-c-green"
+             name="background_image" id="background_image" accept="image/*">
+      <small class="form-text text-muted"><span data-i18n="upload_track.displayed_behind_your_media_player">{{ _('upload_track.displayed_behind_your_media_player') }}</span></small>
+    </div>
+
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.title">{{ _('upload_track.title') }}</span></label>
+      <input type="text" class="form-control font-size-19-px-mono p-c-green"
+             name="title" required placeholder="Track title...">
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-md-6 font-size-23-px-mono p-c-orange">
+        <label><span data-i18n="upload_track.track_name">{{ _('upload_track.track_name') }}</span></label>
+        <input type="text" class="form-control font-size-19-px-mono p-c-green" name="trackname" required>
+      </div>
+      <div class="col-md-6 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label><span data-i18n="upload_track.creator_name">{{ _('upload_track.creator_name') }}</span></label>
+        <input type="text" class="form-control font-size-19-px-mono p-c-green" name="artistname" value="{{ user.username }}" readonly>
+        <small class="form-text text-muted"><span data-i18n="upload_track.creator_name_must_match_your_username_editing_is_disable">{{ _('upload_track.creator_name_must_match_your_username_editing_is_disable') }}</span></small>
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-6 font-size-23-px-mono p-c-orange">
+        <label><span data-i18n="upload_track.genre">{{ _('upload_track.genre') }}</span></label>
+        <input type="text" class="form-control font-size-19-px-mono p-c-green" name="genre" required>
+      </div>
+      <div class="col-md-6 mt-3 mt-md-0 font-size-23-px-mono p-c-orange">
+        <label><span data-i18n="upload_track.type">{{ _('upload_track.type') }}</span></label>
+        <select class="form-select font-size-19-px-mono p-c-green" name="type">
+          <option value="">{{ _('upload_track.auto_based_on_duration') }}</option>
+          <option value="song">{{ _('upload_track.song') }}</option>
+          <option value="mix">{{ _('upload_track.mix') }}</option>
+        </select>
+      </div>
+    </div>
+
+    {% include 'partials/track_classification_fields.html' %}
+
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <input type="hidden" name="i3_promo" value="0">
+      <label class="font-size-19-px-mono">
+        <input type="checkbox" name="i3_promo" id="i3PromoCheckbox" value="1" checked>
+        Build the I3 promo pack after upload
+      </label>
+      <small class="form-text text-muted">I3 Audio reads BPM and mood. I3 Canvas can create a cover. I3 Motion renders a 15s Studio Vault promo reel plus a full-length 9:16 video for Library Video/Both playback.</small>
+    </div>
+
+    <div class="form-group mt-3 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="upload_track.description">{{ _('upload_track.description') }}</span> <span class="text-muted font-size-19-px-mono"><span data-i18n="upload_track.optional">{{ _('upload_track.optional') }}</span></span></label>
+      <textarea class="form-control font-size-19-px-mono p-c-green" name="description" rows="4"
+                placeholder="Write a few words about your track..."></textarea>
+    </div>
+
+    <div class="form-group" style="margin-top: 12px;">
+      <label style="display:flex; align-items:flex-start; gap:10px; color:#d7f7ff; font-size:14px; cursor:pointer;">
+        <input type="checkbox" name="content_policy_accepted" value="1" required style="margin-top:3px;">
+        <span>I confirm this upload contains no nudity, graphic violence, hate speech, or illegal content and follows MusicChain i3 Community &amp; Safety Guidelines.</span>
+      </label>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-success"
+            {% if eligibility and not eligibility.can_upload %}disabled title="Upload Eligibility required"{% endif %}>
+      <span data-i18n="upload_track.upload_track">{{ _('upload_track.upload_track') }}</span>
+    </button>
+  </form>
+
+  <br><hr class="mt-5 mb-4">
+
+  <div class="card">
+    <div class="card-body">
+      <h3 class="card-title font-size-23-px-mono p-c-orange"><span data-i18n="upload_track.import_external_media">{{ _('upload_track.import_external_media') }}</span></h3>
+      <p class="text-muted mb-3 font-size-23-px-mono p-c-orange">
+        Paste a supported media link and MusicChain will fetch and convert it into a hosted asset.<br>
+        <strong><span data-i18n="upload_track.supported">{{ _('upload_track.supported') }}</span></strong> YouTube, Vimeo, SoundCloud, Mixcloud, Twitter/X, TikTok, and more.<br>
+        <small class="form-text text-muted">
+          WAF Ownership Guard: only content from your username (<strong>{{ user.username }}</strong>) or a verified Creator Identity channel can be imported.
+        </small>
+      </p>
+
+      <form id="mediaImportForm"
+            method="POST"
+            action="{{ url_for('upload_track', username=user.username) }}"
+            enctype="multipart/form-data"
+            class="row g-2 font-size-23-px-mono p-c-orange">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="i3_promo" value="1">
+        <label class="col-12">Genre
+          <input class="form-control" type="text" name="genre" maxlength="100">
+        </label>
+        {% include 'partials/track_classification_fields.html' %}
+
+        <div class="col-md-9">
+          <input type="url"
+                class="form-control font-size-19-px-mono p-c-green"
+                name="media_url"
+                id="mediaImportUrl"
+                placeholder="https://example.com/your-media"
+                required>
+        </div>
+
+        <div class="col-md-3 font-size-23-px-mono p-c-orange">
+          <br>
+          <button type="submit" class="btn btn-success"
+                  {% if eligibility and not eligibility.can_upload %}disabled title="Upload Eligibility required"{% endif %}>
+            <span data-i18n="upload_track.convert_host">{{ _('upload_track.convert_host') }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

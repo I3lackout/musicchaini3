@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}blog{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="blog"><span data-i18n="blog.blog">{{ _('blog.blog') }}</span></h1>
+    </br>
+    <p><span data-i18n="blog.welcome_to_the_musicchain_blog_here_we_share_the_latest">{{ _('blog.welcome_to_the_musicchain_blog_here_we_share_the_latest') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="blog.heading_latest_posts">{{ _('blog.heading_latest_posts') }}</span></h3>
+    
+    <div class="blog-posts">
+        <div class="blog-post">
+            <h4><a href="/blog/post-1" class="blog-title"><span data-i18n="blog.how_blockchain_is_transforming_the_music_industry">{{ _('blog.how_blockchain_is_transforming_the_music_industry') }}</span></a></h4>
+            <p class="blog-date"><span data-i18n="blog.post1_date">{{ _('blog.post1_date') }}</span></p>
+            <p class="blog-summary"><span data-i18n="blog.post1_summary">{{ _('blog.post1_summary') }}</span></p>
+            <a href="/blog/post-1" class="read-more"><span data-i18n="blog.read_more">{{ _('blog.read_more') }}</span></a>
+        </div>
+
+        <div class="blog-post">
+            <h4><a href="/blog/post-2" class="blog-title"><span data-i18n="blog.why_decentralization_is_key_to_music_ownership">{{ _('blog.why_decentralization_is_key_to_music_ownership') }}</span></a></h4>
+            <p class="blog-date"><span data-i18n="blog.post2_date">{{ _('blog.post2_date') }}</span></p>
+            <p class="blog-summary"><span data-i18n="blog.post2_summary">{{ _('blog.post2_summary') }}</span></p>
+            <a href="/blog/post-2" class="read-more"><span data-i18n="blog.read_more">{{ _('blog.read_more') }}</span></a>
+        </div>
+
+        <div class="blog-post">
+            <h4><a href="/blog/post-3" class="blog-title"><span data-i18n="blog.the_future_of_music_streaming_with_blockchain">{{ _('blog.the_future_of_music_streaming_with_blockchain') }}</span></a></h4>
+            <p class="blog-date"><span data-i18n="blog.post3_date">{{ _('blog.post3_date') }}</span></p>
+            <p class="blog-summary"><span data-i18n="blog.post3_summary">{{ _('blog.post3_summary') }}</span></p>
+            <a href="/blog/post-3" class="read-more"><span data-i18n="blog.read_more">{{ _('blog.read_more') }}</span></a>
+        </div>
+
+        <!-- Add more blog posts as necessary -->
+    </div>
+    
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="blog.heading_categories">{{ _('blog.heading_categories') }}</span></h3>
+    <ul class="blog-categories">
+        <li><a href="/blog/category/blockchain"><span data-i18n="blog.blockchain">{{ _('blog.blockchain') }}</span></a></li>
+        <li><a href="/blog/category/music-industry"><span data-i18n="blog.music_industry">{{ _('blog.music_industry') }}</span></a></li>
+        <li><a href="/blog/category/music-technology"><span data-i18n="blog.music_technology">{{ _('blog.music_technology') }}</span></a></li>
+        <li><a href="/blog/category/creator-stories"><span data-i18n="blog.creator_stories">{{ _('blog.creator_stories') }}</span></a></li>
+        <li><a href="/blog/category/updates"><span data-i18n="blog.platform_updates">{{ _('blog.platform_updates') }}</span></a></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="blog.heading_archive">{{ _('blog.heading_archive') }}</span></h3>
+    <ul class="blog-archive">
+        <li><a href="/blog/2024">2024</a></li>
+        <li><a href="/blog/2023">2023</a></li>
+        <li><a href="/blog/2022">2022</a></li>
+        <!-- Add more years as needed -->
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="blog.heading_newsletter">{{ _('blog.heading_newsletter') }}</span></h3>
+    <p><span data-i18n="blog.stay_up_to_date_with_the_latest_news_and_updates_from_mu">{{ _('blog.stay_up_to_date_with_the_latest_news_and_updates_from_mu') }}</span></p>
+    {% if request.args.get('subscribed') == '1' %}
+    <p class="newsletter-success"><span data-i18n="blog.newsletter_success">{{ _('blog.newsletter_success') }}</span></p>
+    {% elif request.args.get('subscribed') == '0' %}
+    <p class="newsletter-error"><span data-i18n="blog.newsletter_error">{{ _('blog.newsletter_error') }}</span></p>
+    {% endif %}
+    
+    <form action="/api/newsletter/subscribe?source=blog" method="POST" class="newsletter-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="email" name="email" placeholder="Enter your email address" required>
+        <button type="submit" class="subscribe-button"><span data-i18n="blog.subscribe">{{ _('blog.subscribe') }}</span></button>
+    </form>
+
+</div>
+{% endblock %}

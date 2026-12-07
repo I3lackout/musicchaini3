@@ -1,0 +1,235 @@
+{% extends "base2.html" %}
+{% block title %}On-Chain Blocks | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set timeline = latest_blocks or [] %}
+  {% set chunk_cards = chunk_status or [] %}
+  {% set chunk_records = chunk_records or [] %}
+  {% set contracts = all_contracts or chunk_contracts or [] %}
+  {% set chunk_contracts = chunk_contracts or [] %}
+  {% set transfers = chunk_records[:20] if chunk_records else [] %}
+  {% set mb = main_block_progress or {'available':0,'required':13,'percent':0,'remaining':13} %}
+
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="on_chain.on_chain_status">{{ _('on_chain.on_chain_status') }}</span></h2>
+    <p>Chain State: <strong>{{ chain_status }}</strong></p>
+    <p>Main Blocks queued: <strong>{{ mb.available }}</strong> / {{ mb.required }} • Queue {{ mb.percent or 0 }}%</p>
+    <p>On-Chain ITC Treasury: <strong>{{ token_supply.treasury_itc if token_supply else "0" }}</strong></p>
+    <p>Off-Chain ITC Balance: <strong>{{ token_supply.offchain_itc if token_supply else "0" }}</strong></p>
+    <div class="progress">
+      <div class="progress-bar progress-bar-striped bg-success"
+           role="progressbar"
+           style="width: {{ mb.percent or 0 }}%;"
+           aria-valuenow="{{ mb.percent or 0 }}"
+           aria-valuemin="0"
+           aria-valuemax="100">
+        {{ mb.percent or 0 }}%
+      </div>
+    </div>
+    <p class="mt-2"><span data-i18n="on_chain.mt_2">{{ _('on_chain.mt_2') }}</span></p>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="on_chain.chunk_alignment">{{ _('on_chain.chunk_alignment') }}</span></h3>
+    <div class="chunk-status-grid">
+      {% for card in chunk_cards %}
+        <div class="chunk-status-card {{ 'ready' if card.percent >= 100 else '' }}">
+          <strong>{{ card.label }}</strong>
+          <p>{{ card.current }} / {{ card.target }}</p>
+          <p>Progress: {{ card.percent }}%</p>
+          <p>Buffer: {{ card.buffer }} • Completed: {{ card.chunks_completed }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="on_chain.recent_main_blocks">{{ _('on_chain.recent_main_blocks') }}</span></h3>
+    {% if timeline %}
+      <ul class="block-timeline">
+        {% for block in timeline %}
+          <li>
+            <strong>{{ block.title }}</strong>
+            <div>{{ block.timestamp }}</div>
+            <div>Role: {{ block.role_source or "—" }}</div>
+            <small>Hash {{ block.hash }}</small>
+            <small>Totals: {{ block.totals.mccc }} / {{ block.totals.fuel }} / {{ block.totals.gas }}</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p><span data-i18n="on_chain.no_global_blocks_yet">{{ _('on_chain.no_global_blocks_yet') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card span-2" id="contracts">
+    <h3><span data-i18n="on_chain.smart_contract_ledger">{{ _('on_chain.smart_contract_ledger') }}</span></h3>
+    {% if contracts %}
+      <div class="scroll-wrap">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="on_chain.id">{{ _('on_chain.id') }}</span></th>
+              <th><span data-i18n="on_chain.type">{{ _('on_chain.type') }}</span></th>
+              <th><span data-i18n="on_chain.status">{{ _('on_chain.status') }}</span></th>
+              <th><span data-i18n="on_chain.owner">{{ _('on_chain.owner') }}</span></th>
+              <th><span data-i18n="on_chain.created">{{ _('on_chain.created') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for contract in contracts[:20] %}
+              <tr>
+                <td>{{ contract.id }}</td>
+                <td>{{ contract.contract_type }}</td>
+                <td>{{ contract.status }}</td>
+                <td>{{ contract.owner_username or contract.owner_id or '—' }}</td>
+                <td>{{ contract.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="on_chain.no_chunk_contracts_minted_yet">{{ _('on_chain.no_chunk_contracts_minted_yet') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="on_chain.resource_transfers_mccc_fuel_gas">{{ _('on_chain.resource_transfers_mccc_fuel_gas') }}</span></h3>
+    {% if transfers %}
+      <div class="scroll-wrap">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="on_chain.id">{{ _('on_chain.id') }}</span></th>
+              <th><span data-i18n="on_chain.role">{{ _('on_chain.role') }}</span></th>
+              <th><span data-i18n="on_chain.user">{{ _('on_chain.user') }}</span></th>
+              <th><span data-i18n="on_chain.chunk">{{ _('on_chain.chunk') }}</span></th>
+              <th><span data-i18n="on_chain.events">{{ _('on_chain.events') }}</span></th>
+              <th><span data-i18n="on_chain.totals">{{ _('on_chain.totals') }}</span></th>
+              <th><span data-i18n="on_chain.worth">{{ _('on_chain.worth') }}</span></th>
+              <th><span data-i18n="on_chain.timestamp">{{ _('on_chain.timestamp') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for record in transfers %}
+              <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.role }}</td>
+                <td>{{ record.username or record.user_id or "—" }}</td>
+                <td>{{ record.chunk_index }}</td>
+                <td>{{ record.event_count }}</td>
+                <td>{{ record.totals.mccc }} / {{ record.totals.fuel }} / {{ record.totals.gas }}</td>
+                <td>{{ record.worth }} McCC-eq</td>
+                <td>{{ record.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="on_chain.no_chunk_records_yet">{{ _('on_chain.no_chunk_records_yet') }}</span></p>
+    {% endif %}
+  </div>
+
+  {% set activist_feed = chunk_records | selectattr('role','equalto','activist') | list %}
+  {% set artist_feed = chunk_records | selectattr('role','equalto','artist') | list %}
+  {% set passive_feed = chunk_records | selectattr('role','equalto','musicchain') | list %}
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="on_chain.chunk_streams_activist_creator_passive">{{ _('on_chain.chunk_streams_activist_creator_passive') }}</span></h3>
+    <div class="chunk-status-grid">
+      <div class="chunk-status-card">
+        <strong><span data-i18n="on_chain.activist_feed">{{ _('on_chain.activist_feed') }}</span></strong>
+        <ul class="chunk-feed-list">
+          {% for row in activist_feed[:5] %}
+            <li>Chunk {{ row.chunk_index }} • {{ row.totals.mccc }} / {{ row.totals.fuel }} / {{ row.totals.gas }}</li>
+          {% else %}
+            <li><span data-i18n="on_chain.no_activist_chunks_yet">{{ _('on_chain.no_activist_chunks_yet') }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="on_chain.creator_feed">{{ _('on_chain.creator_feed') }}</span></strong>
+        <ul class="chunk-feed-list">
+          {% for row in artist_feed[:5] %}
+            <li>Chunk {{ row.chunk_index }} • {{ row.totals.mccc }} / {{ row.totals.fuel }} / {{ row.totals.gas }}</li>
+          {% else %}
+            <li><span data-i18n="on_chain.no_creator_chunks_yet">{{ _('on_chain.no_creator_chunks_yet') }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="chunk-status-card ready">
+        <strong><span data-i18n="on_chain.passive_feed">{{ _('on_chain.passive_feed') }}</span></strong>
+        <ul class="chunk-feed-list">
+          {% for row in passive_feed[:5] %}
+            <li>Chunk {{ row.chunk_index }} • {{ row.totals.mccc }} / {{ row.totals.fuel }} / {{ row.totals.gas }}</li>
+          {% else %}
+            <li><span data-i18n="on_chain.no_passive_chunks_yet">{{ _('on_chain.no_passive_chunks_yet') }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="on_chain.active_user_blocks">{{ _('on_chain.active_user_blocks') }}</span></h3>
+    {% if active_blocks %}
+      <div class="scroll-wrap">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span data-i18n="on_chain.user">{{ _('on_chain.user') }}</span></th>
+              <th><span data-i18n="on_chain.events">{{ _('on_chain.events') }}</span></th>
+              <th><span data-i18n="on_chain.totals">{{ _('on_chain.totals') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for block in active_blocks[:10] %}
+              <tr>
+                <td>{{ block.block_index }}</td>
+                <td>{{ block.username or block.user_id or "—" }}</td>
+                <td>{{ block.event_count }}</td>
+                <td>{{ block.totals_mccc }} / {{ block.totals_fuel }} / {{ block.totals_gas }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="on_chain.no_active_entries">{{ _('on_chain.no_active_entries') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="on_chain.passive_user_blocks">{{ _('on_chain.passive_user_blocks') }}</span></h3>
+    {% if passive_blocks %}
+      <div class="scroll-wrap">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span data-i18n="on_chain.user">{{ _('on_chain.user') }}</span></th>
+              <th><span data-i18n="on_chain.events">{{ _('on_chain.events') }}</span></th>
+              <th><span data-i18n="on_chain.totals">{{ _('on_chain.totals') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for block in passive_blocks[:10] %}
+              <tr>
+                <td>{{ block.block_index }}</td>
+                <td>{{ block.username or block.user_id or "—" }}</td>
+                <td>{{ block.event_count }}</td>
+                <td>{{ block.totals_mccc }} / {{ block.totals_fuel }} / {{ block.totals_gas }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="on_chain.no_passive_entries">{{ _('on_chain.no_passive_entries') }}</span></p>
+    {% endif %}
+  </div>
+
+{% endblock %}

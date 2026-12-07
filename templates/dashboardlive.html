@@ -1,0 +1,1251 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dashboardlive{% endblock %}
+{% block page_body_class %}mc-dashboard-page mc-dashboard-live-page{% endblock %}
+
+{% block additional_head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_new.css') }}?v=20261126trustdark1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_metricz.css') }}?v=20261127live">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<!-- Dashboard Navigation -->
+<div class="dashboard-nav">
+    <div class="nav-container">
+        <h1 class="dashboard-title">🎵 <span data-i18n="dashboard.title">{{ _('dashboard.title') }}</span></h1>
+        <nav class="nav-tabs">
+            {% set _dash_back_raw = url_for('dashboard') %}
+            {% set _dash_back_href = mc_mobile_url(_dash_back_raw) if mc_mobile_url is defined else _dash_back_raw %}
+            <a href="{{ _dash_back_href }}" class="nav-tab"><span data-i18n="dashboardlive.back_to_dashboard">{{ _('dashboardlive.back_to_dashboard') }}</span></a>
+            <button class="nav-tab active" data-section="live-metricz"><span data-i18n="dashboardlive.live_metricz">{{ _('dashboardlive.live_metricz') }}</span></button>
+        </nav>
+    </div>
+</div>
+
+<!-- Dashboard Content -->
+<div class="dashboard-container">
+    
+    <!-- Live Metricz Section -->
+    <section id="live-metricz" class="dashboard-section active">
+        <div class="section-header">
+            <h2><span data-i18n="dashboardlive.live_metricz">{{ _('dashboardlive.live_metricz') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboardlive.real_time_platform_metrics_and_live_statistics">{{ _('dashboardlive.real_time_platform_metrics_and_live_statistics') }}</p>
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span class="live-text" data-i18n="dashboardlive.live_badge">{{ _('dashboardlive.live_badge') }}</span>
+            </div>
+        </div>
+        
+        <!-- Sub-Navigation -->
+        <div class="sub-nav">
+            <button class="sub-nav-tab active" data-subsection="global-listeners" data-i18n="dashboardlive.global_listeners">{{ _('dashboardlive.global_listeners') }}</button>
+            <button class="sub-nav-tab" data-subsection="listenings" data-i18n="dashboardlive.listenings">{{ _('dashboardlive.listenings') }}</button>
+            <button class="sub-nav-tab" data-subsection="tias" data-i18n="dashboardlive.tias">{{ _('dashboardlive.tias') }}</button>
+            <button class="sub-nav-tab" data-subsection="pias" data-i18n="dashboardlive.pias">{{ _('dashboardlive.pias') }}</button>
+            <button class="sub-nav-tab" data-subsection="sias" data-i18n="dashboardlive.sias">{{ _('dashboardlive.sias') }}</button>
+            <button class="sub-nav-tab" data-subsection="advertisings" data-i18n="dashboardlive.ads_amp_aias">{{ _('dashboardlive.ads_amp_aias') }}</button>
+            <button class="sub-nav-tab" data-subsection="system-calls" data-i18n="dashboardlive.site_ops">{{ _('dashboardlive.site_ops') }}</button>
+            <button class="sub-nav-tab" data-subsection="resource-flows" data-i18n="dashboardlive.resource_flows">{{ _('dashboardlive.resource_flows') }}</button>
+            <button class="sub-nav-tab" data-subsection="ki-ix" data-i18n="dashboardlive.ki_ix">{{ _('dashboardlive.ki_ix') }}</button>
+            {% if current_user.is_authenticated %}
+            <button class="sub-nav-tab" data-subsection="user-resources" data-i18n="dashboardlive.user_resources">{{ _('dashboardlive.user_resources') }}</button>
+            {% endif %}
+        </div>
+        
+        <!-- Global Listeners Subsection -->
+        <div class="subsection-content active" id="global-listeners">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.global_metricz_across_all_listeners">{{ _('dashboardlive.global_metricz_across_all_listeners') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.platform_wide_real_time_listener_metrics">{{ _('dashboardlive.platform_wide_real_time_listener_metrics') }}</p>
+            </div>
+            
+            <!-- Per-Minute Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_minute_stats">{{ _('dashboardlive.per_minute_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_minute">{{ _('dashboardlive.current_minute') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.active_listeners }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Global MCCC/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.current.global_mccc_per_min) }}</div>
+                                <div class="metric-change positive">+0.00%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5>🕐 Last Minute</h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.active_listeners }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Global MCCC/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.last.global_mccc_per_min) }}</div>
+                                <div class="metric-change neutral">→0.00%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Per-Hour Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_hour_stats">{{ _('dashboardlive.per_hour_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_hour">{{ _('dashboardlive.current_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.active_listeners }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.live_likes_per_hour }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.live_boosts_per_hour }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.live_follows_per_hour }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5>🕐 Last Hour</h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.active_listeners }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.live_likes_per_hour }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.live_boosts_per_hour }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/hour</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.live_follows_per_hour }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Per-Day Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_day_stats">{{ _('dashboardlive.per_day_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_day">{{ _('dashboardlive.current_day') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.active_listeners }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.live_likes_per_day }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.live_boosts_per_day }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.live_follows_per_day }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5>🕐 Last Day</h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Active Listeners/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.active_listeners }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.live_likes_per_day }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.live_boosts_per_day }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/day</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.live_follows_per_day }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PIAS Subsection -->
+        <div class="subsection-content" id="pias">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.profile_interaction_analytics_pias">{{ _('dashboardlive.profile_interaction_analytics_pias') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.profile_level_interactions_stalk_favourite_hugg_promote">{{ _('dashboardlive.profile_level_interactions_stalk_favourite_hugg_promote') }}</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_minute_pias">{{ _('dashboardlive.current_minute_pias') }}</span></h4>
+                    <div class="stat-value" data-metric="pias.minute.current.total">{{ cached_data.pias.minute.current.total }}</div>
+                    <div class="stat-breakdown">
+                        <span>🕵️ Stalk: <span data-metric="pias.minute.current.stalk">{{ cached_data.pias.minute.current.stalk }}</span></span>
+                        <span>⭐ Favourite: <span data-metric="pias.minute.current.favourite">{{ cached_data.pias.minute.current.favourite }}</span></span>
+                        <span>🤗 Hugg: <span data-metric="pias.minute.current.hugg">{{ cached_data.pias.minute.current.hugg }}</span></span>
+                        <span>📢 Promote: <span data-metric="pias.minute.current.promote">{{ cached_data.pias.minute.current.promote }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_hour_pias">{{ _('dashboardlive.current_hour_pias') }}</span></h4>
+                    <div class="stat-value" data-metric="pias.hour.current.total">{{ cached_data.pias.hour.current.total }}</div>
+                    <div class="stat-breakdown">
+                        <span>🕵️ Stalk: <span data-metric="pias.hour.current.stalk">{{ cached_data.pias.hour.current.stalk }}</span></span>
+                        <span>⭐ Favourite: <span data-metric="pias.hour.current.favourite">{{ cached_data.pias.hour.current.favourite }}</span></span>
+                        <span>💡 Inspire: <span data-metric="pias.hour.current.inspire">{{ cached_data.pias.hour.current.inspire }}</span></span>
+                        <span>🧠 Mindblown: <span data-metric="pias.hour.current.mindblown">{{ cached_data.pias.hour.current.mindblown }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_day_pias">{{ _('dashboardlive.current_day_pias') }}</span></h4>
+                    <div class="stat-value" data-metric="pias.day.current.total">{{ cached_data.pias.day.current.total }}</div>
+                    <div class="stat-breakdown">
+                        <span>🕵️ Stalk: <span data-metric="pias.day.current.stalk">{{ cached_data.pias.day.current.stalk }}</span></span>
+                        <span>⭐ Favourite: <span data-metric="pias.day.current.favourite">{{ cached_data.pias.day.current.favourite }}</span></span>
+                        <span>🤝 Collab: <span data-metric="pias.day.current.collab_request">{{ cached_data.pias.day.current.collab_request }}</span></span>
+                        <span>🎁 Gifts: <span data-metric="pias.day.current.send_gift">{{ cached_data.pias.day.current.send_gift }}</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.pia_performance_over_time">{{ _('dashboardlive.pia_performance_over_time') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_minute">{{ _('dashboardlive.current_minute') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Total PIAs</div>
+                                <div class="metric-value" data-metric="pias.minute.current.total">{{ cached_data.pias.minute.current.total }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Stalk</div>
+                                <div class="metric-value" data-metric="pias.minute.current.stalk">{{ cached_data.pias.minute.current.stalk }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Favourite</div>
+                                <div class="metric-value" data-metric="pias.minute.current.favourite">{{ cached_data.pias.minute.current.favourite }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Peek</div>
+                                <div class="metric-value" data-metric="pias.minute.current.peek">{{ cached_data.pias.minute.current.peek }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Mentor</div>
+                                <div class="metric-value" data-metric="pias.minute.current.mentor">{{ cached_data.pias.minute.current.mentor }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Trade Proposals</div>
+                                <div class="metric-value" data-metric="pias.minute.current.propose_trade">{{ cached_data.pias.minute.current.propose_trade }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_minute">{{ _('dashboardlive.last_minute') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Total PIAs</div>
+                                <div class="metric-value" data-metric="pias.minute.last.total">{{ cached_data.pias.minute.last.total }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Stalk</div>
+                                <div class="metric-value" data-metric="pias.minute.last.stalk">{{ cached_data.pias.minute.last.stalk }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Favourite</div>
+                                <div class="metric-value" data-metric="pias.minute.last.favourite">{{ cached_data.pias.minute.last.favourite }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Peek</div>
+                                <div class="metric-value" data-metric="pias.minute.last.peek">{{ cached_data.pias.minute.last.peek }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Mentor</div>
+                                <div class="metric-value" data-metric="pias.minute.last.mentor">{{ cached_data.pias.minute.last.mentor }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Trade Proposals</div>
+                                <div class="metric-value" data-metric="pias.minute.last.propose_trade">{{ cached_data.pias.minute.last.propose_trade }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Flows Subsection -->
+        <div class="subsection-content" id="resource-flows">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.resource_flows">{{ _('dashboardlive.resource_flows') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.real_time_resource_generation_and_consumption">{{ _('dashboardlive.real_time_resource_generation_and_consumption') }}</p>
+            </div>
+            <div class="resource-flow-grid">
+                <div class="resource-card mccc">
+                    <h4><span data-i18n="dashboardlive.mccc_flow">{{ _('dashboardlive.mccc_flow') }}</span></h4>
+                    <div class="flow-stats">
+                        <div class="flow-stat">
+                            <span class="flow-label"><span data-i18n="dashboardlive.current_min">{{ _('dashboardlive.current_min') }}</span></span>
+                            <span class="flow-value" data-metric="per_minute.current.user_mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_mccc_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/hour:</span>
+                            <span class="flow-value" data-metric="per_hour.current.user_mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_hour.current.user_mccc_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/day:</span>
+                            <span class="flow-value" data-metric="per_day.current.user_mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_day.current.user_mccc_flow or 0) }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card fuel">
+                    <h4><span data-i18n="dashboardlive.fuel_flow">{{ _('dashboardlive.fuel_flow') }}</span></h4>
+                    <div class="flow-stats">
+                        <div class="flow-stat">
+                            <span class="flow-label"><span data-i18n="dashboardlive.current_min">{{ _('dashboardlive.current_min') }}</span></span>
+                            <span class="flow-value" data-metric="per_minute.current.user_fuel_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_fuel_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/hour:</span>
+                            <span class="flow-value" data-metric="per_hour.current.user_fuel_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_hour.current.user_fuel_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/day:</span>
+                            <span class="flow-value" data-metric="per_day.current.user_fuel_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_day.current.user_fuel_flow or 0) }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card gas">
+                    <h4><span data-i18n="dashboardlive.gas_flow">{{ _('dashboardlive.gas_flow') }}</span></h4>
+                    <div class="flow-stats">
+                        <div class="flow-stat">
+                            <span class="flow-label"><span data-i18n="dashboardlive.current_min">{{ _('dashboardlive.current_min') }}</span></span>
+                            <span class="flow-value" data-metric="per_minute.current.user_gas_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_gas_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/hour:</span>
+                            <span class="flow-value" data-metric="per_hour.current.user_gas_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_hour.current.user_gas_flow or 0) }}</span>
+                        </div>
+                        <div class="flow-stat">
+                            <span class="flow-label">Current/day:</span>
+                            <span class="flow-value" data-metric="per_day.current.user_gas_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_day.current.user_gas_flow or 0) }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subsection-content" id="listenings">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.listenings">{{ _('dashboardlive.listenings') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.track_listening_metrics_and_engagement">{{ _('dashboardlive.track_listening_metrics_and_engagement') }}</p>
+            </div>
+            
+            <!-- Per-Minute Listening Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_minute_listening_stats">{{ _('dashboardlive.per_minute_listening_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_minute">{{ _('dashboardlive.current_minute') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" id="listenings-active-listeners-current" data-metric="listenings.minute.current.unique_listeners">{{ cached_data.listenings.minute.current.unique_listeners or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" id="listenings-total-listens-minute-current" data-metric="listenings.minute.current.total_listenings">{{ cached_data.listenings.minute.current.total_listenings or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions</div>
+                                <div class="metric-value" id="listenings-sessions-current" data-metric="per_minute.current.current_sessions">{{ cached_data.per_minute.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks</div>
+                                <div class="metric-value" id="listenings-tracks-current" data-metric="per_minute.current.active_tracks">{{ cached_data.per_minute.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Avg Listen Time</div>
+                                <div class="metric-value" id="listenings-avg-time-current" data-metric="per_minute.current.avg_listen_time" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.per_minute.current.avg_listen_time or 0) }}s</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_minute">{{ _('dashboardlive.last_minute') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" data-metric="listenings.minute.last.unique_listeners">{{ cached_data.listenings.minute.last.unique_listeners or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" data-metric="listenings.minute.last.total_listenings">{{ cached_data.listenings.minute.last.total_listenings or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Current Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Tracks</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Avg Listen Time</div>
+                                <div class="metric-value">{{ "%.1f"|format(cached_data.per_minute.last.avg_listen_time or 0) }}s</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Per-Hour Listening Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_hour_listening_stats">{{ _('dashboardlive.per_hour_listening_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_hour">{{ _('dashboardlive.current_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" data-metric="listenings.hour.current.unique_listeners">{{ cached_data.listenings.hour.current.unique_listeners or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" data-metric="listenings.hour.current.total_listenings">{{ cached_data.listenings.hour.current.total_listenings or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Tracks</div>
+                                <div class="metric-value">{{ cached_data.per_hour.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listen Hours</div>
+                                <div class="metric-value" id="listenings-total-hours-hour-current" data-metric="per_hour.current.total_listen_hours" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.per_hour.current.total_listen_hours or 0) }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_hour">{{ _('dashboardlive.last_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" data-metric="listenings.hour.last.unique_listeners">{{ cached_data.listenings.hour.last.unique_listeners or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" data-metric="listenings.hour.last.total_listenings">{{ cached_data.listenings.hour.last.total_listenings or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Tracks</div>
+                                <div class="metric-value">{{ cached_data.per_hour.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listen Hours</div>
+                                <div class="metric-value">{{ "%.1f"|format(cached_data.per_hour.last.total_listen_hours or 0) }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Per-Day Listening Stats -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.per_day_listening_stats">{{ _('dashboardlive.per_day_listening_stats') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_day">{{ _('dashboardlive.current_day') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" data-metric="listenings.day.current.unique_listeners">{{ cached_data.listenings.day.current.unique_listeners or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" data-metric="listenings.day.current.total_listenings">{{ cached_data.listenings.day.current.total_listenings or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.current_sessions }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Tracks</div>
+                                <div class="metric-value">{{ cached_data.per_day.current.active_tracks }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listen Hours</div>
+                                <div class="metric-value">{{ "%.1f"|format(cached_data.per_day.current.total_listen_hours or 0) }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5>🕐 Last Day</h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Listeners</div>
+                                <div class="metric-value" data-metric="listenings.day.last.unique_listeners">{{ cached_data.listenings.day.last.unique_listeners or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listens</div>
+                                <div class="metric-value" data-metric="listenings.day.last.total_listenings">{{ cached_data.listenings.day.last.total_listenings or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.current_sessions }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Tracks</div>
+                                <div class="metric-value">{{ cached_data.per_day.last.active_tracks }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Total Listen Hours</div>
+                                <div class="metric-value">{{ "%.1f"|format(cached_data.per_day.last.total_listen_hours or 0) }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subsection-content" id="tias">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.tias">{{ _('dashboardlive.tias') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.tias.subtitle">{{ _('dashboardlive.tias.subtitle') }}</p>
+            </div>
+            
+            <!-- TIAS Overview Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_minute_tias">{{ _('dashboardlive.current_minute_tias') }}</span></h4>
+                    <div class="stat-value" id="tias-interactions-per-min" data-metric="per_minute.current.live_interactions_per_min">{{ cached_data.per_minute.current.live_interactions_per_min }}</div>
+                    <div class="stat-breakdown">
+                        <span>👍 Likes: <span id="tias-likes-per-min" data-metric="per_minute.current.live_likes_per_min">{{ cached_data.per_minute.current.live_likes_per_min }}</span></span>
+                        <span>🚀 Boosts: <span id="tias-boosts-per-min" data-metric="per_minute.current.live_boosts_per_min">{{ cached_data.per_minute.current.live_boosts_per_min }}</span></span>
+                        <span>👥 Follows: {{ cached_data.per_minute.current.live_follows_per_min }}</span>
+                        <span>⬇️ Downloads: {{ cached_data.per_minute.current.live_downloads_per_min }}</span>
+                        <span>💬 Comments: {{ cached_data.per_minute.current.live_comments_per_min }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_hour_tias">{{ _('dashboardlive.current_hour_tias') }}</span></h4>
+                    <div class="stat-value" data-metric="per_hour.current.live_interactions_per_hour">{{ cached_data.per_hour.current.live_likes_per_hour + cached_data.per_hour.current.live_boosts_per_hour + cached_data.per_hour.current.live_follows_per_hour + (cached_data.per_hour.current.live_downloads_per_hour or 0) + (cached_data.per_hour.current.live_comments_per_hour or 0) }}</div>
+                    <div class="stat-breakdown">
+                        <span>👍 Likes: {{ cached_data.per_hour.current.live_likes_per_hour }}</span>
+                        <span>🚀 Boosts: {{ cached_data.per_hour.current.live_boosts_per_hour }}</span>
+                        <span>� Follows: {{ cached_data.per_hour.current.live_follows_per_hour }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_day_tias">{{ _('dashboardlive.current_day_tias') }}</span></h4>
+                    <div class="stat-value">{{ cached_data.per_day.current.live_likes_per_day + cached_data.per_day.current.live_boosts_per_day + cached_data.per_day.current.live_follows_per_day }}</div>
+                    <div class="stat-breakdown">
+                        <span>👍 Likes: {{ cached_data.per_day.current.live_likes_per_day }}</span>
+                        <span>🚀 Boosts: {{ cached_data.per_day.current.live_boosts_per_day }}</span>
+                        <span>👥 Follows: {{ cached_data.per_day.current.live_follows_per_day }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TIAS Time Comparison -->
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.tias_performance_over_time">{{ _('dashboardlive.tias_performance_over_time') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_period">{{ _('dashboardlive.current_period') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Total Interactions/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_interactions_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_likes_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_boosts_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_follows_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Downloads/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_downloads_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Comments/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.live_comments_per_min }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_period">{{ _('dashboardlive.last_period') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Total Interactions/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_interactions_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Likes/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_likes_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Boosts/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_boosts_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Follows/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_follows_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Downloads/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_downloads_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Comments/min</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.live_comments_per_min }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subsection-content" id="sias">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.live_session_analytics_sias">{{ _('dashboardlive.live_session_analytics_sias') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.live_session_economics_viewers_and_session_interactions">{{ _('dashboardlive.live_session_economics_viewers_and_session_interactions') }}</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.active_live_sessions">{{ _('dashboardlive.active_live_sessions') }}</span></h4>
+                    <div class="stat-value" data-metric="sias.minute.current.active_sessions">{{ cached_data.sias.minute.current.active_sessions }}</div>
+                    <div class="stat-breakdown">
+                        <span>👥 Viewers: <span data-metric="sias.minute.current.total_viewers">{{ cached_data.sias.minute.current.total_viewers }}</span></span>
+                        <span>🆕 Started/min: <span data-metric="sias.minute.current.sessions_started">{{ cached_data.sias.minute.current.sessions_started }}</span></span>
+                        <span>👁️ Unique viewers: <span data-metric="sias.minute.current.unique_viewers">{{ cached_data.sias.minute.current.unique_viewers }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.session_interactions">{{ _('dashboardlive.session_interactions') }}</span></h4>
+                    <div class="stat-value" data-metric="sias.minute.current.interactions_total">{{ cached_data.sias.minute.current.interactions_total }}</div>
+                    <div class="stat-breakdown">
+                        <span>❤️ Love: <span data-metric="sias.minute.current.love">{{ cached_data.sias.minute.current.love }}</span></span>
+                        <span>🔥 Boost: <span data-metric="sias.minute.current.boost">{{ cached_data.sias.minute.current.boost }}</span></span>
+                        <span>💰 Tip: <span data-metric="sias.minute.current.tip">{{ cached_data.sias.minute.current.tip }}</span></span>
+                        <span>⭐ SIA Points: <span data-metric="sias.minute.current.sia_points" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.sias.minute.current.sia_points or 0) }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.session_resource_flow">{{ _('dashboardlive.session_resource_flow') }}</span></h4>
+                    <div class="stat-value" data-metric="sias.hour.current.mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.sias.hour.current.mccc_flow or 0) }}</div>
+                    <div class="stat-breakdown">
+                        <span>McCC/hr: <span data-metric="sias.hour.current.mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.sias.hour.current.mccc_flow or 0) }}</span></span>
+                        <span>Fuel/hr: <span data-metric="sias.hour.current.fuel_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.sias.hour.current.fuel_flow or 0) }}</span></span>
+                        <span>Gas/hr: <span data-metric="sias.hour.current.gas_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.sias.hour.current.gas_flow or 0) }}</span></span>
+                        <span>Watch sec: <span data-metric="sias.hour.current.watch_seconds" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.sias.hour.current.watch_seconds or 0) }}</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.live_session_performance">{{ _('dashboardlive.live_session_performance') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_hour">{{ _('dashboardlive.current_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Sessions Started</div>
+                                <div class="metric-value" data-metric="sias.hour.current.sessions_started">{{ cached_data.sias.hour.current.sessions_started }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Watch Seconds</div>
+                                <div class="metric-value" data-metric="sias.hour.current.watch_seconds" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.sias.hour.current.watch_seconds or 0) }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">SIAs (love/boost/tip)</div>
+                                <div class="metric-value" data-metric="sias.hour.current.interactions_total">{{ cached_data.sias.hour.current.interactions_total }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Viewers</div>
+                                <div class="metric-value" data-metric="sias.hour.current.unique_viewers">{{ cached_data.sias.hour.current.unique_viewers }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_hour">{{ _('dashboardlive.last_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Sessions Started</div>
+                                <div class="metric-value" data-metric="sias.hour.last.sessions_started">{{ cached_data.sias.hour.last.sessions_started }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Watch Seconds</div>
+                                <div class="metric-value" data-metric="sias.hour.last.watch_seconds" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.sias.hour.last.watch_seconds or 0) }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">SIAs (love/boost/tip)</div>
+                                <div class="metric-value" data-metric="sias.hour.last.interactions_total">{{ cached_data.sias.hour.last.interactions_total }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Viewers</div>
+                                <div class="metric-value" data-metric="sias.hour.last.unique_viewers">{{ cached_data.sias.hour.last.unique_viewers }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subsection-content" id="advertisings">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.ads_amp_aias">{{ _('dashboardlive.ads_amp_aias') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.advertising_impressions_aia_exchanges_and_campaign_activ">{{ _('dashboardlive.advertising_impressions_aia_exchanges_and_campaign_activ') }}</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_minute_ads">{{ _('dashboardlive.current_minute_ads') }}</span></h4>
+                    <div class="stat-value" data-metric="aias.minute.current.impressions">{{ cached_data.aias.minute.current.impressions }}</div>
+                    <div class="stat-breakdown">
+                        <span>👁️ Impressions: <span data-metric="aias.minute.current.impressions">{{ cached_data.aias.minute.current.impressions }}</span></span>
+                        <span>🖱️ Clicks: <span data-metric="aias.minute.current.clicks">{{ cached_data.aias.minute.current.clicks }}</span></span>
+                        <span>💎 Ad Revenue: <span data-metric="aias.minute.current.ad_revenue" data-metric-fmt="float4">{{ "%.4f"|format(cached_data.aias.minute.current.ad_revenue or 0) }}</span></span>
+                        <span>📈 CTR: <span data-metric="aias.minute.current.ctr" data-metric-fmt="float2">{{ "%.2f"|format(cached_data.aias.minute.current.ctr or 0) }}</span>%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.aia_exchanges">{{ _('dashboardlive.aia_exchanges') }}</span></h4>
+                    <div class="stat-value" data-metric="aias.minute.current.aia_exchanges">{{ cached_data.aias.minute.current.aia_exchanges }}</div>
+                    <div class="stat-breakdown">
+                        <span>✅ Verified Views: <span data-metric="aias.minute.current.verified_views">{{ cached_data.aias.minute.current.verified_views }}</span></span>
+                        <span>⭐ AIA Points: <span data-metric="aias.minute.current.aia_points" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.aias.minute.current.aia_points or 0) }}</span></span>
+                        <span>💎 Ad Revenue: <span data-metric="aias.minute.current.ad_revenue" data-metric-fmt="float4">{{ "%.4f"|format(cached_data.aias.minute.current.ad_revenue or 0) }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.campaigns">{{ _('dashboardlive.campaigns') }}</span></h4>
+                    <div class="stat-value" data-metric="aias.minute.current.active_campaigns">{{ cached_data.aias.minute.current.active_campaigns }}</div>
+                    <div class="stat-breakdown">
+                        <span>📢 Active Campaigns: <span data-metric="aias.minute.current.active_campaigns">{{ cached_data.aias.minute.current.active_campaigns }}</span></span>
+                        <span>👁️ Hour Impressions: <span data-metric="aias.hour.current.impressions">{{ cached_data.aias.hour.current.impressions }}</span></span>
+                        <span>🖱️ Hour Clicks: <span data-metric="aias.hour.current.clicks">{{ cached_data.aias.hour.current.clicks }}</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.advertising_performance">{{ _('dashboardlive.advertising_performance') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_hour">{{ _('dashboardlive.current_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Impressions</div>
+                                <div class="metric-value" data-metric="aias.hour.current.impressions">{{ cached_data.aias.hour.current.impressions }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Clicks / Exchanges</div>
+                                <div class="metric-value" data-metric="aias.hour.current.clicks">{{ cached_data.aias.hour.current.clicks }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">AIA Points</div>
+                                <div class="metric-value" data-metric="aias.hour.current.aia_points" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.aias.hour.current.aia_points or 0) }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Revenue (McCC)</div>
+                                <div class="metric-value" data-metric="aias.hour.current.ad_revenue" data-metric-fmt="float4">{{ "%.4f"|format(cached_data.aias.hour.current.ad_revenue or 0) }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_hour">{{ _('dashboardlive.last_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Impressions</div>
+                                <div class="metric-value" data-metric="aias.hour.last.impressions">{{ cached_data.aias.hour.last.impressions }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Clicks / Exchanges</div>
+                                <div class="metric-value" data-metric="aias.hour.last.clicks">{{ cached_data.aias.hour.last.clicks }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">AIA Points</div>
+                                <div class="metric-value" data-metric="aias.hour.last.aia_points" data-metric-fmt="float1">{{ "%.1f"|format(cached_data.aias.hour.last.aia_points or 0) }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Revenue (McCC)</div>
+                                <div class="metric-value" data-metric="aias.hour.last.ad_revenue" data-metric-fmt="float4">{{ "%.4f"|format(cached_data.aias.hour.last.ad_revenue or 0) }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subsection-content" id="system-calls">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.site_operations">{{ _('dashboardlive.site_operations') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.page_hits_api_traffic_user_clicks_and_platform_activity">{{ _('dashboardlive.page_hits_api_traffic_user_clicks_and_platform_activity') }}</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.current_minute_traffic">{{ _('dashboardlive.current_minute_traffic') }}</span></h4>
+                    <div class="stat-value" data-metric="site_ops.minute.current.page_hits">{{ cached_data.site_ops.minute.current.page_hits }}</div>
+                    <div class="stat-breakdown">
+                        <span>🌐 Page Hits: <span data-metric="site_ops.minute.current.page_hits">{{ cached_data.site_ops.minute.current.page_hits }}</span></span>
+                        <span>🔌 API Hits: <span data-metric="site_ops.minute.current.api_hits">{{ cached_data.site_ops.minute.current.api_hits }}</span></span>
+                        <span>🖱️ User Clicks: <span data-metric="site_ops.minute.current.interaction_clicks">{{ cached_data.site_ops.minute.current.interaction_clicks }}</span></span>
+                        <span>👤 Unique Visitors: <span data-metric="site_ops.minute.current.unique_visitors">{{ cached_data.site_ops.minute.current.unique_visitors }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.platform_activity">{{ _('dashboardlive.platform_activity') }}</span></h4>
+                    <div class="stat-value" data-metric="site_ops.minute.current.blockchain_txs">{{ cached_data.site_ops.minute.current.blockchain_txs }}</div>
+                    <div class="stat-breakdown">
+                        <span>⛓️ Blockchain Txs: <span data-metric="site_ops.minute.current.blockchain_txs">{{ cached_data.site_ops.minute.current.blockchain_txs }}</span></span>
+                        <span>📊 DB Activity: <span data-metric="site_ops.minute.current.db_activity">{{ cached_data.site_ops.minute.current.db_activity }}</span></span>
+                        <span>🔐 Active Sessions: <span data-metric="site_ops.minute.current.active_sessions">{{ cached_data.site_ops.minute.current.active_sessions }}</span></span>
+                        <span>🔑 Logins: <span data-metric="site_ops.minute.current.logins">{{ cached_data.site_ops.minute.current.logins }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.snapshot_telemetry">{{ _('dashboardlive.snapshot_telemetry') }}</span></h4>
+                    <div class="stat-value" data-metric="per_minute.current.api_calls_per_min">{{ cached_data.per_minute.current.api_calls_per_min }}</div>
+                    <div class="stat-breakdown">
+                        <span>API/min: <span data-metric="per_minute.current.api_calls_per_min">{{ cached_data.per_minute.current.api_calls_per_min }}</span></span>
+                        <span>DB/min: <span data-metric="per_minute.current.db_queries_per_min">{{ cached_data.per_minute.current.db_queries_per_min }}</span></span>
+                        <span>Chain writes/min: <span data-metric="per_minute.current.blockchain_writes_per_min">{{ cached_data.per_minute.current.blockchain_writes_per_min }}</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.site_activity_over_time">{{ _('dashboardlive.site_activity_over_time') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_hour">{{ _('dashboardlive.current_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Page Hits</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.page_hits">{{ cached_data.site_ops.hour.current.page_hits }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">API Hits</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.api_hits">{{ cached_data.site_ops.hour.current.api_hits }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">User Clicks</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.interaction_clicks">{{ cached_data.site_ops.hour.current.interaction_clicks }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Blockchain Txs</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.blockchain_txs">{{ cached_data.site_ops.hour.current.blockchain_txs }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Visitors</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.unique_visitors">{{ cached_data.site_ops.hour.current.unique_visitors }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Logins</div>
+                                <div class="metric-value" data-metric="site_ops.hour.current.logins">{{ cached_data.site_ops.hour.current.logins }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.last_hour">{{ _('dashboardlive.last_hour') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">Page Hits</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.page_hits">{{ cached_data.site_ops.hour.last.page_hits }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">API Hits</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.api_hits">{{ cached_data.site_ops.hour.last.api_hits }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">User Clicks</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.interaction_clicks">{{ cached_data.site_ops.hour.last.interaction_clicks }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Blockchain Txs</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.blockchain_txs">{{ cached_data.site_ops.hour.last.blockchain_txs }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Unique Visitors</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.unique_visitors">{{ cached_data.site_ops.hour.last.unique_visitors }}</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Logins</div>
+                                <div class="metric-value" data-metric="site_ops.hour.last.logins">{{ cached_data.site_ops.hour.last.logins }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KI-IX Index Subsection -->
+        <div class="subsection-content" id="ki-ix">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.ki_ix_knowledge_index">{{ _('dashboardlive.ki_ix_knowledge_index') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.live_index_metrics_across_stream_library_live_advertisin">{{ _('dashboardlive.live_index_metrics_across_stream_library_live_advertisin') }}</p>
+            </div>
+
+            {% set ki = cached_data.ki_ix or {} %}
+            {% set ki_overview = ki.get('overview', {}) %}
+            {% set ki_modules = ki.get('modules', {}) %}
+
+            <div class="ki-ix-module-panel active" id="ki-ix-panel-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4><span data-i18n="dashboardlive.platform_index">{{ _('dashboardlive.platform_index') }}</span></h4>
+                        <div class="stat-value" data-metric="ki_ix.overview.total_tracks">{{ ki_overview.get('total_tracks', 0) }}</div>
+                        <div class="stat-breakdown">
+                            <span>Tracks: <span data-metric="ki_ix.overview.total_tracks">{{ ki_overview.get('total_tracks', 0) }}</span></span>
+                            <span>Users: <span data-metric="ki_ix.overview.total_users">{{ ki_overview.get('total_users', 0) }}</span></span>
+                            <span>Listens: <span data-metric="ki_ix.overview.total_listens">{{ ki_overview.get('total_listens', 0) }}</span></span>
+                            <span>Interactions: <span data-metric="ki_ix.overview.total_interactions">{{ ki_overview.get('total_interactions', 0) }}</span></span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h4><span data-i18n="dashboardlive.live_amp_ads">{{ _('dashboardlive.live_amp_ads') }}</span></h4>
+                        <div class="stat-value" data-metric="ki_ix.overview.active_live_sessions">{{ ki_overview.get('active_live_sessions', 0) }}</div>
+                        <div class="stat-breakdown">
+                            <span>Active Live: <span data-metric="ki_ix.overview.active_live_sessions">{{ ki_overview.get('active_live_sessions', 0) }}</span></span>
+                            <span>Active Campaigns: <span data-metric="ki_ix.overview.active_campaigns">{{ ki_overview.get('active_campaigns', 0) }}</span></span>
+                            <span>Open Offers: <span data-metric="ki_ix.overview.open_trade_offers">{{ ki_overview.get('open_trade_offers', 0) }}</span></span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h4><span data-i18n="dashboardlive.chain_amp_market">{{ _('dashboardlive.chain_amp_market') }}</span></h4>
+                        <div class="stat-value" data-metric="ki_ix.overview.total_blocks">{{ ki_overview.get('total_blocks', 0) }}</div>
+                        <div class="stat-breakdown">
+                            <span>Blocks: <span data-metric="ki_ix.overview.total_blocks">{{ ki_overview.get('total_blocks', 0) }}</span></span>
+                            <span>Trade Offers: <span data-metric="ki_ix.overview.total_trade_offers">{{ ki_overview.get('total_trade_offers', 0) }}</span></span>
+                            <span>Executed Trades: <span data-metric="ki_ix.overview.executed_trades">{{ ki_overview.get('executed_trades', 0) }}</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% for module_key, module_label, api_path in [
+                ('stream', 'Stream Index', '/api/ki-index/stream'),
+                ('library', 'Library Index', '/api/ki-index/library'),
+                ('live', 'Live Sessions Index', '/api/ki-index/live'),
+                ('advertising', 'Advertising Index', '/api/ki-index/advertising'),
+                ('trading', 'Trading Market Index', '/api/ki-index/trading'),
+                ('blockchain', 'Blockchain Index', '/api/ki-index/blockchain'),
+                ('feed', 'Activity Feed Index', '/api/ki-index/feed')
+            ] %}
+            {% set mod = ki_modules.get(module_key, {}) %}
+            <div class="ki-ix-module-panel" id="ki-ix-panel-{{ module_key }}">
+                <div class="stats-section">
+                    <h4>{{ module_label }} <span class="ki-ix-api-tag">{{ api_path }}</span></h4>
+                    <div class="live-metrics-grid">
+                        <div class="live-metric">
+                            <div class="metric-label">Total Indexed</div>
+                            <div class="metric-value" id="ki-ix-{{ module_key }}-total" data-metric="ki_ix.modules.{{ module_key }}.total_indexed">{{ mod.get('total_indexed', 0) }}</div>
+                        </div>
+                        <div class="live-metric">
+                            <div class="metric-label">Index Cursor</div>
+                            <div class="metric-value" id="ki-ix-{{ module_key }}-cursor" data-metric="ki_ix.modules.{{ module_key }}.index_cursor">{{ mod.get('index_cursor', 0) }}</div>
+                        </div>
+                        <div class="live-metric">
+                            <div class="metric-label">Last Minute</div>
+                            <div class="metric-value" id="ki-ix-{{ module_key }}-minute" data-metric="ki_ix.modules.{{ module_key }}.recent_minute">{{ mod.get('recent_minute', 0) }}</div>
+                        </div>
+                        <div class="live-metric">
+                            <div class="metric-label">Last Hour</div>
+                            <div class="metric-value" id="ki-ix-{{ module_key }}-hour" data-metric="ki_ix.modules.{{ module_key }}.recent_hour">{{ mod.get('recent_hour', 0) }}</div>
+                        </div>
+                        <div class="live-metric">
+                            <div class="metric-label">Last Day</div>
+                            <div class="metric-value" id="ki-ix-{{ module_key }}-day" data-metric="ki_ix.modules.{{ module_key }}.recent_day">{{ mod.get('recent_day', 0) }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if current_user.is_authenticated %}
+        <div class="subsection-content" id="user-resources">
+            <div class="subsection-header">
+                <h3><span data-i18n="dashboardlive.your_resource_flows">{{ _('dashboardlive.your_resource_flows') }}</span></h3>
+                <p class="subsection-subtitle" data-i18n="dashboardlive.personal_resource_generation_and_consumption">{{ _('dashboardlive.personal_resource_generation_and_consumption') }}</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.your_current_balances">{{ _('dashboardlive.your_current_balances') }}</span></h4>
+                    <div class="stat-value">{{ "%.6f"|format(current_user.mccc_balance or 0) }} McCC</div>
+                    <div class="stat-breakdown">
+                        <span>💎 McCC: {{ "%.6f"|format(current_user.mccc_balance or 0) }}</span>
+                        <span>⛽ Fuel: {{ "%.6f"|format(current_user.fuel_balance or 0) }}</span>
+                        <span>🛢️ Gas: {{ "%.6f"|format(current_user.gas_balance or 0) }}</span>
+                        <span>⚡ PIA: {{ current_user.pia_balance or 0 }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.your_generation_rate">{{ _('dashboardlive.your_generation_rate') }}</span></h4>
+                    <div class="stat-value" data-metric="per_minute.current.user_mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_mccc_flow or 0) }} McCC/min</div>
+                    <div class="stat-breakdown">
+                        <span>💎 McCC/min: <span data-metric="per_minute.current.user_mccc_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_mccc_flow or 0) }}</span></span>
+                        <span>⛽ Fuel/min: <span data-metric="per_minute.current.user_fuel_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_fuel_flow or 0) }}</span></span>
+                        <span>🛢️ Gas/min: <span data-metric="per_minute.current.user_gas_flow" data-metric-fmt="float6">{{ "%.6f"|format(cached_data.per_minute.current.user_gas_flow or 0) }}</span></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4><span data-i18n="dashboardlive.your_activity_today">{{ _('dashboardlive.your_activity_today') }}</span></h4>
+                    <div class="stat-value">{{ current_user.user_total_listenings or 0 }} Listenings</div>
+                    <div class="stat-breakdown">
+                        <span>🎧 Total Listenings: {{ current_user.user_total_listenings or 0 }}</span>
+                        <span>🎵 Tracks Uploaded: {{ current_user.track_count or 0 }}</span>
+                        <span>👥 Followers: {{ current_user.followers_count or 0 }}</span>
+                        <span>🚀 Boosts Given: {{ current_user.boosts_given or 0 }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h4><span data-i18n="dashboardlive.your_performance_metrics">{{ _('dashboardlive.your_performance_metrics') }}</span></h4>
+                <div class="time-comparison">
+                    <div class="time-period current">
+                        <h5><span data-i18n="dashboardlive.current_activity">{{ _('dashboardlive.current_activity') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">McCC Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.current.user_mccc_flow or 0) }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Fuel Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.current.user_fuel_flow or 0) }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Gas Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.current.user_gas_flow or 0) }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.user_active_sessions or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Interactions Given</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.user_interactions_given or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Interactions Received</div>
+                                <div class="metric-value">{{ cached_data.per_minute.current.user_interactions_received or 0 }}</div>
+                                <div class="metric-change positive">+0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-period last">
+                        <h5><span data-i18n="dashboardlive.previous_activity">{{ _('dashboardlive.previous_activity') }}</span></h5>
+                        <div class="live-metrics-grid">
+                            <div class="live-metric">
+                                <div class="metric-label">McCC Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.last.user_mccc_flow or 0) }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Fuel Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.last.user_fuel_flow or 0) }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Gas Generation/min</div>
+                                <div class="metric-value">{{ "%.6f"|format(cached_data.per_minute.last.user_gas_flow or 0) }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Active Sessions</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.user_active_sessions or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Interactions Given</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.user_interactions_given or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                            <div class="live-metric">
+                                <div class="metric-label">Interactions Received</div>
+                                <div class="metric-value">{{ cached_data.per_minute.last.user_interactions_received or 0 }}</div>
+                                <div class="metric-change neutral">→0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+<!-- Live metrics polling -->
+<script src="{{ url_for('static', filename='js/live_metricz.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard_mobile_web.js') }}?v=20260703"></script>
+
+{% endblock %}

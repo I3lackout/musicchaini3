@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}descriptions{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/descriptions.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/descriptions.css') }}">
+
+<center>
+    <h1>📄✍️{{ title }}📄✍️</h1>
+    <br>
+    <!-- 🔍 Search Field -->
+    <input type="text" id="searchInput" class="descriptions-search" placeholder="Search descriptions, artist names, or track titles...🔍">
+    <br>
+    <br>
+    <table border="2" cellspacing="5" cellpadding="5" id="descriptions-table" class="ArtistClass">
+        <thead>
+            <tr>
+                <th class="td-c-orange"><span data-i18n="descriptions.track_id">{{ _('descriptions.track_id') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.description">{{ _('descriptions.description') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.creator">{{ _('descriptions.creator') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.track_name">{{ _('descriptions.track_name') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.gas">{{ _('descriptions.gas') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.mccc">{{ _('descriptions.mccc') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="descriptions.uploaded_at">{{ _('descriptions.uploaded_at') }}</span></th>
+            </tr>
+        </thead>
+        <tbody id="tracksTable" class="font-size19">
+            {% for track_data in tracks_data %}
+            <tr>
+                <td class="td-c-orange Description2">{{ track_data.id }}</td>
+                <td class="td-c-orange">
+                    <p class="Description2">{{ track_data.description or '—' }}</p>
+                </td>
+                <td class="td-c-orange Description2">
+                    <a href="{{ url_for('user', username=track.artistname) }}" id="underlined" class="a-c-orange">
+                        {{ track_data.artistname }}
+                    </a>
+                </td>
+                <td class="td-c-orange font-size21 Description2">
+                    <a href="{{ url_for('track', track_id=track_data.id, track_title=track_data.encoded_title) }}" id="underlined" class="a-c-orange Description2">
+                        {{ track_data.title }}
+                    </a>
+                </td>
+                <td class="td-c-orange">
+                    <a href="{{ url_for('stream',) }}"  class="gas-button2 a-c-orange Description2">
+                        Available
+                            <span class="button-text">
+                                {{ "%.10f"|format(track_data.available_owner_gas) }}
+                            </span>🛢️&nbsp;Gas&nbsp;🛢️
+                    </a>
+                </td>
+                <td class="td-c-cyan">
+                    <a href="{{ url_for('musicchain',) }}" class="mccc-button2 a-c-cyan Description2" id="underlined">
+                        Track-Worth&nbsp;~&nbsp;
+                            <span class="button-text">
+                                {{ "%.10f"|format(track_data.total_mccc) }}
+                            </span>💎&nbsp;McCC&nbsp;💎
+                    </a>
+                </td>
+                <td class="td-c-itc Description2">
+                    {{ track_data.uploaded_at }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</center>
+
+{% endblock %}

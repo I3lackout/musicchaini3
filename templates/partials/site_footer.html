@@ -1,0 +1,74 @@
+<footer id="mc-site-footer" lang="{{ content_locale | default('en') }}">
+    <center>
+        <p class="Footer-Logo">
+            <br>
+            <a href="{{ url_for('mccc.mccc') }}#Three" class="btn btn-primary" id="Frontpage-Link">
+                <img src="{{ url_for('static', filename='img/MusicChain_Logo.png') }}"
+                     alt="{{ _chrome('footer.logo_alt') }}"
+                     title="{{ _chrome('footer.logo_alt') }}"
+                     class="Logo">
+            </a>
+        </p>
+        <div class="dropup">
+            <a href="{{ url_for('musicchainiThree') }}" class="MusicChain-Footer">{{ _chrome('nav.musicchain') }}</a>
+        </div>
+        <p class="Footer-Disclaimer">
+            <a href="/for-creators" class="FD-Link">For Creators |</a>
+            <a href="/discover" class="FD-Link"> Discover Newcomers |</a>
+            <a href="/creator-campaigns" class="FD-Link"> Campaigns |</a>
+            <a href="{{ url_for('cookies.cookies') }}" class="FD-Link">{{ _chrome('footer.cookies') }} |</a>
+            <a href="{{ url_for('dataprivacy.dataprivacy') }}" class="FD-Link"> {{ _chrome('footer.dataprivacy') }} |</a>
+            <a href="{{ url_for('faqs.faqs') }}" class="FD-Link"> {{ _chrome('footer.faqs') }} |</a>
+            <a href="{{ url_for('impressum.impressum') }}" class="FD-Link"> {{ _chrome('footer.impressum') }} |</a>
+            <a href="{{ url_for('tac.tac') }}" class="FD-Link">{{ _chrome('footer.terms') }}</a>
+        </p>
+        <div class="dropdown-3">
+            <div class="Footer-Copyright">
+                {{ _chrome('footer.copyright_prefix') }}
+                <span class="Hashtag">#</span><span class="Footer-Copyright-Link">
+                <a href="{{ url_for('disclaimer') }}" id="Footer-Copyright">iThree</a> ©️!</span>
+            <div class="dropdown-content3">
+                <a href="https://www.instagram.com/ithreei3/" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ url_for('static', filename='img/instagram2.png') }}"
+                         alt="{{ _chrome('footer.instagram') }}"
+                         title="{{ _chrome('footer.instagram') }}"
+                         class="Instagram">{{ _chrome('footer.instagram') }}</a>
+                <a href="https://discord.gg/Eqpu63UK9D" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ url_for('static', filename='img/discord.png') }}"
+                         alt="{{ _chrome('nav.discord') }}"
+                         title="{{ _chrome('nav.discord') }}"
+                         class="Discord">{{ _chrome('nav.discord') }}</a>
+                <a href="https://github.com/I3lackout/musicchaini3" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ url_for('static', filename='img/github-logo.png') }}"
+                         alt="{{ _chrome('footer.github') }}"
+                         title="{{ _chrome('footer.github_open_source') }}"
+                         class="Instagram">{{ _chrome('footer.github') }}</a>
+            </div>
+        </div>
+        <br>
+        <br>
+        <li class="Backpage-Nav">
+            <a href="{{ url_for('backpage.backpage') }}" class="btn btn-primary" id="Backpage-Link">{{ _chrome('footer.backpage') }}</a>
+        </li>
+        </br>
+        </br>
+    </center>
+
+    {% if current_user.is_authenticated and active_profile_username %}
+    <div id="library0px">
+        {% if users %}
+        {% for user in users %}
+            <a href="{{ url_for('specifictracks', username=active_profile_username) }}" id="Profile-Link">{{ _chrome('footer.specific_tracks') }}</a>
+            <a href="{{ url_for('likedtracks', username=active_profile_username) }}" id="Profile-Link">{{ _chrome('footer.liked_tracks') }}</a>
+            <a href="{{ url_for('tracks') }}" id="Profile-Link">{{ _chrome('footer.tracks') }}</a>
+            <a href="{{ url_for('feature_request') }}" id="Profile-Link">{{ _chrome('footer.feature_request') }}</a>
+        </p>
+        {% endfor %}
+        {% endif %}
+        {% if track %}
+        <a href="{{ url_for('boost_track', track_id=track['id']) }}" class="boost-btn"></a>
+        {% endif %}
+        <a href="{{ url_for('upload_track', username=active_profile_username) }}" id="Profile-Link"></a>
+    </div>
+    {% endif %}
+</footer>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}report_bug{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+<h1><span data-i18n="report_bug.musicchain_report_a_bug">{{ _('report_bug.musicchain_report_a_bug') }}</span></h1>
+<br>
+<form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label><span data-i18n="report_bug.title">{{ _('report_bug.title') }}</span></label>
+    <input type="text" name="title" required>
+    <label><span data-i18n="report_bug.description">{{ _('report_bug.description') }}</span></label>
+    <textarea name="description" required"></textarea>
+    <br>
+    <br>
+    <button type="submit" class="btnbtn-success"><span data-i18n="report_bug.submit_bug_report">{{ _('report_bug.submit_bug_report') }}</span></button>
+</form>
+<br>
+<hr>
+<br>
+<h2><span data-i18n="report_bug.reported_bugs">{{ _('report_bug.reported_bugs') }}</span></h2>
+{% if reports %}
+    <ul>
+    {% for bug in reports %}
+    <li class="li-c-white">
+        <strong class="a-c-red">{{ bug.title }}</strong><br>  
+
+        {% if bug.status == "open" %}
+            🟢 <span class="p-c-green">{{ bug.status }}</span>
+        {% else %}
+            🔴 <span class="p-c-red">{{ bug.status }}</span>
+        {% endif %}
+        , reported {{ bug.created_at.strftime('%Y-%m-%d %H:%M') }}  
+
+        <br>
+        {{ bug.description }}
+    </li>
+    <br>
+    <br>
+{% endfor %}
+    </ul>
+    <br>
+    <br>
+{% else %}
+    <p><span data-i18n="report_bug.no_bugs_reported_yet">{{ _('report_bug.no_bugs_reported_yet') }}</span></p>
+{% endif %}
+<br>
+<br>
+
+</div>
+{% endblock %}

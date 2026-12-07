@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}notifications{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notifications_inbox.css') }}?v=20260630a">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notification_settings.css') }}?v=20260630a">
+<script src="{{ url_for('static', filename='js/notification_settings.js') }}?v=20260705a" defer></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+<h1>🎛 <span data-i18n="notif_settings.title">{{ _('notif_settings.title') }}</span></h1>
+<p class="notif-settings-lead" data-i18n="notif_settings.lead">
+  {{ _('notif_settings.lead') }}
+</p>
+
+<p class="notif-settings-nav">
+  <a href="{{ url_for('notifications') }}" data-i18n="notif_settings.back_inbox">{{ _('notif_settings.back_inbox') }}</a>
+</p>
+
+<form id="notif-prefs-form" class="notif-prefs-form" data-save-url="{{ url_for('notifications.notification_preferences_save') }}">
+  <section class="notif-prefs-channels">
+    <h2>📱 <span data-i18n="notif_settings.channels_title">{{ _('notif_settings.channels_title') }}</span></h2>
+    <p class="notif-prefs-hint" data-i18n="notif_settings.channels_hint">{{ _('notif_settings.channels_hint') }}</p>
+    <label class="notif-pref-toggle">
+      <input type="checkbox" name="browser_notifications" {% if prefs.browser_notifications %}checked{% endif %}>
+      <span data-i18n="notif_settings.browser">{{ _('notif_settings.browser') }}</span>
+    </label>
+    <label class="notif-pref-toggle">
+      <input type="checkbox" name="push_notifications" {% if prefs.push_notifications %}checked{% endif %}>
+      <span data-i18n="notif_settings.push">{{ _('notif_settings.push') }}</span>
+    </label>
+    <label class="notif-pref-toggle">
+      <input type="checkbox" name="email_newsletter" {% if prefs.email_newsletter %}checked{% endif %}>
+      <span data-i18n="notif_settings.newsletter">{{ _('notif_settings.newsletter') }}</span>
+    </label>
+  </section>
+
+  {% for section in pref_sections %}
+  <section class="notif-prefs-section" data-section="{{ section.id }}">
+    <h2>{{ section.title }}</h2>
+    <p class="notif-prefs-hint">{{ section.description }}</p>
+    <div class="notif-pref-grid">
+      {% for key in section['pref_keys'] %}
+      <label class="notif-pref-toggle">
+        <input type="checkbox"
+               name="categories.{{ key }}"
+               data-pref-key="{{ key }}"
+               {% if prefs.categories[key] %}checked{% endif %}>
+        <span>{{ pref_labels[key] }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <div class="notif-prefs-actions">
+    <button type="submit" class="notif-prefs-save" data-i18n="notif_settings.save">{{ _('notif_settings.save') }}</button>
+    <button type="button" class="notif-prefs-reset" id="notif-prefs-reset" data-i18n="notif_settings.reset">{{ _('notif_settings.reset') }}</button>
+    <span class="notif-prefs-status" id="notif-prefs-status" aria-live="polite"></span>
+  </div>
+</form>
+
+<script id="notif-curated-defaults" type="application/json">{{ curated_defaults|tojson }}</script>
+{% endblock %}

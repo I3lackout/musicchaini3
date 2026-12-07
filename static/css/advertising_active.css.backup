@@ -1,0 +1,440 @@
+/* === Advertising Active Styling (Black & Orange Matte Edition) === */
+
+body {
+  background-color: #000;
+  color: #fff8e1;
+}
+
+/* Headline hierarchy */
+h1 { color: #ff0000; } /* red */
+h2, h3, h4, h5, h6 { color: #ffeb3b; } /* lemon yellow */
+
+#ProfileSettings-Buttons a img {
+  filter: brightness(0.9) sepia(1) hue-rotate(10deg) saturate(1.2);
+  transition: transform 0.2s ease, filter 0.2s ease;
+    font-family: 'Share Tech Mono', monospace;
+}
+#ProfileSettings-Buttons a img:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2) sepia(1) hue-rotate(15deg) saturate(1.3);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Media Containers === */
+.video-container,
+.waveform-container,
+.banner-display {
+  background: rgba(15, 10, 5, 0.95);
+  border: 1px solid rgba(255, 152, 0, 0.6);
+  border-radius: 12px;
+  box-shadow:
+    0 0 10px rgba(255, 152, 0, 0.25),
+    inset 0 0 12px rgba(255, 152, 0, 0.1);
+  overflow: hidden;
+  padding: 0.5rem;
+  margin-bottom: 1.2rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Embedded media fit */
+.video-container iframe,
+.video-container video,
+.waveform-container audio {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 152, 0, 0.35);
+  background: #000;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.banner-display img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 152, 0, 0.35);
+  
+}
+
+/* Disabled state overlay */
+.overlay-disabled {
+  pointer-events: none;
+  opacity: 0.75;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Track Body Styling === */
+.track.advertising-track {
+  background: rgba(10, 8, 5, 0.95);
+  border: 1px solid rgba(255, 152, 0, 0.5);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.track-body-bg {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.track-body-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  z-index: 0;
+}
+.track-body-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* === Info + Description === */
+.Info-Lib2 {
+  position: relative;
+  bottom: -0px;
+  left: 0px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 152, 0, 0.25);
+    font-family: 'Share Tech Mono', monospace;
+}
+.Info-Lib2 .Artist-Lib {
+  color: #ff7043 !important;
+  font-weight: bold;
+    font-family: 'Share Tech Mono', monospace;
+}
+.Info-Lib2 .Title-Lib {
+  color: #ffeb3b !important;
+  font-size: 1.25rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+.Description2 {
+  color: yellow !important;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Player Buttons === */
+.player-controls button {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 152, 0, 0.6);
+  background: transparent;
+  color: #ffb74d;
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+    font-family: 'Share Tech Mono', monospace;
+}
+.player-controls button:hover:not(:disabled) {
+  background: rgba(255, 152, 0, 0.15);
+  border-color: rgba(255, 183, 77, 0.8);
+  color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Metrics & Stats === */
+.ad-metrics, .alt-engagements {
+  background: rgba(20, 15, 5, 0.9);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+.ad-metrics p, .alt-engagements p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #fff3e0;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Campaign Totals === */
+.card {
+  background: rgba(20, 15, 5, 0.95) !important;
+  color: #fff8e1 !important;
+  border: 1px solid rgba(255, 152, 0, 0.5);
+    font-family: 'Share Tech Mono', monospace;
+}
+.card h5.card-title {
+  color: #ffeb3b;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Buttons === */
+.btn {
+  border-radius: 8px;
+  font-family: 'Share Tech Mono', monospace;
+}
+.btn-primary2 {
+  border: 1px solid #ff9800;
+  background: rgba(255, 152, 0, 0.15);
+  color: #ffb74d;
+    font-family: 'Share Tech Mono', monospace;
+}
+.btn-primary2:hover {
+  background: rgba(255, 152, 0, 0.25);
+  color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+}
+.btn-outline-primary2 {
+  border-color: #ffb74d;
+  color: #ffb74d;
+    font-family: 'Share Tech Mono', monospace;
+}
+.btn-outline-primary2:hover {
+  background: rgba(255, 152, 0, 0.25);
+  color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Misc === */
+.text-success { color: #81c784 !important; }
+.text-danger { color: #e57373 !important; }
+.text-muted, .text-white-50 { color: rgba(255, 255, 255, 0.6) !important; }
+
+hr.itc-c {
+  background: linear-gradient(90deg, #ffb74d, #ff9800, #ff5722);
+  height: 2px;
+  border: none;
+  opacity: 0.85;
+  border-radius: 10px;
+  width: 80%;
+  margin: 1rem auto;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .player-controls button {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.5rem;
+  }
+  .track.advertising-track {
+    padding: 1rem;
+  }
+}
+
+/* === Disabled media overlay === */
+.disabled-overlay {
+  position: relative;
+  bottom: -400px;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffcc80;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  z-index: 5;
+}
+
+/* Make disabled players visually muted */
+.ad-disabled {
+  pointer-events: none;
+  opacity: 0.65;
+  filter: grayscale(0.6) brightness(0.8);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* === Reduced video height === */
+.reduced-height {
+  width: 100%;
+  aspect-ratio: 5 / 1; /* 1/5 of width height ratio */
+  overflow: hidden;
+}
+
+/* Fallback if aspect-ratio not supported */
+.reduced-height video,
+.reduced-height iframe {
+  width: 100%;
+  height: 20vh; /* roughly 20% viewport height */
+  object-fit: cover;
+}
+
+/* Disabled overlay styling */
+.disabled-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffcc80;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  z-index: 5;
+}
+
+/* Dim and disable player controls */
+.ad-disabled {
+  pointer-events: none;
+  opacity: 0.6;
+  filter: grayscale(0.6) brightness(0.75);
+}
+
+/* Hide download / playback / picture-in-picture buttons */
+video::-internal-media-controls-download-button,
+audio::-internal-media-controls-download-button {
+  display: none;
+}
+video::-webkit-media-controls-enclosure,
+audio::-webkit-media-controls-enclosure {
+  overflow: hidden;
+}
+video::-webkit-media-controls-playback-rate-button,
+audio::-webkit-media-controls-playback-rate-button {
+  display: none !important;
+}
+video::-webkit-media-controls-picture-in-picture-button,
+audio::-webkit-media-controls-picture-in-picture-button {
+  display: none !important;
+}
+
+/* Optional: slight matte border around videos */
+.video-container,
+.audio-container {
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-radius: 10px;
+  background: rgba(10, 8, 5, 0.9);
+  padding: 4px;
+  box-shadow: 0 0 8px rgba(255, 152, 0, 0.25);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

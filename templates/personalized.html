@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}personalized{% endblock %}
+{% block page_body_class %}page-personalized mci3-premium{% endblock %}
+
+{% block title %}Personalized Feed{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+
+{% set feed_nav_active = 'personalized' %}
+{% include 'partials/feed_secondary_nav.html' %}
+<br>
+
+{% set feed_index_active = 'personalized' %}
+{% set feed_index_lead_key = 'feed_index.link_personalized_desc' %}
+{% include 'partials/feed_index_summary.html' %}
+
+<div class="personalized-container">
+  <header class="personalized-header">
+    <h1><span data-i18n="personalized.personalized_hub">{{ _('personalized.personalized_hub') }}</span></h1>
+    <p><span data-i18n="personalized.all_your_follow_stalk_signals_compiled_into_a_dedicated">{{ _('personalized.all_your_follow_stalk_signals_compiled_into_a_dedicated') }}</span></p>
+  </header>
+  <section class="personalized-grid">
+    {% if stalk_bp %}
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.hub') }}">
+        <h2><span data-i18n="personalized.stalk_targets">{{ _('personalized.stalk_targets') }}</span></h2>
+        <p><span data-i18n="personalized.want_every_creator_move_stalk_delivers_the_newsfeed_plus">{{ _('personalized.want_every_creator_move_stalk_delivers_the_newsfeed_plus') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.favorites_hub') }}">
+        <h2><span data-i18n="personalized.favorites_hub">{{ _('personalized.favorites_hub') }}</span></h2>
+        <p><span data-i18n="personalized.all_your_favourite_creator_profiles_live_here_with_notif">{{ _('personalized.all_your_favourite_creator_profiles_live_here_with_notif') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.following_hub') }}">
+        <h2><span data-i18n="personalized.following_hub">{{ _('personalized.following_hub') }}</span></h2>
+        <p><span data-i18n="personalized.see_who_follows_or_stalks_you_and_track_shared_favourite">{{ _('personalized.see_who_follows_or_stalks_you_and_track_shared_favourite') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.follow_relations') }}">
+        <h2><span data-i18n="personalized.follow_relations">{{ _('personalized.follow_relations') }}</span></h2>
+        <p><span data-i18n="personalized.inspect_both_ends_of_your_follow_connections_with_orange">{{ _('personalized.inspect_both_ends_of_your_follow_connections_with_orange') }}</span></p>
+      </a>
+    </div>
+    {% endif %}
+    {% if gift_bp %}
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('gift.send_gift') }}">
+        <h2>🎁 Send a Gift</h2>
+        <p>Send resources, download credits, playtime, or spotlight features to creators.</p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('gift.received_gifts') }}">
+        <h2><span data-i18n="personalized.gift_center">{{ _('personalized.gift_center') }}</span></h2>
+        <p><span data-i18n="personalized.send_and_receive_gifts_from_the_community_choose_your_re">{{ _('personalized.send_and_receive_gifts_from_the_community_choose_your_re') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('gift.sent_gifts') }}">
+        <h2><span data-i18n="personalized.gift_history">{{ _('personalized.gift_history') }}</span></h2>
+        <p><span data-i18n="personalized.track_all_your_sent_gifts_and_see_what_recipients_chose">{{ _('personalized.track_all_your_sent_gifts_and_see_what_recipients_chose') }}</span></p>
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- Creative Collaborations & Remix Station -->
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.collab_remix_hub') }}">
+        <h2>🤝 Collab &amp; 🎛️ Remix Hub</h2>
+        <p>Manage all collaboration proposals and remix pitches sent or received via Profile PIAs.</p>
+      </a>
+    </div>
+
+    <!-- Trade & Resource Exchange -->
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.exchange_hub') }}">
+        <h2>💱 Exchange &amp; Trade Hub</h2>
+        <p>Inspect active token trade proposals, barter offers, and creator resource swaps.</p>
+      </a>
+    </div>
+
+    <!-- Resonance & Vibe Radar -->
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('stalk_bp.vibes_radar') }}">
+        <h2>🧠 Mind-blown, 💡 Inspire &amp; 🤗 Hugg Radar</h2>
+        <p>Track your received and sent resonance: Mind-blown, Inspire, Hugg, Peek, and Promote PIAs.</p>
+      </a>
+    </div>
+
+    {% if inspire_promote_bp %}
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('inspire_promote_bp.hub') }}">
+        <h2><span data-i18n="personalized.inspire_promote_hub">{{ _('personalized.inspire_promote_hub') }}</span></h2>
+        <p><span data-i18n="personalized.discover_creators_who_inspire_you_and_promote_talented_a">{{ _('personalized.discover_creators_who_inspire_you_and_promote_talented_a') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('inspire_promote_bp.feed') }}">
+        <h2><span data-i18n="personalized.inspire_promote_feed">{{ _('personalized.inspire_promote_feed') }}</span></h2>
+        <p><span data-i18n="personalized.see_activities_from_users_with_similar_musical_tastes_an">{{ _('personalized.see_activities_from_users_with_similar_musical_tastes_an') }}</span></p>
+      </a>
+    </div>
+    <div class="personalized-card">
+      <a class="personalized-card__link" href="{{ url_for('inspire_promote_bp.ladder') }}">
+        <h2><span data-i18n="personalized.inspire_promote_ladder">{{ _('personalized.inspire_promote_ladder') }}</span></h2>
+        <p><span data-i18n="personalized.top_users_and_tracks_ranked_by_meaningful_inspire_promot">{{ _('personalized.top_users_and_tracks_ranked_by_meaningful_inspire_promot') }}</span></p>
+      </a>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/personalized.css') }}?v=20261107pia">
+{% endblock %}

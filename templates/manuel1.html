@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}manuel1{% endblock %}
+
+{% block content %}
+    <h1>Seems like you need to create an Account to Visit this Side!</h1>
+{% endblock %}
+
+{% block sidebar_content %}
+    <center>
+        <h1 class="heading-1">You are still just an anonymous User without Membership!
+        </br>
+        </br>
+        You have more Privileges with different Memberships..
+        </br>
+        </br>
+        ..Head to the <a href="{{ url_for('membership.membership') }}" class="heading-1-Link">Membership-Area</a> to find out more about this Topic!
+        </br>
+        </h1>
+    </center>
+{% endblock %}

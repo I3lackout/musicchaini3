@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}profile_information{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+<style>
+.profile-heading-link {
+  margin-bottom: 12px;
+}
+.profile-heading-link__item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 160, 0, 0.2);
+  color: #ffd166;
+  text-decoration: none;
+  font-weight: 700;
+}
+</style>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+</br>
+<h1 class="profile-information">⚙️🛠️ <span data-i18n="settings.profile_info">{{ _('settings.profile_info') }}</span> 🛠️⚙️</h1>
+<br>
+<form action="{{ url_for('profile_information') }}" method="POST" id="profileForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+        <label for="country" class="Profile-I"><span data-i18n="profile_info.country">{{ _('profile_info.country') }}</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+        <input type="text" id="country" name="country" value="{{ user.country }}" required class="Profile-I2">
+    </div>
+    <br>
+    <div>
+        <label for="town" class="Profile-I"><span data-i18n="profile_info.town">{{ _('profile_info.town') }}</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+        <input type="text" id="town" name="town" value="{{ user.town }}" required class="Profile-I2">
+    </div>
+    <br>
+    <div>
+        <label for="label" class="Profile-I"><span data-i18n="profile_info.label">{{ _('profile_info.label') }}</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+        <input type="text" id="label" name="label" value="{{ user.label }}" required class="Profile-I2">
+    </div>
+    <br>
+    <div>
+        <label for="role_in_industry" class="Profile-I" style="border-right: 3.1px solid red;"><span data-i18n="profile_info.role">{{ _('profile_info.role') }}</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+        <select id="role_in_music_industry" name="role_in_music_industry" class="Profile-I3" style="border-left: 3.1px solid red;">
+            <option value="activist" {% if selected_role == 'activist' %}selected{% endif %} class="Profile-I2" style="border-left: 3.1px solid red;" data-i18n="profile_info.role_activist">{{ _('profile_info.role_activist') }}</option>
+            <option value="creator" {% if selected_role == 'creator' %}selected{% endif %} class="Profile-I2" style="border-left: 3.1px solid red;" data-i18n="profile_info.role_creator">{{ _('profile_info.role_creator') }}</option>
+            <option value="contributor" {% if selected_role == 'contributor' %}selected{% endif %} class="Profile-I2" style="border-left: 3.1px solid red;" data-i18n="profile_info.role_contributor">{{ _('profile_info.role_contributor') }}</option>
+            <option value="label" {% if selected_role == 'label' %}selected{% endif %} class="Profile-I2" style="border-left: 3.1px solid red;" data-i18n="profile_info.role_label">{{ _('profile_info.role_label') }}</option>
+            <option value="crypter" {% if selected_role == 'crypter' %}selected{% endif %} class="Profile-I2" style="border-left: 3.1px solid red;" data-i18n="profile_info.role_crypter">{{ _('profile_info.role_crypter') }}</option>
+        </select>
+        <br>
+        <br>
+        <br>   
+        <small class="p-c-orange" data-i18n="profile_info.role_hint">{{ _('profile_info.role_hint') }}</small>
+    </div>
+    <br>
+    <br>
+    <button type="submit" class="btnbtn-success" data-i18n="common.save_changes">{{ _('common.save_changes') }}</button>
+</form>
+{% endblock %}

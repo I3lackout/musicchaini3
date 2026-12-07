@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}wallet{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<h1 class="Wallet" id="Headline-Wallet">💼🔐 <span data-i18n="wallet.page_headline">{{ _('wallet.page_headline') }}</span> 🔐💼</h1>
+
+<center>
+<div class="wallet-container">
+    <img src="/static/img/e-wallet.png" alt="Wallet Background" class="wallet-img"/>
+
+    <div class="wallet-text">
+        <br>
+        <p><span data-i18n="wallet.select_your_preferred_wallet">{{ _('wallet.select_your_preferred_wallet') }}</span></p>
+
+        <!-- Wallet Buttons in one row -->
+        <div class="wallet-buttons">
+            <button id="metaMaskBtn" class="connect-btn"><span data-i18n="wallet.metamask">{{ _('wallet.metamask') }}</span></button>
+            <button id="coinbaseBtn" class="connect-btn"><span data-i18n="wallet.coinbase_wallet">{{ _('wallet.coinbase_wallet') }}</span></button>
+            <button id="walletConnectBtn" class="connect-btn"><span data-i18n="wallet.walletconnect">{{ _('wallet.walletconnect') }}</span></button>
+        </div>
+
+        <br>
+        <p id="walletAddress"></p>
+        <p class="wallet-subtext"><u><span data-i18n="wallet.link_your_wallet_with_musicchain">{{ _('wallet.link_your_wallet_with_musicchain') }}</span></u></p>
+    </div>
+</div>
+</center>
+
+<!-- Web3 + WalletConnect -->
+<script src="{{ url_for('static', filename='js/web3.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/walletconnect-provider.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,312 @@
+<section id="panel-itc-epoch" data-me3r-panel class="admin-section me3r-panel-view" style="display: none;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="me3r-panel-view__header">
+    <h2><span data-i18n="me3r_panel_itc_epoch.itc_epoch_governance">{{ _('me3r_panel_itc_epoch.itc_epoch_governance') }}</span></h2>
+    <p><span data-i18n="me3r_panel_itc_epoch.dual_sided_block_architecture_for_itc_generation_and_gov">{{ _('me3r_panel_itc_epoch.dual_sided_block_architecture_for_itc_generation_and_gov') }}</span></p>
+  </div>
+
+  <div class="me3r-panel-view__grid">
+    <article class="me3r-panel-view__tile">
+      <span><span data-i18n="me3r_panel_itc_epoch.total_epochs">{{ _('me3r_panel_itc_epoch.total_epochs') }}</span></span>
+      <strong>{{ itc_stats.total_epochs }}</strong>
+    </article>
+    <article class="me3r-panel-view__tile">
+      <span><span data-i18n="me3r_panel_itc_epoch.current_epoch">{{ _('me3r_panel_itc_epoch.current_epoch') }}</span></span>
+      <strong>{{ itc_stats.current_epoch_id or 'None' }}</strong>
+    </article>
+    <article class="me3r-panel-view__tile">
+      <span><span data-i18n="me3r_panel_itc_epoch.24h_inflow">{{ _('me3r_panel_itc_epoch.24h_inflow') }}</span></span>
+      <strong>{{ "%.1f"|format(itc_stats.total_itc_in_24h) }} ITC</strong>
+    </article>
+    <article class="me3r-panel-view__tile">
+      <span><span data-i18n="me3r_panel_itc_epoch.treasury_balance">{{ _('me3r_panel_itc_epoch.treasury_balance') }}</span></span>
+      <strong>{{ "%.1f"|format(itc_stats.treasury_balance) }} ITC</strong>
+    </article>
+  </div>
+
+  <div class="me3r-panel-view__summary">
+    <h3><span data-i18n="me3r_panel_itc_epoch.current_epoch_status">{{ _('me3r_panel_itc_epoch.current_epoch_status') }}</span></h3>
+    {% if itc_stats.current_epoch %}
+      <ul>
+        <li>
+          <strong><span data-i18n="me3r_panel_itc_epoch.status">{{ _('me3r_panel_itc_epoch.status') }}</span></strong>
+          <span class="status-badge status-{{ itc_stats.current_epoch_status }}">
+            {{ itc_stats.current_epoch_status }}
+          </span>
+        </li>
+        <li>
+          <strong><span data-i18n="me3r_panel_itc_epoch.itc_in">{{ _('me3r_panel_itc_epoch.itc_in') }}</span></strong>
+          <span>{{ "%.2f"|format(itc_stats.current_epoch_in_total) }} ITC</span>
+        </li>
+        <li>
+          <strong><span data-i18n="me3r_panel_itc_epoch.itc_out">{{ _('me3r_panel_itc_epoch.itc_out') }}</span></strong>
+          <span>{{ "%.2f"|format(itc_stats.current_epoch_out_total) }} ITC</span>
+        </li>
+        <li>
+          <strong><span data-i18n="me3r_panel_itc_epoch.net_change">{{ _('me3r_panel_itc_epoch.net_change') }}</span></strong>
+          <span class="{% if itc_stats.current_epoch_net_change > 0 %}text-success{% elif itc_stats.current_epoch_net_change < 0 %}text-danger{% else %}text-muted{% endif %}">
+            {% if itc_stats.current_epoch_net_change > 0 %}+{% endif %}{{ "%.2f"|format(itc_stats.current_epoch_net_change) }} ITC
+          </span>
+        </li>
+      </ul>
+    {% else %}
+      <p>No active epoch. <a href="{{ url_for('itc_epoch.create_epoch') }}" class="btn btn-sm btn-primary"><span data-i18n="me3r_panel_itc_epoch.create_first_epoch">{{ _('me3r_panel_itc_epoch.create_first_epoch') }}</span></a></p>
+    {% endif %}
+  </div>
+
+  <div class="me3r-panel-view__actions">
+    <div class="action-buttons">
+      <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-primary">
+        📊 Admin Dashboard
+      </a>
+      <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-success">
+        🎨 Visual View
+      </a>
+      <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-secondary">
+        📋 Epoch History
+      </a>
+      <a href="{{ url_for('itc_exchange') }}" class="btn btn-info">
+        💱 ITC Exchange
+      </a>
+      <a href="{{ url_for('musicchainitc') }}" class="btn btn-dark">
+        💠 ITC Info
+      </a>
+      <a href="{{ url_for('onchain_itc_impact') }}" class="btn btn-warning">
+        ⛓️ On-Chain Impact
+      </a>
+      {% if itc_stats.current_epoch and itc_stats.current_epoch_status == 'open' %}
+        <button class="btn btn-warning" onclick="closeCurrentEpoch()">
+          🔒 Close Epoch
+        </button>
+      {% endif %}
+      <a href="{{ url_for('itc_epoch.create_allocation') }}" class="btn btn-success">
+        ➕ Create Allocation
+      </a>
+    </div>
+  </div>
+
+  <div class="me3r-panel-view__recent-activity">
+    <h3><span data-i18n="me3r_panel_itc_epoch.recent_activity">{{ _('me3r_panel_itc_epoch.recent_activity') }}</span></h3>
+    {% if itc_stats.recent_epochs %}
+      <div class="recent-epochs-list">
+        {% for epoch in itc_stats.recent_epochs[:3] %}
+        <a href="{{ url_for('itc_epoch.epoch_detail', epoch_id=epoch.epoch_id) }}" class="recent-epoch-item" style="text-decoration: none; color: inherit;">
+          <div class="epoch-info">
+            <strong>{{ epoch.epoch_id }}</strong>
+            <span class="status-badge status-{{ epoch.status }}">{{ epoch.status }}</span>
+          </div>
+          <div class="epoch-metrics">
+            <span class="metric">In: {{ "%.1f"|format(epoch.itc_in_total) }} ITC</span>
+            <span class="metric">Out: {{ "%.1f"|format(epoch.itc_out_total) }} ITC</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p><span data-i18n="me3r_panel_itc_epoch.no_recent_epoch_activity">{{ _('me3r_panel_itc_epoch.no_recent_epoch_activity') }}</span></p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.text-success {
+  color: #6df2b6 !important;
+}
+
+.text-danger {
+  color: #ff9ec4 !important;
+}
+
+.text-muted {
+  color: rgba(190, 205, 255, 0.7) !important;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-open {
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  color: white;
+}
+
+.status-closed {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.status-proposed {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.status-approved {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.status-executed {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.status-finalized {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.me3r-panel-view__actions {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.action-buttons .btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.action-buttons .btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.action-buttons .btn-secondary {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.action-buttons .btn-warning {
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  color: white;
+}
+
+.action-buttons .btn-info {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+}
+
+.action-buttons .btn-dark {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: white;
+}
+
+.action-buttons .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.me3r-panel-view__recent-activity {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.recent-epochs-list {
+  display: grid;
+  gap: 10px;
+}
+
+.recent-epoch-item {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 25, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.epoch-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.epoch-info strong {
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.epoch-metrics {
+  display: flex;
+  gap: 12px;
+}
+
+.metric {
+  font-size: 0.85rem;
+  color: rgba(190, 205, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .recent-epoch-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .epoch-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+</style>
+
+<script>
+function closeCurrentEpoch() {
+  if (confirm('Are you sure you want to close the current epoch? This will freeze inflow and enable governance allocations.')) {
+    fetch('/itc-epoch/close-epoch/{{ itc_stats.current_epoch_id }}', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': '{{ csrf_token() }}'
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        alert('✅ ' + data.message);
+        location.reload();
+      } else {
+        alert('❌ ' + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('❌ Error closing epoch');
+    });
+  }
+}
+</script>

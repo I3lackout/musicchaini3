@@ -1,0 +1,40 @@
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('library') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/library.png') }}" class="Profile-Information-Icon"
+                 alt="Library" title="Library" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('favourite_recordings') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/favourites.png') }}" class="Profile-Information-Icon"
+                 alt="Favourite-Recordings" title="Favourite-Recordings" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('playlists') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/playlists.png') }}" class="Upload-ProfilePicture"
+                 alt="Playlists" title="Playlists" width="30" height="25">
+        </a>
+
+        {% if tracks_data and tracks_data|length > 0 %}
+        <a href="{{ url_for('tracks_by_genre', track_id=tracks_data[0].id, track_genre=((tracks_data[0].genre or 'all')|replace(' ', '+'))) }}" id="Upload-Background-Picture">
+            <img src="{{ url_for('static', filename='img/tracks.png') }}" class="Upload-Background-Picture"
+                alt="Tracks" title="Tracks" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('track', track_id=tracks_data[0].id, track_title=(tracks_data[0].title or tracks_data[0].name or 'track')) }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/track.png') }}" class="Biography"
+                alt="Track" title="Track" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('creators') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/artists.png') }}" class="Biography"
+                 alt="Creators" title="Creators" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('charts.charts') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/charts.png') }}" class="Biography"
+                 alt="Charts" title="Charts" width="30" height="28">
+        </a>
+    </div>
+</nav>

@@ -1,0 +1,32 @@
+{# Chain explorer cross-links — hardcoded paths so partial works even when blueprints are stale. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chain_explorer_nav.css') }}?v=20261115a">
+<nav class="chain-explorer-nav" aria-label="Chain explorers">
+  <a href="/I3lockchain"
+     class="chain-nav-link{% if chain_nav_active == 'i3lockchain' %} is-active{% endif %}"{% if chain_nav_active == 'i3lockchain' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.i3lockchain">{{ _('chain_explorer_nav.i3lockchain') }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/trackblockchain/"
+     class="chain-nav-link{% if chain_nav_active == 'track' %} is-active{% endif %}"{% if chain_nav_active == 'track' %} aria-current="page"{% endif %}><span>🧱 {{ _('chain_explorer_nav.track_blockchain')|replace('🧊','')|replace('🧱','')|trim }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/economic-history/birth-certificates"
+     class="chain-nav-link{% if chain_nav_active == 'economics' %} is-active{% endif %}"{% if chain_nav_active == 'economics' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.economics_history">{{ _('chain_explorer_nav.economics_history') }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/proof-explorer/"
+     class="chain-nav-link{% if chain_nav_active == 'proof_explorer' %} is-active{% endif %}"{% if chain_nav_active == 'proof_explorer' %} aria-current="page"{% endif %}><span>🔍 <span data-i18n="base.proof_explorer">{{ _('base.proof_explorer') }}</span></span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/i3ank/"
+     class="chain-nav-link{% if chain_nav_active == 'i3bank' %} is-active{% endif %}"{% if chain_nav_active == 'i3bank' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.i_ank">{{ _('chain_explorer_nav.i_ank') }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/guide/"
+     class="chain-nav-link{% if chain_nav_active == 'guide' %} is-active{% endif %}"{% if chain_nav_active == 'guide' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.guide">{{ _('chain_explorer_nav.guide') }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/userchain/"
+     class="chain-nav-link{% if chain_nav_active == 'userchain' %} is-active{% endif %}"{% if chain_nav_active == 'userchain' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.all_users">{{ _('chain_explorer_nav.all_users') }}</span></a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  {% if chain_nav_user %}
+  <a href="/i3/user/{{ chain_nav_user.id }}"
+     class="chain-nav-link{% if chain_nav_active == 'i3_identity' %} is-active{% endif %}"{% if chain_nav_active == 'i3_identity' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.i3_identity_chain">{{ _('chain_explorer_nav.i3_identity_chain') }}</span></a>
+  {% else %}
+  <a href="/i3/users"
+     class="chain-nav-link{% if chain_nav_active == 'i3_identity' %} is-active{% endif %}"{% if chain_nav_active == 'i3_identity' %} aria-current="page"{% endif %}><span data-i18n="chain_explorer_nav.i3_identity_chain">{{ _('chain_explorer_nav.i3_identity_chain') }}</span></a>
+  {% endif %}
+</nav>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}iX3 Bridge – MusicChain-i3{% endblock %}</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  {% include 'partials/musicchain_proof_meta.html' %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/iX3.css') }}">
+    {% include 'partials/global_media_css.html' %}
+    <script src="{{ url_for('static', filename='js/ix3.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/js_challenge.js') }}" defer></script>
+    {% block extra_head %}{% endblock %}
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon3.ico') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon3.ico') }}" type="image/x-icon">
+</head>
+
+<body data-username="{{ current_user.username if current_user is defined and current_user.is_authenticated else '' }}">
+  <nav class="ix3-nav">
+    <h1>🧩 iX3 Bridge Mode</h1>
+    <div class="ix3-links">
+        <!-- iX3 Energy Meter HUD -->
+      <div id="ix3-energy-hud">
+            <div class="hud-bar">
+                <div class="hud-fill" id="hud-fill"></div>
+            </div>
+            <span class="hud-label">iX3 Energy <span id="hud-percent">0%</span></span>
+        </div>
+      <!-- <a href="{{ url_for('reservoir_bp.reservoir_dashboard') }}" id="Reservoir-Link">Reservoir</a> -->
+      <a href="{{ url_for('ix3_bp.ix3') }}">Main Bridge</a>
+      <a href="{{ url_for('ix3_bp.ix3_contracts') }}">Smart Contracts</a>
+      <a href="{{ url_for('ix3_bp.ix3_flow') }}">Flow Monitor</a>
+      <a href="{{ url_for('ix3_bp.ix3_ascend') }}">Ascension Bridge</a>
+      <a href="{{ url_for('ix3_bp.musicchain_trade') }}">MusicChain Trade</a>
+      <a href="{{ url_for('index') }}" id="Off-Chain">Off-Chain</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain') }}" id="On-Chain">On-Chain</a>
+    </div>
+  </nav>
+
+  <main class="ix3-content">
+    {% block content %}
+    <div class="ix3-card bridge-pulse">
+      <h2>💫 Welcome to iX3 Bridge Mode</h2>
+      <p>
+        The autonomous tunnel between Off-Chain and On-Chain.<br>
+        Convert, validate, and synchronize your MusicChain assets here.
+      </p>
+    </div>
+    {% endblock %}
+  </main>
+
+  <footer>
+    MusicChain-i3 ⚡ iX3 SmartBridge v1.0 | Lime Circuit Realm © 2025
+  </footer>
+  {% include 'partials/global_media_stack.html' %}
+  {% include 'partials/global_media_js.html' %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

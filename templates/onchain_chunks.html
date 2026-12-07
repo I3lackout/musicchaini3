@@ -1,0 +1,117 @@
+{% extends "base2.html" %}
+{% block title %}On-Chain Chunks | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set chunk_cards = chunk_status or [] %}
+  {% set records = chunk_records or [] %}
+  {% set next_mb = main_block_progress or {'available':0,'required':13,'percent':0,'remaining':13} %}
+
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="onchain_chunks.chunk_observatory">{{ _('onchain_chunks.chunk_observatory') }}</span></h2>
+    <p>Tracking the last {{ records|length }} ledger entries across all roles.</p>
+    <p>Main block queue: {{ next_mb.available }} / {{ next_mb.required }} • Remaining {{ next_mb.remaining }}</p>
+    <p>Pending blockchain blocks awaiting chunk sync: <strong>{{ chunk_audit_pending or 0 }}</strong></p>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_chunks.role_buffers">{{ _('onchain_chunks.role_buffers') }}</span></h3>
+    <div class="chunk-status-grid">
+      {% for card in chunk_cards %}
+        {% set remaining = (card.target - card.current) if card.target > card.current else 0 %}
+        <div class="chunk-status-card {{ 'ready' if card.percent >= 100 else '' }}">
+          <strong>{{ card.label }}</strong>
+          <p>{{ card.current }} / {{ card.target }} ({{ card.percent }}%)</p>
+          <p>Buffer: {{ card.buffer }} • Completed: {{ card.chunks_completed }}</p>
+          <p>Next chunk in: {{ remaining }} units</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_chunks.recent_chunk_ledger">{{ _('onchain_chunks.recent_chunk_ledger') }}</span></h3>
+    {% if records %}
+      <div class="chunk-ledger-list">
+        {% for record in records[:80] %}
+          <article class="chunk-ledger-item role-{{ record.role|lower }}{% if record.pending %} chunk-ledger-pending{% endif %}">
+            <div class="chunk-ledger-header">
+              <div>
+                <span class="chunk-role-pill">{{ 'Creator' if record.role == 'artist' else record.role|replace('_', ' ')|title }}</span>
+                <strong>{% if record.pending %}⏳ Chunk #{{ record.chunk_index }}{% else %}Chunk #{{ record.chunk_index }}{% endif %}</strong>
+              </div>
+              <div class="chunk-ledger-meta">
+                <span>{{ record.username or record.user_id or "—" }}</span>
+                <small>{% if record.pending %}{{ record.progress_label or 'Forging…' }}{% else %}{{ record.created_at or "—" }}{% endif %}</small>
+              </div>
+            </div>
+            <div class="chunk-ledger-stats">
+              <span>{{ record.event_count }} events</span>
+              {% if record.pending %}
+                <span>In progress</span>
+              {% else %}
+                <span>Record ID {{ record.id }}</span>
+                <span>Proof {{ record.proof_ref or "—" }}</span>
+              {% endif %}
+            </div>
+            <div class="chunk-ledger-resources">
+              <div>💎 {{ record.totals.mccc }} McCC</div>
+              <div>⛽ {{ record.totals.fuel }} Fuel</div>
+              <div>🛢️ {{ record.totals.gas }} Gas</div>
+            </div>
+            <div class="chunk-worth">
+              <div class="chunk-worth-meta">
+                <span><span data-i18n="onchain_chunks.chunk_worth">{{ _('onchain_chunks.chunk_worth') }}</span></span>
+                <strong>{{ record.worth }} McCC-eq</strong>
+              </div>
+              <div class="chunk-worth-bar">
+                <span style="width: {{ record.worth_percent or 0 }}%;"></span>
+              </div>
+            </div>
+            <div class="chunk-metrics">
+              <div class="chunk-metric">
+                <small><span data-i18n="onchain_chunks.tia">{{ _('onchain_chunks.tia') }}</span></small>
+                <strong>{{ record.ia_counts.tia }}</strong>
+              </div>
+              <div class="chunk-metric">
+                <small><span data-i18n="onchain_chunks.pia">{{ _('onchain_chunks.pia') }}</span></small>
+                <strong>{{ record.ia_counts.pia }}</strong>
+              </div>
+              <div class="chunk-metric">
+                <small><span data-i18n="onchain_chunks.sia">{{ _('onchain_chunks.sia') }}</span></small>
+                <strong>{{ record.ia_counts.sia }}</strong>
+              </div>
+              <div class="chunk-metric">
+                <small><span data-i18n="onchain_chunks.aia">{{ _('onchain_chunks.aia') }}</span></small>
+                <strong>{{ record.ia_counts.aia }}</strong>
+              </div>
+              <div class="chunk-metric">
+                <small><span data-i18n="onchain_chunks.other">{{ _('onchain_chunks.other') }}</span></small>
+                <strong>{{ record.ia_counts.other }}</strong>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_chunks.no_chunks_recorded_yet">{{ _('onchain_chunks.no_chunks_recorded_yet') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="onchain_chunks.upcoming_chunk_windows">{{ _('onchain_chunks.upcoming_chunk_windows') }}</span></h3>
+    <ul class="block-timeline">
+      {% for card in chunk_cards %}
+        {% set remaining = (card.target - card.current) if card.target > card.current else 0 %}
+        <li>
+          <strong>{{ card.label }}</strong><br>
+          {% if card.percent >= 100 %}
+            ✅ Ready for submission
+          {% else %}
+            Needs {{ remaining }} more units • {{ 100 - card.percent }}% left
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+{% endblock %}

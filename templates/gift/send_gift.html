@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}send_gift{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gift_send.css') }}?v=20261107dark">
+  <style>
+    html, body {
+      background: #000000 !important;
+      background-color: #000000 !important;
+      color: #eee !important;
+    }
+    .gift-container {
+      background: #111111 !important;
+    }
+    .form-control, input.form-control, textarea.form-control, .form-select {
+      background-color: #1a1a1a !important;
+      background: #1a1a1a !important;
+      color: #00ff88 !important;
+      border: 1.5px solid rgba(255, 175, 0, 0.4) !important;
+    }
+    textarea.form-control {
+      color: #ffffff !important;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="gift-container">
+    <div class="gifts-header text-center mb-4">
+        <h2><span data-i18n="send_gift.title">🎁 Send a Gift</span></h2>
+        <p style="color: rgba(255, 255, 255, 0.75);"><span data-i18n="send_gift.subtitle">Surprise another creator or user with tokens, track downloads, or playtime</span></p>
+    </div>
+
+    <div class="gift-nav-tabs">
+        <a href="{{ url_for('gift.received_gifts') }}" class="gift-nav-tab">
+            📥 Received Gifts
+        </a>
+        <a href="{{ url_for('gift.sent_gifts') }}" class="gift-nav-tab">
+            📤 Gift History
+        </a>
+        <a href="{{ url_for('gift.send_gift') }}" class="gift-nav-tab active">
+            🎁 Send a Gift
+        </a>
+    </div>
+    
+    <form method="POST" id="giftForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Recipient Selection -->
+        <div class="form-group mb-4 font-size-23-px-mono p-c-orange">
+            <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.recipient_username">{{ _('send_gift.recipient_username') }}</span></label>
+            <input type="text" class="form-control font-size-19-px-mono p-c-green" id="recipient_username" name="recipient_username" 
+                   placeholder="Enter username..." value="{{ request.args.get('recipient_username', '') }}" required>
+            {% if request.args.get('recipient_username') %}
+            <small style="color: #ffd166; font-size: 13px; display: block; margin-top: 4px;">
+                ✨ Sending gift to <strong>@{{ request.args.get('recipient_username') }}</strong> from creator profile (connected via PIA)
+            </small>
+            {% endif %}
+        </div>
+        
+        <!-- Gift Type Selection -->
+        <h4>🎁 Choose Gift Type</h4>
+        <div class="gift-types">
+            <div class="gift-type-card" data-gift-type="resources">
+                <span class="gift-icon">💰</span>
+                <div class="gift-title">Resources</div>
+                <div class="gift-description">Send MCCC, Fuel, or Gas tokens</div>
+            </div>
+            
+            <div class="gift-type-card" data-gift-type="track_download">
+                <span class="gift-icon">🎵</span>
+                <div class="gift-title">Track Download</div>
+                <div class="gift-description">Gift a track download or credits</div>
+            </div>
+            
+            <div class="gift-type-card" data-gift-type="playtime">
+                <span class="gift-icon">⏰</span>
+                <div class="gift-title">Playtime</div>
+                <div class="gift-description">Free listening time or premium access</div>
+            </div>
+            
+            <div class="gift-type-card" data-gift-type="feature_spotlight">
+                <span class="gift-icon">🌟</span>
+                <div class="gift-title">Feature Spotlight</div>
+                <div class="gift-description">Boost visibility and discovery</div>
+            </div>
+        </div>
+        
+        <input type="hidden" id="gift_type" name="gift_type" required>
+        
+        <!-- Gift Options (shown based on selection) -->
+        <div class="gift-options" id="resources-options">
+            <div class="gift-form">
+                <h5 class="font-size-23-px-mono p-c-orange"><span data-i18n="send_gift.resource_gift_details">{{ _('send_gift.resource_gift_details') }}</span></h5>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.amount">{{ _('send_gift.amount') }}</span></label>
+                    <input type="number" class="form-control font-size-19-px-mono p-c-green" id="amount" name="amount" 
+                           min="1.3" step="0.1" value="1.3" required>
+                </div>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.currency_type">{{ _('send_gift.currency_type') }}</span></label>
+                    <select class="form-select font-size-19-px-mono p-c-green" id="currency" name="currency">
+                        <option value="mccc" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.mccc_tokens">{{ _('send_gift.mccc_tokens') }}</span></option>
+                        <option value="fuel" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.fuel_tokens">{{ _('send_gift.fuel_tokens') }}</span></option>
+                        <option value="gas" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.gas_tokens">{{ _('send_gift.gas_tokens') }}</span></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gift-options" id="track_download-options">
+            <div class="gift-form">
+                <h5 class="font-size-23-px-mono p-c-orange"><span data-i18n="send_gift.track_download_gift">{{ _('send_gift.track_download_gift') }}</span></h5>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.track_id">{{ _('send_gift.track_id') }}</span></label>
+                    <input type="text" class="form-control font-size-19-px-mono p-c-green" id="track_id" name="track_id" 
+                           placeholder="Enter track ID...">
+                </div>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.track_title">{{ _('send_gift.track_title') }}</span></label>
+                    <input type="text" class="form-control font-size-19-px-mono p-c-green" id="track_title" name="track_title" 
+                           placeholder="Enter track title...">
+                </div>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.mccc_credit_amount">{{ _('send_gift.mccc_credit_amount') }}</span></label>
+                    <input type="number" class="form-control font-size-19-px-mono p-c-green" id="download_credit" name="download_credit" 
+                           min="0.001" step="0.001" value="0.333" readonly>
+                    <small class="form-text text-muted"><span data-i18n="send_gift.automatically_calculated_based_on_sender_and_recipient_t">{{ _('send_gift.automatically_calculated_based_on_sender_and_recipient_t') }}</span></small>
+                </div>
+                <div class="alert alert-info">
+                    <strong><span data-i18n="send_gift.tier_based_calculation">{{ _('send_gift.tier_based_calculation') }}</span></strong> Download credits are calculated based on the interaction between sender's tier and recipient's tier using the MusicChain tier multiplier system.
+                </div>
+            </div>
+        </div>
+        
+        <div class="gift-options" id="playtime-options">
+            <div class="gift-form">
+                <h5 class="font-size-23-px-mono p-c-orange"><span data-i18n="send_gift.playtime_gift">{{ _('send_gift.playtime_gift') }}</span></h5>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.membership_tier">{{ _('send_gift.membership_tier') }}</span></label>
+                    <select class="form-select font-size-19-px-mono p-c-green" id="membership_tier" name="membership_tier">
+                        <option value="basic" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.basic_1_hour">{{ _('send_gift.basic_1_hour') }}</span></option>
+                        <option value="premium" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.premium_3_hours">{{ _('send_gift.premium_3_hours') }}</span></option>
+                        <option value="diamond" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.diamond_6_hours">{{ _('send_gift.diamond_6_hours') }}</span></option>
+                        <option value="saphir" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.saphir_12_hours">{{ _('send_gift.saphir_12_hours') }}</span></option>
+                    </select>
+                </div>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.hours_of_playtime">{{ _('send_gift.hours_of_playtime') }}</span></label>
+                    <input type="number" class="form-control font-size-19-px-mono p-c-green" id="hours" name="hours" 
+                           min="1" max="24" value="2" required>
+                    <small class="form-text text-muted"><span data-i18n="send_gift.tier_based_playtime_amounts_available">{{ _('send_gift.tier_based_playtime_amounts_available') }}</span></small>
+                </div>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.playtime_type">{{ _('send_gift.playtime_type') }}</span></label>
+                    <select class="form-select font-size-19-px-mono p-c-green" id="playtime_type" name="playtime_type">
+                        <option value="streaming" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.streaming">{{ _('send_gift.streaming') }}</span></option>
+                        <option value="offline" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.offline_download">{{ _('send_gift.offline_download') }}</span></option>
+                        <option value="premium" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.premium_access">{{ _('send_gift.premium_access') }}</span></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gift-options" id="feature_spotlight-options">
+            <div class="gift-form">
+                <h5 class="font-size-23-px-mono p-c-orange"><span data-i18n="send_gift.feature_spotlight_gift">{{ _('send_gift.feature_spotlight_gift') }}</span></h5>
+                <div class="form-group font-size-23-px-mono p-c-orange">
+                    <label class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.feature_type">{{ _('send_gift.feature_type') }}</span></label>
+                    <select class="form-select font-size-19-px-mono p-c-green" id="feature_type" name="feature_type">
+                        <option value="general" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.general_spotlight">{{ _('send_gift.general_spotlight') }}</span></option>
+                        <option value="genre" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.genre_feature">{{ _('send_gift.genre_feature') }}</span></option>
+                        <option value="new_artist" class="font-size-19-px-mono p-c-green"><span data-i18n="send_gift.new_creator_spotlight">{{ _('send_gift.new_creator_spotlight') }}</span></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message -->
+        <div class="form-group mt-4 font-size-23-px-mono p-c-orange">
+            <label>📝 Personal Message <span class="text-muted font-size-19-px-mono p-c-green"><span data-i18n="send_gift.optional">{{ _('send_gift.optional') }}</span></span></label>
+            <textarea class="form-control font-size-19-px-mono p-c-green" id="message" name="message" rows="3" 
+                      placeholder="Add a personal message..."></textarea>
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+            <button class="btnbtn-success" type="submit"><span data-i18n="send_gift.send_gift">{{ _('send_gift.send_gift') }}</span></button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/gift_send.js') }}"></script>
+{% endblock %}

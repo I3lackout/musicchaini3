@@ -1,0 +1,19 @@
+/**
+ * Mobile overrides for stream — app-style economy view
+ */
+@import url('interaction_economy_shell.css');
+
+body.mc-mobile-web .stream-container,
+body.mc-mobile-web .player-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web .stream-sidebar {
+  display: none !important;
+}
+
+body.mc-mobile-web #Headline-Stream {
+  text-align: center;
+  margin-bottom: 8px;
+}

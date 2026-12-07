@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block page_body_class %}mci3-premium page-ki-district page-ki-theater{% endblock %}
+{% block mobile_page_css %}ki_district_theater{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124ki1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% include 'partials/insights_subnav.html' %}
+
+<br>
+
+<div class="container">
+  <div class="theater-banner">
+    <h2>🎭 Hall of Fame Theater — AI-DJ with DJ-I3LACKOUT</h2>
+    <p>Algorithmic harmonic set mixing, tempo progression, and dynamic radio programming generated from the MusicChain library.</p>
+  </div>
+
+  <form method="post" class="theater-controls">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    
+    <div class="control-group">
+      <label>Mix Mode:</label>
+      <select name="mode">
+        <option value="dj_set" {% if mode=='dj_set' %}selected{% endif %}>⚡ DJ-I3LACKOUT Mix (Harmonic BPM Progression)</option>
+        <option value="hot" {% if mode=='hot' %}selected{% endif %}>🔥 Peak Energy & Listens</option>
+        <option value="chill" {% if mode=='chill' %}selected{% endif %}>🌙 Chill / Deep Vibes</option>
+        <option value="fresh" {% if mode=='fresh' %}selected{% endif %}>✨ Fresh District Uploads</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>Genre Filter:</label>
+      <input type="text" name="genre" value="{{ genre or '' }}" placeholder="e.g. Techno, House, EDM, HipHop">
+    </div>
+
+    <div class="control-group">
+      <label>Mood Filter:</label>
+      <select name="mood">
+        <option value="" {% if not mood %}selected{% endif %}>All Moods</option>
+        <option value="Hype / Club" {% if mood=='Hype / Club' %}selected{% endif %}>Hype / Club</option>
+        <option value="Drive / Peak Time" {% if mood=='Drive / Peak Time' %}selected{% endif %}>Drive / Peak Time</option>
+        <option value="Energetic Groove" {% if mood=='Energetic Groove' %}selected{% endif %}>Energetic Groove</option>
+        <option value="Bright / Uplifting" {% if mood=='Bright / Uplifting' %}selected{% endif %}>Bright / Uplifting</option>
+        <option value="Chill / Deep" {% if mood=='Chill / Deep' %}selected{% endif %}>Chill / Deep</option>
+        <option value="Dark / Atmospheric" {% if mood=='Dark / Atmospheric' %}selected{% endif %}>Dark / Atmospheric</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>Tracks:</label>
+      <input type="number" name="limit" value="{{ limit }}" min="3" max="30">
+    </div>
+
+    <button class="btn btn-primary btn-generate" type="submit">🎚️ Curate Show</button>
+  </form>
+
+  <div class="theater-grid">
+    <div class="theater-left">
+      <h4>Show Notes by DJ-I3LACKOUT</h4>
+      <pre class="show-notes">{{ show_notes.text }}</pre>
+    </div>
+
+    <div class="theater-right">
+      <div class="mci3-dj-play-bar">
+        <h4>Radio Queue (Harmonic Order)</h4>
+        <div class="mci3-dj-play-actions">
+          <button type="button" class="mci3-gold-btn" id="btnPlayHarmonicQueue"
+                  data-mode="{{ mode or 'dj_set' }}"
+                  data-genre="{{ genre or '' }}"
+                  data-mood="{{ mood or '' }}"
+                  data-limit="{{ limit or 12 }}">
+            ▶ Play Harmonic Set in Mini Player
+          </button>
+          <span class="mci3-studio-status" id="djQueuePlayStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      {% if tracks_data %}
+        <div class="queue">
+          {% for t in tracks_data %}
+            <div class="queue-item">
+              <div class="meta">
+                <div class="track-header-row">
+                  <strong>{{ t.artistname }} — {{ t.title }}</strong>
+                  {% if t.bpm %}
+                    <span class="bpm-pill">{{ t.bpm }} BPM</span>
+                  {% else %}
+                    <span class="bpm-pill bpm-missing" id="bpm-badge-{{ t.id }}">Pending BPM</span>
+                  {% endif %}
+                </div>
+                <div class="track-meta-row">
+                  <span class="small-tag">Genre: {{ t.genre or '—' }}</span>
+                  {% if t.mood_tag %}
+                    <span class="small-tag mood-tag">{{ t.mood_tag }}</span>
+                  {% endif %}
+                  {% if t.energy is not none %}
+                    <span class="small-tag energy-tag">⚡ {{ t.energy }}% Energy</span>
+                  {% endif %}
+                  <span class="small-tag listens-tag">🎧 {{ t.listenings or 0 }}</span>
+                </div>
+              </div>
+
+              <div class="actions">
+                {% if not t.bpm %}
+                  <button type="button" class="btn btn-sm btn-outline-warning btn-analyze" data-track-id="{{ t.id }}">⚡ Scan</button>
+                {% endif %}
+                <button type="button" class="btn btn-sm btn-clip" data-track-id="{{ t.id }}" data-track-title="{{ t.title or 'Track' }}">🎬 Reel (9:16)</button>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('track', track_id=t.id, track_title=(t.title|replace(' ', '+') if t.title else 'track')) }}"><span data-i18n="ki_district_theater.open">{{ _('ki_district_theater.open') }}</span></a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p><span data-i18n="ki_district_theater.no_tracks_found_for_this_selection">{{ _('ki_district_theater.no_tracks_found_for_this_selection') }}</span></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- I3 Motion Reel Generator Modal -->
+<div id="mc-clip-modal" hidden>
+  <div class="clip-modal-content">
+    <div class="clip-modal-header">
+      <h3 id="clip-modal-title">🎬 I3 Motion — Vertical Reel</h3>
+      <button type="button" class="clip-modal-close" aria-label="Close">✕</button>
+    </div>
+
+    <div id="clip-modal-body">
+      <p class="clip-modal-lead">
+        Automatic peak energy detection and vertical video generation (9:16) for TikTok, Instagram Reels, and YouTube Shorts.
+      </p>
+
+      <div class="clip-duration-selector">
+        <button type="button" class="clip-duration-btn active" id="btn-duration-15">⚡ 15s Drop Highlight</button>
+        <button type="button" class="clip-duration-btn" id="btn-duration-30">🔥 30s Extended Reel</button>
+      </div>
+
+      <div class="clip-generate-row">
+        <button type="button" class="btn btn-primary" id="btn-start-clipping">
+          🚀 Generate Highlight Reel
+        </button>
+      </div>
+
+      <div id="clip-status-box" hidden>
+        <div class="clip-spinner" role="status"></div>
+        <p id="clip-status-text">Analyzing audio drop window...</p>
+      </div>
+
+      <div id="clip-result-box" hidden>
+        <div class="clip-vault-badge">
+          🛡️ <strong>Saved to Studio Vault:</strong> Assets archived into your media library with verified cryptographic integrity.
+        </div>
+        <div class="clip-video-preview-wrapper" id="clip-video-container">
+          <!-- Video will be inserted here -->
+        </div>
+        <div class="clip-download-row">
+          <a id="clip-download-video" class="btn btn-sm btn-outline-info" href="#" download>📥 Download Reel (.mp4)</a>
+          <a id="clip-download-audio" class="btn btn-sm btn-outline-secondary" href="#" download>🎵 Audio Snippet (.mp3)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261115theater1">
+<script src="{{ url_for('static', filename='js/ki_district_theater.js') }}?v=20261115theater1"></script>
+<script>
+(function () {
+  var playBtn = document.getElementById('btnPlayHarmonicQueue');
+  var statusEl = document.getElementById('djQueuePlayStatus');
+  if (!playBtn) return;
+
+  playBtn.addEventListener('click', function () {
+    playBtn.disabled = true;
+    if (statusEl) statusEl.textContent = 'Loading DJ-I3LACKOUT harmonic queue...';
+    var params = new URLSearchParams();
+    params.set('mode', playBtn.dataset.mode || 'dj_set');
+    if (playBtn.dataset.genre) params.set('genre', playBtn.dataset.genre);
+    if (playBtn.dataset.mood) params.set('mood', playBtn.dataset.mood);
+    params.set('limit', playBtn.dataset.limit || '12');
+
+    fetch('/ki-musicchain-district/api/dj-queue?' + params.toString(), { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok || !Array.isArray(data.playlist) || !data.playlist.length) {
+          if (statusEl) statusEl.textContent = 'No playable tracks found in this harmonic set.';
+          return;
+        }
+        var playlist = data.playlist;
+        if (window.MCGlobalPlayer && typeof window.MCGlobalPlayer.setPlaylist === 'function') {
+          window.MCGlobalPlayer.setPlaylist(playlist, 0, { autoplay: true });
+          if (statusEl) statusEl.textContent = 'Playing ' + String(playlist.length) + ' harmonic tracks (Flow ' + String(data.avg_flow_score) + '/100).';
+        } else if (window.MCLibraryPlayer && typeof window.MCLibraryPlayer.loadPlaylist === 'function') {
+          window.MCLibraryPlayer.loadPlaylist(playlist, 0);
+          if (statusEl) statusEl.textContent = 'Loaded ' + String(playlist.length) + ' harmonic tracks into player.';
+        } else if (playlist[0] && playlist[0].trackUrl) {
+          window.location.href = playlist[0].trackUrl;
+        }
+      })
+      .catch(function () {
+        if (statusEl) statusEl.textContent = 'Could not load DJ-I3LACKOUT queue.';
+      })
+      .finally(function () {
+        playBtn.disabled = false;
+      });
+  });
+})();
+</script>
+
+{% endblock %}

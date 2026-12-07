@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}creators{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="creators">🎨✨ <span data-i18n="creators.creators">{{ _('creators.creators') }}</span> ✨🎨</h1>
+    </br>
+    <p><span data-i18n="creators.welcome_to_the_musicchain_creators_page_this_page_is_ded">{{ _('creators.welcome_to_the_musicchain_creators_page_this_page_is_ded') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_getting_started">{{ _('creators.heading_getting_started') }}</span></h3>
+    <p><span data-i18n="creators.body_getting_started">{{ _('creators.body_getting_started') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_uploading">{{ _('creators.heading_uploading') }}</span></h3>
+    <p><span data-i18n="creators.uploading_music_to_musicchain_is_simple_follow_these_ste">{{ _('creators.uploading_music_to_musicchain_is_simple_follow_these_ste') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="creators.login">{{ _('creators.login') }}</span></strong><span data-i18n="creators.to_your_musicchain_account">{{ _('creators.to_your_musicchain_account') }}</span></li>
+        <li><strong><span data-i18n="creators.navigate">{{ _('creators.navigate') }}</span></strong><span data-i18n="creators.to_the_upload_section_and_choose_the_music_file_s_you_wa">{{ _('creators.to_the_upload_section_and_choose_the_music_file_s_you_wa') }}</span></li>
+        <li><strong><span data-i18n="creators.provide_details">{{ _('creators.provide_details') }}</span></strong><span data-i18n="creators.such_as_track_title_genre_creator_name_and_description">{{ _('creators.such_as_track_title_genre_creator_name_and_description') }}</span></li>
+        <li><strong><span data-i18n="creators.set_your_rights">{{ _('creators.set_your_rights') }}</span></strong><span data-i18n="creators.by_selecting_whether_your_track_is_freely_available_or_u">{{ _('creators.by_selecting_whether_your_track_is_freely_available_or_u') }}</span></li>
+    </ul>
+    <p><span data-i18n="creators.once_uploaded_your_track_will_be_available_to_the_musicc">{{ _('creators.once_uploaded_your_track_will_be_available_to_the_musicc') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_copyright_control">{{ _('creators.heading_copyright_control') }}</span></h3>
+    <p><span data-i18n="creators.body_copyright_control">{{ _('creators.body_copyright_control') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_monetization">{{ _('creators.heading_monetization') }}</span></h3>
+    <p><span data-i18n="creators.musicchain_offers_creators_several_ways_to_monetize_thei">{{ _('creators.musicchain_offers_creators_several_ways_to_monetize_thei') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="creators.playtime_and_listenings">{{ _('creators.playtime_and_listenings') }}</span></strong><span data-i18n="creators.track_how_often_your_music_is_played_or_listened_to_by_o">{{ _('creators.track_how_often_your_music_is_played_or_listened_to_by_o') }}</span></li>
+        <li><strong><span data-i18n="creators.licensing">{{ _('creators.licensing') }}</span></strong><span data-i18n="creators.offer_licensing_options_for_other_users_or_platforms_to">{{ _('creators.offer_licensing_options_for_other_users_or_platforms_to') }}</span></li>
+        <li><strong><span data-i18n="creators.donations_or_tips">{{ _('creators.donations_or_tips') }}</span></strong><span data-i18n="creators.enable_other_users_to_support_you_directly_through_donat">{{ _('creators.enable_other_users_to_support_you_directly_through_donat') }}</span></li>
+    </ul>
+    <p><span data-i18n="creators.all_earnings_and_interactions_are_transparent_thanks_to">{{ _('creators.all_earnings_and_interactions_are_transparent_thanks_to') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_protection">{{ _('creators.heading_protection') }}</span></h3>
+    <p><span data-i18n="creators.body_protection">{{ _('creators.body_protection') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_infringements">{{ _('creators.heading_infringements') }}</span></h3>
+    <p><span data-i18n="creators.if_you_believe_your_music_has_been_uploaded_without_your">{{ _('creators.if_you_believe_your_music_has_been_uploaded_without_your') }}</span></p>
+    <ul>
+        <li><span data-i18n="creators.submit_a_dmca_takedown_notice_detailing_the_infringement">{{ _('creators.submit_a_dmca_takedown_notice_detailing_the_infringement') }}</span></li>
+        <li><span data-i18n="creators.musicchain_will_review_your_claim_and_remove_the_infring">{{ _('creators.musicchain_will_review_your_claim_and_remove_the_infring') }}</span></li>
+        <li><span data-i18n="creators.if_the_user_who_uploaded_the_content_contests_the_takedo">{{ _('creators.if_the_user_who_uploaded_the_content_contests_the_takedo') }}</span></li>
+    </ul>
+    <p><span data-i18n="creators.for_more_details_please_see_our">{{ _('creators.for_more_details_please_see_our') }}</span> <a href="{{ url_for('copyright.copyright') }}"><span data-i18n="creators.copyright_page">{{ _('creators.copyright_page') }}</span></a>.</p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_promoting">{{ _('creators.heading_promoting') }}</span></h3>
+    <p><span data-i18n="creators.body_promoting">{{ _('creators.body_promoting') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_best_practices">{{ _('creators.heading_best_practices') }}</span></h3>
+    <p><span data-i18n="creators.to_get_the_most_out_of_your_experience_as_a_creator_on_m">{{ _('creators.to_get_the_most_out_of_your_experience_as_a_creator_on_m') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="creators.engage_with_your_audience">{{ _('creators.engage_with_your_audience') }}</span></strong><span data-i18n="creators.respond_to_comments_listen_to_other_creators_and_build_c">{{ _('creators.respond_to_comments_listen_to_other_creators_and_build_c') }}</span></li>
+        <li><strong><span data-i18n="creators.be_transparent">{{ _('creators.be_transparent') }}</span></strong><span data-i18n="creators.clearly_indicate_any_licensing_options_and_the_rights_us">{{ _('creators.clearly_indicate_any_licensing_options_and_the_rights_us') }}</span></li>
+        <li><strong><span data-i18n="creators.stay_up_to_date">{{ _('creators.stay_up_to_date') }}</span></strong><span data-i18n="creators.monitor_the_performance_of_your_music_and_adjust_your_st">{{ _('creators.monitor_the_performance_of_your_music_and_adjust_your_st') }}</span></li>
+    </ul>
+    <p><span data-i18n="creators.by_following_these_practices_you_can_make_the_most_of_yo">{{ _('creators.by_following_these_practices_you_can_make_the_most_of_yo') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="creators.heading_conclusion">{{ _('creators.heading_conclusion') }}</span></h3>
+    <p><span data-i18n="creators.musicchain_is_dedicated_to_providing_a_safe_decentralize">{{ _('creators.musicchain_is_dedicated_to_providing_a_safe_decentralize') }}</span></p>
+    {% include 'partials/legal_email_addresses.html' %}
+    </br>
+
+</div>
+{% endblock %}

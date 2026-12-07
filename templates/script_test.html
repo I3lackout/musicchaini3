@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Script Loading Test</title>
+</head>
+<body>
+    <h1>Script Loading Test</h1>
+    <div id="logs"></div>
+    
+    <script>
+        const logs = document.getElementById('logs');
+        function log(msg) {
+            console.log(msg);
+            logs.innerHTML += `<p>${msg}</p>`;
+        }
+        
+        log('Starting script loading test...');
+        
+        // Test basic script loading
+        const script = document.createElement('script');
+        script.src = '/static/js/webrtc_screen_share.js';
+        script.onload = () => {
+            log('✅ Script loaded successfully');
+            
+            // Check if class is available
+            if (typeof WebRTCScreenShare !== 'undefined') {
+                log('✅ WebRTCScreenShare class is available');
+                log(`Class definition: ${WebRTCScreenShare}`);
+            } else {
+                log('❌ WebRTCScreenShare class is NOT available');
+                log('Checking window object...');
+                for (let prop in window) {
+                    if (prop.toLowerCase().includes('webrtc') || prop.toLowerCase().includes('screen')) {
+                        log(`Found: ${prop} = ${typeof window[prop]}`);
+                    }
+                }
+            }
+        };
+        
+        script.onerror = (error) => {
+            log('❌ Script failed to load');
+            log(`Error: ${error}`);
+        };
+        
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

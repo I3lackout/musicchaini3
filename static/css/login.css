@@ -1,0 +1,11 @@
+.login-message {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    color: red;
+    background: rgba(0,0,0,0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 9999;
+    display: none;
+}

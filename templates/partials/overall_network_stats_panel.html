@@ -1,0 +1,119 @@
+{# Reusable network stats panel — pass stats dict, title, optional panel/stat classes #}
+<div class="global-summary {{ panel_class }}">
+  <h2>{{ title }}</h2>
+  <ul>
+    <li class="{{ stat_item_class }} listening-c">🎧 Total Listenings: {{ stats.listenings }}</li>
+    {% set total_seconds = stats.playtime | int %}
+    {% set days = (total_seconds // 86400) %}
+    {% set hours = (total_seconds % 86400) // 3600 %}
+    {% set minutes = (total_seconds % 3600) // 60 %}
+    {% set seconds = total_seconds % 60 %}
+    <li class="{{ stat_item_class }} playtime-c">▶️ Total Playtime: {{ days }}d {{ hours }}h {{ minutes }}m {{ seconds }}s</li>
+    <br>
+    <hr>
+    <li class="{{ stat_item_class }} like-c">💖 Total Likes: {{ stats.likes }}</li>
+    <li class="{{ stat_item_class }} boost-c">🔋 Boosts: {{ stats.boosts }}</li>
+    <li class="{{ stat_item_class }} track-follow-c">👀 Track-Follows: {{ stats.follows }}</li>
+    <br>
+    <li class="{{ stat_item_class }} download-c">⬇️ Downloads: {{ stats.downloads }}</li>
+    <li class="{{ stat_item_class }} comment-c">💬 Comments: {{ stats.comments }}</li>
+    <br>
+    <hr>
+    {% if stats.tfps %}
+    <li class="{{ stat_item_class }} p-c-white">🌌 TFPS (network avg, {{ stats.tfps.track_count }} track(s))</li>
+    <li class="{{ stat_item_class }} p-c-green">{{ stats.tfps.heat_badge }}</li>
+    <li class="{{ stat_item_class }} p-c-white">Field State: {{ stats.tfps.field_state_label }}</li>
+    <li class="{{ stat_item_class }} p-c-white">P_current: {{ "%.6f"|format(stats.tfps.avg_current) }}</li>
+    <li class="{{ stat_item_class }} p-c-white">P_resonance: {{ "%.6f"|format(stats.tfps.avg_resonance) }}</li>
+    <li class="{{ stat_item_class }} p-c-white">P_final: {{ "%.6f"|format(stats.tfps.avg_final) }}</li>
+    <li class="{{ stat_item_class }} p-c-white">as_of: {{ stats.tfps.as_of }}</li>
+    <br>
+    <hr>
+    {% endif %}
+    {% set mccc_val = stats.mccc | default(0.0) | float %}
+    {% set fuel_val = stats.fuel_total | default(0.0) | float %}
+    {% set gas_val = stats.gas_total | default(0.0) | float %}
+    <li class="{{ stat_item_class }} mccc-c">💎 McCC: {{ "%.12f"|format(mccc_val) }} <small class="ontsd-layer-hint"><span data-i18n="overall_network_stats_pa.runtime">{{ _('overall_network_stats_pa.runtime') }}</span></small></li>
+    <li class="{{ stat_item_class }} fuel-c">⛽ FUEL: {{ "%.12f"|format(fuel_val) }} <small class="ontsd-layer-hint"><span data-i18n="overall_network_stats_pa.runtime_tfps">{{ _('overall_network_stats_pa.runtime_tfps') }}</span></small></li>
+    <li class="{{ stat_item_class }} gas-c">🛢️ GAS: {{ "%.12f"|format(gas_val) }} <small class="ontsd-layer-hint"><span data-i18n="overall_network_stats_pa.runtime">{{ _('overall_network_stats_pa.runtime') }}</span></small></li>
+    {% if stats.layer_ledgers %}
+    {% set ll = stats.layer_ledgers %}
+    {% set cr = ll.creation | default({}) %}
+    {% set st = ll.settlement | default({}) %}
+    <br>
+    <hr>
+    <li class="{{ stat_item_class }} p-c-white ontsd-reward-title">🏗 Creation Ledger <small><span data-i18n="overall_network_stats_pa.upload_origin">{{ _('overall_network_stats_pa.upload_origin') }}</span></small></li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      Uploads {{ cr.uploads | default(0) }}
+      · FUEL {{ "%.12f"|format(cr.fuel | default(0)) }}
+      · GAS {{ "%.12f"|format(cr.gas | default(0)) }}
+    </li>
+    <li class="{{ stat_item_class }} ontsd-reward-hint">{{ cr.tagline | default('Origin layer — never mixed into runtime TFPS') }}</li>
+    <li class="{{ stat_item_class }} p-c-white ontsd-reward-title">⛓ Chain Settlement <small><span data-i18n="overall_network_stats_pa.aggregation">{{ _('overall_network_stats_pa.aggregation') }}</span></small></li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      Claims {{ st.claims | default(0) }}
+      · Chain McCC {{ "%.12f"|format(st.chain_mccc | default(0)) }}
+      · FUEL {{ "%.12f"|format(st.fuel | default(0)) }}
+    </li>
+    {% if stats.fuel_combined is defined %}
+    <li class="{{ stat_item_class }} ontsd-reward-hint">
+      Combined rollup (all layers): FUEL {{ "%.12f"|format(stats.fuel_combined | default(0)) }}
+      · McCC {{ "%.12f"|format(stats.mccc | default(0)) }}
+    </li>
+    {% endif %}
+    {% if ll.invariant and ll.invariant.source %}
+    <li class="{{ stat_item_class }} ontsd-reward-hint">
+      Ledger source: {{ ll.invariant.source|replace('_', ' ') }}
+      {% if ll.invariant.event_count %}· {{ ll.invariant.event_count }} events{% endif %}
+    </li>
+    {% endif %}
+    {% endif %}
+    <br>
+    {% if stats.reward_economics %}
+    {% set re = stats.reward_economics %}
+    <hr>
+    <li class="{{ stat_item_class }} p-c-white ontsd-reward-title">⚖️ Triad Economics <small><span data-i18n="overall_network_stats_pa.field_theoretical">{{ _('overall_network_stats_pa.field_theoretical') }}</span></small></li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      🎧 {{ "%.1f"|format(re.field_activist_pct) }}%
+      · 🎨 {{ "%.1f"|format(re.field_creator_pct) }}%
+      · ⛓️ {{ "%.1f"|format(re.field_chain_pct) }}%
+    </li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      Balance {{ "%.1f"|format(re.field_balance_score|default(0)) }}%
+      · <span class="ontsd-reward-badge">{{ (re.field_state|default(''))|replace('_', ' ') }}</span>
+    </li>
+    <li class="{{ stat_item_class }} p-c-white ontsd-reward-title">💰 Settlement <small><span data-i18n="overall_network_stats_pa.wallet">{{ _('overall_network_stats_pa.wallet') }}</span></small></li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      🎧 {{ "%.1f"|format(re.settlement_activist_pct) }}%
+      · 🎨 {{ "%.1f"|format(re.settlement_creator_pct) }}%
+      · ⛓️ {{ "%.1f"|format(re.settlement_chain_pct) }}%
+    </li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      Payout efficiency {{ "%.1f"|format(re.payout_efficiency_pct) }}%
+      {% if re.settlement_note %}· {{ re.settlement_note }}{% endif %}
+    </li>
+    <li class="{{ stat_item_class }} p-c-white ontsd-reward-title"><span data-i18n="overall_network_stats_pa.attention_conversion">{{ _('overall_network_stats_pa.attention_conversion') }}</span></li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      <span class="ontsd-reward-badge">{{ (re.attention_state|default(''))|replace('_', ' ') }}</span>
+      {% if re.organic_listen_pct is not none %}
+      · Organic {{ "%.0f"|format(re.organic_listen_pct) }}%
+      / Self {{ "%.0f"|format(re.creator_listen_pct) }}%
+      {% endif %}
+    </li>
+    <li class="{{ stat_item_class }} ontsd-reward-line">
+      {{ (re.conversion_class|default(''))|replace('_', ' ') }}
+      · Efficiency {{ "%.1f"|format(re.conversion_efficiency_pct|default(0)) }}%
+      · CCR {{ "%.2f"|format(re.ccr_playtime|default(0)) }}→{{ "%.2f"|format(re.ccr_field|default(0)) }}
+    </li>
+    {% if re.attention_headline %}
+    <li class="{{ stat_item_class }} ontsd-reward-hint">{{ re.attention_headline }}</li>
+    {% endif %}
+    <br>
+    {% endif %}
+  </ul>
+  {% if footer_link_url %}
+  <div class="ontsd-panel-footer {{ footer_class }}">
+    <a href="{{ footer_link_url }}" class="ontsd-deeper-link">{{ footer_link_text or 'View deeper history →' }}</a>
+  </div>
+  {% endif %}
+</div>

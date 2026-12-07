@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}collab_remix_hub{% endblock %}
+
+{% block title %}Collab & Remix Station | MusicChain-i3{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/personalized.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon" alt="Feed" title="Feed" width="30" height="28">
+        </a>
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon" alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon" alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon" alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon" alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon" alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon" alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+
+<div class="hub-container" style="max-width: 1100px; margin: 30px auto; padding: 20px; color: #fff;">
+  <header class="hub-header" style="text-align: center; margin-bottom: 30px;">
+    <h1 style="color: #ff9f1c; font-size: 2.4rem;">🤝 Collab &amp; 🎛️ Remix Station</h1>
+    <p style="color: rgba(255, 255, 255, 0.75);">All collaboration proposals and remix requests initiated or received via Profile PIAs</p>
+    <div style="margin-top: 10px;">
+      <a href="{{ url_for('personalized') }}" style="color: #ffd166; text-decoration: underline; font-weight: bold;">← Back to Personalized Hub</a>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+    <!-- Incoming Collabs & Remixes -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(0, 255, 136, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #00ff88; font-size: 1.4rem; margin-top: 0;">📥 Received Requests ({{ incoming_collabs|length + incoming_remixes|length }})</h2>
+      
+      <h3 style="color: #ffd166; font-size: 1.1rem; margin-top: 15px;">🤝 Collab Requests ({{ incoming_collabs|length }})</h3>
+      {% if incoming_collabs %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+          {% for item in incoming_collabs %}
+            {% set sender = users_by_id.get(item.user_id) %}
+            <li style="padding: 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="color: #00ffcc; font-weight: bold; text-decoration: none;">
+                  @{{ sender.username if sender else 'User #' ~ item.user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="padding: 5px 12px; background: #00ff88; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">View Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.9rem;">No incoming collab requests yet.</p>
+      {% endif %}
+
+      <h3 style="color: #ff9f1c; font-size: 1.1rem; margin-top: 20px;">🎛️ Remix Requests ({{ incoming_remixes|length }})</h3>
+      {% if incoming_remixes %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+          {% for item in incoming_remixes %}
+            {% set sender = users_by_id.get(item.user_id) %}
+            <li style="padding: 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="color: #ff9f1c; font-weight: bold; text-decoration: none;">
+                  @{{ sender.username if sender else 'User #' ~ item.user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="padding: 5px 12px; background: #ff9f1c; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">View Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.9rem;">No incoming remix requests yet.</p>
+      {% endif %}
+    </article>
+
+    <!-- Outgoing Collabs & Remixes -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(255, 159, 28, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #ff9f1c; font-size: 1.4rem; margin-top: 0;">📤 Sent Requests ({{ outgoing_collabs|length + outgoing_remixes|length }})</h2>
+      
+      <h3 style="color: #ffd166; font-size: 1.1rem; margin-top: 15px;">🤝 Sent Collab Requests ({{ outgoing_collabs|length }})</h3>
+      {% if outgoing_collabs %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+          {% for item in outgoing_collabs %}
+            {% set target = users_by_id.get(item.target_user_id) %}
+            <li style="padding: 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="color: #00ffcc; font-weight: bold; text-decoration: none;">
+                  @{{ target.username if target else 'User #' ~ item.target_user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="padding: 5px 12px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Creator Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.9rem;">No outgoing collab requests sent yet.</p>
+      {% endif %}
+
+      <h3 style="color: #ff9f1c; font-size: 1.1rem; margin-top: 20px;">🎛️ Sent Remix Requests ({{ outgoing_remixes|length }})</h3>
+      {% if outgoing_remixes %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+          {% for item in outgoing_remixes %}
+            {% set target = users_by_id.get(item.target_user_id) %}
+            <li style="padding: 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="color: #ff9f1c; font-weight: bold; text-decoration: none;">
+                  @{{ target.username if target else 'User #' ~ item.target_user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="padding: 5px 12px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Creator Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.9rem;">No outgoing remix requests sent yet.</p>
+      {% endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}

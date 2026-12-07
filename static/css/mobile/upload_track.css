@@ -1,0 +1,27 @@
+/**
+ * Mobile overrides for upload_track
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .cyan-glow-left,
+body.mc-mobile-web .cyan-glow-right {
+  display: none;
+}
+
+body.mc-mobile-web #uploadTrackContainer {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 12px 0;
+}
+
+body.mc-mobile-web #uploadTrackForm input,
+body.mc-mobile-web #uploadTrackForm select,
+body.mc-mobile-web #uploadTrackForm textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web .page-title {
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KI Search Debug Test</title>
+    <link rel="stylesheet" href="/static/css/ki_search.css">
+</head>
+<body>
+    <h1>KI Search Debug Test</h1>
+    <button onclick="testSearch()">Test Search</button>
+    <div id="results"></div>
+    
+    <script src="/static/js/ki_search_v2.js"></script>
+    <script>
+        async function testSearch() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Testing search...</p>';
+            
+            try {
+                // Initialize search
+                if (!window.kiSearch) {
+                    window.kiSearch = new KISearchEngine();
+                    await window.kiSearch.init();
+                }
+                
+                // Check what data is loaded
+                console.log('Search loaded:', window.kiSearch);
+                console.log('Total items:', window.kiSearch.list.length);
+                console.log('Index size:', window.kiSearch.index.size);
+                
+                // Count items by source
+                const sources = {};
+                window.kiSearch.list.forEach(item => {
+                    sources[item.source] = (sources[item.source] || 0) + 1;
+                });
+                
+                console.log('Items by source:', sources);
+                
+                // Test search
+                const results = window.kiSearch.performSearch('*');
+                console.log('Search results:', results);
+                
+                resultsDiv.innerHTML = `
+                    <p>Total items: ${window.kiSearch.list.length}</p>
+                    <p>Index size: ${window.kiSearch.index.size}</p>
+                    <p>Items by source: ${JSON.stringify(sources, null, 2)}</p>
+                    <p>Search results: ${JSON.stringify(results, null, 2)}</p>
+                `;
+                
+            } catch (error) {
+                console.error('Search test error:', error);
+                resultsDiv.innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Auto-run test when page loads
+        window.addEventListener('load', testSearch);
+    </script>
+</body>
+</html>

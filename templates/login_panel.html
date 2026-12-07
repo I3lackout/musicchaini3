@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}login_panel{% endblock %}
+
+{% block head %}
+    <title>Welcome Back - MusicChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_panel.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+    <div class="login-container">
+        <!-- Animated Background -->
+        <div class="data-bg">
+            <div class="music-stream">
+                <div class="stream-particle particle-1"></div>
+                <div class="stream-particle particle-2"></div>
+                <div class="stream-particle particle-3"></div>
+                <div class="stream-particle particle-4"></div>
+                <div class="stream-particle particle-5"></div>
+            </div>
+            <div class="blockchain-grid">
+                <div class="grid-line line-1"></div>
+                <div class="grid-line line-2"></div>
+                <div class="grid-line line-3"></div>
+                <div class="grid-line line-4"></div>
+            </div>
+        </div>
+
+        <!-- Main Login Panel -->
+        <div class="login-panel">
+            <!-- User Profile Section -->
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-content">
+                        <img src="{{ user.avatar_url or url_for('static', filename='img/default-avatar.png') }}" alt="User Avatar" class="avatar-img">
+                        <div class="online-indicator"></div>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h2 class="welcome-back"><span data-i18n="login_panel.welcome_back">{{ _('login_panel.welcome_back') }}</span></h2>
+                    <h3 class="username"><span data-i18n="login_panel.username">{{ _('login_panel.username') }}</span></h3>
+                    <p class="last-login"><span data-i18n="login_panel.last_login">{{ _('login_panel.last_login') }}</span></p>
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card new-tracks">
+                    <div class="stat-icon">🎵</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number" id="newTracksCount"><span data-i18n="login_panel.stat_number_id_newtrackscount">{{ _('login_panel.stat_number_id_newtrackscount') }}</span></h4>
+                        <p class="stat-label"><span data-i18n="login_panel.stat_label">{{ _('login_panel.stat_label') }}</span></p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" id="newTracksProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card blockchain-entries">
+                    <div class="stat-icon">⛓️</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number" id="blockchainCount"><span data-i18n="login_panel.stat_number_id_blockchaincount">{{ _('login_panel.stat_number_id_blockchaincount') }}</span></h4>
+                        <p class="stat-label"><span data-i18n="login_panel.stat_label">{{ _('login_panel.stat_label') }}</span></p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" id="blockchainProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card notifications">
+                    <div class="stat-icon">🔔</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number" id="notificationsCount"><span data-i18n="login_panel.stat_number_id_notificationscount">{{ _('login_panel.stat_number_id_notificationscount') }}</span></h4>
+                        <p class="stat-label"><span data-i18n="login_panel.stat_label">{{ _('login_panel.stat_label') }}</span></p>
+                    </div>
+                    <div class="notification-bell" id="notificationBell"></div>
+                </div>
+
+                <div class="stat-card earnings" id="earningsCard">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number" id="earningsCount"><span data-i18n="login_panel.stat_number_id_earningscount">{{ _('login_panel.stat_number_id_earningscount') }}</span></h4>
+                        <p class="stat-label"><span data-i18n="login_panel.stat_label">{{ _('login_panel.stat_label') }}</span></p>
+                    </div>
+                    <div class="earnings-sparkle"></div>
+                </div>
+            </div>
+
+            <!-- Top Genres Section -->
+            <div class="genres-section">
+                <h3 class="section-title"><span data-i18n="login_panel.section_title">{{ _('login_panel.section_title') }}</span></h3>
+                <div class="genres-grid" id="topGenres">
+                    <!-- Genres will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-section">
+                <h3 class="section-title"><span data-i18n="login_panel.section_title">{{ _('login_panel.section_title') }}</span></h3>
+                <div class="activity-timeline" id="activityTimeline">
+                    <!-- Activity items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Deeper Insights -->
+            <div class="insights-section">
+                <h3 class="section-title"><span data-i18n="login_panel.section_title">{{ _('login_panel.section_title') }}</span></h3>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon">📊</div>
+                        <div class="insight-content">
+                            <h4><span data-i18n="login_panel.listening_patterns">{{ _('login_panel.listening_patterns') }}</span></h4>
+                            <p id="listeningPattern"><span data-i18n="login_panel.peak_hours_8pm_10pm">{{ _('login_panel.peak_hours_8pm_10pm') }}</span></p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">🎯</div>
+                        <div class="insight-content">
+                            <h4><span data-i18n="login_panel.discovery_rate">{{ _('login_panel.discovery_rate') }}</span></h4>
+                            <p id="discoveryRate"><span data-i18n="login_panel.15_new_artists_this_week">{{ _('login_panel.15_new_artists_this_week') }}</span></p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">🔥</div>
+                        <div class="insight-content">
+                            <h4><span data-i18n="login_panel.engagement_score">{{ _('login_panel.engagement_score') }}</span></h4>
+                            <p id="engagementScore"><span data-i18n="login_panel.92_above_average">{{ _('login_panel.92_above_average') }}</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-form-section">
+                <form class="login-form" id="loginForm" method="POST" action="{{ url_for('login') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="form-group">
+                        <label for="email"></label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required value="{{ user.email if user else '' }}">
+                            <span class="input-icon">📧</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"></label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password"><span data-i18n="login_panel.forgot_password">{{ _('login_panel.forgot_password') }}</span></a>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="togglePassword">
+                        <span class="btn-text"><span data-i18n="login_panel.continue_to_musicchain">{{ _('login_panel.continue_to_musicchain') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+
+                <div class="quick-actions">
+                    <button class="quick-btn" onclick="quickLogin('fingerprint')" type="submit" id="togglePassword">
+                        <span class="btn-icon">👆</span>
+                        Quick Login
+                    </button>
+                    <button class="quick-btn" onclick="quickLogin('2fa')" type="submit">
+                        <span class="btn-icon">📱</span>
+                        2FA Login
+                    </button>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="floating-elements">
+                <div class="music-note note-1">♪</div>
+                <div class="music-note note-2">♫</div>
+                <div class="music-note note-3">♬</div>
+                <div class="blockchain-node node-1"></div>
+                <div class="blockchain-node node-2"></div>
+                <div class="blockchain-node node-3"></div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <p><span data-i18n="login_panel.authenticating">{{ _('login_panel.authenticating') }}</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login_panel.js') }}"></script>
+{% endblock %}

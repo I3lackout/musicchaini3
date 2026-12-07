@@ -1,0 +1,39 @@
+/**
+ * Camera & Microphone Manager
+ * Supports up to 2 video streams + 1 microphone simultaneously
+ * Opens in separate window for independent control
+ */
+
+class CameraMicrophoneManager {
+    constructor() {
+        this.cameraStreams = new Map(); // cameraId -> MediaStream
+        this.microphoneStream = null;
+        this.activeCameras = new Set(); // Active camera IDs
+        this.activeMicrophone = false;
+        this.maxCameras = 2;
+        this.maxMicrophones = 1;
+        this.peerConnections = new Map(); // viewerSid -> RTCPeerConnection
+        this.socket = null;
+        this.roomId = null;
+        this.isInitialized = false;
+        
+        // Window management
+        this.controlWindow = null;
+        this.windowUrl = null;
+        
+        // Device management
+        this.availableCameras = [];
+        this.availableMicrophones = [];
+        
+        console.log('📹 CameraMicrophoneManager initialized');
+
+        
+        // Update all active peer connections with new audio
+        this.updateAllPeerConnectionsAudio();
+    }
+
+
+// Create global instance
+window.cameraMicrophoneManager = new CameraMicrophoneManager();
+
+console.log("📹 CameraMicrophoneManager loaded");

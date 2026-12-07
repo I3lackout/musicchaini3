@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}musicchainfuel{% endblock %}
+{% block page_body_class %}page-fuel mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium_progression.css', v=1) }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<article class="premium-resource premium-resource--fuel">
+    <header class="premium-resource-hero">
+        <h1 class="premium-heading"><span data-i18n="musicchainfuel.mccfuel">{{ _('musicchainfuel.mccfuel') }}</span></h1>
+        <img src="{{ url_for('static', filename='img/FUEL.png') }}" alt="MusicChainFuel (McCFUEL)" title="MusicChainFuel (McCFUEL)">
+
+        <p><strong><span data-i18n="musicchainfuel.body_intro">{{ _('musicchainfuel.body_intro') }}</span></strong></p>
+
+    </header>
+    <div class="premium-resource-sections">
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainfuel.heading_what_is">{{ _('musicchainfuel.heading_what_is') }}</span></h2>
+            <p>
+                <strong><span data-i18n="musicchainfuel.mccfuel_represents_the_active_energy_required_to_perform">{{ _('musicchainfuel.mccfuel_represents_the_active_energy_required_to_perform') }}</span></strong>
+                <span data-i18n="musicchainfuel.body_what_is_mid">{{ _('musicchainfuel.body_what_is_mid') }}</span>
+                <strong><span data-i18n="musicchainfuel.think_of_it_as_the_energy_flow_that_powers_the_creative">{{ _('musicchainfuel.think_of_it_as_the_energy_flow_that_powers_the_creative') }}</span></strong>
+            </p>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainfuel.heading_generate">{{ _('musicchainfuel.heading_generate') }}</span></h2>
+            <p><strong><span data-i18n="musicchainfuel.fuel_flows_from_active_listeners_and_participants_toward">{{ _('musicchainfuel.fuel_flows_from_active_listeners_and_participants_toward') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchainfuel.plays">{{ _('musicchainfuel.plays') }}</span></strong><span data-i18n="musicchainfuel.every_track_played_by_others_generates_fuel_for_the_crea">{{ _('musicchainfuel.every_track_played_by_others_generates_fuel_for_the_crea') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.interactions_ias">{{ _('musicchainfuel.interactions_ias') }}</span></strong><span data-i18n="musicchainfuel.every_like_comment_boost_or_follow_directed_at_a_creator">{{ _('musicchainfuel.every_like_comment_boost_or_follow_directed_at_a_creator') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.active_users">{{ _('musicchainfuel.active_users') }}</span></strong><span data-i18n="musicchainfuel.performing_actions_listening_liking_commenting_sharing_c">{{ _('musicchainfuel.performing_actions_listening_liking_commenting_sharing_c') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.chain_circulation">{{ _('musicchainfuel.chain_circulation') }}</span></strong><span data-i18n="musicchainfuel.this_balance_of_creation_and_expenditure_keeps_musicchai">{{ _('musicchainfuel.this_balance_of_creation_and_expenditure_keeps_musicchai') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainfuel.heading_using">{{ _('musicchainfuel.heading_using') }}</span></h2>
+            <p><strong><span data-i18n="musicchainfuel.mccfuel_powers_user_privileges_and_rewards">{{ _('musicchainfuel.mccfuel_powers_user_privileges_and_rewards') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchainfuel.unlock_badges">{{ _('musicchainfuel.unlock_badges') }}</span></strong><span data-i18n="musicchainfuel.use_mccfuel_to_earn_reputation_based_badges">{{ _('musicchainfuel.use_mccfuel_to_earn_reputation_based_badges') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.access_special_events">{{ _('musicchainfuel.access_special_events') }}</span></strong><span data-i18n="musicchainfuel.redeem_mccfuel_for_community_events_or_artist_q_as">{{ _('musicchainfuel.redeem_mccfuel_for_community_events_or_artist_q_as') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.upgrade_features">{{ _('musicchainfuel.upgrade_features') }}</span></strong><span data-i18n="musicchainfuel.power_up_your_profile_or_dashboard_with_additional_tools">{{ _('musicchainfuel.power_up_your_profile_or_dashboard_with_additional_tools') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainfuel.heading_benefits">{{ _('musicchainfuel.heading_benefits') }}</span></h2>
+            <ul>
+                <li><strong><span data-i18n="musicchainfuel.engagement_driven">{{ _('musicchainfuel.engagement_driven') }}</span></strong><span data-i18n="musicchainfuel.rewards_creators_for_attracting_real_engagement">{{ _('musicchainfuel.rewards_creators_for_attracting_real_engagement') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.gamification">{{ _('musicchainfuel.gamification') }}</span></strong><span data-i18n="musicchainfuel.adds_a_strategic_energy_layer_for_creators_and_listeners">{{ _('musicchainfuel.adds_a_strategic_energy_layer_for_creators_and_listeners') }}</span></li>
+                <li><strong><span data-i18n="musicchainfuel.supportive_culture">{{ _('musicchainfuel.supportive_culture') }}</span></strong><span data-i18n="musicchainfuel.encourages_balanced_give_and_take_between_artists_and_fa">{{ _('musicchainfuel.encourages_balanced_give_and_take_between_artists_and_fa') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainfuel.heading_dynamics">{{ _('musicchainfuel.heading_dynamics') }}</span></h2>
+            <p><strong><span data-i18n="musicchainfuel.body_dynamics">{{ _('musicchainfuel.body_dynamics') }}</span></strong></p>
+        </section>
+
+        <footer class="fuel-footer">
+            <p class="fuel-note"><strong><span data-i18n="musicchainfuel.powered_by_the_musicchain_blockchain_ecosystem">{{ _('musicchainfuel.powered_by_the_musicchain_blockchain_ecosystem') }}</span></strong></p>
+        </footer>
+    </div>
+</article>
+{% endblock %}

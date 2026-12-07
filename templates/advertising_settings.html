@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}advertising_settings{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114settings">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261114settings">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_settings.css') }}">
+
+<!-- Cyan glow divs with inline styles -->
+<div style="position: fixed; top: 0; left: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at left center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+<div style="position: fixed; top: 0; right: 0; height: 100vh; width: 300px; pointer-events: none; z-index: 999999; background: radial-gradient(ellipse at right center, rgba(0, 255, 255, 0.5) 0%, rgba(0, 255, 255, 0.2) 35%, rgba(0, 255, 255, 0.08) 55%, transparent 75%); animation: cyanPulse 6s ease-in-out infinite;"></div>
+
+<style>
+@keyframes cyanPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+</style>
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising" title="Advertising" width="30" height="28">
+        </a>
+
+        <span class="Profile-Information-Icon disabled" title="Open an ad to view it">
+            <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising Active" width="30" height="28">
+        </span>
+
+        <a href="{{ url_for('advertising_manage') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Manage" title="Advertising-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_create') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Create" title="Advertising-Create" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_settings') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Settings" title="Advertising-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_exchange') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2><span data-i18n="advertising_settings.advertiser_settings">{{ _('advertising_settings.advertiser_settings') }}</span></h2>
+  <br>
+  <form id="advertiserForm" method="POST" action="{{ url_for('advertising_settings') }}">
+   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_settings.brand_name">{{ _('advertising_settings.brand_name') }}</span></label>
+      <input type="text" class="form-control font-size-19-px-mono p-c-green" name="brand_name" value="{{ advertiser.brand_name if advertiser else '' }}" required>
+    </div>
+    <br>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_settings.website">{{ _('advertising_settings.website') }}</span></label>
+      <input type="url" class="form-control font-size-19-px-mono p-c-green" name="website" value="{{ advertiser.website if advertiser else '' }}">
+    </div>
+    <br>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_settings.description">{{ _('advertising_settings.description') }}</span></label>
+      <textarea class="form-control font-size-19-px-mono p-c-green" name="description">{{ advertiser.description if advertiser else '' }}</textarea>
+    </div>
+    <br>
+    <div class="form-group mt-2 font-size-23-px-mono p-c-orange">
+      <label><span data-i18n="advertising_settings.contact_email">{{ _('advertising_settings.contact_email') }}</span></label>
+      <input type="email" class="form-control font-size-19-px-mono p-c-green" name="contact_email" value="{{ advertiser.contact_email if advertiser else current_user.email }}">
+    </div>
+    <br>
+    <button type="submit" class="btnbtn-success"><span data-i18n="advertising_settings.save_settings">{{ _('advertising_settings.save_settings') }}</span></button>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/advertising_settings.js') }}"></script></div>
+
+
+{% endblock %}

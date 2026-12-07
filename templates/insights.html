@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}insights{% endblock %}
+
+{% block content %}
+
+
+{% include 'partials/insights_subnav.html' %}
+<br>
+<!-- 3rd Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation3">
+    <div id="ProfileSettings-Buttonsi3">
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+  </nav>
+<br>
+<h1>{{ title }}</h1>
+<br>
+{% set insight_index_active = 'insights' %}
+{% set insight_index_lead_key = 'insight_index.lead' %}
+{% set insight_index_jump_anchor = 'insights-content-start' %}
+{% include 'partials/insight_index_summary.html' %}
+
+<span id="insights-content-start" class="mc-viewpoint-index-target" aria-hidden="true"></span>
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/theater.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261115ki3">
+
+{% endblock %}

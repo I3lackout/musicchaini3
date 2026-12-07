@@ -1,0 +1,48 @@
+{% set _sp = subscription_preview if subscription_preview is defined and subscription_preview else {} %}
+{% set _plans = _sp.get('plans', plans|default([])) %}
+{% set _policies = _sp.get('inactive_economic_policies', inactive_economic_policies|default([])) %}
+{% set _earned_rank = _sp.get('earned_rank', earned_rank|default(None)) %}
+{% set _sub_status = _sp.get('subscription_status', subscription_status|default('none')) %}
+{% set _badge = _sp.get('badge_contract', badge_contract|default({'badge_id': 'ithree_tv_plus_member', 'awarded': False})) %}
+
+<section class="i3-subscription-preview" data-commercial-active="false" aria-label="iThree TV+ and Membership Preview">
+  <header class="i3-sub-preview-header">
+    <h2>iThree TV+ &amp; Membership Preview</h2>
+    <p class="i3-sub-note">
+      Read-only preview. Commercial activation is disabled. Purchased subscriptions never alter earned Iron–Saphir–Pearl rank or XP (XP bonus: 0%).
+    </p>
+  </header>
+
+  <div class="i3-sub-status-summary">
+    <span><strong>Earned Membership Rank (Independent):</strong> {{ _earned_rank or 'Unranked' }}</span>
+    <span><strong>Purchased Subscription Status:</strong> {{ _sub_status }}</span>
+    <span><strong>Badge Contract:</strong> {{ _badge.badge_id }} (awarded: {{ 'yes' if _badge.awarded else 'no' }})</span>
+  </div>
+
+  <div class="i3-sub-plan-grid">
+    {% for plan in _plans %}
+    <article class="i3-sub-plan-card" data-plan-id="{{ plan.plan_id }}">
+      <h3>{{ plan.name }}</h3>
+      <p class="i3-sub-price">€{{ '%.2f' | format(plan.price_minor / 100.0) }} / month</p>
+      <p class="i3-sub-xp">XP bonus: {{ plan.xp_bonus_bps }}%</p>
+      <p class="i3-sub-state"><strong>Coming Soon / Preview</strong> (Purchasing disabled)</p>
+      <h4>Implemented Access Features</h4>
+      <ul>
+        {% for feat in plan.features %}
+        <li>{{ feat }}</li>
+        {% endfor %}
+      </ul>
+      <p class="i3-sub-planned"><strong>Planned:</strong> TV Universe Observatory &amp; Loyalty Chain milestones (pending)</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="i3-sub-inactive-policies">
+    <h4>Inactive Economic Policy Candidates (Not Active)</h4>
+    <ul>
+      {% for pol in _policies %}
+      <li>{{ pol.id }} ({{ pol.category }}, {{ pol.basis_points }} bps, activated={{ pol.activated }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

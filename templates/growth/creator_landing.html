@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ pr_assets.og.title }}{% endblock %}
+{% block og_title %}{{ pr_assets.og.title }}{% endblock %}
+{% block og_description %}{{ pr_assets.og.description }}{% endblock %}
+{% block twitter_title %}{{ pr_assets.og.title }}{% endblock %}
+{% block twitter_description %}{{ pr_assets.og.description }}{% endblock %}
+
+{% block additional_head %}
+{{ super() }}
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{ pr_assets.og.url }}" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ pr_assets.og.title | tojson }},
+  "description": {{ pr_assets.og.description | tojson }},
+  "url": {{ pr_assets.og.url | tojson }}
+}
+</script>
+{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<style>
+  .growth-shell { max-width: 1120px; margin: 24px auto; padding: 0 16px; color: #f1f5f9; }
+  .growth-hero {
+    background: linear-gradient(135deg, rgba(16, 24, 40, 0.96), rgba(30, 41, 59, 0.94));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 18px;
+    padding: 36px 28px;
+    margin-bottom: 24px;
+  }
+  .growth-pill {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16); color: #34d399;
+    font-size: 0.82rem; font-weight: 600; margin-bottom: 12px;
+  }
+  .growth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .growth-card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .growth-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .growth-btn-primary {
+    background: linear-gradient(90deg, #10b981, #06b6d4); color: #04131c;
+    font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none;
+  }
+  .growth-btn-secondary {
+    border: 1px solid rgba(148, 163, 184, 0.45); color: #e2e8f0;
+    padding: 12px 20px; border-radius: 10px; text-decoration: none;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="growth-shell">
+  <section class="growth-hero">
+    <span class="growth-pill">CREATOR PILOT COHORT · TARGET {{ pilot_target }} INDEPENDENT ARTISTS</span>
+    <h1 style="font-size: 2.2rem; margin: 0 0 12px;">{{ pr_assets.headline }}</h1>
+    <p style="font-size: 1.08rem; color: #cbd5e1; max-width: 760px;">{{ pr_assets.subheadline }}</p>
+
+    {% if ref_code %}
+      <p style="margin-top: 10px; color: #38bdf8;">
+        Invited via creator referral code <code>{{ ref_code }}</code> — your signup links automatically.
+      </p>
+    {% endif %}
+
+    <div class="growth-cta-row">
+      {% if current_user.is_authenticated %}
+        <a class="growth-btn-primary" href="{{ url_for('growth.creator_onboarding') }}">Continue Creator Onboarding</a>
+        <a class="growth-btn-secondary" href="{{ url_for('growth.creator_analytics') }}">Open Creator Analytics</a>
+      {% else %}
+        <a class="growth-btn-primary" href="/signup?role=creator{% if ref_code %}&ref={{ ref_code }}{% endif %}">Join as an Independent Creator</a>
+        <a class="growth-btn-secondary" href="{{ url_for('growth.discover') }}">Browse Newcomer Discovery</a>
+      {% endif %}
+      <a class="growth-btn-secondary" href="{{ url_for('growth.creator_campaigns') }}">Pilot Campaigns</a>
+    </div>
+
+    <div style="margin-top: 20px; font-size: 0.92rem; color: #94a3b8;">
+      Currently live on discovery: <strong>{{ discovery_preview.total_creators }}</strong> active creator(s)
+      (<strong>{{ discovery_preview.newcomer_count }}</strong> newcomers in their first 30 days).
+    </div>
+  </section>
+
+  <section class="growth-grid">
+    {% for feat in pr_assets.features %}
+      <div class="growth-card">
+        <h3 style="margin-top: 0; font-size: 1.08rem; color: #38bdf8;">{{ feat.title }}</h3>
+        <p style="margin-bottom: 0; color: #cbd5e1; font-size: 0.94rem;">{{ feat.detail }}</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="growth-card" style="margin-bottom: 24px;">
+    <h2 style="margin-top: 0; font-size: 1.3rem;">Growth Flywheel: Discover → Reward → Share → Invite</h2>
+    <p style="color: #cbd5e1;">
+      New listeners discover emerging artists through qualified listens (60s contact + follow/save, or 180s deep listen).
+      Confirmed referrals issue participation-scale rewards in the <code>Isystem3</code> ledger for both inviter and newcomer creator when the first playable track goes live.
+    </p>
+  </section>
+
+  {% if discovery_preview.artists %}
+  <section class="growth-card" style="margin-bottom: 24px;">
+    <h2 style="margin-top: 0; font-size: 1.3rem;">Featured Newcomers on Discovery</h2>
+    <div class="growth-grid" style="margin-bottom: 0;">
+      {% for artist in discovery_preview.artists %}
+        <div class="growth-card" style="background: rgba(30, 41, 59, 0.7);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>{{ artist.artistname }}</strong>
+            <span style="font-size: 0.78rem; color: #34d399;">{{ artist.thermal.label }}</span>
+          </div>
+          <div style="font-size: 0.85rem; color: #94a3b8;">@{{ artist.username }} · {{ artist.genre }} · {{ artist.track_count }} track(s)</div>
+          {% if artist.latest_track %}
+            <div style="margin-top: 8px; font-size: 0.9rem;">Latest: <a href="{{ url_for('track', track_id=artist.latest_track.id, track_title=(artist.latest_track.title or 'track')|replace(' ', '+')) }}" style="color: #38bdf8;">{{ artist.latest_track.title }}</a></div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="growth-card">
+    <h2 style="margin-top: 0; font-size: 1.2rem;">Creator Campaign Post (Verified Copy)</h2>
+    <pre id="pr-copy-box" style="white-space: pre-wrap; background: #020617; padding: 16px; border-radius: 10px; color: #e2e8f0; border: 1px solid #334155;">{{ pr_assets.social_post_en }}</pre>
+    <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('pr-copy-box').innerText)" class="growth-btn-secondary" style="cursor: pointer; background: transparent; margin-top: 8px;">Copy Promo Post</button>
+  </section>
+</div>
+{% endblock %}

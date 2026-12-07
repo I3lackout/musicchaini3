@@ -1,0 +1,175 @@
+/* KI-District premium — obsidian field, cyan circuit */
+
+body.mci3-cyan.page-ki-district {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+body.mci3-cyan.page-ki-district main {
+  color: #e7fbff;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 18px 80px;
+  background:
+    radial-gradient(circle at 8% 20px, rgba(0, 229, 255, 0.08) 0%, transparent 420px),
+    radial-gradient(circle at 92% 80px, rgba(0, 140, 180, 0.1) 0%, transparent 460px),
+    transparent;
+}
+
+body.mci3-cyan.page-ki-district #SecondaryNavigation {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+body.mci3-cyan .kd-premium {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 36px;
+  text-align: left;
+}
+
+body.mci3-cyan .kd-hero,
+body.mci3-cyan .kd-card,
+body.mci3-cyan .kd-vault-offer,
+body.mci3-cyan .ring-card,
+body.mci3-cyan .district-section,
+body.mci3-cyan .kai-container {
+  background: linear-gradient(165deg, rgba(6, 22, 28, 0.96), rgba(4, 8, 12, 0.98)) !important;
+  color: #e7fbff !important;
+  border: 1px solid rgba(0, 229, 255, 0.45) !important;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.08);
+}
+
+body.mci3-cyan .kd-hero,
+body.mci3-cyan .kd-card,
+body.mci3-cyan .kd-vault-offer {
+  padding: 22px 24px;
+}
+
+body.mci3-cyan .kd-kicker {
+  margin: 0 0 8px;
+  color: #67f3ff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+body.mci3-cyan .kd-premium h2,
+body.mci3-cyan .kd-premium h3,
+body.mci3-cyan .district-section h3,
+body.mci3-cyan .ring-header strong {
+  color: #f3feff;
+  margin: 0 0 8px;
+}
+
+body.mci3-cyan .kd-premium p,
+body.mci3-cyan .kd-premium li,
+body.mci3-cyan .ring-body p,
+body.mci3-cyan .district-section p {
+  color: #c7eef5;
+  line-height: 1.55;
+}
+
+body.mci3-cyan .kd-vault-offer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+body.mci3-cyan .kd-vault-offer dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+body.mci3-cyan .kd-vault-offer dl div {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+}
+
+body.mci3-cyan .kd-vault-offer dt {
+  color: #67f3ff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.mci3-cyan .kd-vault-offer dd {
+  margin: 0;
+  color: #f3feff;
+}
+
+body.mci3-cyan .kd-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+body.mci3-cyan .kd-price {
+  color: #67f3ff !important;
+  font-weight: 700;
+}
+
+body.mci3-cyan .kd-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+body.mci3-cyan .kd-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-radius: 18px;
+}
+
+body.mci3-cyan .kd-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(4, 10, 14, 0.92);
+}
+
+body.mci3-cyan .kd-table th,
+body.mci3-cyan .kd-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+  color: #e7fbff;
+}
+
+body.mci3-cyan .kd-table thead th {
+  color: #67f3ff;
+  font-weight: 700;
+}
+
+body.mci3-cyan .kd-clip {
+  border-color: rgba(0, 255, 210, 0.7) !important;
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.16);
+}
+
+body.mci3-cyan .kd-premium code {
+  color: #9af6ff;
+}
+
+body.mci3-cyan .ring-card:hover,
+body.mci3-cyan .kd-card:hover {
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.22);
+}
+
+body.mci3-cyan main .btn-primary,
+body.mci3-cyan main .btn-outline-primary {
+  border-color: rgba(0, 229, 255, 0.7) !important;
+  color: #041014 !important;
+  background: #3df0ff !important;
+}
+
+@media (max-width: 800px) {
+  body.mci3-cyan .kd-vault-offer,
+  body.mci3-cyan .kd-split {
+    grid-template-columns: 1fr;
+  }
+}

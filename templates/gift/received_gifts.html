@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Received Gifts | MusicChain-i3{% endblock %}
+
+{% block mobile_page_css %}received_gifts{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gift_received.css') }}?v=20261107dark">
+<style>
+  html, body {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #eee !important;
+  }
+  .gifts-container {
+    background: #111111 !important;
+  }
+  .gift-item {
+    background: #181818 !important;
+  }
+</style>
+{% endblock %}
+
+{% block additional_scripts %}
+<script src="{{ url_for('static', filename='js/gift_received.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<!-- CSRF Token for external JavaScript -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<div class="gifts-container">
+    <div class="gifts-header">
+        <h2><span data-i18n="received_gifts.title">🎁 Received Gifts</span></h2>
+        <p><span data-i18n="received_gifts.subtitle">View, redeem, and manage your gifts received from the community</span></p>
+    </div>
+
+    <div class="gift-nav-tabs">
+        <a href="{{ url_for('gift.received_gifts') }}" class="gift-nav-tab active">
+            📥 Received Gifts
+        </a>
+        <a href="{{ url_for('gift.sent_gifts') }}" class="gift-nav-tab">
+            📤 Gift History
+        </a>
+        <a href="{{ url_for('gift.send_gift') }}" class="gift-nav-tab">
+            🎁 Send a Gift
+        </a>
+    </div>
+    
+    {% if gifts %}
+        {% for gift in gifts %}
+        <div class="gift-item {{ gift.status }}">
+            <div class="gift-header">
+                <div>
+                    <span class="gift-icon">
+                        {% if gift.gift_type == 'resources' %}💰
+                        {% elif gift.gift_type == 'track_download' %}🎵
+                        {% elif gift.gift_type == 'playtime' %}⏰
+                        {% elif gift.gift_type == 'feature_spotlight' %}🌟
+                        {% else %}🎁{% endif %}
+                    </span>
+                    <span class="gift-sender">From: {{ gift.sender.username if gift.sender else 'Unknown' }}</span>
+                    <span class="gift-type-badge {{ gift.gift_type }}">{{ gift.gift_type.replace('_', ' ').title() }}</span>
+                </div>
+                <div>
+                    <span class="gift-date">{{ gift.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    <span class="gift-status {{ gift.status }}">{{ gift.status }}</span>
+                </div>
+            </div>
+            
+            {% if gift.message %}
+            <div class="gift-message">
+                💬 {{ gift.message }}
+            </div>
+            {% endif %}
+            
+            {% if gift.status == 'pending' %}
+                {% if gift.is_expired() %}
+                    <p class="text-muted"><span data-i18n="received_gifts.text_muted">{{ _('received_gifts.text_muted') }}</span></p>
+                {% else %}
+                    <div class="redemption-options">
+                        <h5><span data-i18n="received_gifts.choose_your_reward">{{ _('received_gifts.choose_your_reward') }}</span></h5>
+                        {% for option in gift.redemption_options %}
+                        <div class="redemption-option" onclick="selectOption(this, '{{ option.id }}')">
+                            <strong>{{ option.description }}</strong>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('gift.redeem_gift', gift_id=gift.id) }}" id="redeemForm{{ gift.id }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="option_id" id="selectedOption{{ gift.id }}">
+                        <button type="submit" class="btn-redeem" disabled id="redeemBtn{{ gift.id }}">
+                            🎉 Redeem Gift
+                        </button>
+                        <button type="button" class="btn-decline" onclick="declineGift('{{ gift.id }}')">
+                            👎 Decline
+                        </button>
+                    </form>
+                {% endif %}
+            {% elif gift.status == 'accepted' %}
+                <p class="text-success"><span data-i18n="received_gifts.text_success">{{ _('received_gifts.text_success') }}</span></p>
+                {% for option in gift.redemption_options %}
+                    {% if option.is_selected %}
+                        <p><strong><span data-i18n="received_gifts.you_received">{{ _('received_gifts.you_received') }}</span></strong> {{ option.description }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% elif gift.status == 'declined' %}
+                <p class="text-muted"><span data-i18n="received_gifts.text_muted">{{ _('received_gifts.text_muted') }}</span></p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="gifts-empty-state">
+            <h3><span data-i18n="received_gifts.no_gifts_yet">{{ _('received_gifts.no_gifts_yet') }}</span></h3>
+            <p class="text-muted"><span data-i18n="received_gifts.text_muted">{{ _('received_gifts.text_muted') }}</span></p>
+            <a href="{{ url_for('gift.send_gift') }}" class="btn-send-gift-cta">
+                🎁 Send a Gift to Someone
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

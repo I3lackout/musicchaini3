@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Growth Dashboard — Successful Discoveries & Creator Funnel | musicchaini3{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<style>
+  .gd-shell { max-width: 1120px; margin: 24px auto; padding: 0 16px; color: #f1f5f9; }
+  .gd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .gd-card {
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px; padding: 18px; margin-bottom: 18px;
+  }
+  .gd-val { font-size: 1.7rem; font-weight: 700; color: #38bdf8; }
+  table.gd-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.gd-table th, table.gd-table td { padding: 8px; border-bottom: 1px solid #334155; text-align: left; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gd-shell">
+  <div class="gd-card">
+    <h1 style="margin-top: 0;">Growth Dashboard (Pilot 10+ Multi-Creator Readiness)</h1>
+    <p style="color: #94a3b8;">North Star Metric: <strong>Successful Discoveries per Day</strong> · Window: last {{ metrics.window_days }} day(s).</p>
+  </div>
+
+  <div class="gd-grid">
+    <div class="gd-card" style="margin-bottom: 0;">
+      <div>Successful Discoveries Today</div>
+      <div class="gd-val">{{ metrics.north_star.today }}</div>
+      <div style="color: #94a3b8; font-size: 0.85rem;">{{ metrics.north_star.window_days }}d total: {{ metrics.north_star.window_total }}</div>
+    </div>
+    <div class="gd-card" style="margin-bottom: 0;">
+      <div>Active Creators (Pilot Target {{ metrics.pilot_goal.target_active_creators }})</div>
+      <div class="gd-val">{{ metrics.pilot_goal.current_active_creators }} / {{ metrics.pilot_goal.target_active_creators }}</div>
+      <div style="color: #94a3b8; font-size: 0.85rem;">Playable tracks: {{ metrics.pilot_goal.playable_tracks }} · Top artist share: {{ metrics.pilot_goal.top_creator_share_pct }}%</div>
+    </div>
+    <div class="gd-card" style="margin-bottom: 0;">
+      <div>Creator Funnel</div>
+      <div class="gd-val">{{ metrics.funnel.activated_creators }}</div>
+      <div style="color: #94a3b8; font-size: 0.85rem;">Visits: {{ metrics.funnel.landing_visits }} · Signups: {{ metrics.funnel.registrations }} ({{ metrics.funnel.signup_conversion_pct }}%)</div>
+    </div>
+    <div class="gd-card" style="margin-bottom: 0;">
+      <div>7d Retention & Referrals</div>
+      <div class="gd-val">{{ metrics.retention.retention_7d_pct }}%</div>
+      <div style="color: #94a3b8; font-size: 0.85rem;">Invites: {{ metrics.referrals.total_invitations }} · Creator awards: {{ metrics.referrals.creator_publish_awards }}</div>
+    </div>
+  </div>
+
+  <div class="gd-card">
+    <h2 style="margin-top: 0;">Daily Successful Discoveries (North Star)</h2>
+    <table class="gd-table">
+      <thead><tr><th>Date</th><th>Qualified Discoveries</th></tr></thead>
+      <tbody>
+        {% for row in metrics.north_star.series %}
+          <tr><td>{{ row.day }}</td><td>{{ row.count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

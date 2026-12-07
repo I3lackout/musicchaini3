@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}upload_background_picture{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cash.css') }}?v=20260628a">
+{% endblock %}
+
+{% block content %}
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}?v=20260628a"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+<br>
+<h1>⚙️🖼️ <span data-i18n="upload.background_title">{{ _('upload.background_title') }}</span> 🖼️⚙️</h1>
+<br>
+
+{% if request.args.get('uploaded') == 'background' %}
+<p class="p-c-green cash-claim-success" role="status" data-i18n="settings.background_updated" data-i18n-prefix="🎉 ">
+  🎉 {{ _('settings.background_updated') }}
+</p>
+{% endif %}
+
+<div id="profile-upload-status" hidden></div>
+
+{% if user %}
+    <form id="background-picture-upload-form"
+          action="{{ url_for('upload_background_picture') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          data-ajax="true">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="file" name="background_picture" accept="image/*" required>
+        <br><br>
+        <button type="submit" class="btnbtn-success" data-i18n="common.upload">{{ _('common.upload') }}</button>
+    </form>
+{% else %}
+
+{% endif %}</div>
+
+
+{% endblock %}

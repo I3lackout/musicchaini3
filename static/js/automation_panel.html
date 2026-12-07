@@ -1,0 +1,210 @@
+<!-- 🤖 MusicChain Automation Panel -->
+<div id="automationPanel" class="automation-panel">
+    <div class="automation-header">
+        <h3>🤖 Automation Control</h3>
+        <button id="closeAutomationPanel" class="close-btn">×</button>
+    </div>
+
+    <div class="automation-content">
+        <!-- ⚡ Quick Actions -->
+        <div class="automation-section">
+            <h4>⚡ Quick Actions</h4>
+            <div class="automation-buttons">
+                <button id="autoStartStream" class="btn-automation">🚀 Start Stream</button>
+                <button id="autoSetupOBS" class="btn-automation">🎬 Setup OBS</button>
+                <button id="autoLoadContent" class="btn-automation">📁 Load Content</button>
+                <button id="autoStartMonitoring" class="btn-automation">📊 Monitor</button>
+            </div>
+        </div>
+
+        <!-- 📋 Workflow Templates -->
+        <div class="automation-section">
+            <h4>📋 Workflow Templates</h4>
+            <div class="workflow-selector">
+                <select id="workflowTemplate">
+                    <option value="">Select Template...</option>
+                    <option value="music_performance">🎵 Music Performance</option>
+                    <option value="interview">🎤 Interview Session</option>
+                    <option value="dj_set">🎧 DJ Set</option>
+                    <option value="tutorial">📚 Tutorial</option>
+                    <option value="podcast">🎙️ Podcast</option>
+                    <option value="gaming">🎮 Gaming Stream</option>
+                    <option value="talk_show">💬 Talk Show</option>
+                    <option value="workshop">🔧 Workshop</option>
+                </select>
+                <button id="executeWorkflow" class="btn-automation">▶️ Execute</button>
+            </div>
+        </div>
+
+        <!-- 🎥 OBS Studio Control -->
+        <div class="automation-section">
+            <h4>🎥 OBS Studio Control</h4>
+            <div class="obs-controls">
+                <div class="control-row">
+                    <label>Scene:</label>
+                    <select id="obsSceneSelect">
+                        <option value="starting">🎬 Starting Soon</option>
+                        <option value="main">🎥 Main Camera</option>
+                        <option value="overlay">🎨 Main + Overlay</option>
+                        <option value="split">📱 Split Screen</option>
+                        <option value="fullscreen">🖥️ Fullscreen Content</option>
+                        <option value="brb">⏸️ Be Right Back</option>
+                        <option value="ending">🏁 Ending</option>
+                    </select>
+                </div>
+                <div class="automation-buttons">
+                    <button id="switchOBSScene" class="btn-automation">🔄 Switch Scene</button>
+                    <button id="startOBSStream" class="btn-automation">▶️ Start Stream</button>
+                    <button id="stopOBSStream" class="btn-automation">⏹️ Stop Stream</button>
+                    <button id="startOBSRecording" class="btn-automation">⏺️ Record</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📁 Content Pipeline -->
+        <div class="automation-section">
+            <h4>📁 Content Pipeline</h4>
+            <div class="content-controls">
+                <div class="control-row">
+                    <label>Playlist:</label>
+                    <select id="playlistSelect">
+                        <option value="recent">🆕 Recent Uploads</option>
+                        <option value="popular">🔥 Popular Tracks</option>
+                        <option value="genre">🎵 Genre Mix</option>
+                        <option value="collaborations">🤝 Collaborations</option>
+                        <option value="remixes">🎛️ Remixes</option>
+                        <option value="live">🎤 Live Versions</option>
+                    </select>
+                </div>
+                <div class="automation-buttons">
+                    <button id="loadPlaylist" class="btn-automation">📋 Load Playlist</button>
+                    <button id="processMedia" class="btn-automation">⚙️ Process Media</button>
+                    <button id="generatePreview" class="btn-automation">👁️ Preview</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 Monitoring & Analytics -->
+        <div class="automation-section">
+            <h4>📊 Monitoring & Analytics</h4>
+            <div class="monitoring-controls">
+                <div class="alert-settings">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="alertHighViewers" checked>
+                        <span>🔥 High Viewer Count</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="alertQualityIssues" checked>
+                        <span>⚠️ Stream Quality Issues</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="alertTipsSpike" checked>
+                        <span>💰 Tips Spike</span>
+                    </label>
+                </div>
+                <div class="automation-buttons">
+                    <button id="toggleRealTimeMonitoring" class="btn-automation">📈 Real-time</button>
+                    <button id="generateReport" class="btn-automation">📊 Report</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📅 Scheduled Sessions -->
+        <div class="automation-section">
+            <h4>📅 Scheduled Sessions</h4>
+            <div class="schedule-controls">
+                <div class="control-row">
+                    <label>Template:</label>
+                    <select id="scheduleTemplate">
+                        <option value="daily_show">📅 Daily Show</option>
+                        <option value="weekly_jam">🎵 Weekly Jam</option>
+                        <option value="monthly_special">⭐ Monthly Special</option>
+                        <option value="event_stream">🎉 Event Stream</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label>Date & Time:</label>
+                    <input type="datetime-local" id="scheduleDateTime">
+                </div>
+                <button id="scheduleSession" class="btn-automation">📅 Schedule</button>
+            </div>
+        </div>
+
+        <!-- 🔧 System Status -->
+        <div class="automation-section">
+            <h4>🔧 System Status</h4>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-label">Screen Share</div>
+                    <div class="status-value" id="obsStatus">🔴 No Stream</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Live Session</div>
+                    <div class="status-value" id="pipelineStatus">🔴 Inactive</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Chat & Events</div>
+                    <div class="status-value" id="monitoringStatus">🔴 Inactive</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Database</div>
+                    <div class="status-value" id="databaseStatus">🟢 Connected</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Automation Status Indicator -->
+<div id="automationStatus" class="automation-status">
+    <div class="status-dot"></div>
+    <div class="status-text">Inactive</div>
+</div>
+
+<!-- Automation Toggle Button (Floating) -->
+<button id="toggleAutomation" class="automation-toggle-btn" title="🤖 Automation Panel">
+    🤖
+</button>
+
+<style>
+/* Automation Toggle Button */
+.automation-toggle-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+    z-index: 9998;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.automation-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(255, 107, 53, 0.6);
+}
+
+.automation-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .automation-toggle-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 70px;
+        right: 15px;
+    }
+}
+</style>

@@ -1,0 +1,601 @@
+{% extends "base2.html" %}
+{% block title %}MusicChain Council V0.2 | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/onchain.css', v='20261123council_ui_v2') }}">
+  {% set pool = pool_snapshot or {'mccc':0,'fuel':0,'gas':0,'itc':0} %}
+  {% set onchain = (token_supply.onchain_balances if token_supply and token_supply.onchain_balances else none) or {'mccc':0,'fuel':0,'gas':0,'itc':0} %}
+  {% set levels = level_context.levels %}
+  {% set current_level = level_context.current_level %}
+  {% set next_level = level_context.next_level %}
+  {% set missions = missions or [] %}
+  {% set ideas = level_ideas or [] %}
+  {% set maturity = community_maturity or {} %}
+  {% set council_gov = council_governance or {} %}
+  {% set penta = penta_nexus or {} %}
+  {% set thermo = thermo_overview or {} %}
+  {% set global_thermo = thermo.get('global_musicchain_thermo', {}) if thermo else {} %}
+  {% set council_indicators = thermo.get('council_indicators', {}) if thermo else {} %}
+
+  <div class="gov-wrap">
+    <!-- 1. COUNCIL OVERVIEW: 3 PROGRESSION LAYERS + TREASURY -->
+    <section class="gov-panel gov-header">
+      <div class="gov-hero-top">
+        <div class="gov-hero-title-group">
+          <span class="gov-kicker">I³ GOVERNANCE ARCHITECTURE • V0.2</span>
+          <h2><span data-i18n="onchain_governance.musicchain_council">{{ _('onchain_governance.musicchain_council') }}</span></h2>
+          <p class="gov-subtitle">
+            Three-Layer Ecosystem Progression • Penta Nexus 5×5 • I3 ObjectXMotor Thermodynamics • Guardian Idea Integrity
+          </p>
+        </div>
+        <div class="gov-hero-badges">
+          <span class="gov-shield-pill">🛡️ I3 Guardian Protected</span>
+          <span class="gov-shield-pill safeguard">🔒 Treasury Safeguard Locked</span>
+        </div>
+      </div>
+
+      <div class="gov-grid">
+        <div class="gov-card accent-cyan">
+          <div class="card-kicker">LAYER A • MUSICCHAIN NEXUS</div>
+          <div class="card-label"><span data-i18n="onchain_governance.chain_level">{{ _('onchain_governance.chain_level') }}</span></div>
+          <div class="card-value">L{{ current_level }} <span class="card-value-sub">{% if current_level == 0 %}Genesis{% else %}Active{% endif %}</span></div>
+          <div class="card-meta">Total passive chunks: <strong>{{ level_context.total_chunks }}</strong></div>
+        </div>
+
+        <div class="gov-card accent-purple">
+          <div class="card-kicker">NEXUS TARGET</div>
+          <div class="card-label"><span data-i18n="onchain_governance.next_unlock">{{ _('onchain_governance.next_unlock') }}</span></div>
+          {% if next_level %}
+            <div class="card-value card-value-md">{{ next_level.title }}</div>
+            <div class="card-meta"><strong>{{ next_level.remaining }}</strong> passive chunks needed</div>
+          {% else %}
+            <div class="card-value card-value-md"><span data-i18n="onchain_governance.maxed_for_now">{{ _('onchain_governance.maxed_for_now') }}</span></div>
+            <div class="card-meta"><span data-i18n="onchain_governance.design_the_next_tiers">{{ _('onchain_governance.design_the_next_tiers') }}</span></div>
+          {% endif %}
+        </div>
+
+        <div class="gov-card accent-emerald">
+          <div class="card-kicker">LAYER B • VERIFIED DISTRIBUTION</div>
+          <div class="card-label">Community Maturity</div>
+          <div class="card-value card-value-md">{{ maturity.get('current_stage_title', 'M0 — Genesis') }}</div>
+          <div class="card-meta">
+            Verified active (30d): <strong>{{ maturity.get('eligible_active_members', 0) }}</strong>
+            <span class="dot-sep">•</span>
+            Unlock: <strong>{{ maturity.get('potential_unlock', 'Basic missions') }}</strong>
+          </div>
+        </div>
+
+        <div class="gov-card accent-violet">
+          <div class="card-kicker">LAYER C • GOVERNANCE AUTHORITY</div>
+          <div class="card-label">Council Governance Level</div>
+          <div class="card-value card-value-md">{{ council_gov.get('active_authority_title', 'C0 — Genesis') }}</div>
+          <div class="card-meta">
+            Historical: <strong>{{ council_gov.get('highest_achieved_code', 'C0') }}</strong>
+            <span class="dot-sep">•</span>
+            <span class="council-condition-pill condition-{{ (council_gov.get('authority_condition', 'Active') or 'Active')|lower }}">
+              {{ council_gov.get('authority_condition', 'Active') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="gov-card accent-gold gov-card-wide">
+          <div class="card-kicker">BOUNDED COMMUNITY RESERVES</div>
+          <div class="card-label"><span data-i18n="onchain_governance.treasury_mccc_fuel_gas_itc">{{ _('onchain_governance.treasury_mccc_fuel_gas_itc') }}</span></div>
+          <div class="treasury-token-grid">
+            <div class="treasury-token-pill">
+              <span class="t-lbl">💎 McCC</span>
+              <strong class="t-val">{{ onchain.mccc }}</strong>
+            </div>
+            <div class="treasury-token-pill">
+              <span class="t-lbl">⛽ FUEL</span>
+              <strong class="t-val">{{ onchain.fuel }}</strong>
+            </div>
+            <div class="treasury-token-pill">
+              <span class="t-lbl">🛢️ GAS</span>
+              <strong class="t-val">{{ onchain.gas }}</strong>
+            </div>
+            <div class="treasury-token-pill">
+              <span class="t-lbl">🪙 ITC</span>
+              <strong class="t-val">{{ onchain.itc }}</strong>
+            </div>
+          </div>
+          <div class="card-meta" style="margin-bottom: 4px;">
+            I³ Subblock Pipeline Pool (pending): <strong>{{ pool.mccc }}</strong> McCC · <strong>{{ pool.fuel }}</strong> FUEL · <strong>{{ pool.gas }}</strong> GAS
+          </div>
+          <div class="card-meta">
+            <span data-i18n="onchain_governance.spend_proposals_decide_how_these_reserves_move">{{ _('onchain_governance.spend_proposals_decide_how_these_reserves_move') }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE MISSIONS -->
+    <section class="gov-panel gov-missions">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">COUNCIL OBJECTIVES</span>
+          <h3>🎯 <span data-i18n="onchain_governance.active_missions">{{ _('onchain_governance.active_missions') }}</span></h3>
+        </div>
+      </div>
+      <div class="mission-grid">
+        {% for mission in missions %}
+          {% set pct = (mission.progress / mission.target * 100) if mission.target else 0 %}
+          <div class="mission-card">
+            <div class="mission-top">
+              <div class="m-title">{{ mission.title }}</div>
+              <div class="m-nums">{{ mission.progress }} / {{ mission.target }}</div>
+            </div>
+            <div class="m-desc">{{ mission.description }}</div>
+            <div class="m-progress">
+              <div class="bar"><span style="width: {{ pct if pct < 100 else 100 }}%"></span></div>
+              <span class="m-pct">{{ pct|round(0)|int }}%</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- NEXUS LEVELS -->
+    <section class="gov-panel gov-levels">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">PASSIVE CHUNK PROGRESSION</span>
+          <h3>📈 <span data-i18n="onchain_governance.musicchain_levels">{{ _('onchain_governance.musicchain_levels') }}</span></h3>
+        </div>
+      </div>
+      <div class="level-grid">
+        {% for lvl in levels %}
+          <div class="level-card {{ 'achieved' if lvl.achieved else '' }}">
+            <div class="level-head">
+              <span class="lvl-tag">L{{ lvl.level }}</span>
+              <span class="lvl-title">{{ lvl.title }}</span>
+            </div>
+            <p class="lvl-desc">{{ lvl.description }}</p>
+            <ul class="lvl-unlocks">
+              {% for unlock in lvl.unlocks %}
+                <li>{{ unlock }}</li>
+              {% else %}
+                <li><span data-i18n="onchain_governance.future_perk_tbd">{{ _('onchain_governance.future_perk_tbd') }}</span></li>
+              {% endfor %}
+            </ul>
+            <div class="lvl-progress">
+              {% if lvl.achieved %}
+                <span class="badge"><span data-i18n="onchain_governance.unlocked">{{ _('onchain_governance.unlocked') }}</span></span>
+              {% else %}
+                <div class="lvl-bar-wrap">
+                  <div class="lvl-bar"><span style="width: {{ lvl.progress_percent }}%"></span></div>
+                  <span class="lvl-bar-label">{{ lvl.progress_percent }}% charged • {{ lvl.remaining }} chunks to go</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 2. THERMODYNAMIC OVERVIEW (I3 OBJECTXMOTOR: 3 CORE DOMAINS + 1 GLOBAL AGGREGATION) -->
+    {% if global_thermo %}
+    <section class="gov-panel gov-thermo-overview">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">3 CORE DOMAINS + 1 GLOBAL AGGREGATION DOMAIN</span>
+          <h3>⚡ I3 ObjectXMotor • Thermodynamic Overview</h3>
+          <p class="gov-subtitle">Evaluates Energy (Activity), Momentum (Directional Trend) & Stability (Persistence) across the 7-State Thermal Scale</p>
+        </div>
+        <div class="thermo-global-pill state-lvl-{{ global_thermo.get('thermal_level', 0) }}">
+          <span class="tg-icon">{{ global_thermo.get('icon', '⚖️') }}</span>
+          <div class="tg-text">
+            <small>Global MusicChain Thermo</small>
+            <strong>{{ global_thermo.get('thermal_state', 'Neutral') }} ({% if global_thermo.get('thermal_level') is not none %}{{ '%+d'|format(global_thermo.get('thermal_level')) }}{% else %}0{% endif %})</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-State Scale Reference Strip -->
+      <div class="thermo-scale-strip">
+        {% for s_lvl, s_icon, s_name in [(3,'🔥','Hot'),(2,'🌡️','Emerging'),(1,'📈','Rising'),(0,'⚖️','Neutral'),(-1,'📉','Cooling'),(-2,'❄️','Cold'),(-3,'🧊','Frozen')] %}
+          <div class="thermo-scale-step {{ 'active' if global_thermo.get('thermal_level') == s_lvl else '' }} lvl-{{ s_lvl }}">
+            <span class="ts-icon">{{ s_icon }}</span>
+            <span class="ts-name">{{ s_name }}</span>
+            <span class="ts-num">{{ '%+d'|format(s_lvl) }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="thermo-domain-grid">
+        {% set core_domains = global_thermo.get('core_domains', {}) %}
+        {% for dom_key, dom_kicker, dom_title in [
+          ('track_thermo', 'DOMAIN A', 'Track Thermo'),
+          ('user_thermo', 'DOMAIN B', 'User Thermo'),
+          ('field_thermo', 'DOMAIN C', 'Field Thermo')
+        ] %}
+          {% set d_info = core_domains.get(dom_key, {}) %}
+          <div class="thermo-domain-card">
+            <div class="td-head">
+              <div>
+                <span class="card-kicker">{{ dom_kicker }}</span>
+                <h4>{{ dom_title }}</h4>
+              </div>
+              <span class="thermo-state-badge lvl-{{ d_info.get('thermal_level', 'na') }}">
+                {{ d_info.get('icon', '•') }} {{ d_info.get('thermal_state', 'Unavailable') }}
+                {% if d_info.get('thermal_level') is not none %}({{ '%+d'|format(d_info.get('thermal_level')) }}){% endif %}
+              </span>
+            </div>
+            {% if d_info.get('is_available') %}
+              {% set e_val = d_info.get('energy_score', 0) or 0 %}
+              {% set m_val = d_info.get('momentum_score', 0) or 0 %}
+              {% set m_pct = (50 + m_val * 0.5)|round(1) %}
+              {% set s_val = d_info.get('stability_score', 0) or 0 %}
+              <div class="td-axes">
+                <div class="td-axis-row">
+                  <div class="td-axis-lbl"><span>Energy</span><strong>{{ e_val }}/100</strong></div>
+                  <div class="td-bar"><span class="fill-energy" style="width: {{ e_val if e_val <= 100 else 100 }}%"></span></div>
+                </div>
+                <div class="td-axis-row">
+                  <div class="td-axis-lbl"><span>Momentum</span><strong>{{ '%+.1f'|format(m_val) }}</strong></div>
+                  <div class="td-bar"><span class="fill-momentum" style="width: {{ m_pct if m_pct <= 100 else 100 }}%"></span></div>
+                </div>
+                <div class="td-axis-row">
+                  <div class="td-axis-lbl"><span>Stability</span><strong>{{ s_val }}/100</strong></div>
+                  <div class="td-bar"><span class="fill-stability" style="width: {{ s_val if s_val <= 100 else 100 }}%"></span></div>
+                </div>
+              </div>
+            {% else %}
+              <div class="td-unavailable">Awaiting verified domain sample in active window</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <!-- Global Aggregation Card -->
+        <div class="thermo-domain-card thermo-global-card">
+          <div class="td-head">
+            <div>
+              <span class="card-kicker">OVERARCHING AGGREGATION</span>
+              <h4>MusicChain Thermo</h4>
+            </div>
+            <span class="thermo-state-badge lvl-{{ global_thermo.get('thermal_level', 0) }}">
+              {{ global_thermo.get('icon', '⚖️') }} {{ global_thermo.get('thermal_state', 'Neutral') }}
+              {% if global_thermo.get('thermal_level') is not none %}({{ '%+d'|format(global_thermo.get('thermal_level')) }}){% endif %}
+            </span>
+          </div>
+          {% set ge_val = global_thermo.get('energy_score', 0) or 0 %}
+          {% set gm_val = global_thermo.get('momentum_score', 0) or 0 %}
+          {% set gm_pct = (50 + gm_val * 0.5)|round(1) %}
+          {% set gs_val = global_thermo.get('stability_score', 0) or 0 %}
+          <div class="td-axes">
+            <div class="td-axis-row">
+              <div class="td-axis-lbl"><span>Energy</span><strong>{{ ge_val }}/100</strong></div>
+              <div class="td-bar"><span class="fill-energy" style="width: {{ ge_val if ge_val <= 100 else 100 }}%"></span></div>
+            </div>
+            <div class="td-axis-row">
+              <div class="td-axis-lbl"><span>Momentum</span><strong>{{ '%+.1f'|format(gm_val) }}</strong></div>
+              <div class="td-bar"><span class="fill-momentum" style="width: {{ gm_pct if gm_pct <= 100 else 100 }}%"></span></div>
+            </div>
+            <div class="td-axis-row">
+              <div class="td-axis-lbl"><span>Stability</span><strong>{{ gs_val }}/100</strong></div>
+              <div class="td-bar"><span class="fill-stability" style="width: {{ gs_val if gs_val <= 100 else 100 }}%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% if council_indicators.get('indicators') %}
+      <div class="council-thermo-notices">
+        <span class="notices-label">Council Signals:</span>
+        {% for ind in council_indicators.get('indicators', []) %}
+          <span class="thermo-indicator-chip lvl-{{ ind.thermal_level }}">
+            {{ ind.icon }} {{ ind.summary }}
+          </span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- 3. PENTA NEXUS: 5 DIMENSIONS x 5 FIELDS = 25 FIELDS (75 I3 EVALUATION SLOTS) -->
+    {% if penta.get('dimensions') %}
+    <section class="gov-panel gov-penta-nexus">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">5 DIMENSIONS × 5 FIELDS = 25 FIELDS • 75 I3 SLOTS</span>
+          <h3>💠 Penta Nexus • 5 × 5 Ecosystem Architecture</h3>
+          <p class="gov-subtitle">
+            Disjoint Verified Signals Evaluated Across <strong>I3-I Integrity</strong> (Validity/Security) •
+            <strong>I3-II Impact</strong> (Contribution) • <strong>I3-III Improvement</strong> (Trend)
+          </p>
+        </div>
+        {% set avail = penta.get('availability_summary', {}) %}
+        <div class="penta-summary-badges">
+          <span class="penta-avail-badge verified">✓ Verified: {{ avail.get('verified', 0) }}</span>
+          <span class="penta-avail-badge provisional">◐ Provisional: {{ avail.get('provisional', 0) }}</span>
+          <span class="penta-avail-badge unavailable">○ Unavailable: {{ avail.get('unavailable', 0) }}</span>
+        </div>
+      </div>
+
+      <div class="penta-dimensions-stack">
+        {% for dim in penta.get('dimensions', []) %}
+          <div class="penta-dimension-block">
+            <div class="penta-dim-header">
+              <div class="penta-dim-title-wrap">
+                <span class="dim-badge">D{{ dim.index }}</span>
+                <div>
+                  <h4>{{ dim.name }}</h4>
+                  <p class="dim-desc">{{ dim.description }}</p>
+                </div>
+              </div>
+              <div class="penta-dim-score-box">
+                {% if dim.composite_score is not none %}
+                  <span class="dim-score-lbl">Dimension Composite</span>
+                  <strong class="dim-score-val">{{ dim.composite_score }}<small>/100</small></strong>
+                {% else %}
+                  <span class="dim-score-lbl">Provisional / Pending</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="penta-fields-grid">
+              {% for fld in dim.fields %}
+                <div class="penta-field-card status-{{ fld.availability_status }}">
+                  <div class="pf-top">
+                    <span class="pf-name">{{ fld.name }}</span>
+                    <span class="pf-avail-tag {{ fld.availability_status }}">{{ fld.availability_status|upper }}</span>
+                  </div>
+
+                  <div class="pf-thermo-row">
+                    <span class="thermo-state-badge sm lvl-{{ fld.thermal.thermal_level if fld.thermal.thermal_level is not none else 'na' }}">
+                      {{ fld.thermal.icon }} {{ fld.thermal.thermal_state }}
+                      {% if fld.thermal.thermal_level is not none %}({{ '%+d'|format(fld.thermal.thermal_level) }}){% endif %}
+                    </span>
+                    {% if fld.composite_score is not none %}
+                      <span class="pf-comp-score">{{ fld.composite_score }}</span>
+                    {% endif %}
+                  </div>
+
+                  {% if fld.availability_status != 'unavailable' %}
+                    {% set ax1 = fld.i3_axes['I3-I'] or 0 %}
+                    {% set ax2 = fld.i3_axes['I3-II'] or 0 %}
+                    {% set ax3 = fld.i3_axes['I3-III'] or 0 %}
+                    <div class="pf-axes-bars">
+                      <div class="pf-axis-item">
+                        <div class="pf-axis-meta"><span>I3-I Integrity</span><strong>{{ ax1 }}</strong></div>
+                        <div class="pf-mini-bar"><span class="bar-i3-1" style="width: {{ ax1 if ax1 <= 100 else 100 }}%"></span></div>
+                      </div>
+                      <div class="pf-axis-item">
+                        <div class="pf-axis-meta"><span>I3-II Impact</span><strong>{{ ax2 }}</strong></div>
+                        <div class="pf-mini-bar"><span class="bar-i3-2" style="width: {{ ax2 if ax2 <= 100 else 100 }}%"></span></div>
+                      </div>
+                      <div class="pf-axis-item">
+                        <div class="pf-axis-meta"><span>I3-III Improvement</span><strong>{{ ax3 }}</strong></div>
+                        <div class="pf-mini-bar"><span class="bar-i3-3" style="width: {{ ax3 if ax3 <= 100 else 100 }}%"></span></div>
+                      </div>
+                    </div>
+                  {% else %}
+                    <div class="pf-unavailable-box">
+                      <span>Insufficient source data</span>
+                      <small>Score not fabricated</small>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 4. IDEAS & PROPOSALS + I3 GUARDIAN IDEA INTEGRITY -->
+    <section class="gov-panel gov-ideas-section">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">I3 GUARDIAN IDEA INTEGRITY ENGINE</span>
+          <h3>💡 Community Ideas & Logical Versioning</h3>
+          <p class="gov-subtitle">Semantic Deduplication • Invariant Conflict Detection • Versioned Evolution</p>
+        </div>
+      </div>
+
+      <div class="gov-ideas">
+        <div class="idea-submit-card">
+          <h4><span data-i18n="onchain_governance.share_a_musicchaing_mission">{{ _('onchain_governance.share_a_musicchaing_mission') }}</span></h4>
+          <p class="idea-helper-note">
+            Every valid submission is preserved. Duplicate or conflicting proposals are automatically linked and routed for review.
+          </p>
+          <form method="post" class="idea-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="form_type" value="idea">
+
+            <div class="form-field">
+              <label><span data-i18n="onchain_governance.target_level">{{ _('onchain_governance.target_level') }}</span></label>
+              <select name="idea_level">
+                {% for lvl in levels %}
+                  <option value="{{ lvl.level }}">Level {{ lvl.level }} • {{ lvl.title }}</option>
+                {% endfor %}
+                <option value="{{ levels|length + 1 }}"><span data-i18n="onchain_governance.future_level">{{ _('onchain_governance.future_level') }}</span></option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Penta Nexus Dimension (Optional)</label>
+              <select name="penta_dimension">
+                <option value="">General Council Mission</option>
+                <option value="participation">D1 • Participation</option>
+                <option value="economy">D2 • Economy</option>
+                <option value="creativity">D3 • Creativity</option>
+                <option value="trust">D4 • Trust</option>
+                <option value="governance">D5 • Governance</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label><span data-i18n="onchain_governance.your_idea">{{ _('onchain_governance.your_idea') }}</span></label>
+              <textarea name="idea_text" rows="4" placeholder="What should MusicChain unlock next? Collaborations, bridges, advertising lanes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary"><span data-i18n="onchain_governance.submit_idea">{{ _('onchain_governance.submit_idea') }}</span></button>
+          </form>
+        </div>
+
+        <div class="idea-list-card">
+          <div class="idea-list-header">
+            <h4><span data-i18n="onchain_governance.community_ideas">{{ _('onchain_governance.community_ideas') }}</span></h4>
+            <span class="idea-count-pill">{{ ideas|length }} Published</span>
+          </div>
+          <ul class="council-idea-feed">
+            {% for idea in ideas %}
+              <li class="council-idea-item">
+                <div class="idea-item-head">
+                  <div class="idea-badges-left">
+                    <span class="idea-lvl-pill">L{{ idea.level_target }}</span>
+                    {% if idea.current_version is defined %}
+                      <span class="idea-ver-badge">v{{ idea.current_version }}</span>
+                    {% endif %}
+                    {% if idea.workflow_status is defined %}
+                      <span class="idea-wf-badge wf-{{ (idea.workflow_status or 'published')|lower|replace(' ', '-') }}">{{ idea.workflow_status }}</span>
+                    {% endif %}
+                    {% if idea.relationships is defined and idea.relationships %}
+                      {% for rel in idea.relationships %}
+                        <span class="idea-rel-badge rel-{{ rel.relationship_type|lower }}">
+                          {{ rel.relationship_type }}{% if rel.target_idea_id %} #{{ rel.target_idea_id }}{% endif %}
+                        </span>
+                      {% endfor %}
+                    {% endif %}
+                  </div>
+                  <small class="idea-date">{{ idea.created_at.strftime('%Y-%m-%d %H:%M') if idea.created_at and idea.created_at.strftime is defined else (idea.created_at or '') }}</small>
+                </div>
+                <div class="idea-item-body">{{ idea.idea_text }}</div>
+              </li>
+            {% else %}
+              <li class="council-idea-empty"><span data-i18n="onchain_governance.no_ideas_yet_be_the_first">{{ _('onchain_governance.no_ideas_yet_be_the_first') }}</span></li>
+            {% endfor %}
+          </ul>
+
+          {% if author_hidden_ideas %}
+          <div class="author-hidden-ideas-panel">
+            <h4>Your Preserved Submissions (Duplicate / Under Guardian Review)</h4>
+            <ul class="council-idea-feed">
+              {% for h_idea in author_hidden_ideas %}
+                <li class="council-idea-item hidden-submission">
+                  <div class="idea-item-head">
+                    <div class="idea-badges-left">
+                      <span class="idea-lvl-pill">#{{ h_idea.id }} • L{{ h_idea.level_target }}</span>
+                      <span class="idea-wf-badge">{{ h_idea.workflow_status }}</span>
+                      <span class="idea-rel-badge">{{ h_idea.primary_classification }}</span>
+                    </div>
+                  </div>
+                  <div class="idea-item-body">{{ h_idea.idea_text }}</div>
+                  {% if h_idea.workflow_status != 'Under Review' %}
+                  <form method="post" class="inline-appeal-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="form_type" value="appeal_idea">
+                    <input type="hidden" name="idea_id" value="{{ h_idea.id }}">
+                    <input type="hidden" name="appeal_reason" value="Author requested manual moderator review">
+                    <button type="submit" class="btn-secondary btn-sm">Request Moderator Review</button>
+                  </form>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. I3 GUARDIAN ENGINE & CLOUD PROTOCOL CONNECTION (ZERO-PII / READ-ONLY STATUS) -->
+    {% if guardian_connection %}
+    {% set g_stand = guardian_connection.get('viewer_governance_standing', {}) %}
+    {% set g_cloud = guardian_connection.get('cloud_guardian', {}) %}
+    {% set g_gates = guardian_connection.get('release_gates', {}) %}
+    {% set g_timeline = guardian_connection.get('audit_timeline', []) %}
+    <section class="gov-panel gov-guardian-connection">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">I3 GUARDIAN CONNECTION • READ-ONLY COCKPIT</span>
+          <h3>🛡️ Governance Integrity, Release Gates &amp; Audit Timeline</h3>
+        </div>
+        <div class="council-badges">
+          <span class="idea-wf-badge">Scope: {{ guardian_connection.get('local_enforcement_scope', 'governance') }}</span>
+          <span class="idea-rel-badge">Standing: {{ 'Clear' if g_stand.get('allowed', True) else 'Restricted (Fail-Closed)' }}</span>
+          <span class="idea-wf-badge">Hold: {{ g_gates.get('execution_hold', 'ROA-39 / CLI-V3-STOP Active') }}</span>
+          <span class="idea-wf-badge">Protocol: {{ g_cloud.get('protocol_version', 'i3-guardian-v0.1') }}</span>
+        </div>
+      </div>
+      <div class="nexus-summary-row">
+        <span>Idea Engine: <strong>{{ guardian_connection.get('idea_integrity_engine', 'guardian-idea-integrity-v1.0') }}</strong></span>
+        <span>Treasury Gate: <strong>{{ g_gates.get('treasury_release_state', 'Safeguard Locked • Quorum Approval Required') }}</strong></span>
+        <span>Council Guardian Audits: <strong>{{ guardian_connection.get('council_guardian_audit_count', 0) }}</strong></span>
+        <span>Cloud Target: <strong>{{ g_cloud.get('target_project', 'musicchain-i3-guardian') }}</strong></span>
+        <span>Boundary: <strong>{{ 'WIF Simulation Ready' if g_cloud.get('wif_configured') else ('Cloud Configured (WIF Pending)' if g_cloud.get('configured') else 'Local Mode (Cloud Opt-In Off)') }} • No Auto-Enforcement</strong></span>
+      </div>
+      {% if g_timeline %}
+      <div class="table-scroll" style="margin-top: .75rem;">
+        <table class="gov-table" aria-label="Governance Audit Timeline">
+          <thead>
+            <tr>
+              <th>Audit</th>
+              <th>Idea</th>
+              <th>Decision</th>
+              <th>Release Transition</th>
+              <th>Status Explanation</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in g_timeline %}
+            <tr>
+              <td>#{{ entry.id }}</td>
+              <td>#{{ entry.idea_id }}</td>
+              <td><span class="idea-rel-badge">{{ entry.decision_type }}</span></td>
+              <td><span class="idea-wf-badge">{{ entry.previous_status }} → {{ entry.new_status }}</span></td>
+              <td>{{ entry.reason }}</td>
+              <td>{{ entry.created_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- 5. GUARDIAN ANALYSIS & MODERATION QUEUE (ADMIN / MODERATOR ONLY) -->
+    {% if current_user.is_authenticated and current_user.is_admin and (moderator_review_queue or guardian_audits) %}
+    <section class="gov-panel gov-guardian-admin">
+      <div class="section-head">
+        <div>
+          <span class="gov-kicker">MODERATOR DIAGNOSTICS</span>
+          <h3>🛡️ I3 Guardian • Moderator Analysis & Decision Audit</h3>
+        </div>
+      </div>
+      {% if moderator_review_queue %}
+        <div class="table-scroll">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Author</th>
+                <th>Classification</th>
+                <th>Confidence</th>
+                <th>Workflow</th>
+                <th>Text</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m_idea in moderator_review_queue %}
+                <tr>
+                  <td>#{{ m_idea.id }}</td>
+                  <td>User #{{ m_idea.user_id }}</td>
+                  <td><span class="idea-rel-badge">{{ m_idea.primary_classification }}</span></td>
+                  <td>{{ m_idea.ai_confidence }}</td>
+                  <td><span class="idea-wf-badge">{{ m_idea.workflow_status }}</span></td>
+                  <td>{{ m_idea.idea_text }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+{% endblock %}

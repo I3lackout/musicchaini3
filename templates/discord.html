@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}discord{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<h1 class="DiscordSite" id="Headline-Discord">👾 <span data-i18n="discord.page_headline">{{ _('discord.page_headline') }}</span> 👾</h1>
+</br>
+</br>
+</br>
+<img src="/static/img/discord_background.png" alt="Discord Background" class="discord-bg"/>
+<strong><p class="discord-p"><a href="https://discord.gg/Eqpu63UK9D" target="_blank" class="Discord2"> <u><span data-i18n="discord.join_discord">{{ _('discord.join_discord') }}</span></u> </a></p></br>
+    <p class="p-c-yellow"><u><span data-i18n="discord.visit_our_discord_group_for_making_more_effective_connec">{{ _('discord.visit_our_discord_group_for_making_more_effective_connec') }}</span></u></p></strong>
+    <br>
+    <br>
+    <br>
+{% endblock %}

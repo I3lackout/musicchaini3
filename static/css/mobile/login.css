@@ -1,0 +1,16 @@
+/**
+ * Mobile overrides for login
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .login-form,
+body.mc-mobile-web .auth-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 16px var(--mc-mobile-gutter, 12px);
+}
+
+body.mc-mobile-web .login-form input {
+  width: 100% !important;
+}

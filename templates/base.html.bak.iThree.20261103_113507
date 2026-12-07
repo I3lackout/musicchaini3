@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+{% set ua = request.user_agent.string if request.user_agent else '' %}
+{% set ua_lower = ua|lower if ua else '' %}
+{% set is_native_app = ua and 'musicchaini3mobile' in ua_lower %}
+{% set is_mobile_web = ua and (
+  'mobile' in ua_lower or
+  'android' in ua_lower or
+  'iphone' in ua_lower or
+  'ipod' in ua_lower or
+  'webos' in ua_lower or
+  'blackberry' in ua_lower or
+  'opera mini' in ua_lower or
+  'iemobile' in ua_lower or
+  'windows phone' in ua_lower or
+  'ipad' in ua_lower or
+  'crios' in ua_lower or
+  'fxios' in ua_lower or
+  'samsungbrowser' in ua_lower or
+  'kindle' in ua_lower or
+  'silk/' in ua_lower
+) or is_native_app %}
+{% set is_mac_desktop = ua and ('Macintosh' in ua or 'Mac OS X' in ua) and not is_mobile_web %}
+<html lang="en"{% if is_mobile_web %} class="mc-mobile-web{% if is_native_app %} mc-app-embed{% endif %}"{% elif is_mac_desktop %} class="mc-mac-desktop"{% endif %}>
+<head>
+  {% block head %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var mobileUA = /Mobile|Android|iPhone|iPod|webOS|BlackBerry|Opera Mini|IEMobile|Windows Phone|iPad|CriOS|FxiOS|SamsungBrowser|Kindle|Silk/i.test(ua);
+        var narrow = window.matchMedia('(max-width: 768px)').matches;
+        var touch = (navigator.maxTouchPoints || 0) > 0;
+        if (mobileUA || (narrow && touch)) {
+          document.documentElement.classList.add('mc-mobile-web');
+        }
+      })();
+    </script>
+    <script src="{{ url_for('static', filename='js/mobile_web_routes.js') }}?v=20260706shellb"></script>
+    <script src="{{ url_for('static', filename='js/mobile_app_redirect.js') }}?v=20260706shellb"></script>
+    <meta name="description" content="MusicChain iThree App" />
+    <meta name="author" content="I3lackout" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="robots" content="index, follow" />
+    <meta name="csrf-token" content="{{ safe_csrf_token() }}">
+    {% block proof_meta %}{% include 'partials/musicchain_proof_meta.html' %}{% endblock %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <!-- Browser tab favicon (off-chain) — same img/ path as favicon2/3 in base2/base3 -->
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=8" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=8" type="image/x-icon">
+
+    <!-- Title & Social -->
+    <title>{% block title %}{{ title | default('MusicChain iThree', true) }}{% endblock %}</title>
+    <meta property="og:title" content="{% block og_title %}MusicChainiThree - Music Streaming DApp{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}Stream and discover top music tracks, creators and high usage MusicChain.{% endblock %}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ request.url_root }}" />
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.png') }}" />
+    <meta property="og:site_name" content="MusicChain iThree DApp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{% block twitter_title %}MusicChainiThree - Music Streaming DApp{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}Stream and discover top music tracks, creators and high usage MusicChain.{% endblock %}" />
+
+         <!-- Structured Data with JSON-LD -->
+        <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "{{ request.url_root }}",
+        "name": "MusicChaini3",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "{{ request.url_root }}search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+        }
+    </script>
+    
+    <!-- CSS -->
+    {% block additional_css %}
+      <link rel="canonical" href="https://musicchaini3.com" />
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}?v=20261029swap" />
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/trafficlights.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/app_header_link.css') }}?v=20260709topnav">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+      {% include 'partials/i18n_head_assets.html' %}
+      {% if is_mac_desktop %}
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/desktop-mac.css') }}?v=20260623a">
+      {% endif %}
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/js_challenge.js') }}" defer></script>
+
+    <!-- JS -->
+    {% block additional_scripts %}
+      <script src="{{ url_for('static', filename='js/csrf_utils.js') }}"></script>
+      <script src="{{ url_for('static', filename='js/security_utils.js') }}"></script>
+      <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+      <script src="{{ url_for('static', filename='js/cookie_consent.js') }}?v=20260628c1"></script>
+      <script src="{{ url_for('static', filename='js/flash_messages.js') }}"></script>
+      <script src="{{ url_for('static', filename='js/mobile_web_routes.js') }}?v=20260706shellb"></script>
+      <script src="{{ url_for('static', filename='js/mobile_nav.js') }}?v=20260706shellb"></script>
+      <script src="{{ url_for('static', filename='js/mobile_web_shell.js') }}?v=20260706shellb"></script>
+      <script src="{{ url_for('static', filename='js/mobile_web_search.js') }}?v=20260706shellb"></script>
+      {% include 'partials/i18n_body_assets.html' %}
+      <script src="{{ url_for('static', filename='js/resource_tracker_new.js') }}"></script>
+      
+      {% if current_user.is_authenticated and current_user.is_admin %}
+        <script src="{{ url_for('static', filename='js/security_badge.js') }}"></script>
+      {% endif %}
+    {% endblock %}
+
+    <!-- Additional head content -->
+    {% block additional_head %}
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/magic_cube_loader.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar_kai_integration.css') }}">
+      {% set ki_ix_search_enabled = (
+           request.path.startswith('/musicchain')
+        or request.path.startswith('/stream')
+        or request.path.startswith('/library')
+        or request.path.startswith('/live_session')
+        or request.path.startswith('/advertising')
+        or request.path.startswith('/trading_market')
+        or request.path.startswith('/trading-market')
+        or request.path.startswith('/trading/trading-market')
+        or request.path.startswith('/trading/market')
+        or request.path.startswith('/I3lockchain_view')
+        or request.path.startswith('/I3lockchain')
+      ) %}
+      {% if ki_ix_search_enabled %}
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_search.css') }}" />
+      {% endif %}
+    {% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}?v=20261029swap">
+    {% set _mobile_page_css_block %}
+    {% block mobile_page_css %}{% endblock %}
+    {% endset %}
+    {% set _mobile_css_page = (_mobile_page_css_block | trim) or (mobile_css_page | default('')) %}
+    {% if _mobile_css_page %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile/' ~ _mobile_css_page ~ '.css') }}?v=20261028rows">
+    {% endif %}
+  {% endblock %}
+</head>
+{% set _page_body_class_block %}{% block page_body_class %}{% endblock %}{% endset %}
+{% set _page_body_class = (_page_body_class_block | trim) %}
+<body data-username="{{ current_user.username if current_user.is_authenticated else '' }}" class="{% if is_mobile_web %}mc-mobile-web{% if is_native_app %} mc-app-embed{% endif %}{% if current_user.is_authenticated %} mc-mobile-auth{% endif %}{% elif is_mac_desktop %}mc-mac-desktop{% endif %}{% if _page_body_class %} {{ _page_body_class }}{% endif %}">
+  <script>
+    if (document.documentElement.classList.contains('mc-mobile-web')) {
+      document.body.classList.add('mc-mobile-web');
+    }
+    if (document.body.dataset.username) {
+      document.body.classList.add('mc-mobile-auth');
+    }
+  </script>
+  <!-- Media Permission Test Results Container -->
+  <div id="media-permission-results"></div>
+
+  <div id="i3-domino-sidebar" class="i3-domino-sidebar is-collapsed" aria-label="Domino Sidebar">
+    <button id="i3-domino-sidebar-toggle" class="i3-domino-sidebar-toggle" aria-expanded="false" aria-controls="i3-domino-sidebar">
+      <span class="i3-domino-sidebar-grip"></span>
+    </button>
+    <div class="i3-domino-sidebar-items" role="toolbar" aria-label="Domino Actions">
+      <button id="i3-domino-ki" class="i3-domino-btn i3-domino-btn-ki" data-action="ki" type="button" title="{{ _chrome('base.ki_live_search') }}" aria-label="{{ _chrome('base.ki_live_search') }}">
+        <span class="i3-domino-icon" data-i18n="base.ki_ix">{{ _chrome('base.ki_ix') }}</span>
+      </button>
+      <a id="i3-domino-kai" class="i3-domino-btn i3-domino-btn-kai" data-action="kai" href="/ki-musicchain-district/district-home/" title="{{ _chrome('base.kai') }}" aria-label="{{ _chrome('base.kai') }}">
+          <span class="i3-domino-icon" data-i18n="base.kai">{{ _chrome('base.kai') }}</span> 
+        </a>
+      <a id="i3-domino-rt" class="i3-domino-btn i3-domino-btn-rt" data-action="rt" href="#" title="{{ _chrome('base.resource_tracker') }}" aria-label="{{ _chrome('base.resource_tracker') }}">
+        <span class="i3-domino-icon" data-i18n="base.rt">{{ _chrome('base.rt') }}</span>
+      </a>
+      <a id="i3-domino-pe" class="i3-domino-btn i3-domino-btn-pe" data-action="pe" href="{{ safe_url_for('proof_explorer.index') }}" title="{{ _chrome('base.proof_explorer') }}" aria-label="{{ _chrome('base.proof_explorer') }}">
+        <span class="i3-domino-icon" data-i18n="base.pe">{{ _chrome('base.pe') }}</span>
+      </a>
+      <button id="i3-domino-loader" class="i3-domino-btn i3-domino-btn-loader mc-loader-btn" data-action="loader" type="button" title="{{ _chrome('base.loader') }}" aria-label="{{ _chrome('base.loader') }}" data-state="loading">
+        <!-- Magic Cube Loader Button -->
+        <div class="mc-btn-cube" width="275px" height="95%">
+          <!-- 3D Cube Faces with Visualizers -->
+          <div class="mc-cube-face" width="275px" height="95%">
+            <div class="mc-visualizer" width="275px" height="95%">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+            <div class="mc-viz-core"></div>
+          </div>
+          <div class="mc-cube-face">
+            <div class="mc-visualizer">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+          </div>
+          <div class="mc-cube-face">
+            <div class="mc-visualizer">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+          </div>
+          <div class="mc-cube-face">
+            <div class="mc-visualizer">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+          </div>
+          <div class="mc-cube-face">
+            <div class="mc-visualizer">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+          </div>
+          <div class="mc-cube-face">
+            <div class="mc-visualizer">
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+              <div class="mc-viz-bar"></div>
+            </div>
+            <div class="mc-viz-wave"></div>
+          </div>
+          
+          <!-- 4D/5D Hypercube Wireframes -->
+          <div class="mc-cube-hypercube">
+            <div class="mc-hypercube-wire"></div>
+            <div class="mc-hypercube-wire"></div>
+            <div class="mc-hypercube-wire"></div>
+            <div class="mc-hypercube-wire"></div>
+          </div>
+          
+          <!-- Original elements for compatibility - 6 Paper Cube Faces -->
+          <div class="mc-btn-edge">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+          <div class="mc-btn-edge-2">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+          <div class="mc-btn-edge-3">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+          <div class="mc-btn-edge-4">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+          <div class="mc-btn-edge-5">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+          <div class="mc-btn-edge-6">
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+            <div class="mc-edge-face"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+  
+    
+  <!-- Traffic light + App gateway -->
+  <div class="mc-traffic-app-row">
+  {% if user.is_authenticated %}
+    {% if traffic_is_busy %}
+      <div id="traffic-light" class="orange-light light"></div>
+    {% else %}
+      <div id="traffic-light" class="green-light light"></div>
+    {% endif %}
+  {% else %}
+    <div id="traffic-light" class="red-light light"></div>
+  {% endif %}
+    <a href="/app" class="btn btn-primary" id="App-Link" title="{{ _chrome('base.app_title') }}">
+      <img src="{{ url_for('static', filename='img/DApp-musicchaini3.png') }}" alt="App" class="mc-app-link-icon" width="32" height="32">
+    </a>
+  </div>
+
+  
+  <!-- Flash Messages (formatted via flash_formatter / flashed_messages context) -->
+  {% if flashed_messages %}
+    <ul class="flashes">
+      {% for category, message in flashed_messages %}
+        <li class="{{ category }}">
+          {% if category == 'success' %}
+            <div class="green-light"></div>
+          {% elif category == 'notice' %}
+            <div class="orange-light"></div>
+          {% elif category == 'error' %}
+            <div class="red-light"></div>
+          {% endif %}
+          {{ message }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+    <div id="Main-Attraction-First">           
+        <li class="Frontpage-Nav">
+            <a href="{{ url_for('frontpage') }}" class="btn btn-primary" id="Frontpage-Link">Frontpage</a>
+        </li>
+        <li class="ix3-Tunnel-Mode">
+            <a href="{{ url_for('ix3_bp.ix3') }}" class="btn btn-primary" id="ix3-Tunnel-Switcher-Link">ix3</a>
+        </li>
+        <li class="On-Chain-Mode">
+          <a href="{{ url_for('on_chain_bp.on_chain') }}" class="btn btn-primary" id="On-Chain-Switcher-Link">On-Chain</a>
+        </li>
+    </div>
+    <div id="Main-Nav">
+        <ul>
+            <li class="Index-Nav">
+                <a href="{{ url_for('index') }}" class="dpd-Link" id="Index-Link">Quick</a>
+            </li>
+            <li>
+                <a href="{{ url_for('dashboard') }}" class="dpd-Link" id="Dashboard-Link">Dashboard</a>
+            </li>
+            <li>
+                <a href="{{ url_for('membership') }}" class="dpd-Link" id="Membership-Link">Membership</a>
+            </li>
+            <li class="Cash-Nav">
+                <a href="{{ url_for('cash') }}" class="dpd-Link" id="Cash-Link">Cash</a>
+            </li>
+            <li class="Shop-Nav">
+                <a href="{{ url_for('shop') }}" class="dpd-Link" id="Shop-Link">Shop</a>
+            </li>
+            {% if user.is_authenticated %}
+                <li class="Analytics2-Nav">
+                    <a href="{{ url_for('start', username=active_profile_username) }}" class="dpd-Link" id="Analytics-Link">Analytics</a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+    <nav id="Nav-1">
+        <div class="Nav-1">
+            <div class="dropdown-2">
+                <button class="Profile" type="reset" id="i3-domino-sidebar-toggle">
+                    {% if user.is_authenticated %}
+                        <a href="{{ url_for('user', username=active_profile_username, user_id=active_profile_user_id) }}" class="gradient-underline">
+                            <img src="{{ url_for('static', filename='img/profile.png') }}" id="profile" alt="{{ _chrome('base.profile') }}" title="{{ _chrome('base.profile') }}">
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('start', username='guest') }}" class="gradient-underline">
+                            <img src="{{ url_for('static', filename='img/profile.png') }}" id="profile" alt="{{ _chrome('base.profile') }}" title="{{ _chrome('base.profile') }}">
+                        </a>
+                    {% endif %}
+                </button>
+
+                {% if user.is_authenticated %}
+                <div class="dropdown-content-2">
+                    {% set profile_username = active_profile_username %}
+                    {% set chain_user_id = active_profile_user_id %}
+                    <a href="{{ safe_url_for('userchain.user_chain_for_user', user_id=chain_user_id) }}" class="dpd-Link"><span data-i18n="base.user_chain">{{ _chrome('base.user_chain') }}</span></a>
+                    <a href="{{ safe_url_for('seed_node.seed_a_node_page') }}" class="dpd-Link"><span data-i18n="base.seed_a_node">{{ _chrome('base.seed_a_node') }}</span></a>
+                    <a href="{{ safe_url_for('test_pilot') }}" class="dpd-Link"><span data-i18n="base.test_pilot">{{ _chrome('base.test_pilot') }}</span></a>
+                    <a href="{{ url_for('user_listenings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.tracklistenings">{{ _chrome('base.tracklistenings') }}</span></a>
+                    <a href="{{ url_for('user_listeneds', username=profile_username) }}" class="dpd-Link" id="Nav2-Space2"><span data-i18n="base.tracklisteneds">{{ _chrome('base.tracklisteneds') }}</span></a>
+                    <a href="{{ url_for('tracklikenings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.tracklikenings">{{ _chrome('base.tracklikenings') }}</span></a>
+                    <a href="{{ url_for('likedtracks', username=profile_username) }}" class="dpd-Link" id="Nav2-Space3"><span data-i18n="base.trackliked">{{ _chrome('base.trackliked') }}</span></a>
+                    <a href="{{ url_for('boostings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.trackboostings">{{ _chrome('base.trackboostings') }}</span></a>
+                    <a href="{{ url_for('boosted', username=profile_username) }}" class="dpd-Link" id="Nav2-Space4"><span data-i18n="base.trackboosted">{{ _chrome('base.trackboosted') }}</span></a>
+                    <a href="{{ url_for('trackfollowings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.trackfollowings">{{ _chrome('base.trackfollowings') }}</span></a>
+                    <a href="{{ url_for('trackfollowed', username=profile_username) }}" class="dpd-Link" id="Nav2-Space2"><span data-i18n="base.trackfollowed">{{ _chrome('base.trackfollowed') }}</span></a>
+                    <a href="{{ url_for('downloadings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.trackdownloadings">{{ _chrome('base.trackdownloadings') }}</span></a>
+                    <a href="{{ url_for('downloaded', username=profile_username) }}" class="dpd-Link" id="Nav2-Space5"><span data-i18n="base.trackdownloaded">{{ _chrome('base.trackdownloaded') }}</span></a>
+                    <a href="{{ url_for('commentings', username=profile_username) }}" class="dpd-Link"><span data-i18n="base.trackcommentings">{{ _chrome('base.trackcommentings') }}</span></a>
+                    <a href="{{ url_for('commented', username=profile_username) }}" class="dpd-Link" id="Nav2-Space6"><span data-i18n="base.trackcommented">{{ _chrome('base.trackcommented') }}</span></a>
+                </div>
+                {% endif %}
+            </div>
+            <!-- TEMP DEBUG -->
+            {% if user.is_authenticated and has_unread_notifications %}
+            <a href="{{ url_for('notifications') }}" class="btn btn-primary gradient-underline3">
+              <div class="notifi3"></div>                
+                <img src="{{ url_for('static', filename='img/notification.png') }}"
+                    id="notifications"
+                    alt="{{ _chrome('base.notifications_unread') }}"
+                    title="{{ _chrome('base.notifications_unread') }}"
+                    />
+            </a>
+            {% endif %}
+            {% if not has_unread_notifications %}
+            <a href="{{ url_for('notifications') }}" class="btn btn-primary gradient-underline3" id="Nav-2-Link no_notif img">
+                <span id="no_notif img">
+                    <img src="{{ url_for('static', filename='img/notification.png') }}"
+                        id="notifications"
+                        alt=""
+                        title="{{ _chrome('base.notifications_none') }}" />
+                </span>
+            </a>
+            {% endif %}
+                <div class="dropdown-2">
+                {% if has_unread_notifications %}
+                <button class="More" type="reset" id="i3-domino-ki" title="{{ _chrome('base.ki_live_search') }}" aria-label="{{ _chrome('base.ki_live_search') }}" data-action="ki">
+                    <a href="{{ url_for('more.more') }}" class="btn btn-primary gradient-underline" id="Nav-2-Link-Dropdown">
+                        <img src="{{ url_for('static', filename='img/menu.png') }}" id="menu" alt="{{ _chrome('base.more') }}" title="{{ _chrome('base.more') }}"></a>
+                </button>
+                {% endif %}
+                {% if not has_unread_notifications %}
+                <button class="More" type="reset" id="i3-domino-loader" title="{{ _chrome('base.loader') }}" aria-label="{{ _chrome('base.loader') }}" data-action="loader">
+                    <a href="{{ url_for('more.more') }}" class="btn btn-primary gradient-underline" id="Nav-2-Link-Dropdown">
+                        <img src="{{ url_for('static', filename='img/menu.png') }}" id="menu" alt="{{ _chrome('base.more') }}" title="{{ _chrome('base.more') }}"></a>
+                </button>
+                {% endif %}
+                <div class="dropdown-content-2">
+                    <a href="{{ url_for('attention.attention') }}" class="dpd-Link"><span data-i18n="base.attention">{{ _chrome('base.attention') }}</span></a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('settings') }}" class="dpd-Link"><span data-i18n="base.settings">{{ _chrome('base.settings') }}</span></a>
+                    {% endif %}
+                    <a href="{{ safe_url_for('guide.guide_essence') }}" class="dpd-Link"><span data-i18n="base.i_guide">{{ _chrome('base.i_guide') }}</span></a>
+                    <a href="{{ url_for('aboutus.aboutus') }}" class="dpd-Link guide-sub-link"><span data-i18n="base.about_us">{{ _chrome('base.about_us') }}</span></a>
+                    <a href="{{ url_for('blog.blog') }}" class="dpd-Link"><span data-i18n="base.blog">{{ _chrome('base.blog') }}</span></a>
+                    <a href="{{ url_for('report_bug') }}" class="dpd-Link"><span data-i18n="base.bug_report">{{ _chrome('base.bug_report') }}</span></a>
+                    <a href="{{ url_for('copyright.copyright') }}" class="dpd-Link"><span data-i18n="base.copyright">{{ _chrome('base.copyright') }}</span></a>
+                    <a href="{{ url_for('creators.creators') }}" class="dpd-Link"><span data-i18n="base.creators">{{ _chrome('base.creators') }}</span></a>
+                    <a href="{{ url_for('dapp.dapp') }}" class="dpd-Link"><span data-i18n="base.dapp">{{ _chrome('base.dapp') }}</span></a>
+                    <a href="{{ url_for('development.development') }}" class="dpd-Link"><span data-i18n="base.development">{{ _chrome('base.development') }}</span></a>
+                    <a href="{{ url_for('feature_request') }}" class="dpd-Link"><span data-i18n="base.feature_requests">{{ _chrome('base.feature_requests') }}</span></a>
+                    <a href="{{ url_for('mccc.mccc') }}#Three" class="dpd-Link"><span data-i18n="base.musicchainmccc">{{ _chrome('base.musicchainmccc') }}</span></a>
+                    <a href="{{ url_for('musicchainfuel') }}#Three" class="dpd-Link"><span data-i18n="base.musicchainfuel">{{ _chrome('base.musicchainfuel') }}</span></a>
+                    <a href="{{ url_for('musicchaingas') }}#Three" class="dpd-Link"><span data-i18n="base.musicchaingas">{{ _chrome('base.musicchaingas') }}</span></a>
+                    <a href="{{ url_for('musicchainitc') }}#Three" class="dpd-Link"><span data-i18n="base.musicchainitc">{{ _chrome('base.musicchainitc') }}</span></a>
+                    <a href="{{ url_for('support.support') }}" class="dpd-Link"><span data-i18n="base.support">{{ _chrome('base.support') }}</span></a>
+                </div>
+            </div>
+            {% if has_unread_notifications %}
+            <a href="{{ safe_url_for('main.iThree') }}">
+                <img src="{{ url_for('static', filename='img/favicon.ico') }}" id="I3-2" alt="I3" title="I3">
+            </a>
+            {% endif %}
+            {% if not has_unread_notifications %}
+            <a href="{{ safe_url_for('main.iThree') }}">
+                <img src="{{ url_for('static', filename='img/favicon.ico') }}" id="I3" alt="I3" title="I3">
+            </a>
+            {% endif %}
+            <a href="{{ url_for('musicchain') }}" class="btnbtn-primary gradient-underline" id="Nav-1-Link-13">MusicChain</a>
+            <a href="{{ url_for('stream') }}" class="btnbtn-primary Nav-1-Link gradient-underline">Stream</a>
+            <a href="{{ url_for('library') }}" class="btnbtn-primary Nav-1-Link gradient-underline">| Library |</a>
+            <a href="{{ url_for('live_session') }}" class="btnbtn-primary Nav-1-Link gradient-underline">Live</a>
+            <a href="{{ url_for('advertising_discovery') }}" class="btnbtn-primary Nav-1-Link gradient-underline">| Advertising |</a>
+            <a href="{{ url_for('trading_market') }}" class="btnbtn-primary Nav-1-Link gradient-underline">Trading-Market</a>
+            <a href="{{ url_for('feed') }}" class="btnbtn-primary Nav-1-Link gradient-underline">| Feed |</a>
+            <hr class="big-hr">
+            <div class="score-board scoreboard scoreboard-passive-electric" id="daily-scoreboard">
+                <h5 class="score-board-tracks" id="score-tracks"><span data-i18n="base.tracks">{{ _chrome('base.tracks') }}</span><span class="score-board-tracks-span">{{ scoreboard.tracks }}📼</span>
+                </h5>
+                <h5 class="score-board-ia score-interactions" title="TIA + PIA + pentablock + live SIA"><span data-i18n="base.ia_s">{{ _chrome('base.ia_s') }}</span><span class="score-board-ia-span">{{ scoreboard.interactions }}💥</span>
+                </h5>
+                <h5 class="score-board-playtime" id="score-playtime"><span data-i18n="base.playtime">{{ _chrome('base.playtime') }}</span><span class="score-board-playtime-span">{{ scoreboard.playtime | format_time }}🎵</span>
+                </h5>
+                <h5 class="score-board-listens" id="score-listens"><span data-i18n="base.listens">{{ _chrome('base.listens') }}</span><span class="score-board-listens-span">{{ scoreboard.listens }}🎶</span>
+                </h5>
+                <h5>
+                  <a href="{{ url_for('in_depth_score_board') }}" class="score-board-text">
+                      <p class="score-board-text" data-i18n="base.i3oard">
+                          {{ _chrome('base.i3oard') }}
+                      </p>
+                  </a>
+                </h5>
+                <h5 class="score-board-fuel" id="score-fuel">
+                    <span data-i18n="base.fuel">{{ _chrome('base.fuel') }}</span><span class="score-board-fuel-span">{{ "%.9f"|format(scoreboard.fuel) }}⛽</span>
+                </h5>
+                <h5 class="score-board-gas" id="score-gas">
+                    <span data-i18n="base.gas">{{ _chrome('base.gas') }}</span><span class="score-board-gas-span">{{ "%.9f"|format(scoreboard.gas) }}🛢️</span>
+                </h5>
+                <h5 class="score-board-mccc" id="score-mccc">
+                    <span data-i18n="base.mccc">{{ _chrome('base.mccc') }}</span><span class="score-board-mccc-span">{{ "%.9f"|format(scoreboard.mccc) }}💎</span>
+                </h5>  
+                <h5 class="score-board-total_itc" id="score-total_itc"><span data-i18n="base.itc">{{ _chrome('base.itc') }}</span><span class="score-board-total_itc-span">{{ "%.9f"|format(scoreboard.itc) }}🏆</span>
+                </h5>                    
+            </div>
+            <div class="hr-frame">
+            <div class="sidebar-nav">
+              <span class="hr-left"></span>
+              <span class="hr-right"></span>
+                <center>
+                    <ul>
+                        {% if current_user.is_admin %}
+            <a href="{{ url_for('me3r.me3r_overview') }}" class="Me3r"><span data-i18n="base.me3r">{{ _chrome('base.me3r') }}</span></a>
+                        {% endif %}
+                        <a href="{{ url_for('insights') }}">
+                        {% if current_user.is_authenticated %}
+                            <li class="Nav-2-Link">
+                                {{ current_user.username }}
+                            </li>
+                        </a>
+                        </br>
+                            <li>
+                                <a href="{{ url_for('logout') }}" class="Nav-2-Link" id="LogOut"><span data-i18n="base.log_out">{{ _chrome('base.log_out') }}</span></a>
+                            </li>
+                            <a href="{{ url_for('track_blockchain') }}">
+                                <img src="{{ url_for('static', filename='img/iThree_Logo.png') }}" class="iThreeLogo gradient-underline3" alt="{{ _chrome('base.track_blockchain') }}" title="{{ _chrome('base.track_blockchain') }}" width="52px;" height="52px;">
+                            </a>
+                        {% else %}
+                        <li>
+                            <img src="{{ url_for('static', filename='img/iThree_Logo.png') }}" class="iThreeLogo2 gradient-underline3" alt="{{ _chrome('base.track_blockchain') }}" title="{{ _chrome('base.track_blockchain') }}" width="52px;" height="52px;">
+                            <a href="{{ url_for('signup') }}" class="Nav-2-Link" id="SignUp"><span data-i18n="base.sign_up">{{ _chrome('base.sign_up') }}</span></a>
+                        </li>
+                        </br>
+                        <li>
+                            <a href="{{ url_for('login') }}" class="Nav-2-Link" id="LogIn"><span data-i18n="base.log_in">{{ _chrome('base.log_in') }}</span></a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </center>
+            </div>
+            </div>
+            </br>
+            <form action="{{ url_for('search') }}" method="GET" target="_blank" class="search">
+                <input type="text" name="q" id="live" class="live-search-box search-B" placeholder="{{ _chrome('base.search_placeholder') }}">
+                <button type="submit" css="search-submit" class="search-submit" id="i3-domino-sidebar-toggle">&#128269;</button>
+            </form>
+            <a href="{{ url_for('discord') }}" class="btnbtn-primary gradient-underline" id="Nav-10-Link"><span data-i18n="base.discord">{{ _('base.discord') }}</span></a>
+            <a href="{{ url_for('wallet') }}" class="btnbtn-primary gradient-underline" id="Nav-11-Link"><span data-i18n="base.wallet">{{ _('base.wallet') }}</span></a>
+            <a href="{{ url_for('upload_track', username=user.username) }}" class="btnbtn-primary gradient-underline" id="Nav-6-Link"><span data-i18n="base.audio_video_upload">{{ _chrome('base.audio_video_upload') }}</span></a>
+            <a href="{{ url_for('I3lockchain_view') }}" class="btnbtn-primary gradient-underline" id="Nav-8-Link"><span data-i18n="base.i3lockchain_view">{{ _chrome('base.i3lockchain_view') }}</span></a>
+        </div>
+    </nav>
+
+
+<div class="mobile-nav" id="mobile-nav-root">
+  <header class="mobile-topbar">
+    <a href="{{ url_for('dashboard') }}" class="mobile-topbar-brand" aria-label="MusicChain dashboard home">
+      <span class="mobile-logo-delta" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/favicon.ico') }}" class="mobile-logo-delta-base" alt="" width="18" height="18">
+      </span>
+      <span class="mobile-topbar-title">MusicChain</span>
+      <a href="/app" class="mobile-topbar-badge mobile-topbar-app-link" id="Mobile-App-Link" title="{{ _chrome('base.app_title') }}">
+        <img src="{{ url_for('static', filename='img/DApp-musicchaini3.png') }}" alt="App" class="mc-app-link-icon mc-app-link-icon-sm" width="22" height="22">
+      </a>
+    </a>
+    <div class="mobile-topbar-actions">
+      <a href="{{ url_for('notifications') }}" class="mobile-topbar-icon" aria-label="Notifications">
+        <span aria-hidden="true">🔔</span>
+      </a>
+      <button type="button" class="mobile-topbar-menu" id="mobile-nav-toggle" aria-label="{{ _chrome('drawer.open_menu') }}" aria-controls="mobile-nav-panel" aria-expanded="false">
+        <span class="mobile-topbar-menu-line"></span>
+        <span class="mobile-topbar-menu-line"></span>
+        <span class="mobile-topbar-menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabbar" aria-label="{{ _chrome('nav.musicchain') }}">
+    <a href="{{ url_for('stream') }}" class="mobile-tab" data-nav="stream">
+      <span class="mobile-tab-icon" aria-hidden="true">🌊</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.stream') }}</span>
+    </a>
+    <a href="{{ url_for('musicchain') }}" class="mobile-tab" data-nav="musicchain">
+      <span class="mobile-tab-icon" aria-hidden="true">⛓️</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.chain') }}</span>
+    </a>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('user', username=active_profile_username, user_id=active_profile_user_id) }}" class="mobile-tab" data-nav="profile">
+      <span class="mobile-tab-icon" aria-hidden="true">👤</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.profile') }}</span>
+    </a>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="mobile-tab" data-nav="profile">
+      <span class="mobile-tab-icon" aria-hidden="true">👤</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.profile') }}</span>
+    </a>
+    {% endif %}
+    <a href="{{ url_for('cash') }}" class="mobile-tab" data-nav="cash">
+      <span class="mobile-tab-icon" aria-hidden="true">💰</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.cash') }}</span>
+    </a>
+    <button type="button" class="mobile-tab mobile-tab-more" id="mobile-drawer-toggle" data-nav="more" aria-label="{{ _chrome('nav.more') }}" aria-controls="mobile-nav-panel" aria-expanded="false" title="KI Live Search" data-action="ki">
+      <span class="mobile-tab-icon" aria-hidden="true">☰</span>
+      <span class="mobile-tab-label">{{ _chrome('nav.more') }}</span>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    {% include 'partials/mobile_nav_drawer.html' %}
+  </div>
+</div>
+
+    <!-- Persistent player: survives nav tab changes across MusicChain pages -->
+    <audio id="mc-global-audio" preload="auto" playsinline style="position:absolute;width:0;height:0;opacity:0;pointer-events:none"></audio>
+    <video id="mc-global-video" preload="auto" playsinline style="position:absolute;width:0;height:0;opacity:0;pointer-events:none"></video>
+    <script src="{{ url_for('static', filename='js/mc_global_player.js') }}?v=20260628a"></script>
+    {% block body %}
+    <div id="smoothScroll" class="container bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto p-4">
+            <main>
+                <center>
+                    <div id="mc-i18n-content" class="mc-i18n-content" lang="{{ content_locale | default('en') }}">
+                    {% block content %}
+                    {% endblock %}
+                    </div>
+                </center>
+            </main>
+        </div>
+    </div>
+    {% endblock %}
+
+{% include 'partials/site_footer.html' %}
+
+<!-- KAI DOMINO #4 Script -->
+<script src="{{ url_for('static', filename='js/kai_domino_4.js') }}"></script>
+
+<!-- KAI Toast Container -->
+<div id="kai-toast-host" class="kai-toast-host"></div>
+
+<!-- KAI Flash Messages Initialization -->
+<script src="{{ url_for('static', filename='js/kai_flash_init.js') }}"></script>
+
+<!-- KI-IX route guard (sidebar button on all pages; overlay script only on indexed pages) -->
+<script src="{{ url_for('static', filename='js/ki_search_pages.js') }}?v=20260626a"></script>
+
+<!-- Sidebar KAI Integration -->
+<script src="{{ url_for('static', filename='js/sidebar_kai_integration.js') }}?v=20260626a"></script>
+
+{% set ki_ix_search_enabled = (
+     request.path.startswith('/musicchain')
+  or request.path.startswith('/stream')
+  or request.path.startswith('/library')
+  or request.path.startswith('/live_session')
+  or request.path.startswith('/advertising')
+  or request.path.startswith('/trading_market')
+  or request.path.startswith('/trading-market')
+  or request.path.startswith('/trading/trading-market')
+  or request.path.startswith('/trading/market')
+  or request.path.startswith('/I3lockchain_view')
+  or request.path.startswith('/I3lockchain')
+) %}
+{% if ki_ix_search_enabled %}
+  <script src="{{ url_for('static', filename='js/ki_search_v2.js') }}?v=20260704xss2" defer></script>
+{% endif %}
+
+<!-- MusicChain Loader & KAI Integration Script -->
+<script>
+  const loaderBtn = document.getElementById('i3-domino-loader');
+
+  function setLoaderState(state){ // idle | loading | playing
+    if (loaderBtn) {
+      loaderBtn.dataset.state = state;
+    }
+  }
+
+  // Default: loading until window loaded
+  if (loaderBtn) {
+    setLoaderState('loading');
+  }
+  window.addEventListener('load', () => setLoaderState('idle'));
+
+  // Hook into fetch to show loading whenever requests happen (super useful)
+  const _fetch = window.fetch;
+  let inflight = 0;
+  window.fetch = async (...args) => {
+    inflight++;
+    setLoaderState('loading');
+    try { return await _fetch(...args); }
+    finally {
+      inflight = Math.max(0, inflight - 1);
+      if (inflight === 0) setLoaderState('idle');
+    }
+  };
+
+  // ===== KAI quick prompt panel =====
+  const kaiToggle = document.getElementById('kai-toggle');
+  const kaiPanel = document.getElementById('kai-panel');
+  const kaiInput = document.getElementById('kai-input');
+  const kaiSend = document.getElementById('kai-send');
+  const kaiLog = document.getElementById('kai-mini-log');
+
+  if (kaiToggle) {
+    kaiToggle.addEventListener('click', () => {
+      if (kaiPanel) {
+        kaiPanel.hidden = !kaiPanel.hidden;
+        if (!kaiPanel.hidden && kaiInput) kaiInput.focus();
+      }
+    });
+  }
+
+  function logLine(cls, text){
+    const div = document.createElement('div');
+    div.className = cls;
+    div.textContent = text;
+    kaiLog.appendChild(div);
+    kaiLog.scrollTop = kaiLog.scrollHeight;
+  }
+
+  async function sendKai(q){
+    if(!q || !kaiLog) return;
+    logLine('me', q);
+    kaiInput.value = '';
+
+    // Context payload: current track/session if available
+    const ctx = {
+      page: location.pathname,
+      // You can fill these from your player globals later:
+      track_id: window.currentTrackId || null,
+      track_title: window.currentTrackTitle || null,
+      artist: window.currentArtistName || null
+    };
+
+    // Call real KAI API
+    try {
+      const response = await fetch('/kai/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': document.querySelector('meta[name="csrf-token"]')?.content
+        },
+        body: JSON.stringify({
+          question: q,
+          context: ctx
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        logLine('ai', `👻 KAI: ${data.response}`);
+      } else {
+        logLine('ai', '👻 KAI: Sorry, I had trouble processing your request. Please try again.');
+      }
+    } catch (error) {
+      console.error('KAI API Error:', error);
+      logLine('ai', '👻 KAI: Connection error. Please try again.');
+    }
+  }
+
+  if (kaiSend && kaiInput) {
+    kaiSend.addEventListener('click', () => sendKai(kaiInput.value.trim()));
+    kaiInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') sendKai(kaiInput.value.trim());
+    });
+  } else if (kaiLog) {
+    console.warn('⚠️ kaiSend button or kaiInput not found — inline KAI ask disabled');
+  }
+
+  document.querySelectorAll('.kai-chip').forEach(btn => {
+    btn.addEventListener('click', () => sendKai(btn.dataset.q));
+  });
+
+  // ===== FUTURE: when track starts playing =====
+  // Call setLoaderState('playing') when your unified media player starts.
+  // Example:
+  // window.addEventListener('mc:play', () => setLoaderState('playing'));
+  // window.addEventListener('mc:pause', () => setLoaderState('idle'));
+
+  // ===== MusicChain Visualizer Integration =====
+  // Example integration with your unified audio/video player:
+  function onTrackPlay(activeMediaEl, trackMeta) {
+    // Update widget meta
+    window.MCVisualizer?.showNowPlaying(
+      trackMeta?.title || "Unknown Track",
+      trackMeta?.artist || "Unknown Creator"
+    );
+
+    // Attach analyser to the active element
+    window.MCVisualizer?.attachToMediaElement(activeMediaEl);
+    window.MCVisualizer?.setPaused(false);
+  }
+
+  function onTrackPause() {
+    window.MCVisualizer?.setPaused(true);
+  }
+
+  function onTrackStop() {
+    window.MCVisualizer?.hideNowPlaying();
+    window.MCVisualizer?.stop();
+  }
+
+  // Example usage with your existing player:
+  // When your unified player starts a track:
+  // onTrackPlay(audioElement, { title: "Song Name", artist: "Creator Name" });
+  
+  // When paused:
+  // onTrackPause();
+  
+  // When stopped/ended:
+  // onTrackStop();
+</script>
+
+<!-- KAI Flash Messages Data -->
+<script id="kai-flash-data" type="application/json">
+{% for category, message in flashed_messages %}
+  {% if category == "kai" %}
+{{ message|tojson }}
+  {% endif %}
+{% endfor %}
+</script>
+
+<script src="{{ url_for('static', filename='js/kai_flash_messages.js') }}"></script>
+
+<!-- MusicChain Visualizer Scripts -->
+<script src="{{ url_for('static', filename='js/wavesurfer.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mc_visualizer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mc_viz_overlay.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mc_style_interceptor.js') }}"></script>
+
+<!-- KAI Toggle Script - Load after DOM -->
+<script src="{{ url_for('static', filename='js/kai_toggle_inline.js') }}"></script>
+
+<!-- Creator Live Overlay - Load for creators -->
+{% if current_user.is_authenticated and current_user.is_creator %}
+<script>
+  window.userIsCreator = true;
+</script>
+<script src="{{ url_for('static', filename='js/creator_live_overlay.js') }}"></script>
+{% endif %}
+
+<!-- Dashboard Telemetry - Load for authenticated users -->
+{% if current_user.is_authenticated %}
+<script src="{{ url_for('static', filename='js/dashboard_telemetry.js') }}"></script>
+<script src="{{ url_for('static', filename='js/system_alerts_poll.js') }}?v=20260710claim"></script>
+{% if has_continuity_ui %}
+{% include 'partials/continuity_restore.html' %}
+{% endif %}
+{% if has_freebie_tutorial_ui %}
+{% include 'partials/freebie_tutorial.html' %}
+{% endif %}
+{% include 'partials/notification_onboarding.html' %}
+{% endif %}
+
+{% include 'partials/cookie_consent.html' %}
+</body>
+</html>

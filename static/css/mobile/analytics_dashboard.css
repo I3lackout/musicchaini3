@@ -1,0 +1,14 @@
+/**
+ * Mobile overrides for analytics_dashboard
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .analytics-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body.mc-mobile-web .analytics-panel {
+  width: 100% !important;
+  overflow-x: auto;
+}

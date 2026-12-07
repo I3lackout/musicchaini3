@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}403{% endblock %}
+{% block content %}
+<div class="auth-gate">
+  <h1>🚫 <span data-i18n="error.403_title">{{ _('error.403_title') }}</span></h1>
+  <p data-i18n="error.403_lead">{{ _('error.403_lead') }}</p>
+  <a class="return-link" href="{{ url_for('index') }}" data-i18n="error.403_return">{{ _('error.403_return') }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,781 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dashboard{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<h1>📂 {{ title }} 📂</h1>
+<br>
+<h2><span data-i18n="dashboard.general_overview">{{ _('dashboard.general_overview') }}</span></h2>
+<br>
+<div class="dashboard-stats">
+    <div class="stat-item1">
+        <h2 class="h2Users"><span data-i18n="dashboard.users">{{ _('dashboard.users') }}</span></h2>
+        <br>
+        <p class="pUsers">👥🧑 Total Users: <span class="p-c-red">{{ total_users }}</span> 🧑👥</p>
+        <p class="pUsers">👥🛠️ Iron-Members: <span class="p-c-red">{{ iron_users }}</span> 🛠️👥</p>
+        <p class="pUsers">👥🥉 Bronze-Members: <span class="p-c-red">{{ bronze_users }}</span> 🥉👥</p>
+        <p class="pUsers">👥🥈 Silver-Members: <span class="p-c-red">{{ silver_users }}</span> 🥈👥</p>
+        <p class="pUsers">👥🥇 Gold-Members: <span class="p-c-red">{{ gold_users }}</span> 🥇👥</p>
+        <p class="pUsers">👥🔹 Platinum-Members: <span class="p-c-red">{{ platinum_users }}</span> 🔹👥</p>
+        <p class="pUsers">👥💚 Emerald-Members: <span class="p-c-red">{{ emerald_users }}</span> 💚👥</p>
+        <p class="pUsers">👥💎 Diamond-Members: <span class="p-c-red">{{ diamond_users }}</span> 💎👥</p>
+        <p class="pUsers">👥♦️ Saphir-Members: <span class="p-c-red">{{ saphir_users }}</span> ♦️👥</p>
+        <p class="pUsers">👥🦪 Pearl-Members: <span class="p-c-red">{{ pearl_users }}</span> 🦪👥</p>
+        <p class="pUsers">👥🧑 Currently Logged-In-Users: <span class="p-c-red">{{ currently_logged_in_users }}</span> 🧑👥</p>
+    </div>
+  </div>
+    <br>
+  <div class="dashboard-stats">
+    <div class="stat-item3">
+      <h2 class="h2Interactions">⚡ Interactions</h2>
+      <br>
+      <p class="pInteractions">🚀🔥 Available Interactions: <span class="p-c-green">{{ total_available_interaction_balance }}</span> 🔥🚀</p>
+      <p class="pInteractions">⚡ Available PInteractions: <span class="p-c-green">{{ total_pinteraction_balance }}</span> ⚡</p>
+      <p class="pInteractions">💥 Available TInteractions: <span class="p-c-green">{{ total_tinteraction_balance }}</span> 💥</p>
+      <p class="pInteractions">⚡ Total PIA's (Profile-Interactions): <span class="p-c-green">{{ total_pinteractions_done }}</span> ⚡</p>
+      <p class="pInteractions">💥 Total TIA's (Track-Interactions): <span class="p-c-green">{{ total_tinteractions_done }}</span> 💥</p>
+      <p class="pInteractions">🚀🔥 Total Combined Interactions: <span class="p-c-green">{{ total_interactions_done }}</span> 🔥🚀</p>
+    </div>
+  </div>
+    <br>
+  <div class="dashboard-stats">
+    <div class="stat-item2">
+        <h2 class="h2Coins"><span data-i18n="dashboard.mccc_resources">{{ _('dashboard.mccc_resources') }}</span></h2>
+        <br>
+        <p class="pCoins">Generated iTC's: <span class="itc-c underlined">{{ total_itc_balance + 31 }} </span>✨💎</p>
+        <p class="pCoins">Total Generated McCC's: <span class="mccc-c underlined">{{ total_mccc_done +52 }} </span>🪙💎</p>
+        <p class="pCoins">Total Activated McCC's (Furtherworks): <span class="mccc-c underlined">{{ activated_mccc_sum }} </span>🪙💎</p>
+        <p class="pInteractions">Available FUEL's (Active Action-Points): <span class="fuel-c">{{ total_fuel_balance }}</span> ⛽</p>
+        <p class="pInteractions">Available GAS's (Passive Action-Points): <span  class="gas-c">{{ total_gas_balance }}</span> 🛢️</p>
+        <p class="pInteractions">Activated FUEL's (Spended AAP): <span  class="fuel-c">{{ total_activated_fuels }}</span> ⛽</p>
+        <p class="pInteractions">Activated GAS's (Spended PAP): <span  class="gas-c">{{ total_activated_gass }}</span> 🛢️</p>
+    </div>
+</div>
+
+<br>
+<br>
+<div class="tier-card5">
+  <h2 class="h2Interactions">⚡ Interactions</h2>
+  <br>
+  <a href="{{ url_for('creators') }}" class="underlined">
+    <p class="tracksCounts">📼 Total Tracks: <span class="p-c-green underlined">{{ total_tracks }}</span> 📼</p>
+  </a>
+  <a href="{{ url_for('musicchain') }}" class="underlined">
+    <p class="tracksCounts">➕ Total Combined Listenings: <span class="p-c-green underlined">{{ total_tracks_listenings }}</span> ➕</p>
+  </a>
+  <a href="{{ url_for('musicchain') }}" class="underlined">
+    <p class="tracksCounts">🎶 Total Combined Playtime: <span class="p-c-green underlined">{{ total_tracks_playtime | format_time}}</span> 🎶</p>
+  </a>
+  <a href="{{ url_for('library') }}" class="underlined">
+    <p class="tracksCounts">❤️ Total Combined Likes: <span class="p-c-green underlined">{{ total_tracks_likes }}</span> ❤️</p>
+  </a>
+  <a href="{{ url_for('library') }}" class="underlined">
+    <p class="tracksCounts">🔋 Total Combined Boosts: <span class="p-c-green underlined">{{ total_tracks_reposts }}</span> 🔋</p>
+  </a>
+  <a href="{{ url_for('library') }}" class="underlined">
+    <p class="tracksCounts">🕵️ Total Combined Track-Follows: <span class="p-c-green underlined">{{ total_tracks_track_follows }}</span> 🕵️</p>
+  </a>
+  <a href="{{ url_for('library') }}" class="underlined">
+    <p class="tracksCounts">💾 Total Combined Downloads: <span class="p-c-green underlined">{{ total_tracks_downloads }}</span> 💾</p>
+  </a>
+  <a href="{{ url_for('library') }}" class="underlined">
+    <p class="tracksCounts">💬 Total Combined Comments: <span class="p-c-green underlined">{{ total_tracks_comments }}</span> 💬</p>
+  </a>
+</div>
+<br>
+<br>
+<br>
+<div class="tier-card">
+    <h2 class="tier-title p-c-red"><span data-i18n="dashboard.daily_claim_mccc_base_generation_bonus_stack_progressiv">{{ _('dashboard.daily_claim_mccc_base_generation_bonus_stack_progressiv') }}</span></h2>
+    <br><br>
+    <div class="tier-description">
+        Each Higher Tier Generates McCC Faster ~ Each 80 of McCC's-Stacks! Table Shows 5-Stacks Average (400 McCC's Holding).
+    </div>
+    <br>
+    <div class="overflow-x-auto">
+      <table class="tier-table">
+          <thead>
+              <tr>
+                  <th class="tier-column"><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+                  <th class="boost-column"><span data-i18n="dashboard.boost">{{ _('dashboard.boost') }}</span></th>
+                  <th class="regen-column"><span data-i18n="dashboard.5_stack_multiplier">{{ _('dashboard.5_stack_multiplier') }}</span></th>
+                  <th class="chart-column"><span data-i18n="dashboard.mccc_daily">{{ _('dashboard.mccc_daily') }}</span></th>
+                  <th class="chart-column"><span data-i18n="dashboard.mccc_3_day_gen">{{ _('dashboard.mccc_3_day_gen') }}</span></th>
+                  <th class="chart-column"><span data-i18n="dashboard.mccc_30_days_daily_10_gen_s">{{ _('dashboard.mccc_30_days_daily_10_gen_s') }}</span></th>
+                  <th class="chart-column"><span data-i18n="dashboard.total_mccc_with_stack_multiplier">{{ _('dashboard.total_mccc_with_stack_multiplier') }}</span></th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td>
+                  <td class="boost-column">+0%</td>
+                  <td class="regen-column">1.0150×</td>
+                  <td class="chart-column">0.0146</td>
+                  <td class="chart-column">0.0437</td>
+                  <td class="chart-column">0.8750</td>
+                  <td class="chart-column">0.8881</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td>
+                  <td class="boost-column">+20%</td>
+                  <td class="regen-column">1.2180×</td>
+                  <td class="chart-column">0.0174</td>
+                  <td class="chart-column">0.0523</td>
+                  <td class="chart-column">1.0260</td>
+                  <td class="chart-column">1.2490</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td>
+                  <td class="boost-column">+30%</td>
+                  <td class="regen-column">1.3195×</td>
+                  <td class="chart-column">0.0189</td>
+                  <td class="chart-column">0.0566</td>
+                  <td class="chart-column">1.1340</td>
+                  <td class="chart-column">1.4976</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td>
+                  <td class="boost-column">+50%</td>
+                  <td class="regen-column">1.5225×</td>
+                  <td class="chart-column">0.0218</td>
+                  <td class="chart-column">0.0654</td>
+                  <td class="chart-column">1.3230</td>
+                  <td class="chart-column">2.0135</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.platinum">{{ _('dashboard.platinum') }}</span></td>
+                  <td class="boost-column">+70%</td>
+                  <td class="regen-column">1.7255×</td>
+                  <td class="chart-column">0.0247</td>
+                  <td class="chart-column">0.0741</td>
+                  <td class="chart-column">1.4790</td>
+                  <td class="chart-column">2.5501</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.emerald">{{ _('dashboard.emerald') }}</span></td>
+                  <td class="boost-column">+100%</td>
+                  <td class="regen-column">2.0300×</td>
+                  <td class="chart-column">0.0290</td>
+                  <td class="chart-column">0.0871</td>
+                  <td class="chart-column">1.7480</td>
+                  <td class="chart-column">3.5494</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td>
+                  <td class="boost-column">+130%</td>
+                  <td class="regen-column">2.3345×</td>
+                  <td class="chart-column">0.0334</td>
+                  <td class="chart-column">0.1002</td>
+                  <td class="chart-column">2.0040</td>
+                  <td class="chart-column">4.6782</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.saphir">{{ _('dashboard.saphir') }}</span></td>
+                  <td class="boost-column">+170%</td>
+                  <td class="regen-column">2.8395×</td>
+                  <td class="chart-column">0.0406</td>
+                  <td class="chart-column">0.1219</td>
+                  <td class="chart-column">2.5250</td>
+                  <td class="chart-column">7.1672</td>
+              </tr>
+              <tr>
+                  <td class="tier-column"><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td>
+                  <td class="boost-column">+210%</td>
+                  <td class="regen-column">3.4402×</td>
+                  <td class="chart-column">0.0476</td>
+                  <td class="chart-column">0.1430</td>
+                  <td class="chart-column">2.9620</td>
+                  <td class="chart-column">8.4077</td>
+              </tr>
+          </tbody>
+      </table>  
+    </div>
+</div>          
+<br>
+<div class="tier-card3">
+    <h2 class="tier-title p-c-red"><span data-i18n="dashboard.pia_s_tia_s_daily_claims_3_day_generations_total_30_day">{{ _('dashboard.pia_s_tia_s_daily_claims_3_day_generations_total_30_day') }}</span></h2>
+    <br><br>
+    <div class="tier-description">
+        Each Higher Tier Generates Faster PIA & TIA.
+    </div>
+    <br>
+    <div class="overflow-x-auto">
+        <table class="tier-table">
+            <thead>
+                <tr>
+                    <th class="tier-column"><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.pia_day_claims">{{ _('dashboard.pia_day_claims') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.tia_day_claims">{{ _('dashboard.tia_day_claims') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.pia_3_day_claim_gen">{{ _('dashboard.pia_3_day_claim_gen') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.tia_3_day_claim_gen">{{ _('dashboard.tia_3_day_claim_gen') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.pia_30_days_total">{{ _('dashboard.pia_30_days_total') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.tia_30_days_total">{{ _('dashboard.tia_30_days_total') }}</span></th>
+                    <th class="chart-column3"><span data-i18n="dashboard.total_interactions_30_days">{{ _('dashboard.total_interactions_30_days') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td>
+                    <td class="chart-column3">2.0</td>
+                    <td class="chart-column3">2.0</td>
+                    <td class="chart-column3">4.0</td>
+                    <td class="chart-column3">6.0</td>
+                    <td class="chart-column3">60</td>
+                    <td class="chart-column3">90</td>
+                    <td class="chart-column3">150</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td>
+                    <td class="chart-column3">3.0</td>
+                    <td class="chart-column3">3.0</td>
+                    <td class="chart-column3">6.0</td>
+                    <td class="chart-column3">9.0</td>
+                    <td class="chart-column3">90</td>
+                    <td class="chart-column3">120</td>
+                    <td class="chart-column3">210</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td>
+                    <td class="chart-column3">4.0</td>
+                    <td class="chart-column3">4.0</td>
+                    <td class="chart-column3">8.0</td>
+                    <td class="chart-column3">12.0</td>
+                    <td class="chart-column3">120</td>
+                    <td class="chart-column3">150</td>
+                    <td class="chart-column3">270</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td>
+                    <td class="chart-column3">6.0</td>
+                    <td class="chart-column3">6.0</td>
+                    <td class="chart-column3">12.0</td>
+                    <td class="chart-column3">18.0</td>
+                    <td class="chart-column3">180</td>
+                    <td class="chart-column3">240</td>
+                    <td class="chart-column3">420</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.platinum">{{ _('dashboard.platinum') }}</span></td>
+                    <td class="chart-column3">7.0</td>
+                    <td class="chart-column3">7.0</td>
+                    <td class="chart-column3">14.0</td>
+                    <td class="chart-column3">21.0</td>
+                    <td class="chart-column3">210</td>
+                    <td class="chart-column3">270</td>
+                    <td class="chart-column3">480</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.emerald">{{ _('dashboard.emerald') }}</span></td>
+                    <td class="chart-column3">8.0</td>
+                    <td class="chart-column3">8.0</td>
+                    <td class="chart-column3">16.0</td>
+                    <td class="chart-column3">24.0</td>
+                    <td class="chart-column3">240</td>
+                    <td class="chart-column3">300</td>
+                    <td class="chart-column3">540</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td>
+                    <td class="chart-column3">10.0</td>
+                    <td class="chart-column3">10.0</td>
+                    <td class="chart-column3">20.0</td>
+                    <td class="chart-column3">30.0</td>
+                    <td class="chart-column3">300</td>
+                    <td class="chart-column3">400</td>
+                    <td class="chart-column3">700</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.saphir">{{ _('dashboard.saphir') }}</span></td>
+                    <td class="chart-column3">11.0</td>
+                    <td class="chart-column3">11.0</td>
+                    <td class="chart-column3">22.0</td>
+                    <td class="chart-column3">33.0</td>
+                    <td class="chart-column3">330</td>
+                    <td class="chart-column3">430</td>
+                    <td class="chart-column3">760</td>
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td>
+                    <td class="chart-column3">13.0</td>
+                    <td class="chart-column3">13.0</td>
+                    <td class="chart-column3">26.0</td>
+                    <td class="chart-column3">39.0</td>
+                    <td class="chart-column3">390</td>
+                    <td class="chart-column3">508</td>
+                    <td class="chart-column3">898</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </div>  
+<br>
+<div class="tier-card2">
+    <h2 class="tier-title p-c-red"><span data-i18n="dashboard.fuel_s_gas_s_daily_claims_3_day_generations_total_30_da">{{ _('dashboard.fuel_s_gas_s_daily_claims_3_day_generations_total_30_da') }}</span></h2>
+    <br><br>
+    <div class="tier-description">
+        Each Higher Tier Generates Faster FUEL & GAS.
+    </div>
+    <br>
+    <div class="overflow-x-auto">
+        <table class="tier-table">
+            <thead>
+                <tr>
+                    <th class="tier-column"><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.fuel_day_claims">{{ _('dashboard.fuel_day_claims') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.gas_day_claims">{{ _('dashboard.gas_day_claims') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.fuel_3_day_claim_gen">{{ _('dashboard.fuel_3_day_claim_gen') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.gas_3_day_claim_gen">{{ _('dashboard.gas_3_day_claim_gen') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.fuel_30_days_total">{{ _('dashboard.fuel_30_days_total') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.gas_30_days_total">{{ _('dashboard.gas_30_days_total') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td>
+                    <td class="chart-column2">0.0200</td>
+                    <td class="chart-column2">0.0333</td>
+                    <td class="chart-column2">0.0300</td>
+                    <td class="chart-column2">0.0600</td>
+                    <td class="chart-column2">1.20</td> <!-- 0.0200×30 + 0.0300×10 -->
+                    <td class="chart-column2">1.599</td> <!-- 0.0333×30 + 0.0600×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td>
+                    <td class="chart-column2">0.0260</td>
+                    <td class="chart-column2">0.0833</td>
+                    <td class="chart-column2">0.0390</td>
+                    <td class="chart-column2">0.1500</td>
+                    <td class="chart-column2">1.56</td> <!-- 0.0260×30 + 0.0390×10 -->
+                    <td class="chart-column2">3.999</td> <!-- 0.0833×30 + 0.1500×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td>
+                    <td class="chart-column2">0.0340</td>
+                    <td class="chart-column2">0.1249</td>
+                    <td class="chart-column2">0.0510</td>
+                    <td class="chart-column2">0.2250</td>
+                    <td class="chart-column2">2.04</td> <!-- 0.0340×30 + 0.0510×10 -->
+                    <td class="chart-column2">5.997</td> <!-- 0.1249×30 + 0.2250×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td>
+                    <td class="chart-column2">0.0500</td>
+                    <td class="chart-column2">0.1698</td>
+                    <td class="chart-column2">0.0750</td>
+                    <td class="chart-column2">0.3060</td>
+                    <td class="chart-column2">3.00</td> <!-- 0.0500×30 + 0.0750×10 -->
+                    <td class="chart-column2">8.442</td> <!-- 0.1698×30 + 0.3060×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.platinum">{{ _('dashboard.platinum') }}</span></td>
+                    <td class="chart-column2">0.0620</td>
+                    <td class="chart-column2">0.2431</td>
+                    <td class="chart-column2">0.0930</td>
+                    <td class="chart-column2">0.4380</td>
+                    <td class="chart-column2">3.72</td> <!-- 0.0620×30 + 0.0930×10 -->
+                    <td class="chart-column2">12.273</td> <!-- 0.2431×30 + 0.4380×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.emerald">{{ _('dashboard.emerald') }}</span></td>
+                    <td class="chart-column2">0.0780</td>
+                    <td class="chart-column2">0.3420</td>
+                    <td class="chart-column2">0.1170</td>
+                    <td class="chart-column2">0.6180</td>
+                    <td class="chart-column2">4.68</td> <!-- 0.0780×30 + 0.1170×10 -->
+                    <td class="chart-column2">17.58</td> <!-- 0.3420×30 + 0.6180×10 -->
+                </tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td>
+                    <td class="chart-column2">0.0900</td>
+                    <td class="chart-column2">0.4756</td>
+                    <td class="chart-column2">0.1350</td>
+                    <td class="chart-column2">0.8580</td>
+                    <td class="chart-column2">5.40</td> <!-- 0.0900×30 + 0.1350×10 -->
+                    <td class="chart-column2">23.238</td> <!-- 0.4756×30 + 0.8580×10 -->
+                </tr>
+<tr>
+<td class="tier-column"><span data-i18n="dashboard.saphir">{{ _('dashboard.saphir') }}</span></td>
+<td class="chart-column2">0.1040</td>
+<td class="chart-column2">0.6427</td>
+<td class="chart-column2">0.1560</td>
+<td class="chart-column2">1.1580</td>
+<td class="chart-column2">6.24</td> <!-- 0.1040×30 + 0.1560×10 -->
+<td class="chart-column2">30.507</td> <!-- 0.6427×30 + 1.1580×10 -->
+</tr>
+                <tr>
+                    <td class="tier-column"><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td>
+                    <td class="chart-column2">0.1260</td>
+                    <td class="chart-column2">0.7787</td>
+                    <td class="chart-column2">0.1890</td>
+                    <td class="chart-column2">1.4030</td>
+                    <td class="chart-column2">7.56</td> <!-- 0.1260×30 + 0.1890×10 -->
+                    <td class="chart-column2">36.960</td> <!-- 0.7787×30 + 1.4030×10 -->
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<br>
+<div class="tier-card2">
+    <h2 class="tier-title mccc-c"><span data-i18n="dashboard.track_upload_costs_rewards_per_tier">{{ _('dashboard.track_upload_costs_rewards_per_tier') }}</span></h2>
+    <br><br>
+    <div class="tier-description">
+        Higher Tiers Cost More FUEL But Earn More GAS And Balance Interactions Better.
+    </div>
+    <br>
+    <div class="overflow-x-auto">
+        <table class="tier-table">
+            <thead>
+                <tr>
+                    <th class="tier-column"><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.fuel_cost_upload">{{ _('dashboard.fuel_cost_upload') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.gas_gain_upload">{{ _('dashboard.gas_gain_upload') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.pia_balance">{{ _('dashboard.pia_balance') }}</span></th>
+                    <th class="chart-column2"><span data-i18n="dashboard.tia_balance">{{ _('dashboard.tia_balance') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="tier-column"><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="chart-column2">0.50</td><td class="chart-column2">2.25</td><td class="chart-column2">-3</td><td class="chart-column2">-3</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="chart-column2">0.75</td><td class="chart-column2">3.375</td><td class="chart-column2">-4</td><td class="chart-column2">-4</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="chart-column2">1.05</td><td class="chart-column2">4.725</td><td class="chart-column2">-5</td><td class="chart-column2">-5</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="chart-column2">1.40</td><td class="chart-column2">6.30</td><td class="chart-column2">-6</td><td class="chart-column2">-6</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.platinum">{{ _('dashboard.platinum') }}</span></td><td class="chart-column2">1.80</td><td class="chart-column2">8.10</td><td class="chart-column2">-7</td><td class="chart-column2">-7</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.emerald">{{ _('dashboard.emerald') }}</span></td><td class="chart-column2">2.25</td><td class="chart-column2">10.125</td><td class="chart-column2">-8</td><td class="chart-column2">-8</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="chart-column2">2.75</td><td class="chart-column2">12.375</td><td class="chart-column2">-9</td><td class="chart-column2">-9</td></tr>
+<tr><td class="tier-column"><span data-i18n="dashboard.saphir">{{ _('dashboard.saphir') }}</span></td><td class="chart-column2">3.30</td><td class="chart-column2">14.85</td><td class="chart-column2">-10</td><td class="chart-column2">-10</td></tr>
+                <tr><td class="tier-column"><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="chart-column2">3.90</td><td class="chart-column2">18.75</td><td class="chart-column2">-11</td><td class="chart-column2">-11</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<br>
+<!-- 📈🔓 Tier Upgrade Requirements -->
+<div class="tier-card2">
+  <h2 class="tier-title mccc-c"><span data-i18n="dashboard.tier_upgrade_requirements">{{ _('dashboard.tier_upgrade_requirements') }}</span></h2>
+  <br>
+  <div class="tier-description">
+    Unlock Higher Tiers By Uploading Tracks, Interacting And Spending McCC! Multiple Paths Available — The Easiest One Is Shown Here.
+  </div>
+  <br>
+  <div class="overflow-x-auto">
+    <table class="tier-table">
+      <thead>
+        <tr>
+          <th class="tier-column"><span data-i18n="dashboard.next_tier">{{ _('dashboard.next_tier') }}</span></th>
+          <th class="chart-column5"><span data-i18n="dashboard.uploads">{{ _('dashboard.uploads') }}</span></th>
+          <th class="chart-column3"><span data-i18n="dashboard.interactions">{{ _('dashboard.interactions') }}</span></th>
+          <th class="chart-column mccc-c">McCC</th>
+          <th class="chart-column2 fuel-c">Fuel</th>
+          <th class="chart-column2 gas-c">Gas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tier-column"><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="chart-column5">0</td><td class="chart-column3">0</td><td class="mccc-c">0.00</td><td class="fuel-c">0</td><td class="gas-c">0</td></tr>
+        <tr><td class="tier-column"><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="chart-column5">3 ~ 5</td><td class="chart-column3">413 ~ 103</td><td class="mccc-c">0.00</td><td class="fuel-c">1</td><td class="gas-c">1</td></tr>
+        <tr><td class="tier-column"><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="chart-column5">7 ~ 9</td><td class="chart-column3">913 ~ 600</td><td class="mccc-c">2.03</td><td class="fuel-c">2</td><td class="gas-c">2</td></tr>
+        <tr><td class="tier-column"><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="chart-column5">15 ~ 18</td><td class="chart-column3">2013 ~ 1500</td><td class="mccc-c">5.13</td><td class="fuel-c">3</td><td class="gas-c">3</td></tr>
+        <tr><td class="tier-column">🏆 Platinum</td><td class="chart-column5">31 ~ 35</td><td class="chart-column3">4031 ~ 3300</td><td class="mccc-c">8.31</td><td class="fuel-c">5</td><td class="gas-c">5</td></tr>
+        <tr><td class="tier-column">💚 Emerald</td><td class="chart-column5">66 ~ 71</td><td class="chart-column3">8113 ~ 7300</td><td class="mccc-c">13.00</td><td class="fuel-c">8</td><td class="gas-c">8</td></tr>
+        <tr><td class="tier-column"><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="chart-column5">103 ~ 109</td><td class="chart-column3">16431 ~ 15300</td><td class="mccc-c">19.31</td><td class="fuel-c">11</td><td class="gas-c">11</td></tr>
+<tr><td class="tier-column">🔷 Saphir</td><td class="chart-column5">152 ~ 159</td><td class="chart-column3">33531 ~ 32400</td><td class="mccc-c">26.13</td><td class="fuel-c">13</td><td class="gas-c">13</td></tr>
+<tr><td class="tier-column"><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="chart-column5">210 ~ 220</td><td class="chart-column3">50400 ~ 47600</td><td class="mccc-c">33.13</td><td class="fuel-c">16</td><td class="gas-c">16</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<br>
+
+<!-- 🎧 Tier-Based Resource Economy (Tier Multiplier Logic, Color-Coded) -->
+<div class="tier-card3">
+  <h2 class="p-c-red"><span data-i18n="dashboard.tier_upgrade_requirements">{{ _('dashboard.tier_upgrade_requirements') }}</span></h2>
+  <p><em>Values reflect base per-second rates × tier multipliers (apply_mult logic).</em></p>
+
+  <!-- ===================================================== -->
+  <!-- LISTENER RATES -->
+  <!-- ===================================================== -->
+  <h3 class="p-c-yellow"><span data-i18n="dashboard.user_activity">{{ _('dashboard.user_activity') }}</span></h3>
+
+  <!-- MCCC -->
+  <h4 class="mccc-c"><span data-i18n="dashboard.mccc">{{ _('dashboard.mccc') }}</span></h4>
+  <table border="1">
+    <thead class="mccc-c">
+      <tr>
+        <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+        <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+        <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Iron</td><td class="mccc-c">0.0000003521</td><td class="mccc-c">0.00002113</td><td class="mccc-c">0.0012677</td><td class="mccc-c">0.030424</td><td class="mccc-c">0.091272</td><td class="mccc-c">0.21296</td><td class="mccc-c">0.91266</td></tr>
+      <tr><td>Bronze</td><td class="mccc-c">0.0000004578</td><td class="mccc-c">0.00002747</td><td class="mccc-c">0.001648</td><td class="mccc-c">0.039551</td><td class="mccc-c">0.118654</td><td class="mccc-c">0.27686</td><td class="mccc-c">1.18646</td></tr>
+      <tr><td>Silver</td><td class="mccc-c">0.0000005986</td><td class="mccc-c">0.00003592</td><td class="mccc-c">0.002155</td><td class="mccc-c">0.051721</td><td class="mccc-c">0.155163</td><td class="mccc-c">0.36188</td><td class="mccc-c">1.55152</td></tr>
+      <tr><td>Gold</td><td class="mccc-c">0.0000008803</td><td class="mccc-c">0.00005282</td><td class="mccc-c">0.003169</td><td class="mccc-c">0.076060</td><td class="mccc-c">0.228181</td><td class="mccc-c">0.53177</td><td class="mccc-c">2.28165</td></tr>
+      <tr><td>Platinum</td><td class="mccc-c">0.0000010916</td><td class="mccc-c">0.00006550</td><td class="mccc-c">0.003930</td><td class="mccc-c">0.094315</td><td class="mccc-c">0.282945</td><td class="mccc-c">0.65820</td><td class="mccc-c">2.82600</td></tr>
+      <tr><td>Emerald</td><td class="mccc-c">0.0000013733</td><td class="mccc-c">0.00008240</td><td class="mccc-c">0.004944</td><td class="mccc-c">0.118654</td><td class="mccc-c">0.355962</td><td class="mccc-c">0.82733</td><td class="mccc-c">3.55400</td></tr>
+      <tr><td>Diamond</td><td class="mccc-c">0.0000015846</td><td class="mccc-c">0.00009508</td><td class="mccc-c">0.005705</td><td class="mccc-c">0.136000</td><td class="mccc-c">0.409000</td><td class="mccc-c">0.94900</td><td class="mccc-c">4.08700</td></tr>
+      <tr><td>Saphir</td><td class="mccc-c">0.0000018303</td><td class="mccc-c">0.00010982</td><td class="mccc-c">0.006588</td><td class="mccc-c">0.157000</td><td class="mccc-c">0.472000</td><td class="mccc-c">1.09400</td><td class="mccc-c">4.71400</td></tr>
+      <tr><td>Pearl</td><td class="mccc-c">0.0000021471</td><td class="mccc-c">0.00012883</td><td class="mccc-c">0.007700</td><td class="mccc-c">0.184200</td><td class="mccc-c">0.55369</td><td class="mccc-c">1.28330</td><td class="mccc-c">5.52990</td></tr>
+    </tbody>
+  </table>
+
+  <!-- FUEL -->
+  <h4 class="fuel-c"><span data-i18n="dashboard.fuel">{{ _('dashboard.fuel') }}</span></h4>
+  <table border="1">
+    <thead class="fuel-c">
+      <tr>
+        <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+        <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+        <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Iron</td><td class="fuel-c">-0.0000007</td><td class="fuel-c">-0.000042</td><td class="fuel-c">-0.00252</td><td class="fuel-c">-0.06048</td><td class="fuel-c">-0.18144</td><td class="fuel-c">-0.42336</td><td class="fuel-c">-1.2096</td></tr>
+      <tr><td>Bronze</td><td class="fuel-c">-0.000000672</td><td class="fuel-c">-0.00004032</td><td class="fuel-c">-0.002419</td><td class="fuel-c">-0.05806</td><td class="fuel-c">-0.17418</td><td class="fuel-c">-0.40600</td><td class="fuel-c">-1.1616</td></tr>
+      <tr><td>Silver</td><td class="fuel-c">-0.000000644</td><td class="fuel-c">-0.00003864</td><td class="fuel-c">-0.002318</td><td class="fuel-c">-0.05564</td><td class="fuel-c">-0.16692</td><td class="fuel-c">-0.38900</td><td class="fuel-c">-1.1128</td></tr>
+      <tr><td>Gold</td><td class="fuel-c">-0.000000616</td><td class="fuel-c">-0.00003696</td><td class="fuel-c">-0.002218</td><td class="fuel-c">-0.05322</td><td class="fuel-c">-0.15900</td><td class="fuel-c">-0.37200</td><td class="fuel-c">-1.0620</td></tr>
+      <tr><td>Platinum</td><td class="fuel-c">-0.000000588</td><td class="fuel-c">-0.00003528</td><td class="fuel-c">-0.002117</td><td class="fuel-c">-0.05080</td><td class="fuel-c">-0.15200</td><td class="fuel-c">-0.35500</td><td class="fuel-c">-1.0170</td></tr>
+      <tr><td>Emerald</td><td class="fuel-c">-0.000000560</td><td class="fuel-c">-0.00003360</td><td class="fuel-c">-0.002016</td><td class="fuel-c">-0.04838</td><td class="fuel-c">-0.14500</td><td class="fuel-c">-0.33800</td><td class="fuel-c">-0.9670</td></tr>
+      <tr><td>Diamond</td><td class="fuel-c">-0.000000532</td><td class="fuel-c">-0.00003192</td><td class="fuel-c">-0.001915</td><td class="fuel-c">-0.04596</td><td class="fuel-c">-0.13700</td><td class="fuel-c">-0.32100</td><td class="fuel-c">-0.9220</td></tr>
+      <tr><td>Saphir</td><td class="fuel-c">-0.000000504</td><td class="fuel-c">-0.00003024</td><td class="fuel-c">-0.001814</td><td class="fuel-c">-0.04355</td><td class="fuel-c">-0.13000</td><td class="fuel-c">-0.30400</td><td class="fuel-c">-0.8710</td></tr>
+      <tr><td>Pearl</td><td class="fuel-c">-0.000000611</td><td class="fuel-c">-0.00003664</td><td class="fuel-c">-0.002198</td><td class="fuel-c">-0.05276</td><td class="fuel-c">-0.15750</td><td class="fuel-c">-0.36831</td><td class="fuel-c">-1.0552</td></tr>
+    </tbody>
+  </table>
+
+  <!-- GAS -->
+  <h4 class="gas-c"><span data-i18n="dashboard.gas">{{ _('dashboard.gas') }}</span></h4>
+  <table border="1">
+    <thead class="gas-c">
+      <tr>
+        <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+        <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+        <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Iron</td><td class="gas-c">0.0000003</td><td class="gas-c">0.000018</td><td class="gas-c">0.00108</td><td class="gas-c">0.02592</td><td class="gas-c">0.07776</td><td class="gas-c">0.18144</td><td class="gas-c">0.7776</td></tr>
+      <tr><td>Bronze</td><td class="gas-c">0.00000075</td><td class="gas-c">0.000045</td><td class="gas-c">0.0027</td><td class="gas-c">0.0648</td><td class="gas-c">0.1944</td><td class="gas-c">0.4536</td><td class="gas-c">1.944</td></tr>
+      <tr><td>Silver</td><td class="gas-c">0.000001125</td><td class="gas-c">0.0000675</td><td class="gas-c">0.00405</td><td class="gas-c">0.0972</td><td class="gas-c">0.2916</td><td class="gas-c">0.6804</td><td class="gas-c">2.916</td></tr>
+      <tr><td>Gold</td><td class="gas-c">0.00000153</td><td class="gas-c">0.0000918</td><td class="gas-c">0.005508</td><td class="gas-c">0.13219</td><td class="gas-c">0.39657</td><td class="gas-c">0.92400</td><td class="gas-c">3.957</td></tr>
+      <tr><td>Platinum</td><td class="gas-c">0.00000219</td><td class="gas-c">0.0001314</td><td class="gas-c">0.007884</td><td class="gas-c">0.18900</td><td class="gas-c">0.56900</td><td class="gas-c">1.32700</td><td class="gas-c">5.680</td></tr>
+      <tr><td>Emerald</td><td class="gas-c">0.00000309</td><td class="gas-c">0.0001854</td><td class="gas-c">0.011124</td><td class="gas-c">0.26700</td><td class="gas-c">0.80100</td><td class="gas-c">1.86700</td><td class="gas-c">7.990</td></tr>
+      <tr><td>Diamond</td><td class="gas-c">0.00000429</td><td class="gas-c">0.0002574</td><td class="gas-c">0.015444</td><td class="gas-c">0.37100</td><td class="gas-c">1.11400</td><td class="gas-c">2.59700</td><td class="gas-c">11.10</td></tr>
+      <tr><td>Saphir</td><td class="gas-c">0.00000579</td><td class="gas-c">0.0003474</td><td class="gas-c">0.020844</td><td class="gas-c">0.50100</td><td class="gas-c">1.50500</td><td class="gas-c">3.51000</td><td class="gas-c">15.03</td></tr>
+      <tr><td>Pearl</td><td class="gas-c">0.00000750</td><td class="gas-c">0.0004500</td><td class="gas-c">0.027000</td><td class="gas-c">0.64896</td><td class="gas-c">1.94948</td><td class="gas-c">4.54663</td><td class="gas-c">19.47</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================== -->
+<!-- CREATOR RATES -->
+<!-- ===================================================== -->
+<h3 class="p-c-green"><span data-i18n="dashboard.completed">{{ _('dashboard.completed') }}</span></h3>
+<p><em>These reflect the smaller but steady per-second rewards for content owners per active listen.</em></p>
+
+<!-- MCCC -->
+<h4 class="mccc-c"><span data-i18n="dashboard.mccc">{{ _('dashboard.mccc') }}</span></h4>
+<table border="1">
+  <thead class="mccc-c">
+    <tr>
+      <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+      <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+      <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Iron</td><td class="mccc-c">0.00000000361</td><td class="mccc-c">0.0000002166</td><td class="mccc-c">0.0000130</td><td class="mccc-c">0.000312</td><td class="mccc-c">0.000937</td><td class="mccc-c">0.00219</td><td class="mccc-c">0.00932</td></tr>
+    <tr><td>Bronze</td><td class="mccc-c">0.00000000431</td><td class="mccc-c">0.0000002586</td><td class="mccc-c">0.0000155</td><td class="mccc-c">0.000372</td><td class="mccc-c">0.00112</td><td class="mccc-c">0.00262</td><td class="mccc-c">0.0111</td></tr>
+    <tr><td>Silver</td><td class="mccc-c">0.00000000512</td><td class="mccc-c">0.0000003072</td><td class="mccc-c">0.0000184</td><td class="mccc-c">0.000442</td><td class="mccc-c">0.00133</td><td class="mccc-c">0.00311</td><td class="mccc-c">0.0133</td></tr>
+    <tr><td>Gold</td><td class="mccc-c">0.00000000633</td><td class="mccc-c">0.0000003798</td><td class="mccc-c">0.0000228</td><td class="mccc-c">0.000547</td><td class="mccc-c">0.00164</td><td class="mccc-c">0.00384</td><td class="mccc-c">0.0164</td></tr>
+    <tr><td>Platinum</td><td class="mccc-c">0.00000000755</td><td class="mccc-c">0.0000004530</td><td class="mccc-c">0.0000272</td><td class="mccc-c">0.000652</td><td class="mccc-c">0.00196</td><td class="mccc-c">0.00459</td><td class="mccc-c">0.0196</td></tr>
+    <tr><td>Emerald</td><td class="mccc-c">0.00000000905</td><td class="mccc-c">0.0000005430</td><td class="mccc-c">0.0000326</td><td class="mccc-c">0.000783</td><td class="mccc-c">0.00235</td><td class="mccc-c">0.00550</td><td class="mccc-c">0.0235</td></tr>
+    <tr><td>Diamond</td><td class="mccc-c">0.00000001085</td><td class="mccc-c">0.0000006510</td><td class="mccc-c">0.0000390</td><td class="mccc-c">0.000936</td><td class="mccc-c">0.00281</td><td class="mccc-c">0.00658</td><td class="mccc-c">0.0281</td></tr>
+      <tr><td>Saphir</td><td class="mccc-c">0.00000001295</td><td class="mccc-c">0.0000007770</td><td class="mccc-c">0.0000466</td><td class="mccc-c">0.00112</td><td class="mccc-c">0.00335</td><td class="mccc-c">0.00784</td><td class="mccc-c">0.0335</td></tr>
+      <tr><td>Pearl</td><td class="mccc-c">0.00000001519</td><td class="mccc-c">0.0000009114</td><td class="mccc-c">0.0000547</td><td class="mccc-c">0.00132</td><td class="mccc-c">0.00393</td><td class="mccc-c">0.00920</td><td class="mccc-c">0.0393</td></tr>
+  </tbody>
+</table>
+
+<!-- FUEL -->
+<h4 class="fuel-c"><span data-i18n="dashboard.fuel">{{ _('dashboard.fuel') }}</span></h4>
+<table border="1">
+  <thead class="fuel-c">
+    <tr>
+      <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+      <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+      <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Iron</td><td class="fuel-c">0.00000000453</td><td class="fuel-c">0.0000002718</td><td class="fuel-c">0.00001631</td><td class="fuel-c">0.000391</td><td class="fuel-c">0.00117</td><td class="fuel-c">0.00273</td><td class="fuel-c">0.0117</td></tr>
+    <tr><td>Bronze</td><td class="fuel-c">0.00000000541</td><td class="fuel-c">0.0000003246</td><td class="fuel-c">0.00001948</td><td class="fuel-c">0.000467</td><td class="fuel-c">0.00140</td><td class="fuel-c">0.00327</td><td class="fuel-c">0.0140</td></tr>
+    <tr><td>Silver</td><td class="fuel-c">0.00000000641</td><td class="fuel-c">0.0000003846</td><td class="fuel-c">0.00002308</td><td class="fuel-c">0.000554</td><td class="fuel-c">0.00166</td><td class="fuel-c">0.00389</td><td class="fuel-c">0.0166</td></tr>
+    <tr><td>Gold</td><td class="fuel-c">0.00000000792</td><td class="fuel-c">0.0000004752</td><td class="fuel-c">0.00002851</td><td class="fuel-c">0.000684</td><td class="fuel-c">0.00205</td><td class="fuel-c">0.00481</td><td class="fuel-c">0.0205</td></tr>
+    <tr><td>Platinum</td><td class="fuel-c">0.00000000945</td><td class="fuel-c">0.0000005670</td><td class="fuel-c">0.00003402</td><td class="fuel-c">0.000816</td><td class="fuel-c">0.00245</td><td class="fuel-c">0.00576</td><td class="fuel-c">0.0245</td></tr>
+    <tr><td>Emerald</td><td class="fuel-c">0.00000001133</td><td class="fuel-c">0.0000006798</td><td class="fuel-c">0.00004079</td><td class="fuel-c">0.000978</td><td class="fuel-c">0.00293</td><td class="fuel-c">0.00689</td><td class="fuel-c">0.0293</td></tr>
+    <tr><td>Diamond</td><td class="fuel-c">0.00000001358</td><td class="fuel-c">0.0000008150</td><td class="fuel-c">0.0000489</td><td class="fuel-c">0.00117</td><td class="fuel-c">0.00350</td><td class="fuel-c">0.00823</td><td class="fuel-c">0.0350</td></tr>
+      <tr><td>Saphir</td><td class="fuel-c">0.00000001620</td><td class="fuel-c">0.0000009720</td><td class="fuel-c">0.0000583</td><td class="fuel-c">0.00140</td><td class="fuel-c">0.00419</td><td class="fuel-c">0.00984</td><td class="fuel-c">0.0419</td></tr>
+      <tr><td>Pearl</td><td class="fuel-c">0.00000001963</td><td class="fuel-c">0.0000011780</td><td class="fuel-c">0.0000700</td><td class="fuel-c">0.00168</td><td class="fuel-c">0.00504</td><td class="fuel-c">0.01185</td><td class="fuel-c">0.0504</td></tr>
+  </tbody>
+</table>
+
+<!-- GAS -->
+<h4 class="gas-c"><span data-i18n="dashboard.gas">{{ _('dashboard.gas') }}</span></h4>
+<table border="1">
+  <thead class="gas-c">
+    <tr>
+      <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+      <th><span data-i18n="dashboard.1_sec">{{ _('dashboard.1_sec') }}</span></th><th><span data-i18n="dashboard.1_min">{{ _('dashboard.1_min') }}</span></th><th><span data-i18n="dashboard.1_hour">{{ _('dashboard.1_hour') }}</span></th>
+      <th><span data-i18n="dashboard.24_hours">{{ _('dashboard.24_hours') }}</span></th><th><span data-i18n="dashboard.72_hours">{{ _('dashboard.72_hours') }}</span></th><th><span data-i18n="dashboard.7_days">{{ _('dashboard.7_days') }}</span></th><th><span data-i18n="dashboard.30_days">{{ _('dashboard.30_days') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Iron</td><td class="gas-c">-0.0000000131</td><td class="gas-c">-0.000000786</td><td class="gas-c">-0.0000472</td><td class="gas-c">-0.00113</td><td class="gas-c">-0.00339</td><td class="gas-c">-0.00792</td><td class="gas-c">-0.0339</td></tr>
+    <tr><td>Bronze</td><td class="gas-c">-0.0000000109</td><td class="gas-c">-0.000000654</td><td class="gas-c">-0.0000392</td><td class="gas-c">-0.00094</td><td class="gas-c">-0.00282</td><td class="gas-c">-0.00659</td><td class="gas-c">-0.0282</td></tr>
+    <tr><td>Silver</td><td class="gas-c">-0.0000000086</td><td class="gas-c">-0.000000516</td><td class="gas-c">-0.0000309</td><td class="gas-c">-0.00074</td><td class="gas-c">-0.00222</td><td class="gas-c">-0.00520</td><td class="gas-c">-0.0222</td></tr>
+    <tr><td>Gold</td><td class="gas-c">-0.0000000062</td><td class="gas-c">-0.000000372</td><td class="gas-c">-0.0000223</td><td class="gas-c">-0.00053</td><td class="gas-c">-0.00160</td><td class="gas-c">-0.00375</td><td class="gas-c">-0.0160</td></tr>
+    <tr><td>Platinum</td><td class="gas-c">-0.0000000043</td><td class="gas-c">-0.000000258</td><td class="gas-c">-0.0000155</td><td class="gas-c">-0.00037</td><td class="gas-c">-0.00111</td><td class="gas-c">-0.00259</td><td class="gas-c">-0.0111</td></tr>
+    <tr><td>Emerald</td><td class="gas-c">-0.0000000028</td><td class="gas-c">-0.000000168</td><td class="gas-c">-0.0000101</td><td class="gas-c">-0.00024</td><td class="gas-c">-0.00073</td><td class="gas-c">-0.00170</td><td class="gas-c">-0.0073</td></tr>
+    <tr><td>Diamond</td><td class="gas-c">-0.0000000015</td><td class="gas-c">-0.000000090</td><td class="gas-c">-0.0000054</td><td class="gas-c">-0.00013</td><td class="gas-c">-0.00039</td><td class="gas-c">-0.00091</td><td class="gas-c">-0.0039</td></tr>
+      <tr><td>Saphir</td><td class="gas-c">-0.0000000008</td><td class="gas-c">-0.000000048</td><td class="gas-c">-0.0000029</td><td class="gas-c">-0.00007</td><td class="gas-c">-0.00021</td><td class="gas-c">-0.00049</td><td class="gas-c">-0.0021</td></tr>
+      <tr><td>Pearl</td><td class="gas-c">-0.0000000010</td><td class="gas-c">-0.000000062</td><td class="gas-c">-0.0000038</td><td class="gas-c">-0.00009</td><td class="gas-c">-0.00027</td><td class="gas-c">-0.00063</td><td class="gas-c">-0.0027</td></tr>
+  </tbody>
+</table>
+
+<br>
+
+<!-- 📊 Listener Capacity -->
+<div class="tier-card4">
+  <h2 class="gas-c"><span data-i18n="dashboard.listener_capacity_by_tier_13_min_day_for_creators">{{ _('dashboard.listener_capacity_by_tier_13_min_day_for_creators') }}</span></h2>
+        <th><span data-i18n="dashboard.cost_listener_30d">{{ _('dashboard.cost_listener_30d') }}</span></th>
+        <th><span data-i18n="dashboard.max_listeners">{{ _('dashboard.max_listeners') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="gas-c">1.599</td><td class="gas-c">0.000307</td><td>5,216</td></tr>
+      <tr><td><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="gas-c">3.999</td><td class="gas-c">0.000305</td><td>13,114</td></tr>
+      <tr><td><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="gas-c">5.997</td><td class="gas-c">0.000302</td><td>19,838</td></tr>
+      <tr><td><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="gas-c">8.442</td><td class="gas-c">0.000297</td><td>28,369</td></tr>
+      <tr><td>🏆 Platinum</td><td class="gas-c">12.273</td><td class="gas-c">0.000289</td><td>42,478</td></tr>
+      <tr><td>💚 Emerald</td><td class="gas-c">17.580</td><td class="gas-c">0.000282</td><td>62,326</td></tr>
+      <tr><td><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="gas-c">23.238</td><td class="gas-c">0.000275</td><td>84,470</td></tr>
+<tr><td>🔷 Saphir</td><td class="gas-c">30.507</td><td class="gas-c">0.000269</td><td>113,531</td></tr>
+<tr><td><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="gas-c">39.5168</td><td class="gas-c">0.0003</td><td>133,181</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
+<!-- 💬 Tier Interaction Limits -->
+<div class="tier-card3">
+  <h2 class="fuel-c"><span data-i18n="dashboard.tier_interaction_limits_vs_fuel_budget_tier_adjusted">{{ _('dashboard.tier_interaction_limits_vs_fuel_budget_tier_adjusted') }}</span></h2>
+  <table border="1">
+    <thead class="fuel-c">
+      <tr>
+        <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_30d">{{ _('dashboard.fuel_30d') }}</span></th>
+        <th><span data-i18n="dashboard.upload_cost">{{ _('dashboard.upload_cost') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_left">{{ _('dashboard.fuel_left') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_interaction">{{ _('dashboard.fuel_interaction') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_based_interactions">{{ _('dashboard.fuel_based_interactions') }}</span></th>
+        <th><span data-i18n="dashboard.total_interactions_30d">{{ _('dashboard.total_interactions_30d') }}</span></th>
+        <th><span data-i18n="dashboard.final_possible_interactions">{{ _('dashboard.final_possible_interactions') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="fuel-c">1.20</td><td class="fuel-c">0.50</td><td>0.70</td><td class="fuel-c">0.00252</td><td>277</td><td>150</td><td class="mccc-c"><strong>150</strong></td></tr>
+      <tr><td><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="fuel-c">1.56</td><td class="fuel-c">0.75</td><td>0.81</td><td class="fuel-c">0.00242</td><td>334</td><td>210</td><td class="mccc-c"><strong>210</strong></td></tr>
+      <tr><td><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="fuel-c">2.04</td><td class="fuel-c">1.05</td><td>0.99</td><td class="fuel-c">0.00232</td><td>426</td><td>270</td><td class="mccc-c"><strong>270</strong></td></tr>
+      <tr><td><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="fuel-c">3.00</td><td class="fuel-c">1.40</td><td>1.60</td><td class="fuel-c">0.00222</td><td>720</td><td>420</td><td class="mccc-c"><strong>420</strong></td></tr>
+      <tr><td>🏆 Platinum</td><td class="fuel-c">3.72</td><td class="fuel-c">1.80</td><td>1.92</td><td class="fuel-c">0.00212</td><td>905</td><td>480</td><td class="mccc-c"><strong>480</strong></td></tr>
+      <tr><td>💚 Emerald</td><td class="fuel-c">4.68</td><td class="fuel-c">2.25</td><td>2.43</td><td class="fuel-c">0.00202</td><td>1,203</td><td>540</td><td class="mccc-c"><strong>540</strong></td></tr>
+      <tr><td><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="fuel-c">5.40</td><td class="fuel-c">2.75</td><td>2.65</td><td class="fuel-c">0.00191</td><td>1,386</td><td>700</td><td class="mccc-c"><strong>700</strong></td></tr>
+<tr><td>🔷 Saphir</td><td class="fuel-c">6.24</td><td class="fuel-c">3.30</td><td>2.94</td><td class="fuel-c">0.00181</td><td>1,625</td><td>760</td><td class="mccc-c"><strong>760</strong></td></tr>
+<tr><td><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="fuel-c">7.56</td><td class="fuel-c">3.90</td><td>3.45</td><td class="fuel-c">0.00219</td><td>1,920</td><td>898</td><td class="mccc-c"><strong>898</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
+<!-- 🔄 Listening vs Interaction Fuel -->
+<div class="tier-card4">
+  <h2 class="fuel-c"><span data-i18n="dashboard.listening_vs_interaction_fuel_comparison_tier_adjusted">{{ _('dashboard.listening_vs_interaction_fuel_comparison_tier_adjusted') }}</span></h2>
+        <th><span data-i18n="dashboard.total_used_listening">{{ _('dashboard.total_used_listening') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_left">{{ _('dashboard.fuel_left') }}</span></th>
+        <th><span data-i18n="dashboard.max_interactions_fuel_left">{{ _('dashboard.max_interactions_fuel_left') }}</span></th>
+        <th><span data-i18n="dashboard.tier_limit">{{ _('dashboard.tier_limit') }}</span></th>
+        <th><span data-i18n="dashboard.final_interactions">{{ _('dashboard.final_interactions') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="fuel-c">1.20</td><td>1.21</td><td>1.21</td><td>❌ -0.01</td><td>0</td><td>150</td><td>0</td></tr>
+      <tr><td><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="fuel-c">1.56</td><td>1.16</td><td>1.16</td><td>✅ 0.40</td><td>165</td><td>210</td><td>165</td></tr>
+      <tr><td><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="fuel-c">2.04</td><td>1.11</td><td>1.11</td><td>✅ 0.93</td><td>400</td><td>270</td><td>270</td></tr>
+      <tr><td><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="fuel-c">3.00</td><td>1.06</td><td>1.06</td><td>✅ 1.94</td><td>871</td><td>420</td><td>420</td></tr>
+      <tr><td>🏆 Platinum</td><td class="fuel-c">3.72</td><td>1.02</td><td>1.02</td><td>✅ 2.70</td><td>1,274</td><td>480</td><td>480</td></tr>
+      <tr><td>💚 Emerald</td><td class="fuel-c">4.68</td><td>0.97</td><td>0.97</td><td>✅ 3.71</td><td>1,837</td><td>540</td><td>540</td></tr>
+      <tr><td><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="fuel-c">5.40</td><td>0.92</td><td>0.92</td><td>✅ 4.48</td><td>2,341</td><td>700</td><td>700</td></tr>
+<tr><td>🔷 Saphir</td><td class="fuel-c">6.24</td><td>0.87</td><td>0.87</td><td>✅ 5.37</td><td>2,963</td><td>760</td><td>760</td></tr>
+<tr><td><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="fuel-c">7.56</td><td>1.05</td><td>1.05</td><td>✅ 6.51</td><td>3,500</td><td>898</td><td>898</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
+<!-- 🔧 FUEL Compared With Possible Interactions -->
+<div class="tier-card2">
+  <h2 class="fuel-c"><span data-i18n="dashboard.fuel_compared_with_possible_interactions_tier_adjusted">{{ _('dashboard.fuel_compared_with_possible_interactions_tier_adjusted') }}</span></h2>
+        <th><span data-i18n="dashboard.listening_cost">{{ _('dashboard.listening_cost') }}</span></th>
+        <th><span data-i18n="dashboard.upload_cost">{{ _('dashboard.upload_cost') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_left">{{ _('dashboard.fuel_left') }}</span></th>
+        <th><span data-i18n="dashboard.interactions_possible">{{ _('dashboard.interactions_possible') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="fuel-c">1.20</td><td>1.21</td><td>0.50</td><td>❌ -0.51</td><td>0</td></tr>
+      <tr><td><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="fuel-c">1.56</td><td>1.16</td><td>0.75</td><td>❌ -0.35</td><td>0</td></tr>
+      <tr><td><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="fuel-c">2.04</td><td>1.11</td><td>1.05</td><td>❌ -0.12</td><td>0</td></tr>
+      <tr><td><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="fuel-c">3.00</td><td>1.06</td><td>1.40</td><td>✅ 0.54</td><td>243</td></tr>
+      <tr><td>🏆 Platinum</td><td class="fuel-c">3.72</td><td>1.02</td><td>1.80</td><td>✅ 0.90</td><td>425</td></tr>
+      <tr><td>💚 Emerald</td><td class="fuel-c">4.68</td><td>0.97</td><td>2.25</td><td>✅ 1.46</td><td>723</td></tr>
+      <tr><td><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="fuel-c">5.40</td><td>0.92</td><td>2.75</td><td>✅ 1.73</td><td>1,140</td></tr>
+<tr><td>🔷 Saphir</td><td class="fuel-c">6.24</td><td>0.87</td><td>3.30</td><td>✅ 2.07</td><td>1,140</td></tr>
+<tr><td><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="fuel-c">7.56</td><td>1.05</td><td>3.90</td><td>✅ 2.51</td><td>1,350</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
+<!-- 🧱 FUEL Compared With Possible Uploads -->
+<div class="tier-card2">
+  <h2 class="gas-c"><span data-i18n="dashboard.fuel_compared_with_possible_uploads_tier_adjusted">{{ _('dashboard.fuel_compared_with_possible_uploads_tier_adjusted') }}</span></h2>
+  <table border="1">
+    <thead class="gas-c">
+      <tr>
+        <th><span data-i18n="dashboard.tier">{{ _('dashboard.tier') }}</span></th>
+        <th><span data-i18n="dashboard.fuel_30d">{{ _('dashboard.fuel_30d') }}</span></th>
+        <th><span data-i18n="dashboard.upload_cost">{{ _('dashboard.upload_cost') }}</span></th>
+        <th><span data-i18n="dashboard.uploads_possible">{{ _('dashboard.uploads_possible') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span data-i18n="dashboard.iron">{{ _('dashboard.iron') }}</span></td><td class="gas-c">1.20</td><td class="gas-c">0.50</td><td class="itc-c">2</td></tr>
+      <tr><td><span data-i18n="dashboard.bronze">{{ _('dashboard.bronze') }}</span></td><td class="gas-c">1.56</td><td class="gas-c">0.75</td><td class="itc-c">2</td></tr>
+      <tr><td><span data-i18n="dashboard.silver">{{ _('dashboard.silver') }}</span></td><td class="gas-c">2.04</td><td class="gas-c">1.05</td><td class="itc-c">1</td></tr>
+      <tr><td><span data-i18n="dashboard.gold">{{ _('dashboard.gold') }}</span></td><td class="gas-c">3.00</td><td class="gas-c">1.40</td><td class="itc-c">2</td></tr>
+      <tr><td><span data-i18n="dashboard.platinum">{{ _('dashboard.platinum') }}</span></td><td class="gas-c">3.72</td><td class="gas-c">1.80</td><td class="itc-c">2</td></tr>
+      <tr><td><span data-i18n="dashboard.emerald">{{ _('dashboard.emerald') }}</span></td><td class="gas-c">4.68</td><td class="gas-c">2.25</td><td class="itc-c">2</td></tr>
+      <tr><td><span data-i18n="dashboard.diamond">{{ _('dashboard.diamond') }}</span></td><td class="gas-c">5.40</td><td class="gas-c">2.75</td><td class="itc-c">1</td></tr>
+<tr><td><span data-i18n="dashboard.saphir">{{ _('dashboard.saphir') }}</span></td><td class="gas-c">6.24</td><td class="gas-c">3.30</td><td class="itc-c">1</td></tr>
+<tr><td><span data-i18n="dashboard.pearl">{{ _('dashboard.pearl') }}</span></td><td class="gas-c">7.56</td><td class="gas-c">3.90</td><td class="itc-c">1</td></tr>
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

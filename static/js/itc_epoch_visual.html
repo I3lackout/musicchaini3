@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch_visual.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ ITC Epoch System Dashboard</h1>
+            <p>Dual-Sided Block Architecture: Pentablock Generation ↔ Governance Allocation</p>
+        </div>
+        
+        {% if dashboard_data.current_epoch %}
+        <div class="dual-block">
+            <h3 class="current-epoch-title">
+                Current Epoch: {{ dashboard_data.current_epoch.epoch_id }}
+                <span class="status-badge status-{{ dashboard_data.current_epoch.status }}">
+                    {{ dashboard_data.current_epoch.status }}
+                </span>
+            </h3>
+            
+            <div class="dual-block-container">
+                <!-- Left Side: Source/Inflow -->
+                <div class="block-side source-side">
+                    <h4>📥 Sources (Inflow)</h4>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Total ITC In</span>
+                        <span class="metric-value">{{ "%.2f"|format(dashboard_data.current_epoch.itc_in_total) }} ITC</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Pentablock Fees</span>
+                        <span class="metric-value">{{ dashboard_data.current_epoch.source_count or 0 }} entries</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Treasury Before</span>
+                        <span class="metric-value">{{ "%.2f"|format(dashboard_data.current_epoch.treasury_balance_before) }} ITC</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Treasury After</span>
+                        <span class="metric-value">{{ "%.2f"|format(dashboard_data.current_epoch.treasury_balance_after) }} ITC</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Net Change</span>
+                        <span class="metric-value {% if dashboard_data.current_epoch.treasury_balance_after > dashboard_data.current_epoch.treasury_balance_before %}positive{% else %}negative{% endif %}">
+                            {{ "%.2f"|format(dashboard_data.current_epoch.treasury_balance_after - dashboard_data.current_epoch.treasury_balance_before) }} ITC
+                        </span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-success process-pentablocks-btn">
+                            🔄 Process Pentablocks
+                        </button>
+                        {% if dashboard_data.current_epoch and dashboard_data.current_epoch.status == 'open' %}
+                        <button class="btn btn-warning close-epoch-btn" data-epoch-id="{{ dashboard_data.current_epoch.epoch_id }}">
+                            🔒 Close Epoch
+                        </button>
+                        {% endif %}
+                        <button class="btn btn-primary create-allocation-btn">
+                            💰 Create Allocation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Governance/Outflow -->
+                <div class="block-side governance-side">
+                    <h4>📤 Governance (Outflow)</h4>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Total ITC Out</span>
+                        <span class="metric-value">{{ "%.2f"|format(dashboard_data.current_epoch.itc_out_total) }} ITC</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Allocations</span>
+                        <span class="metric-value">{{ dashboard_data.current_epoch.allocation_count or 0 }} entries</span>
+                    </div>
+                    
+                    <div class="metric">
+                        <span class="metric-label">Treasury After</span>
+                        <span class="metric-value">{{ "%.2f"|format(dashboard_data.current_epoch.treasury_balance_after) }} ITC</span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-secondary create-epoch-btn">
+                            🆕 Create New Epoch
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Treasury Strip -->
+            <div class="treasury-strip">
+                <strong>Net Change:</strong> 
+                {% set net_change = dashboard_data.current_epoch.itc_net_change %}
+                {% if net_change > 0 %}
+                    <span class="positive-net-change">+{{ "%.2f"|format(net_change) }} ITC 📈</span>
+                {% elif net_change < 0 %}
+                    <span class="negative-net-change">{{ "%.2f"|format(net_change) }} ITC 📉</span>
+                {% else %}
+                    <span>{{ "%.2f"|format(net_change) }} ITC ➡️</span>
+                {% endif %}
+                
+                <span class="current-treasury">
+                    <strong>Current Treasury:</strong> {{ "%.2f"|format(dashboard_data.treasury_balance) }} ITC
+                </span>
+            </div>
+        </div>
+        {% else %}
+        <div class="dual-block">
+            <div class="empty-state">
+                <h3>No Active Epoch</h3>
+                <p>Create a new epoch to start tracking ITC generation and governance allocations.</p>
+                <button class="btn btn-primary create-epoch-btn">
+                    🆕 Create New Epoch
+                </button>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="dashboard-grid">
+            <!-- System Overview -->
+            <div class="card">
+                <h3>📊 System Overview</h3>
+                
+                <div class="metric">
+                    <span class="metric-label">Current Treasury</span>
+                    <span class="metric-value">{{ "%.2f"|format(dashboard_data.treasury_balance) }} ITC</span>
+                </div>
+                
+                <div class="metric">
+                    <span class="metric-label">24h Inflow</span>
+                    <span class="metric-value">{{ "%.2f"|format(dashboard_data.total_itc_in_24h) }} ITC</span>
+                </div>
+                
+                <div class="metric">
+                    <span class="metric-label">24h Outflow</span>
+                    <span class="metric-value">{{ "%.2f"|format(dashboard_data.total_itc_out_24h) }} ITC</span>
+                </div>
+                
+                <div class="metric">
+                    <span class="metric-label">24h Net Change</span>
+                    <span class="metric-value">
+                        {% set net_24h = dashboard_data.net_change_24h %}
+                        {% if net_24h > 0 %}
+                            <span class="positive-net-change">+{{ "%.2f"|format(net_24h) }}</span>
+                        {% elif net_24h < 0 %}
+                            <span class="negative-net-change">{{ "%.2f"|format(net_24h) }}</span>
+                        {% else %}
+                            {{ "%.2f"|format(net_24h) }}
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="metric">
+                    <span class="metric-label">Total Epochs</span>
+                    <span class="metric-value">{{ dashboard_data.epoch_count }}</span>
+                </div>
+            </div>
+            
+            <!-- Recent Epochs -->
+            <div class="card">
+                <h3>🕐 Recent Epochs</h3>
+                
+                <div class="epoch-list">
+                    {% if dashboard_data.recent_epochs %}
+                        {% for epoch in dashboard_data.recent_epochs %}
+                        <div class="epoch-info">
+                            <h4>{{ epoch.epoch_id }}</h4>
+                            <div class="epoch-meta">
+                                <span class="status-badge status-{{ epoch.status }}">{{ epoch.status }}</span>
+                                <span class="epoch-date">{{ epoch.created_at.strftime('%Y-%m-%d %H:%M') if epoch.created_at else 'N/A' }}</span>
+                            </div>
+                            <div class="epoch-metrics">
+                                <span class="metric-small">In: {{ "%.2f"|format(epoch.itc_in_total) }} ITC</span>
+                                <span class="metric-small">Out: {{ "%.2f"|format(epoch.itc_out_total) }} ITC</span>
+                            </div>
+                        </div>
+                        <div class="epoch-actions">
+                            <button class="btn btn-sm btn-primary view-epoch-btn" data-epoch-id="{{ epoch.epoch_id }}">
+                                👁️ View
+                            </button>
+                            {% if epoch.status == 'open' %}
+                            <button class="btn btn-sm btn-warning close-epoch-btn" data-epoch-id="{{ epoch.epoch_id }}">
+                                🔒 Close
+                            </button>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <p>No epochs found</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="actions">
+                    <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-primary">
+                        📋 View All Epochs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/itc_epoch_visual.js') }}"></script>
+</body>
+</html>

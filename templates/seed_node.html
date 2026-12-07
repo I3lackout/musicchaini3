@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}seed_node{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seed_node.css') }}?v=20260708b">
+
+<section class="seed-node-page">
+  <header class="seed-header">
+    <h1><span data-i18n="seed_node.seed_a_node">{{ _('seed_node.seed_a_node') }}</span></h1>
+    <p class="seed-tagline"><span data-i18n="seed_node.seed_tagline">{{ _('seed_node.seed_tagline') }}</span></p>
+  </header>
+
+  <div class="seed-grid">
+    <article class="seed-card seed-card-invite">
+      <h2><span data-i18n="seed_node.your_node_code">{{ _('seed_node.your_node_code') }}</span></h2>
+      <p class="seed-code" title="{{ _('seed_node.your_node_code') }}">{{ dashboard.invite_code }}</p>
+      <p class="seed-muted"><span data-i18n="seed_node.share_link_hint">{{ _('seed_node.share_link_hint') }}</span></p>
+      <a class="seed-link" href="{{ share_url }}">{{ share_url }}</a>
+      <p><a class="seed-link" href="{{ url_for('seed_node.referral_grants_page') }}">Discovery referral grants</a></p>
+      <ul class="seed-stats">
+        <li><strong>{{ dashboard.validated_nodes }}</strong><span data-i18n="seed_node.validated_nodes">{{ _('seed_node.validated_nodes') }}</span></li>
+        <li><strong>{{ dashboard.pending_nodes }}</strong><span data-i18n="seed_node.growing_pending">{{ _('seed_node.growing_pending') }}</span></li>
+      </ul>
+      {% if dashboard.badge %}
+      <p class="seed-badge"><span data-i18n="seed_node.badge_{{ dashboard.badge.slug }}">{{ _('seed_node.badge_' ~ dashboard.badge.slug) }}</span></p>
+      {% endif %}
+    </article>
+
+    <article class="seed-card">
+      <h2><span data-i18n="seed_node.network_impact">{{ _('seed_node.network_impact') }}</span></h2>
+      <ul class="seed-impact">
+        <li><span data-i18n="seed_node.network_nodes">{{ _('seed_node.network_nodes') }}</span> <strong>+1</strong><span data-i18n="seed_node.per_validated_friend">{{ _('seed_node.per_validated_friend') }}</span></li>
+        <li><span data-i18n="seed_node.validation_power">{{ _('seed_node.validation_power') }}</span> <strong>+1</strong></li>
+        <li><span data-i18n="seed_node.community_size">{{ _('seed_node.community_size') }}</span> <strong>+1</strong></li>
+        <li><span data-i18n="seed_node.music_discovery">{{ _('seed_node.music_discovery') }}</span> <strong>+1</strong></li>
+      </ul>
+      <p class="seed-muted"><span data-i18n="seed_node.network_impact_note">{{ _('seed_node.network_impact_note') }}</span></p>
+    </article>
+
+    {% set p2 = dashboard.rewards.phase2 %}
+    <article class="seed-card seed-card-wide">
+      <h2><span data-i18n="seed_node.phase_2_validation_rewards">{{ _('seed_node.phase_2_validation_rewards') }}</span></h2>
+      <p class="seed-muted"><span data-i18n="seed_node.one">{{ _('seed_node.one') }}</span> <code>network.node_validated</code> <span data-i18n="seed_node.event_pays">{{ _('seed_node.event_pays') }}</span> <strong><span data-i18n="seed_node.both_wallets">{{ _('seed_node.both_wallets') }}</span></strong> <span data-i18n="seed_node.wallets_from_isystem3">{{ _('seed_node.wallets_from_isystem3') }}</span></p>
+
+      <h3 class="seed-subhead"><span data-i18n="seed_node.validation_cross_head">{{ _('seed_node.validation_cross_head') }}</span></h3>
+      <div class="seed-reward-grid seed-reward-cross">
+        <div class="seed-reward-col">
+          <h4><span data-i18n="seed_node.they_receive">{{ _('seed_node.they_receive') }}</span> <small><span data-i18n="seed_node.invitee_wallet">{{ _('seed_node.invitee_wallet') }}</span></small></h4>
+          <ul class="seed-reward-list">
+            {% for line in p2.friend_receives %}
+            <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="seed-reward-col">
+          <h4><span data-i18n="seed_node.you_receive">{{ _('seed_node.you_receive') }}</span> <small>{{ _('seed_node.inviter_role', role=dashboard.primary_role) }}</small></h4>
+          <ul class="seed-reward-list">
+            {% for line in p2.you_receive_as_inviter %}
+            <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+            {% else %}
+            <li class="seed-muted"><span data-i18n="seed_node.no_inviter_payout_configured">{{ _('seed_node.no_inviter_payout_configured') }}</span></li>
+            {% endfor %}
+          </ul>
+          <p class="seed-muted"><span data-i18n="seed_node.inviter_role_note">{{ _('seed_node.inviter_role_note') }}</span></p>
+        </div>
+      </div>
+
+      {% if p2.show_as_invitee %}
+      <h3 class="seed-subhead"><span data-i18n="seed_node.when_you_validate">{{ _('seed_node.when_you_validate') }}</span> <small><span data-i18n="seed_node.your_invitation">{{ _('seed_node.your_invitation') }}</span></small></h3>
+      <div class="seed-reward-grid seed-reward-cross">
+        <div class="seed-reward-col">
+          <h4><span data-i18n="seed_node.you_receive">{{ _('seed_node.you_receive') }}</span> <small><span data-i18n="seed_node.invitee_wallet">{{ _('seed_node.invitee_wallet') }}</span></small></h4>
+          <ul class="seed-reward-list">
+            {% for line in p2.you_receive_as_invitee %}
+            <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="seed-reward-col">
+          <h4>{{ _('seed_node.inviter_receives', username=p2.your_inviter_username) }} <small>{{ _('seed_node.inviter_role', role=p2.your_inviter_role) }}</small></h4>
+          <ul class="seed-reward-list">
+            {% for line in p2.your_inviter_receives %}
+            <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+            {% endfor %}
+          </ul>
+          <p class="seed-muted"><span data-i18n="seed_node.inviter_role_note">{{ _('seed_node.inviter_role_note') }}</span></p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if p2.cascade_depth_preview %}
+      <h3 class="seed-subhead"><span data-i18n="seed_node.cascade_friends_of_friends">{{ _('seed_node.cascade_friends_of_friends') }}</span> <small><span data-i18n="seed_node.3_per_hop">{{ _('seed_node.3_per_hop') }}</span></small></h3>
+      <p class="seed-muted"><span data-i18n="seed_node.cascade_note">{{ _('seed_node.cascade_note') }}</span></p>
+      <div class="seed-cascade-preview">
+        {% for row in p2.cascade_depth_preview %}
+        <div class="seed-cascade-row">
+          <span class="seed-cascade-depth">{{ _('seed_node.depth_row', depth=row.depth, pct=row.pct) }}</span>
+          <ul class="seed-reward-list seed-reward-inline">
+            {% for line in row.lines %}
+            <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+
+    {% set e = dashboard.earnings %}
+    <article class="seed-card seed-card-wide">
+      <h2><span data-i18n="seed_node.your_seed_node_earnings">{{ _('seed_node.your_seed_node_earnings') }}</span></h2>
+      {% if e.has_any %}
+      <div class="seed-earnings-totals">
+        <h3 class="seed-subhead"><span data-i18n="seed_node.earnings_totals_head">{{ _('seed_node.earnings_totals_head') }}</span></h3>
+        <ul class="seed-reward-list seed-reward-inline">
+          {% for line in e.totals %}
+          <li><strong>{{ line.amount }}</strong> {{ line.label }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if e.as_invitee %}
+      <h3 class="seed-subhead"><span data-i18n="seed_node.as_invitee">{{ _('seed_node.as_invitee') }}</span> <small><span data-i18n="seed_node.when_you_validated">{{ _('seed_node.when_you_validated') }}</span></small></h3>
+      <ul class="seed-earnings-list">
+        <li>
+          <span class="seed-earn-label"><span data-i18n="seed_node.validation">{{ _('seed_node.validation') }}</span></span>
+          <span class="seed-earn-amounts">
+            {% for line in e.as_invitee.validation %}
+            <span><strong>{{ line.amount }}</strong> {{ line.label }}</span>
+            {% endfor %}
+          </span>
+        </li>
+        {% if e.as_invitee.rooted %}
+        <li>
+          <span class="seed-earn-label"><span data-i18n="seed_node.rooted_30d">{{ _('seed_node.rooted_30d') }}</span></span>
+          <span class="seed-earn-amounts">
+            {% for line in e.as_invitee.rooted %}
+            <span><strong>{{ line.amount }}</strong> {{ line.label }}</span>
+            {% endfor %}
+          </span>
+        </li>
+        {% endif %}
+      </ul>
+      {% endif %}
+
+      {% if e.direct_invites %}
+      <h3 class="seed-subhead"><span data-i18n="seed_node.direct_invites">{{ _('seed_node.direct_invites') }}</span> <small>{{ _('seed_node.direct_validated_count', count=e.direct_count) }}</small></h3>
+      <ul class="seed-earnings-list seed-earnings-per-user">
+        {% for row in e.direct_invites %}
+        <li>
+          <div class="seed-earn-user">
+            <strong>{{ row.username }}</strong>
+            <small>{{ row.state }}{% if row.validated_at %} · {{ row.validated_at[:10] }}{% endif %}</small>
+          </div>
+          <div class="seed-earn-breakdown">
+            <span class="seed-earn-label"><span data-i18n="seed_node.you_earned">{{ _('seed_node.you_earned') }}</span></span>
+            <span class="seed-earn-amounts">
+              {% for line in row.validation %}
+              <span><strong>{{ line.amount }}</strong> {{ line.label }}</span>
+              {% endfor %}
+            </span>
+            {% if row.rooted %}
+            <span class="seed-earn-label"><span data-i18n="seed_node.rooted">{{ _('seed_node.rooted') }}</span></span>
+            <span class="seed-earn-amounts">
+              {% for line in row.rooted %}
+              <span><strong>{{ line.amount }}</strong> {{ line.label }}</span>
+              {% endfor %}
+            </span>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if e.cascade %}
+      <h3 class="seed-subhead"><span data-i18n="seed_node.cascade_upstream">{{ _('seed_node.cascade_upstream') }}</span> <small>{{ _('seed_node.cascade_payouts_count', count=e.cascade_count) }}</small></h3>
+      <ul class="seed-earnings-list seed-earnings-per-user">
+        {% for row in e.cascade %}
+        <li>
+          <div class="seed-earn-user">
+            <strong>{{ row.username }}</strong>
+            <small>{{ _('seed_node.depth_meta', depth=row.depth, pct=row.multiplier_pct) }}{% if row.at %} · {{ row.at[:10] }}{% endif %}</small>
+          </div>
+          <span class="seed-earn-amounts">
+            {% for line in row.lines %}
+            <span><strong>{{ line.amount }}</strong> {{ line.label }}</span>
+            {% endfor %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% else %}
+      <p class="seed-muted"><span data-i18n="seed_node.no_earnings_yet">{{ _('seed_node.no_earnings_yet') }}</span></p>
+      {% endif %}
+    </article>
+
+    <article class="seed-card seed-card-wide">
+      <h2>{{ _('seed_node.rooted_top_head', limit=dashboard.top313.limit) }}</h2>
+      <ul class="seed-impact">
+        <li><strong>{{ dashboard.rooted_nodes }}</strong><span data-i18n="seed_node.rooted_nodes_30_day_active_friends">{{ _('seed_node.rooted_nodes_30_day_active_friends') }}</span></li>
+        <li>{{ _('seed_node.rooted_friend_bonus', amount=dashboard.rewards.rooted_invitee.mccc) }}</li>
+        <li><span data-i18n="seed_node.your_rooted_bonus">{{ _('seed_node.your_rooted_bonus') }}</span>
+          {% if dashboard.rewards.rooted_inviter.fuel != '0' %}{{ dashboard.rewards.rooted_inviter.fuel }} Fuel{% endif %}
+          {% if dashboard.rewards.rooted_inviter.gas != '0' %}{% if dashboard.rewards.rooted_inviter.fuel != '0' %}, {% endif %}{{ dashboard.rewards.rooted_inviter.gas }} Gas{% endif %}
+          · {{ dashboard.rewards.rooted_inviter.mccc }} McCC
+        </li>
+        {% if dashboard.network_rank %}
+        <li>{{ _('seed_node.network_rank_line', rank=dashboard.network_rank, nodes=dashboard.network_rank_nodes) }}</li>
+        {% endif %}
+        {% if dashboard.top313.awarded %}
+        <li class="seed-badge">{{ _('seed_node.top_milestone_claimed', limit=dashboard.top313.limit) }}</li>
+        {% elif dashboard.top313.in_top %}
+        <li>{{ _('seed_node.top_milestone_eligible', limit=dashboard.top313.limit) }}</li>
+        {% endif %}
+      </ul>
+    </article>
+
+    {% if dashboard.my_progress %}
+    <article class="seed-card seed-card-wide">
+      <h2><span data-i18n="seed_node.your_activation_phase_1">{{ _('seed_node.your_activation_phase_1') }}</span></h2>
+      {% if dashboard.my_activation and dashboard.my_activation.state == 'validated' %}
+      <p class="seed-badge"><span data-i18n="seed_node.node_validated">{{ _('seed_node.node_validated') }}</span></p>
+      {% elif validation and validation.state == 'error' %}
+      <p class="seed-muted">{{ validation.message }}</p>
+      {% else %}
+      <div class="seed-progress-bar" style="--pct: {{ dashboard.my_progress.percent }}%"></div>
+      <p>{{ _('seed_node.activation_progress', pct=dashboard.my_progress.percent) }}</p>
+      <ul class="seed-checklist">
+        {% set c = dashboard.my_progress.checks %}
+        <li class="{{ 'done' if c.email_verified else '' }}"><span data-i18n="seed_node.verify_email">{{ _('seed_node.verify_email') }}</span></li>
+        <li class="{{ 'done' if c.profile_picture else '' }}"><span data-i18n="seed_node.profile_picture">{{ _('seed_node.profile_picture') }}</span></li>
+        <li class="{{ 'done' if c.listen_seconds >= 1800 else '' }}">{{ _('seed_node.listen_30_min', minutes=(c.listen_seconds / 60) | round(1)) }}</li>
+        <li class="{{ 'done' if c.likes >= 3 else '' }}">{{ _('seed_node.like_3_tracks', count=c.likes) }}</li>
+        <li class="{{ 'done' if c.comments >= 1 else '' }}">{{ _('seed_node.comment_once', count=c.comments) }}</li>
+      </ul>
+      <button type="button" class="btnbtn-success" id="btnValidateNode"><span data-i18n="seed_node.validate_node">{{ _('seed_node.validate_node') }}</span></button>
+      {% endif %}
+    </article>
+    {% endif %}
+
+    <article class="seed-card seed-card-wide">
+      <h2><span data-i18n="seed_node.invitation_badges">{{ _('seed_node.invitation_badges') }}</span></h2>
+      <ul class="seed-badges">
+        {% for b in dashboard.badges %}
+        <li class="{{ 'earned' if b.earned else '' }}"><span data-i18n="seed_node.badge_{{ b.slug }}">{{ _('seed_node.badge_' ~ b.slug) }}</span>{{ _('seed_node.badge_nodes', threshold=b.threshold) }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="seed-card seed-card-wide">
+      <h2><span data-i18n="seed_node.your_network_tree">{{ _('seed_node.your_network_tree') }}</span></h2>
+      <div id="networkTree" class="seed-tree" data-tree='{{ dashboard.tree | tojson }}' data-empty-key="seed_node.no_branches_yet" data-error-key="seed_node.tree_unavailable"></div>
+    </article>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/seed_node.js') }}?v=20260708b"></script>
+{% endblock %}

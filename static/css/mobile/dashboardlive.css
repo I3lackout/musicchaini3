@@ -1,0 +1,24 @@
+/**
+ * Mobile overrides for dashboardlive
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .dashboard-nav,
+body.mc-mobile-web .live-metricz-header {
+  position: sticky;
+  top: var(--mc-mobile-nav-height, 52px);
+}
+
+body.mc-mobile-web .stats-grid,
+body.mc-mobile-web .metricz-grid,
+body.mc-mobile-web .live-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body.mc-mobile-web .live-metricz-panel,
+body.mc-mobile-web .metricz-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+}

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 MusicChain Causal Mesh - Universe Inspector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@latest/standalone/umd/vis-network.min.js"></script>
+    <script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+    <style>
+        .causal-node {
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .status-committed { border-left: 4px solid #10b981; }
+        .status-rejected { border-left: 4px solid #ef4444; }
+        .status-pending { border-left: 4px solid #f59e0b; }
+        .status-rolled_back { border-left: 4px solid #8b5cf6; }
+        
+        .timeline-epoch {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .authority-rust { background-color: #dc2626; }
+        .authority-python { background-color: #059669; }
+        .authority-js { background-color: #7c3aed; }
+        
+        .mesh-container {
+            height: 600px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                🌐 MusicChain Causal Mesh
+            </h1>
+            <p class="text-gray-600">
+                Universe Inspector - See the causal flow of mutations, epochs, and authority domains
+            </p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-sm font-medium text-gray-500 mb-2"><span data-i18n="causal_mesh.total_transitions">{{ _('causal_mesh.total_transitions') }}</span></h3>
+                <p class="text-2xl font-bold text-blue-600" id="total-transitions">-</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-sm font-medium text-gray-500 mb-2"><span data-i18n="causal_mesh.active_epoch">{{ _('causal_mesh.active_epoch') }}</span></h3>
+                <p class="text-2xl font-bold text-purple-600" id="current-epoch">-</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-sm font-medium text-gray-500 mb-2"><span data-i18n="causal_mesh.deterministic_violations">{{ _('causal_mesh.deterministic_violations') }}</span></h3>
+                <p class="text-2xl font-bold text-red-600" id="violations">0</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-sm font-medium text-gray-500 mb-2"><span data-i18n="causal_mesh.reality_reproducible">{{ _('causal_mesh.reality_reproducible') }}</span></h3>
+                <p class="text-2xl font-bold text-green-600" id="reality-status">✓</p>
+            </div>
+        </div>
+
+        <!-- Main Content Tabs -->
+        <div class="bg-white rounded-lg shadow mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="flex -mb-px">
+                    <button onclick="showTab('mesh')" class="tab-btn py-2 px-4 border-b-2 border-blue-500 text-blue-600 font-medium" data-tab="mesh">
+                        Causal Mesh
+                    </button>
+                    <button onclick="showTab('timeline')" class="tab-btn py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="timeline">
+                        Timeline
+                    </button>
+                    <button onclick="showTab('capabilities')" class="tab-btn py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="capabilities">
+                        Capabilities
+                    </button>
+                    <button onclick="showTab('replay')" class="tab-btn py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="replay">
+                        Replay Analysis
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Causal Mesh Tab -->
+            <div id="mesh-tab" class="tab-content p-6">
+                <div class="mb-4 flex justify-between items-center">
+                    <h2 class="text-xl font-semibold"><span data-i18n="causal_mesh.causal_flow_visualization">{{ _('causal_mesh.causal_flow_visualization') }}</span></h2>
+                    <div class="flex gap-2">
+                        <button onclick="refreshMesh()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                            🔄 Refresh
+                        </button>
+                        <button onclick="exportMesh()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                            📊 Export
+                        </button>
+                    </div>
+                </div>
+                <div id="causal-mesh" class="mesh-container"></div>
+            </div>
+
+            <!-- Timeline Tab -->
+            <div id="timeline-tab" class="tab-content p-6 hidden">
+                <div class="mb-4">
+                    <h2 class="text-xl font-semibold mb-4"><span data-i18n="causal_mesh.execution_timeline_by_epoch">{{ _('causal_mesh.execution_timeline_by_epoch') }}</span></h2>
+                    <div id="timeline-container" class="space-y-4">
+                        <!-- Timeline items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capabilities Tab -->
+            <div id="capabilities-tab" class="tab-content p-6 hidden">
+                <div class="mb-4">
+                    <h2 class="text-xl font-semibold mb-4"><span data-i18n="causal_mesh.capability_mutation_history">{{ _('causal_mesh.capability_mutation_history') }}</span></h2>
+                    <div id="capabilities-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Capability cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replay Analysis Tab -->
+            <div id="replay-tab" class="tab-content p-6 hidden">
+                <div class="mb-4">
+                    <h2 class="text-xl font-semibold mb-4"><span data-i18n="causal_mesh.replay_verification_results">{{ _('causal_mesh.replay_verification_results') }}</span></h2>
+                    <div class="mb-4">
+                        <button onclick="runReplayVerification()" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+                            ⚡ Run Replay Verification
+                        </button>
+                    </div>
+                    <div id="replay-results" class="space-y-4">
+                        <!-- Replay results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transition Details Modal -->
+        <div id="transition-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold"><span data-i18n="causal_mesh.transition_details">{{ _('causal_mesh.transition_details') }}</span></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        ✕
+                    </button>
+                </div>
+                <div id="modal-content">
+                    <!-- Transition details will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'mesh';
+        let meshData = null;
+        let timelineData = null;
+        let capabilitiesData = null;
+        let network = null;
+
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.remove('border-transparent', 'text-gray-500');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('border-blue-500', 'text-blue-600');
+            
+            currentTab = tabName;
+            
+            // Load tab-specific data
+            if (tabName === 'mesh' && !network) {
+                loadCausalMesh();
+            } else if (tabName === 'timeline' && !timelineData) {
+                loadTimeline();
+            } else if (tabName === 'capabilities' && !capabilitiesData) {
+                loadCapabilities();
+            }
+        }
+
+        // Load causal mesh data
+        async function loadCausalMesh() {
+            try {
+                const response = await fetch('/utility/causal-mesh');
+                const data = await response.json();
+                
+                if (data.success) {
+                    meshData = data.causal_mesh;
+                    updateStats(meshData);
+                    renderCausalMesh(meshData);
+                } else {
+                    console.error('Failed to load causal mesh:', data.error);
+                }
+            } catch (error) {
+                console.error('Error loading causal mesh:', error);
+            }
+        }
+
+        // Load timeline data
+        async function loadTimeline() {
+            try {
+                const response = await fetch('/utility/causal-mesh');
+                const data = await response.json();
+                
+                if (data.success) {
+                    timelineData = data.causal_mesh;
+                    renderTimeline(timelineData);
+                }
+            } catch (error) {
+                console.error('Error loading timeline:', error);
+            }
+        }
+
+        // Load capabilities data
+        async function loadCapabilities() {
+            try {
+                const response = await fetch('/utility/causal-mesh');
+                const data = await response.json();
+                
+                if (data.success) {
+                    capabilitiesData = data.causal_mesh;
+                    renderCapabilities(capabilitiesData);
+                }
+            } catch (error) {
+                console.error('Error loading capabilities:', error);
+            }
+        }
+
+        // Update statistics
+        function updateStats(data) {
+            document.getElementById('total-transitions').textContent = data.universe_inspector.total_transitions;
+            document.getElementById('current-epoch').textContent = Math.max(...data.execution_timeline.map(t => t.execution_epoch));
+            
+            const violations = data.execution_timeline.filter(t => t.status === 'rejected' || t.status === 'rolled_back').length;
+            document.getElementById('violations').textContent = violations;
+            
+            const realityReproducible = violations === 0;
+            document.getElementById('reality-status').textContent = realityReproducible ? '✓' : '⚠';
+            document.getElementById('reality-status').className = `text-2xl font-bold ${realityReproducible ? 'text-green-600' : 'text-yellow-600'}`;
+        }
+
+        // Render causal mesh network
+        function renderCausalMesh(data) {
+            const container = document.getElementById('causal-mesh');
+            
+            // Create nodes and edges
+            const nodes = new vis.DataSet();
+            const edges = new vis.DataSet();
+            
+            // Add capability nodes
+            Object.entries(data.authority_domains).forEach(([capId, capInfo]) => {
+                nodes.add({
+                    id: `cap-${capId}`,
+                    label: `🔧 ${capId}`,
+                    color: getAuthorityColor(capInfo.authority),
+                    shape: 'box',
+                    font: { size: 12, color: 'white' },
+                    margin: 10
+                });
+            });
+            
+            // Add transition instance nodes
+            data.execution_timeline.forEach((transition, index) => {
+                const statusColor = getStatusColor(transition.status);
+                
+                nodes.add({
+                    id: transition.transition_instance_id,
+                    label: `⚡ ${transition.transition_id}`,
+                    color: statusColor,
+                    shape: 'ellipse',
+                    font: { size: 10, color: 'white' },
+                    title: `
+                        Epoch: ${transition.execution_epoch}
+                        Authority: ${transition.authority}
+                        Status: ${transition.status}
+                        Input: ${transition.canonical_input_hash.substring(0, 8)}...
+                        Output: ${transition.canonical_output_hash.substring(0, 8)}...
+                    `
+                });
+                
+                // Add edge from capability to transition
+                edges.add({
+                    from: `cap-${transition.caused_by_capability}`,
+                    to: transition.transition_instance_id,
+                    arrows: 'to',
+                    color: { color: '#94a3b8' }
+                });
+            });
+            
+            // Create network
+            const networkData = {
+                nodes: nodes,
+                edges: edges
+            };
+            
+            const options = {
+                layout: {
+                    hierarchical: {
+                        direction: 'UD',
+                        sortMethod: 'directed',
+                        levelSeparation: 150
+                    }
+                },
+                physics: {
+                    enabled: false
+                },
+                interaction: {
+                    hover: true,
+                    tooltipDelay: 200
+                },
+                nodes: {
+                    borderWidth: 2
+                }
+            };
+            
+            network = new vis.Network(container, networkData, options);
+            
+            // Add click handler
+            network.on('click', function(params) {
+                if (params.nodes.length > 0) {
+                    const nodeId = params.nodes[0];
+                    showTransitionDetails(nodeId);
+                }
+            });
+        }
+
+        // Render timeline
+        function renderTimeline(data) {
+            const container = document.getElementById('timeline-container');
+            const sortedTransitions = data.execution_timeline.sort((a, b) => a.execution_epoch - b.execution_epoch);
+            
+            container.innerHTML = sortedTransitions.map(transition => `
+                <div class="timeline-item">
+                    <div class="timeline-dot ${getStatusColor(transition.status).replace('bg-', 'bg-')}"></div>
+                    <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 ${getStatusColor(transition.status)}">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${transition.transition_id}</h4>
+                                <p class="text-sm text-gray-600">Epoch ${transition.execution_epoch}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-medium rounded ${getAuthorityColor(transition.authority).replace('bg-', 'text-')} ${getAuthorityColor(transition.authority)}">
+                                ${transition.authority}
+                            </span>
+                        </div>
+                        <div class="text-sm text-gray-700">
+                            <p><strong><span data-i18n="causal_mesh.capability">{{ _('causal_mesh.capability') }}</span></strong> ${transition.caused_by_capability}</p>
+                            <p><strong><span data-i18n="causal_mesh.status">{{ _('causal_mesh.status') }}</span></strong> <span class="font-medium">${transition.status}</span></p>
+                            <p><strong><span data-i18n="causal_mesh.input">{{ _('causal_mesh.input') }}</span></strong> ${transition.canonical_input_hash.substring(0, 16)}...</p>
+                            ${transition.canonical_output_hash ? `<p><strong><span data-i18n="causal_mesh.output">{{ _('causal_mesh.output') }}</span></strong> ${transition.canonical_output_hash.substring(0, 16)}...</p>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render capabilities
+        function renderCapabilities(data) {
+            const container = document.getElementById('capabilities-container');
+            
+            // Group transitions by capability
+            const capabilityGroups = {};
+            data.execution_timeline.forEach(transition => {
+                if (!capabilityGroups[transition.caused_by_capability]) {
+                    capabilityGroups[transition.caused_by_capability] = [];
+                }
+                capabilityGroups[transition.caused_by_capability].push(transition);
+            });
+            
+            container.innerHTML = Object.entries(data.authority_domains).map(([capId, capInfo]) => {
+                const transitions = capabilityGroups[capId] || [];
+                const successful = transitions.filter(t => t.status === 'committed').length;
+                const failed = transitions.filter(t => t.status === 'rejected' || t.status === 'rolled_back').length;
+                
+                return `
+                    <div class="bg-white rounded-lg shadow p-6 border-l-4 ${getAuthorityColor(capInfo.authority)}">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold">${capId}</h3>
+                            <span class="px-2 py-1 text-xs font-medium rounded ${getAuthorityColor(capInfo.authority).replace('bg-', 'text-')} ${getAuthorityColor(capInfo.authority)}">
+                                ${capInfo.authority}
+                            </span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-blue-600">${transitions.length}</p>
+                                <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.total">{{ _('causal_mesh.total') }}</span></p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-green-600">${successful}</p>
+                                <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.success">{{ _('causal_mesh.success') }}</span></p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-red-600">${failed}</p>
+                                <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.failed">{{ _('causal_mesh.failed') }}</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            ${transitions.slice(-5).reverse().map(transition => `
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded text-sm">
+                                    <span class="font-medium">${transition.transition_id}</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-1 text-xs rounded ${getStatusColor(transition.status).replace('bg-', 'text-')} ${getStatusColor(transition.status)}">
+                                            ${transition.status}
+                                        </span>
+                                        <span class="text-gray-500">Epoch ${transition.execution_epoch}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Helper functions
+        function getStatusColor(status) {
+            const colors = {
+                'committed': 'bg-green-500',
+                'rejected': 'bg-red-500',
+                'pending': 'bg-yellow-500',
+                'rolled_back': 'bg-purple-500'
+            };
+            return colors[status] || 'bg-gray-500';
+        }
+
+        function getAuthorityColor(authority) {
+            const colors = {
+                'rust': 'bg-red-600',
+                'python': 'bg-green-600',
+                'js': 'bg-purple-600'
+            };
+            return colors[authority] || 'bg-gray-600';
+        }
+
+        // Show transition details modal
+        async function showTransitionDetails(transitionId) {
+            try {
+                const response = await fetch(`/utility/transition/${transitionId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const modal = document.getElementById('transition-modal');
+                    const content = document.getElementById('modal-content');
+                    
+                    content.innerHTML = `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2"><span data-i18n="causal_mesh.transition_instance">{{ _('causal_mesh.transition_instance') }}</span></h4>
+                                <div class="bg-gray-50 p-4 rounded">
+                                    <p><strong><span data-i18n="causal_mesh.id">{{ _('causal_mesh.id') }}</span></strong> ${data.transition.transition_instance.transition_instance_id}</p>
+                                    <p><strong><span data-i18n="causal_mesh.type">{{ _('causal_mesh.type') }}</span></strong> ${data.transition.transition_instance.transition_id}</p>
+                                    <p><strong><span data-i18n="causal_mesh.status">{{ _('causal_mesh.status') }}</span></strong> <span class="px-2 py-1 text-xs rounded ${getStatusColor(data.transition.transition_instance.status).replace('bg-', 'text-')} ${getStatusColor(data.transition.transition_instance.status)}">${data.transition.transition_instance.status}</span></p>
+                                    <p><strong><span data-i18n="causal_mesh.epoch">{{ _('causal_mesh.epoch') }}</span></strong> ${data.transition.transition_instance.execution_epoch}</p>
+                                    <p><strong><span data-i18n="causal_mesh.authority">{{ _('causal_mesh.authority') }}</span></strong> ${data.transition.transition_instance.authority}</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2"><span data-i18n="causal_mesh.hashes">{{ _('causal_mesh.hashes') }}</span></h4>
+                                <div class="bg-gray-50 p-4 rounded space-y-2">
+                                    <p><strong><span data-i18n="causal_mesh.input_hash">{{ _('causal_mesh.input_hash') }}</span></strong></p>
+                                    <code class="block bg-white p-2 rounded text-xs break-all">${data.transition.transition_instance.canonical_input_hash}</code>
+                                    
+                                    <p><strong><span data-i18n="causal_mesh.output_hash">{{ _('causal_mesh.output_hash') }}</span></strong></p>
+                                    <code class="block bg-white p-2 rounded text-xs break-all">${data.transition.transition_instance.canonical_output_hash || 'None (rejected)'}</code>
+                                    
+                                    <p><strong><span data-i18n="causal_mesh.commitment_hash">{{ _('causal_mesh.commitment_hash') }}</span></strong></p>
+                                    <code class="block bg-white p-2 rounded text-xs break-all">${data.transition.transition_instance.commitment_hash}</code>
+                                </div>
+                            </div>
+                            
+                            ${data.transition.transition_definition ? `
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2"><span data-i18n="causal_mesh.transition_definition">{{ _('causal_mesh.transition_definition') }}</span></h4>
+                                <div class="bg-gray-50 p-4 rounded space-y-2">
+                                    <p><strong><span data-i18n="causal_mesh.type">{{ _('causal_mesh.type') }}</span></strong> ${data.transition.transition_definition.transition_type}</p>
+                                    <p><strong><span data-i18n="causal_mesh.operation">{{ _('causal_mesh.operation') }}</span></strong> ${data.transition.transition_definition.operation}</p>
+                                    <p><strong><span data-i18n="causal_mesh.deterministic">{{ _('causal_mesh.deterministic') }}</span></strong> ${data.transition.transition_definition.deterministic}</p>
+                                </div>
+                            </div>
+                            ` : ''}
+                            
+                            <div class="flex justify-end">
+                                <button onclick="runReplayForTransition('${transitionId}')" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+                                    ⚡ Replay This Transition
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    modal.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error loading transition details:', error);
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('transition-modal').classList.add('hidden');
+        }
+
+        // Refresh functions
+        function refreshMesh() {
+            loadCausalMesh();
+        }
+
+        function exportMesh() {
+            if (!meshData) return;
+            
+            const dataStr = JSON.stringify(meshData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `causal-mesh-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+
+        // Replay verification
+        async function runReplayVerification() {
+            const resultsContainer = document.getElementById('replay-results');
+            resultsContainer.innerHTML = '<p class="text-gray-600"><span data-i18n="causal_mesh.running_replay_verification">{{ _('causal_mesh.running_replay_verification') }}</span></p>';
+            
+            try {
+                const response = await fetch('/utility/replay/sequence', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        transitions: meshData.execution_timeline.slice(-10) // Test last 10 transitions
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const report = data.verification_report;
+                    resultsContainer.innerHTML = `
+                        <div class="bg-white rounded-lg p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold ${report.overall_status === 'VERIFIED' ? 'text-green-600' : 'text-red-600'}">${report.total_transitions}</p>
+                                    <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.total">{{ _('causal_mesh.total') }}</span></p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-green-600">${report.successful_replays}</p>
+                                    <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.successful">{{ _('causal_mesh.successful') }}</span></p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-red-600">${report.deterministic_violations}</p>
+                                    <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.violations">{{ _('causal_mesh.violations') }}</span></p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold ${report.reality_reproducible ? 'text-green-600' : 'text-yellow-600'}">${report.reality_reproducible ? '✓' : '⚠'}</p>
+                                    <p class="text-sm text-gray-600"><span data-i18n="causal_mesh.reality_ok">{{ _('causal_mesh.reality_ok') }}</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h4 class="font-semibold mb-2">Overall Status: ${report.overall_status}</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-green-500 h-4 rounded-full" style="width: ${(report.successful_replays / report.total_transitions) * 100}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                ${report.replay_results.map(result => `
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                        <span class="font-medium">${result.transition_instance_id.substring(0, 16)}...</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-1 text-xs rounded ${result.replay_successful ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                                ${result.replay_successful ? '✓' : '✗'}
+                                            </span>
+                                            ${result.deterministic_violation ? '<span class="px-2 py-1 text-xs rounded bg-red-100 text-red-800"><span data-i18n="causal_mesh.violation">{{ _('causal_mesh.violation') }}</span></span>' : ''}
+                                            <span class="text-gray-500 text-sm">${result.execution_time_ms.toFixed(2)}ms</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultsContainer.innerHTML = '<p class="text-red-600"><span data-i18n="causal_mesh.error_running_replay_verification">{{ _('causal_mesh.error_running_replay_verification') }}</span></p>';
+                console.error('Replay verification error:', error);
+            }
+        }
+
+        async function runReplayForTransition(transitionId) {
+            closeModal(); // Close modal first
+            
+            // Switch to replay tab and run verification for specific transition
+            showTab('replay');
+            
+            // Implementation would call the replay endpoint for specific transition
+            console.log('Running replay for transition:', transitionId);
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCausalMesh();
+        });
+    </script>
+</body>
+</html>

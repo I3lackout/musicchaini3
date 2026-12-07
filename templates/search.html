@@ -1,0 +1,566 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}search{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}?v=20261107_instant_v8">
+
+<div class="search-page-wrapper">
+  <!-- ⚡ HERO HEADER ⚡ -->
+  <header class="search-hero">
+    <div class="search-badge-pulse">
+      <span class="pulse-dot"></span>
+      <span class="pulse-text">MUSICCHAIN-MODE ON</span>
+    </div>
+    <h1 class="search-headline">
+      <span class="neon-orange">MusicChain</span> <span class="neon-gold">Universe Search</span>
+    </h1>
+    <p class="search-subhead">
+      Explore every track, creator, genre, blockchain block, economic token, and system tool across the ecosystem.
+    </p>
+
+    <!-- SEARCH FORM -->
+    <form method="GET" action="{{ url_for('search') }}" id="searchForm" class="search-form-container">
+      <div class="search-input-box">
+        <span class="search-icon-decor" id="searchIcon">🔍</span>
+        <input 
+          type="text"
+          id="searchInput"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search tracks, creators, genres, blocks, McCC, shop, tools, FAQ..."
+          class="search-main-input"
+          autocomplete="off"
+          autofocus
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn{% if not query %} is-hidden{% endif %}" title="Clear search">✕</button>
+        <div id="searchSpinner" class="search-spinner is-hidden"></div>
+      </div>
+      <input type="hidden" name="category" id="activeCategoryInput" value="{{ category or 'all' }}">
+    </form>
+
+    <!-- TRENDING QUICK SUGGESTION CHIPS -->
+    <div class="search-trending-bar">
+      <span class="trending-label">🔥 Trending:</span>
+      <div class="trending-chips" id="trendingChips">
+        <button type="button" class="trend-chip" data-query="Minimal Tech">Minimal Tech</button>
+        <button type="button" class="trend-chip" data-query="McCC Claim">McCC Claim</button>
+        <button type="button" class="trend-chip" data-query="ITC Exchange">ITC Exchange</button>
+        <button type="button" class="trend-chip" data-query="TrackChain">TrackChain</button>
+        <button type="button" class="trend-chip" data-query="Top Chainers">Top Chainers</button>
+        <button type="button" class="trend-chip" data-query="Resource Shop">Resource Shop</button>
+        <button type="button" class="trend-chip" data-query="Live Sessions">Live Sessions</button>
+        <button type="button" class="trend-chip" data-query="Fuel & Gas">Fuel & Gas</button>
+        <button type="button" class="trend-chip" data-query="Upload">Upload Track</button>
+        <button type="button" class="trend-chip" data-query="Discord">Discord</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🧭 INTERACTIVE CATEGORY TABS BAR 🧭 -->
+  <nav class="search-tabs-nav" id="searchTabsNav" aria-label="Search Categories">
+    <div class="search-tabs-scroll">
+      <button type="button" class="tab-pill{% if not category or category == 'all' %} is-active{% endif %}" data-cat="all">
+        <span class="tab-icon">🌟</span>
+        <span class="tab-title">All</span>
+        <span class="tab-count" id="count-all">{{ counts.all if counts else 0 }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'tracks' %} is-active{% endif %}" data-cat="tracks">
+        <span class="tab-icon">🎵</span>
+        <span class="tab-title">Tracks</span>
+        <span class="tab-count" id="count-tracks">{{ counts.tracks if counts else (tracks|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'users' %} is-active{% endif %}" data-cat="users">
+        <span class="tab-icon">👤</span>
+        <span class="tab-title">Creators</span>
+        <span class="tab-count" id="count-users">{{ counts.users if counts else (users|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'genres' %} is-active{% endif %}" data-cat="genres">
+        <span class="tab-icon">🏷️</span>
+        <span class="tab-title">Genres</span>
+        <span class="tab-count" id="count-genres">{{ counts.genres if counts else (genres|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'pages' %} is-active{% endif %}" data-cat="pages">
+        <span class="tab-icon">🧭</span>
+        <span class="tab-title">Pages & Tools</span>
+        <span class="tab-count" id="count-pages">{{ counts.pages if counts else (pages|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'blockchain' %} is-active{% endif %}" data-cat="blockchain">
+        <span class="tab-icon">🧱</span>
+        <span class="tab-title">Blockchain</span>
+        <span class="tab-count" id="count-blockchain">{{ counts.blockchain if counts else (blockchain|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'economics' %} is-active{% endif %}" data-cat="economics">
+        <span class="tab-icon">💰</span>
+        <span class="tab-title">Economics & Shop</span>
+        <span class="tab-count" id="count-economics">{{ counts.economics if counts else (economics|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'ads' %} is-active{% endif %}" data-cat="ads">
+        <span class="tab-icon">📢</span>
+        <span class="tab-title">Advertising</span>
+        <span class="tab-count" id="count-ads">{{ counts.ads if counts else (ads|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'live' %} is-active{% endif %}" data-cat="live">
+        <span class="tab-icon">📡</span>
+        <span class="tab-title">Live Sessions</span>
+        <span class="tab-count" id="count-live">{{ counts.live_sessions if counts else (live_sessions|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'trades' %} is-active{% endif %}" data-cat="trades">
+        <span class="tab-icon">🤝</span>
+        <span class="tab-title">Trades</span>
+        <span class="tab-count" id="count-trades">{{ counts.trades if counts else (trades|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'playlists' %} is-active{% endif %}" data-cat="playlists">
+        <span class="tab-icon">📑</span>
+        <span class="tab-title">Playlists</span>
+        <span class="tab-count" id="count-playlists">{{ counts.playlists if counts else (playlists|length) }}</span>
+      </button>
+
+      <button type="button" class="tab-pill{% if category == 'faq' %} is-active{% endif %}" data-cat="faq">
+        <span class="tab-icon">❓</span>
+        <span class="tab-title">Help & FAQ</span>
+        <span class="tab-count" id="count-faq">{{ counts.faq if counts else (faq|length) }}</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH SUMMARY ROW -->
+  <div class="search-meta-row">
+    <div class="search-query-feedback" id="queryFeedback">
+      {% if query %}
+        ✨ Showing results for <strong class="neon-gold-inline">"{{ query }}"</strong>
+      {% else %}
+        ✨ Exploring the MusicChain universe
+      {% endif %}
+    </div>
+    {% if elapsed_ms %}
+      <div class="search-benchmark" id="searchBenchmark">
+        ⚡ {{ counts.all if counts else 0 }} results in {{ elapsed_ms }}ms
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- RESULTS CONTAINER -->
+  <!-- ========================================================================= -->
+  <main class="search-results-area" id="searchResultsArea">
+
+    <!-- 🌐 QUICK PORTALS SECTION -->
+    <section class="results-section cat-section-portals{% if portals and (category == 'all' or category == 'pages') %}{% else %} is-hidden{% endif %}" id="section-portals">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🧭</span>
+          <h2 class="section-heading">Quick Portals & Featured Hubs</h2>
+        </div>
+      </div>
+      <div class="portals-grid" id="portalsGrid">
+        {% for portal in portals %}
+          <a href="{{ portal.link }}" class="portal-card">
+            <span class="portal-card-icon">{{ portal.icon }}</span>
+            <div class="portal-card-body">
+              <span class="portal-card-label">{{ portal.label }}</span>
+              {% if portal.description %}
+                <span class="portal-card-desc">{{ portal.description }}</span>
+              {% endif %}
+            </div>
+            <span class="portal-arrow">→</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 🎵 TRACKS SECTION -->
+    <section class="results-section cat-section-tracks{% if tracks and (category == 'all' or category == 'tracks') %}{% else %} is-hidden{% endif %}" id="section-tracks">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🎵</span>
+          <h2 class="section-heading">Tracks</h2>
+          <span class="section-badge" id="tracksTotalBadge">{{ tracks_total or tracks|length }}</span>
+        </div>
+      </div>
+      <div class="tracks-grid" id="tracksGrid">
+        {% for track in tracks %}
+          <div class="track-card">
+            <div class="track-card-cover">
+              <img src="{% if track.track_image_filename and track.track_image_filename != 'default_cover.jpg' and not track.track_image_filename.startswith('img/') %}{{ url_for('static', filename='uploads/' ~ track.track_image_filename) }}{% else %}{{ url_for('static', filename='img/default_cover.jpg') }}{% endif %}" 
+                   class="track-cover-img" 
+                   loading="eager" 
+                   fetchpriority="high" 
+                   decoding="async" 
+                   alt="{{ track.title }}"
+                   onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/default_cover.jpg') }}';" />
+              <a href="{{ track.url }}" class="track-play-overlay" title="Play {{ track.title }}">▶</a>
+              {% if track.duration and track.duration != '0:00' %}
+                <span class="track-duration-pill">{{ track.duration }}</span>
+              {% endif %}
+            </div>
+            <div class="track-card-content">
+              <h3 class="track-title-text">
+                <a href="{{ track.url }}" class="track-title-link">{{ track.title }}</a>
+              </h3>
+              <div class="track-submeta">
+                <span class="track-artist">{{ track.artistname }}</span>
+                <span class="track-meta-separator">•</span>
+                <a href="{{ url_for('user', username=track.username) }}" class="track-uploader">@{{ track.username }}</a>
+              </div>
+              <div class="track-tags-row">
+                <a href="{{ url_for('library') }}?genre={{ track.genre|urlencode }}" class="genre-tag-pill">
+                  🏷️ {{ track.genre }}
+                </a>
+                {% if track.bpm %}
+                  <span class="bpm-tag-pill">⚡ {{ track.bpm }} BPM</span>
+                {% endif %}
+              </div>
+              <div class="track-stats-row">
+                <span title="Listenings">🎧 {{ track.listenings }}</span>
+                <span title="Likes">💎 {{ track.like_count }}</span>
+                <span title="Boosts">🔁 {{ track.boost_count }}</span>
+                <span title="Downloads">⬇️ {{ track.downloads_count }}</span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 👤 CREATORS / USERS SECTION -->
+    <section class="results-section cat-section-users{% if users and (category == 'all' or category == 'users') %}{% else %} is-hidden{% endif %}" id="section-users">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">👤</span>
+          <h2 class="section-heading">Creators & Artists</h2>
+          <span class="section-badge" id="usersTotalBadge">{{ users_total or users|length }}</span>
+        </div>
+      </div>
+      <div class="users-grid" id="usersGrid">
+        {% for u in users %}
+          <div class="user-card-pro">
+            <div class="user-avatar-wrap">
+              <img src="{% if u.profile_pic and not u.profile_pic.startswith('img/') %}{{ url_for('static', filename='uploads/' ~ u.profile_pic) }}{% elif u.profile_pic %}{{ url_for('static', filename=u.profile_pic) }}{% else %}{{ url_for('static', filename='img/default_profile.png') }}{% endif %}"
+                   class="user-avatar-img" 
+                   loading="eager" 
+                   fetchpriority="high" 
+                   decoding="async" 
+                   alt="{{ u.username }}"
+                   onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/default_profile.png') }}';" />
+              <span class="tier-pill tier-{{ u.tier|lower }}">{{ u.tier }}</span>
+            </div>
+            <div class="user-body">
+              <h3 class="user-name-title">
+                <a href="{{ u.url }}" class="user-name-link">
+                  {{ u.username }}
+                  {% if u.name and u.name != u.username %}
+                    <small class="user-displayname">({{ u.name }})</small>
+                  {% endif %}
+                </a>
+              </h3>
+              {% if u.country or u.town %}
+                <div class="user-location">📍 {{ u.town }}{% if u.town and u.country %}, {% endif %}{{ u.country }}</div>
+              {% endif %}
+              {% if u.bio %}
+                <p class="user-bio-snippet">{{ u.bio }}</p>
+              {% endif %}
+              <div class="user-stats-bar">
+                <span>🎵 {{ u.total_uploads }} uploads</span>
+                <span>🪙 {{ u.mccc_balance }} McCC</span>
+              </div>
+              <a href="{{ u.url }}" class="user-cta-btn">View Profile →</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 🏷️ GENRES SECTION -->
+    <section class="results-section cat-section-genres{% if genres and (category == 'all' or category == 'genres') %}{% else %} is-hidden{% endif %}" id="section-genres">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🏷️</span>
+          <h2 class="section-heading">Music Genres & Styles</h2>
+          <span class="section-badge">{{ genres|length }}</span>
+        </div>
+      </div>
+      <div class="genres-grid" id="genresGrid">
+        {% for g in genres %}
+          <a href="{{ g.url }}" class="genre-card">
+            <span class="genre-card-icon">🎧</span>
+            <div class="genre-card-info">
+              <span class="genre-card-name">{{ g.name }}</span>
+              <span class="genre-card-count">{{ g.count }} track{% if g.count != 1 %}s{% endif %}</span>
+            </div>
+            <span class="genre-card-cta">Browse →</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 🧭 PAGES & TOOLS SECTION -->
+    <section class="results-section cat-section-pages{% if pages and (category == 'all' or category == 'pages') %}{% else %} is-hidden{% endif %}" id="section-pages">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🗂️</span>
+          <h2 class="section-heading">Platform Pages, Tools & Services</h2>
+          <span class="section-badge">{{ pages|length }}</span>
+        </div>
+      </div>
+      <div class="pages-grid" id="pagesGrid">
+        {% for p in pages %}
+          <a href="{{ p.link }}" class="page-card">
+            <div class="page-card-top">
+              <span class="page-card-icon">{{ p.icon }}</span>
+              <span class="page-category-tag">{{ p.category }}</span>
+            </div>
+            <h3 class="page-card-label">{{ p.label }}</h3>
+            {% if p.description %}
+              <p class="page-card-desc">{{ p.description }}</p>
+            {% endif %}
+            <span class="page-card-action">Open Page ↗</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 🧱 BLOCKCHAIN SECTION -->
+    <section class="results-section cat-section-blockchain{% if blockchain and (category == 'all' or category == 'blockchain') %}{% else %} is-hidden{% endif %}" id="section-blockchain">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🧱</span>
+          <h2 class="section-heading">Blockchain Blocks & Hashes</h2>
+          <span class="section-badge">{{ blockchain|length }}</span>
+        </div>
+      </div>
+      <div class="blockchain-grid" id="blockchainGrid">
+        {% for b in blockchain %}
+          <div class="block-card">
+            <div class="block-card-header">
+              <span class="block-badge block-badge-{{ b.kind|lower }}">{{ b.kind }}</span>
+              <span class="block-tag">{{ b.badge }}</span>
+            </div>
+            <h3 class="block-title">{{ b.title }}</h3>
+            {% if b.hash %}
+              <div class="block-hash-box">
+                <span class="hash-label">HASH:</span>
+                <code class="block-hash-code" title="{{ b.hash }}">{{ b.hash_short }}</code>
+              </div>
+            {% endif %}
+            {% if b.timestamp %}
+              <div class="block-timestamp">🕒 {{ b.timestamp }}</div>
+            {% endif %}
+            <a href="{{ b.url }}" class="block-link-btn">Inspect in Explorer →</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 💰 ECONOMICS & TOKENS SECTION -->
+    <section class="results-section cat-section-economics{% if economics and (category == 'all' or category == 'economics') %}{% else %} is-hidden{% endif %}" id="section-economics">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">💰</span>
+          <h2 class="section-heading">Economics, Shop & Tokens</h2>
+          <span class="section-badge">{{ economics|length }}</span>
+        </div>
+      </div>
+      <div class="economics-grid" id="economicsGrid">
+        {% for econ in economics %}
+          <div class="econ-card">
+            <div class="econ-card-header">
+              <span class="econ-symbol">{{ econ.symbol }}</span>
+              <span class="econ-category-pill">{{ econ.category }}</span>
+            </div>
+            <h3 class="econ-title">{{ econ.title }}</h3>
+            <p class="econ-desc">{{ econ.description }}</p>
+            <a href="{{ econ.cta_url }}" class="econ-cta-btn">{{ econ.cta_label }} →</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 📢 ADVERTISING SECTION -->
+    <section class="results-section cat-section-ads{% if ads and (category == 'all' or category == 'ads') %}{% else %} is-hidden{% endif %}" id="section-ads">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">📢</span>
+          <h2 class="section-heading">Sponsored Campaigns & Ads</h2>
+          <span class="section-badge" id="adsTotalBadge">{{ ads_total or ads|length }}</span>
+        </div>
+      </div>
+      <div class="ads-grid" id="adsGrid">
+        {% for ad in ads %}
+          <div class="ad-card-pro">
+            <div class="ad-image-preview">
+              <img src="{{ ad.image_url }}" 
+                   class="ad-preview-img" 
+                   loading="eager" 
+                   fetchpriority="high" 
+                   decoding="async" 
+                   alt="{{ ad.title }}"
+                   onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/default_ad.jpg') }}';" />
+              {% if ad.reward_mccc %}
+                <span class="ad-reward-pill">🪙 +{{ "%.6f"|format(ad.reward_mccc) }} McCC</span>
+              {% endif %}
+            </div>
+            <div class="ad-body">
+              <h3 class="ad-title">{{ ad.title }}</h3>
+              <p class="ad-sponsor">Sponsor: <span class="neon-gold-inline">{{ ad.advertiser }}</span></p>
+              <div class="ad-meta-stats">
+                <span>👁️ {{ ad.total_views }} views</span>
+                {% if ad.created_at %}<span>📅 {{ ad.created_at }}</span>{% endif %}
+              </div>
+              <a href="{{ ad.url }}" class="ad-watch-btn">Watch & Earn Rewards →</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 📡 LIVE SESSIONS SECTION -->
+    <section class="results-section cat-section-live{% if live_sessions and (category == 'all' or category == 'live') %}{% else %} is-hidden{% endif %}" id="section-live">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">📡</span>
+          <h2 class="section-heading">Live Sessions & Streams</h2>
+          <span class="section-badge" id="liveTotalBadge">{{ live_sessions_total or live_sessions|length }}</span>
+        </div>
+      </div>
+      <div class="live-grid" id="liveGrid">
+        {% for session in live_sessions %}
+          <div class="live-card">
+            <div class="live-card-top">
+              {% if session.is_active %}
+                <span class="pulse-live-badge"><span class="red-dot"></span> LIVE NOW</span>
+              {% else %}
+                <span class="archived-badge">ARCHIVED</span>
+              {% endif %}
+              <span class="viewers-badge">👥 {{ session.viewers_count }} viewers</span>
+            </div>
+            <h3 class="live-title">{{ session.title }}</h3>
+            <p class="live-host">Host: <a href="{{ url_for('user', username=session.host_username) }}" class="neon-orange-link">@{{ session.host_username }}</a></p>
+            {% if session.start_time %}
+              <div class="live-time">Started: {{ session.start_time }}</div>
+            {% endif %}
+            <a href="{{ session.url }}" class="live-cta-btn">Join Live Room →</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 🤝 TRADES SECTION -->
+    <section class="results-section cat-section-trades{% if trades and (category == 'all' or category == 'trades') %}{% else %} is-hidden{% endif %}" id="section-trades">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🤝</span>
+          <h2 class="section-heading">Peer-to-Peer Market Trades</h2>
+          <span class="section-badge">{{ trades|length }}</span>
+        </div>
+      </div>
+      <div class="trades-grid" id="tradesGrid">
+        {% for trade in trades %}
+          <div class="trade-card">
+            <div class="trade-header">
+              <span class="trade-id">Trade #{{ trade.id }}</span>
+              <span class="trade-type-pill">{{ trade.trade_type }}</span>
+            </div>
+            <div class="trade-parties">
+              <span class="trade-party">@{{ trade.from_user }}</span>
+              <span class="trade-arrow">➔</span>
+              <span class="trade-party">@{{ trade.to_user }}</span>
+            </div>
+            <div class="trade-amount">Amount: <strong class="neon-gold-inline">{{ trade.amount }}</strong></div>
+            {% if trade.created_at %}
+              <div class="trade-date">Date: {{ trade.created_at }}</div>
+            {% endif %}
+            <a href="{{ trade.url }}" class="trade-link">View in Market →</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 📑 PLAYLISTS SECTION -->
+    <section class="results-section cat-section-playlists{% if playlists and (category == 'all' or category == 'playlists') %}{% else %} is-hidden{% endif %}" id="section-playlists">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">📑</span>
+          <h2 class="section-heading">Playlists & Curations</h2>
+          <span class="section-badge">{{ playlists|length }}</span>
+        </div>
+      </div>
+      <div class="playlists-grid" id="playlistsGrid">
+        {% for pl in playlists %}
+          <div class="playlist-card">
+            <div class="playlist-icon-wrap">📑</div>
+            <div class="playlist-card-body">
+              <h3 class="playlist-name">{{ pl.name }}</h3>
+              <p class="playlist-curator">Curated by <span class="neon-orange-link">@{{ pl.creator_username }}</span></p>
+              {% if pl.description %}
+                <p class="playlist-desc">{{ pl.description }}</p>
+              {% endif %}
+              <div class="playlist-stats">
+                <span>👁️ {{ pl.hit_count }} views</span>
+                <span>💎 {{ pl.like_count }} likes</span>
+              </div>
+              <a href="{{ pl.url }}" class="playlist-cta-btn">Open Playlist →</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ❓ HELP & FAQ SECTION -->
+    <section class="results-section cat-section-faq{% if faq and (category == 'all' or category == 'faq') %}{% else %} is-hidden{% endif %}" id="section-faq">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">❓</span>
+          <h2 class="section-heading">Knowledge Base & FAQ Answers</h2>
+          <span class="section-badge">{{ faq|length }}</span>
+        </div>
+      </div>
+      <div class="faq-grid" id="faqGrid">
+        {% for item in faq %}
+          <div class="faq-card">
+            <span class="faq-category-badge">{{ item.category }}</span>
+            <h3 class="faq-question">{{ item.question }}</h3>
+            <p class="faq-answer">{{ item.answer }}</p>
+            <a href="{{ item.link }}" class="faq-link">Learn More / Open Feature →</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 😢 ZERO RESULTS / DISCOVERY ASSISTANT -->
+    <div class="zero-results-box{% if tracks or users or genres or pages or blockchain or economics or ads or live_sessions or trades or playlists or faq or not query %} is-hidden{% endif %}" id="zeroResultsBox">
+      <div class="zero-icon">🔍</div>
+      <h3 class="zero-title">No direct matches for "<span id="zeroQuery">{{ query }}</span>"</h3>
+      <p class="zero-sub">MusicChain search looks across all 50+ pages, tracks, artists, blocks, and tokens.</p>
+      <div class="zero-tips">
+        <div class="tip-card">
+          <span class="tip-icon">💡</span>
+          <span>Try broader keywords: <strong>"Techno"</strong>, <strong>"McCC"</strong>, <strong>"Upload"</strong>, or <strong>"Block"</strong></span>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">🏷️</span>
+          <span>Browse popular genres or visit the <a href="{{ url_for('library') }}" class="neon-orange-link">Music Library</a></span>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">🧭</span>
+          <span>Inspect the <a href="{{ url_for('track_blockchain') }}" class="neon-orange-link">TrackChain Explorer</a></span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/search.js') }}?v=20261107_instant_v8" defer></script>
+{% endblock %}

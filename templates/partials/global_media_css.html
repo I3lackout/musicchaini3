@@ -1,0 +1,5 @@
+<!-- Global media player styles (mini player + visualizer + resource tracker) -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mini_player.css') }}?v=20261125minifs">
+{% if not skip_overlay_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar_kai_integration.css') }}?v=20261114rtshift12">
+{% endif %}

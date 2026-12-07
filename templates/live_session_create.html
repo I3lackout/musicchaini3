@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_create{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session_discovery_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Create" title="Live-Session-Create" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_active_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Live-Session-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1 class="create-live-session">{{ title | default('MusicChain - Create Live Session', true) }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2 class="mb-3 create-live-session"><span data-i18n="live_session_create.musicchain_create_live_session">{{ _('live_session_create.musicchain_create_live_session') }}</span></h2>
+  <br>
+  
+  <div class="row">
+    <div class="col-md-8">
+      <form method="POST" id="createSessionForm">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+          <label for="title"></label>
+          {{ form.title(class="form-control", placeholder="Enter an engaging title for your live session") }}
+          {% if form.title.errors %}
+          <div class="text-danger">
+            {% for error in form.title.errors %}
+            <small>{{ error }}</small>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="description"></label>
+          {{ form.description(class="form-control", rows="4", placeholder="Describe what your live session will be about") }}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="session_type"></label>
+              {{ form.session_type(class="form-control") }}
+              {% if form.session_type.errors %}
+              <div class="text-danger">
+                {% for error in form.session_type.errors %}
+                <small>{{ error }}</small>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="track"></label>
+              {{ form.track(class="form-control") }}
+              <small class="text-muted"><span data-i18n="live_session_create.select_a_track_to_start_with_optional">{{ _('live_session_create.select_a_track_to_start_with_optional') }}</span></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="max_viewers"></label>
+              {{ form.max_viewers(class="form-control", placeholder="Leave empty for unlimited") }}
+              <small class="text-muted"><span data-i18n="live_session_create.maximum_number_of_concurrent_viewers">{{ _('live_session_create.maximum_number_of_concurrent_viewers') }}</span></small>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="session_type"></label>
+              {{ form.session_type(class="form-control") }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            {{ form.is_private(class="form-check-input") }}
+            <label class="form-check-label" for="is_private"><span data-i18n="live_session_create.form_check_label_for_is_private">{{ _('live_session_create.form_check_label_for_is_private') }}</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            {{ form.allow_chat(class="form-check-input") }}
+            <label class="form-check-label" for="allow_chat"><span data-i18n="live_session_create.form_check_label_for_allow_chat">{{ _('live_session_create.form_check_label_for_allow_chat') }}</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            {{ form.allow_tips(class="form-check-input") }}
+            <label class="form-check-label" for="allow_tips"><span data-i18n="live_session_create.form_check_label_for_allow_tips">{{ _('live_session_create.form_check_label_for_allow_tips') }}</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span data-i18n="live_session_create.session_settings">{{ _('live_session_create.session_settings') }}</span></label>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-check">
+                {{ form.record_session(class="form-check-input") }}
+                <label class="form-check-label" for="record_session"><span data-i18n="live_session_create.form_check_label_for_record_session">{{ _('live_session_create.form_check_label_for_record_session') }}</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check">
+                {{ form.auto_start(class="form-check-input") }}
+                <label class="form-check-label" for="auto_start"><span data-i18n="live_session_create.form_check_label_for_auto_start">{{ _('live_session_create.form_check_label_for_auto_start') }}</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-check">
+                {{ form.schedule_later(class="form-check-input") }}
+                <label class="form-check-label" for="schedule_later"><span data-i18n="live_session_create.form_check_label_for_schedule_later">{{ _('live_session_create.form_check_label_for_schedule_later') }}</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="scheduleGroup" style="display: none;">
+          <label for="scheduled_time"></label>
+          {{ form.scheduled_time(class="form-control") }}
+          <small class="text-muted"><span data-i18n="live_session_create.when_should_this_session_start">{{ _('live_session_create.when_should_this_session_start') }}</span></small>
+        </div>
+
+        <div class="form-group">
+          <label for="tags"></label>
+          {{ form.tags(class="form-control", placeholder="Enter tags separated by commas") }}
+          <small class="text-muted"><span data-i18n="live_session_create.help_others_discover_your_session_e_g_acoustic_covers_tu">{{ _('live_session_create.help_others_discover_your_session_e_g_acoustic_covers_tu') }}</span></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success btn-lg"><span data-i18n="live_session_create.create_live_session">{{ _('live_session_create.create_live_session') }}</span></button>
+          <a href="{{ url_for('live_session') }}" class="btn btn-secondary btn-lg">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_create.session_requirements">{{ _('live_session_create.session_requirements') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled">
+            <li><span data-i18n="live_session_create.valid_account_with_good_standing">{{ _('live_session_create.valid_account_with_good_standing') }}</span></li>
+            <li><span data-i18n="live_session_create.at_least_1_uploaded_track">{{ _('live_session_create.at_least_1_uploaded_track') }}</span></li>
+            <li><span data-i18n="live_session_create.stable_internet_connection">{{ _('live_session_create.stable_internet_connection') }}</span></li>
+            <li><span data-i18n="live_session_create.webcam_microphone_optional">{{ _('live_session_create.webcam_microphone_optional') }}</span></li>
+            <li><span data-i18n="live_session_create.browser_supporting_webrtc">{{ _('live_session_create.browser_supporting_webrtc') }}</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_create.monetization_options">{{ _('live_session_create.monetization_options') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <p><span data-i18n="live_session_create.enable_tips_to_earn_from_your_live_sessions">{{ _('live_session_create.enable_tips_to_earn_from_your_live_sessions') }}</span></p>
+          <ul class="list-unstyled">
+            <li><span data-i18n="live_session_create.viewer_tips">{{ _('live_session_create.viewer_tips') }}</span></li>
+            <li><span data-i18n="live_session_create.super_likes">{{ _('live_session_create.super_likes') }}</span></li>
+            <li><span data-i18n="live_session_create.virtual_gifts">{{ _('live_session_create.virtual_gifts') }}</span></li>
+            <li><span data-i18n="live_session_create.track_purchases">{{ _('live_session_create.track_purchases') }}</span></li>
+          </ul>
+          <p class="text-muted small"><span data-i18n="live_session_create.text_muted_small">{{ _('live_session_create.text_muted_small') }}</span></p>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_create.promotion_tips">{{ _('live_session_create.promotion_tips') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled">
+            <li><span data-i18n="live_session_create.share_on_social_media">{{ _('live_session_create.share_on_social_media') }}</span></li>
+            <li><span data-i18n="live_session_create.use_relevant_tags">{{ _('live_session_create.use_relevant_tags') }}</span></li>
+            <li><span data-i18n="live_session_create.schedule_in_advance">{{ _('live_session_create.schedule_in_advance') }}</span></li>
+            <li><span data-i18n="live_session_create.engage_with_audience">{{ _('live_session_create.engage_with_audience') }}</span></li>
+            <li><span data-i18n="live_session_create.play_popular_tracks">{{ _('live_session_create.play_popular_tracks') }}</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Toggle schedule time visibility
+document.getElementById('schedule_later').addEventListener('change', function() {
+    const scheduleGroup = document.getElementById('scheduleGroup');
+    scheduleGroup.style.display = this.checked ? 'block' : 'none';
+});
+
+// Auto-save draft
+let draftTimeout;
+document.getElementById('createSessionForm').addEventListener('input', function() {
+    clearTimeout(draftTimeout);
+    draftTimeout = setTimeout(() => {
+        localStorage.setItem('liveSessionDraft', JSON.stringify({
+            title: document.getElementById('title').value,
+            description: document.getElementById('description').value,
+            genre: document.getElementById('genre').value,
+            tags: document.getElementById('tags').value
+        }));
+    }, 2000);
+});
+
+// Load draft on page load
+window.addEventListener('load', function() {
+    const draft = localStorage.getItem('liveSessionDraft');
+    if (draft) {
+        const data = JSON.parse(draft);
+        if (data.title) document.getElementById('title').value = data.title;
+        if (data.description) document.getElementById('description').value = data.description;
+        if (data.genre) document.getElementById('genre').value = data.genre;
+        if (data.tags) document.getElementById('tags').value = data.tags;
+    }
+});
+
+// Clear draft on successful submit
+document.getElementById('createSessionForm').addEventListener('submit', function() {
+    localStorage.removeItem('liveSessionDraft');
+});
+</script>
+
+<style>
+.form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.card {
+    border: 1px solid #007bff;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: #007bff;
+    color: white;
+    border-bottom: none;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+</style>
+
+{% endblock %}

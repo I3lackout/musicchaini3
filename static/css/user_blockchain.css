@@ -1,0 +1,341 @@
+.userchain-headline {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.userchain-nav-links {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.userchain-nav-links a {
+  color: #4dabf7;
+}
+
+.userchain-page-error {
+  border-color: rgba(245, 167, 110, 0.45);
+  color: #f5c6a0;
+}
+
+.userchain-filter-banner {
+  background: #1a2332;
+  border: 1px solid #334;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.userchain-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.userchain-stat-card {
+  background: #1e2a3a;
+  border: 1px solid #3a4a5c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userchain-stat-card.passive {
+  border-color: #6f42c1;
+}
+
+.userchain-stat-card .label {
+  font-size: 0.8rem;
+  color: #9aa5b1;
+  text-transform: uppercase;
+}
+
+.userchain-stat-card .value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.userchain-stat-card .value.small {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.userchain-progress-section {
+  margin-bottom: 2rem;
+}
+
+.userchain-progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .userchain-progress-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.userchain-progress-card {
+  background: #1a2332;
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1px solid #334;
+}
+
+.userchain-progress-card.active-role {
+  border-left: 4px solid #ffc107;
+}
+
+.userchain-progress-card.passive-role {
+  border-left: 4px solid #6f42c1;
+}
+
+.userchain-progress-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  border-bottom: 1px solid #2a3544;
+}
+
+.muted {
+  color: #8899aa;
+  font-size: 0.9rem;
+}
+
+.userchain-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.userchain-block {
+  border: 2px solid #3a4a5c;
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #1a2332;
+}
+
+.userchain-block.active-block {
+  border-color: #ffc107;
+}
+
+.userchain-block.passive-block {
+  border-color: #6f42c1;
+}
+
+.userchain-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a3544;
+}
+
+.block-index {
+  font-weight: 700;
+  color: #9aa5b1;
+}
+
+.block-type-badge {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.block-type-badge.active {
+  background: #ffc10733;
+  color: #ffc107;
+}
+
+.block-type-badge.passive {
+  background: #6f42c133;
+  color: #c9a0ff;
+}
+
+.block-time {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #8899aa;
+}
+
+.userchain-block-body p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.userchain-block-body code {
+  background: #0d1117;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+}
+
+.userchain-block-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #2a3544;
+  font-size: 0.78rem;
+  color: #778899;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.userchain-pagination {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.userchain-pagination a {
+  color: #4dabf7;
+}
+
+.userchain-empty {
+  background: #1a2332;
+  border: 1px dashed #445;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  color: #9aa5b1;
+}
+
+.userchain-trust-section {
+  background: #141c28;
+  border: 1px solid #3d5a80;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.userchain-trust-formula {
+  font-size: 0.8rem;
+  margin: 0 0 0.75rem;
+}
+
+.userchain-trust-error {
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+  color: #f0ad4e;
+}
+
+.userchain-roles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.userchain-roles-label {
+  color: #9aa5b1;
+  font-size: 0.85rem;
+  margin-right: 0.25rem;
+}
+
+.userchain-role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  border: 1px solid #445;
+}
+
+.userchain-role-badge.role-activist {
+  border-color: #ff8c32;
+  color: #ffb347;
+}
+
+.userchain-role-badge.role-creator {
+  border-color: #9b59b6;
+  color: #d7bde2;
+}
+
+.userchain-role-badge.role-contributor {
+  border-color: #2ecc71;
+  color: #82e0aa;
+}
+
+.userchain-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.userchain-trust-card {
+  background: #1e2a3a;
+  border: 1px solid #334;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userchain-trust-card.verification {
+  border-color: #2f6fed;
+}
+
+.userchain-trust-card .label {
+  font-size: 0.72rem;
+  color: #9aa5b1;
+  text-transform: uppercase;
+}
+
+.userchain-trust-card .value {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.userchain-trust-card .value.trust-score {
+  color: #7dcea0;
+  font-size: 1.4rem;
+}
+
+.userchain-trust-card .value.trust-up {
+  color: #7dcea0;
+}
+
+.userchain-trust-card .value.trust-down {
+  color: #e74c3c;
+}
+
+.userchain-trust-card .sub {
+  font-size: 0.75rem;
+  color: #9aa5b1;
+}
+
+.userchain-trust-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.userchain-trust-block {
+  background: #1a2332;
+  border-left: 3px solid #4dabf7;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.userchain-trust-block header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}signup{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<div class="login-panel" style="max-width: 420px; margin: 2rem auto;">
+  <h2>Choose your nickname</h2>
+  <p class="p-c-white">
+    Signed in with Google as <strong>{{ email }}</strong>.
+    Pick a public username — this is how others see you on MusicChain.
+  </p>
+
+  {% if error %}
+  <p class="login-message" style="color: #ff6666;">Login Message Style Color Ff6666</p>
+  {% endif %}
+
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+      <label for="username"></label>
+      <input
+        type="text"
+        name="username"
+        id="username"
+        value="{{ form.username.data or suggested_username }}"
+        placeholder="your_nickname"
+        minlength="3"
+        maxlength="25"
+        pattern="[a-zA-Z0-9_]+"
+        required
+        autocomplete="username"
+      >
+      {% if form.username.errors %}
+      <span>{{ form.username.errors[0] }}</span>
+      {% endif %}
+    </div>
+    <br>
+    <button type="submit">Continue</button>
+  </form>
+
+  {% if mobile %}
+  <p></p>
+  {% endif %}
+</div>
+{% endblock %}

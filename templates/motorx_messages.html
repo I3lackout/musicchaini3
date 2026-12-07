@@ -1,0 +1,22 @@
+<h2><span data-i18n="motorx_messages.motorx_diagnostics">{{ _('motorx_messages.motorx_diagnostics') }}</span></h2>
+
+<div class="filters">
+  <label><span data-i18n="motorx_messages.filter_by_level">{{ _('motorx_messages.filter_by_level') }}</span></label>
+  <select id="level-filter">
+    <option value=""><span data-i18n="motorx_messages.all">{{ _('motorx_messages.all') }}</span></option>
+    <option value="green"><span data-i18n="motorx_messages.green">{{ _('motorx_messages.green') }}</span></option>
+    <option value="yellow"><span data-i18n="motorx_messages.yellow">{{ _('motorx_messages.yellow') }}</span></option>
+    <option value="orange"><span data-i18n="motorx_messages.orange">{{ _('motorx_messages.orange') }}</span></option>
+    <option value="red"><span data-i18n="motorx_messages.red">{{ _('motorx_messages.red') }}</span></option>
+  </select>
+
+  <label><span data-i18n="motorx_messages.filter_by_anchor">{{ _('motorx_messages.filter_by_anchor') }}</span></label>
+  <input type="text" id="anchor-filter" placeholder="e.g., playtime_route">
+
+  <button id="refresh-btn"><span data-i18n="motorx_messages.refresh">{{ _('motorx_messages.refresh') }}</span></button>
+</div>
+
+<ul id="messages-list"></ul>
+
+<!-- External JS -->
+<script src="{{ url_for('static', filename='js/motorx_diagnostics.js') }}"></script>

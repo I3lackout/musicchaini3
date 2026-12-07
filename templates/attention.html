@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}attention{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+<h1>⚠️ {{ title }} ⚠️</h1>
+<br>
+<div class="attention">
+  <h2 data-i18n="attention.beta_title">{{ _('attention.beta_title') }}</h2>
+  <br><br>
+  <p class="p-c-red" data-i18n="attention.beta_lead">{{ _('attention.beta_lead') }}</p>
+  <br><br>
+  <h2 data-i18n="attention.balance_title">{{ _('attention.balance_title') }}</h2>
+  <br><br>
+  <p class="attention2">
+    1. <span data-i18n="attention.claims_lead">{{ _('attention.claims_lead') }}</span>
+    <a href="{{ url_for('cash') }}" id="Cash-Link2" class="a-c-cyan"> Cash</a>.
+    <br>&nbsp;&nbsp;&nbsp;<span data-i18n="attention.dashboard_lead">{{ _('attention.dashboard_lead') }}</span>
+    <a href="{{ url_for('dashboard') }}" id="Cash-Link2" class="a-c-itc"> Dashboard</a>.
+    <br>&nbsp;&nbsp;&nbsp;<span data-i18n="attention.activity_lead">{{ _('attention.activity_lead') }}</span>
+    <a href="{{ url_for('musicchain') }}" id="Cash-Link2" class="p-c-yellow"> MusicChain</a> |
+    <a href="{{ url_for('stream') }}" id="Cash-Link2" class="a-c-yellow"> Stream</a>!
+    <br><br>
+    ❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗<br><br><br>
+    🎉🎁🎉🎁🎉<br><br>
+    <span data-i18n="attention.welcome_title">{{ _('attention.welcome_title') }}</span><br><br>
+    {{ _('attention.welcome_pia', count=signup_freebie.pinteractions) }}<br><br>
+    {{ _('attention.welcome_tia', count=signup_freebie.tinteractions) }}<br><br>
+    {{ _('attention.welcome_mccc', mccc=signup_freebie.mccc) }}<br><br>
+    {{ _('attention.welcome_fuel_gas', fuel=signup_freebie.fuel|int, gas=signup_freebie.gas|int) }}<br>
+    <br><br>🎉🎁🎉🎁🎉
+    <br><br><br>
+    ❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗❗
+    <br><br><br><br>
+    3. <span data-i18n="attention.itc_note">{{ _('attention.itc_note') }}</span>
+  </p>
+</div>
+</div>
+{% endblock %}

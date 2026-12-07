@@ -1,0 +1,245 @@
+body {
+    background-color: #000000;
+    color: #f4b86a;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Search field */
+.descriptions-search {
+    background-color: #191919;
+    color: #ffdca3;
+    border: 2px solid #ff8800;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    width: 50%;
+    outline: none;
+    box-shadow: 0 0 8px rgba(255, 136, 0, 0.25);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.descriptions-search:focus {
+    box-shadow: 0 0 12px rgba(255, 150, 0, 0.4);
+    border-color: #ffaa33;
+}
+
+/* Table base */
+table.ArtistClass {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 0 auto;
+    background: #151515;
+    border: 3.1px solid #ff8800;
+    box-shadow: 0 0 15px rgba(255, 136, 0, 0.90);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Table headers */
+table.ArtistClass thead tr {
+    background: #1d1d1d;
+}
+
+table.ArtistClass th {
+    padding: 10px;
+    color: #ffb366;
+    text-shadow: 0 0 6px rgba(255, 136, 0, 0.6);
+    border-bottom: 2px solid #ff8800;
+    font-weight: bold;
+}
+
+/* Table cells */
+table.ArtistClass td {
+    padding: 8px;
+    color: #ffe6c0;
+    border-bottom: 1px solid rgba(255, 150, 0, 0.15);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Row hover effect */
+table.ArtistClass tr:hover td {
+    background: rgba(255, 120, 0, 0.06);
+}
+
+/* Links */
+.a-c-orange {
+    color: #ffae60;
+    text-decoration: none;
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.4);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.a-c-orange:hover {
+    color: #fff0d1;
+    text-shadow: 0 0 8px #ff9d00, 0 0 12px rgba(255, 140, 0, 0.5);
+}
+
+/* McCC cyan highlight */
+.td-c-cyan, .a-c-cyan {
+    color: #9af5ff;
+    text-shadow: 0 0 6px rgba(0, 200, 255, 0.4);
+}
+
+.a-c-cyan:hover {
+    color: #e0ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+/* Buttons */
+.gas-button2, .mccc-button2 {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #202020;
+    transition: all 0.25s ease;
+    font-weight: bold;
+}
+
+.gas-button2:hover {
+    background: rgba(255, 136, 0, 0.12);
+    box-shadow: 0 0 10px rgba(255, 136, 0, 0.3);
+}
+
+.mccc-button2:hover {
+    background: rgba(0, 255, 255, 0.12);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

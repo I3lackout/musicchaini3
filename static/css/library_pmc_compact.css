@@ -1,0 +1,689 @@
+/**
+ * Library PMC player body — ~20% shorter.
+ * Loaded after library.css + pmc.css so overrides win (incl. !important rules).
+ */
+#library-container .PMC-Body {
+  padding: 20px 32px !important;
+  line-height: 1.38 !important;
+  zoom: 0.8;
+}
+
+@supports not (zoom: 0.8) {
+  #library-container .PMC-Body {
+    transform: scale(0.8);
+    transform-origin: top center;
+    margin-bottom: -12%;
+  }
+}
+
+#library-container .PMC-Body .video-container {
+  width: 400px !important;
+  max-width: 100% !important;
+  border-width: 10px !important;
+}
+
+#library-container .PMC-Body .video-container video {
+  width: 100% !important;
+  max-height: 330px !important;
+  height: auto !important;
+}
+
+#library-container .PMC-Body .waveform-container,
+#library-container .PMC-Body #waveform,
+#library-container .PMC-Body [id^="waveform-"] {
+  height: 73px !important;
+  min-height: 0 !important;
+  max-height: 73px !important;
+}
+
+#library-container .PMC-Body [id^="waveform-"] {
+  top: 10px !important;
+}
+
+#library-container .PMC-Body .play-button,
+#library-container .PMC-Body .play-button:hover,
+#library-container .PMC-Body .play-button:focus,
+#library-container .PMC-Body .play-button.snake-border,
+#library-container .PMC-Body .pause-button,
+#library-container .PMC-Body .pause-button:hover,
+#library-container .PMC-Body .pause-button:focus {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  width: auto !important;
+  min-width: 96px;
+  height: auto !important;
+  min-height: 56px !important;
+  font-size: 28px !important;
+  line-height: 1.1 !important;
+  padding: 10px 14px !important;
+}
+
+#library-container .PMC-Body .gas-button,
+#library-container .PMC-Body .gas-button:hover,
+#library-container .PMC-Body .gas-button:focus,
+#library-container .PMC-Body .fuel-button,
+#library-container .PMC-Body .fuel-button:hover,
+#library-container .PMC-Body .fuel-button:focus,
+#library-container .PMC-Body .mccc-button,
+#library-container .PMC-Body .mccc-button:hover,
+#library-container .PMC-Body .mccc-button:focus {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 56px !important;
+  font-size: 20px !important;
+  line-height: 1.15 !important;
+  padding: 10px 12px !important;
+  border-width: 5px !important;
+  margin-left: 0 !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+#library-container .PMC-Body .favourite-button {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 56px !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+}
+
+#library-container .PMC-Body .Info-Lib,
+#library-container .PMC-Body .Info-Lib:hover,
+#library-container .PMC-Body .Info-Lib:focus,
+#library-container .PMC-Body .Info-Lib::before,
+#library-container .PMC-Body .Info-Lib::after {
+  height: 200px !important;
+  bottom: 244px !important;
+}
+
+#library-container .PMC-Body .track-image,
+#library-container .PMC-Body .track-image:hover,
+#library-container .PMC-Body .track-image:focus {
+  bottom: 350px !important;
+  width: 320px !important;
+  margin-bottom: -320px !important;
+  border-width: 14px !important;
+}
+
+#library-container .PMC-Body .playback-switcher {
+  margin: 0.6rem auto 0.4rem !important;
+}
+
+#library-container .PMC-Body .playtime-container {
+  margin-top: 6px !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  font-size: 28px;
+}
+
+#library-container .PMC-Body .playtime-container .playtime1,
+#library-container .PMC-Body .playtime-container .playtime2 {
+  flex: 0 0 auto;
+  font-size: 28px !important;
+  line-height: 1.1 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+#library-container .PMC-Body .playtime-container .player-controls {
+  display: flex !important;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+#library-container .PMC-Body .playtime-container .playtime2 {
+  margin-left: auto !important;
+}
+
+#library-container .PMC-Body .playtime-container .play-button,
+#library-container .PMC-Body .playtime-container .play-button:hover,
+#library-container .PMC-Body .playtime-container .play-button:focus,
+#library-container .PMC-Body .playtime-container .play-button.snake-border,
+#library-container .PMC-Body .playtime-container .pause-button,
+#library-container .PMC-Body .playtime-container .pause-button:hover,
+#library-container .PMC-Body .playtime-container .pause-button:focus,
+#library-container .PMC-Body .playtime-container .Restricted {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  float: none !important;
+  width: auto !important;
+  min-width: 96px;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 56px !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  font-size: 28px !important;
+  line-height: 1.1 !important;
+  box-sizing: border-box;
+}
+
+#library-container .PMC-Body .volume-bar,
+#library-container .PMC-Body #font-size-21px {
+  font-size: 28px !important;
+  line-height: 1.2 !important;
+}
+
+/* Economy row: GAS | FUEL | McCC | Favourite */
+#library-container .PMC-Body .pmc-economy-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin: 10px 0 8px;
+}
+
+#library-container .PMC-Body .pmc-economy-row .gas-button2,
+#library-container .PMC-Body .pmc-economy-row .fuel-button2,
+#library-container .PMC-Body .pmc-economy-row .mccc-button2 {
+  display: block;
+  flex: 1 1 160px;
+  min-width: 0;
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+#library-container .PMC-Body .pmc-economy-row .gas-button2:hover,
+#library-container .PMC-Body .pmc-economy-row .fuel-button2:hover,
+#library-container .PMC-Body .pmc-economy-row .mccc-button2:hover,
+#library-container .PMC-Body .pmc-economy-row .gas-button2:focus,
+#library-container .PMC-Body .pmc-economy-row .fuel-button2:focus,
+#library-container .PMC-Body .pmc-economy-row .mccc-button2:focus {
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+#library-container .PMC-Body .pmc-economy-row .gas-button,
+#library-container .PMC-Body .pmc-economy-row .gas-button:hover,
+#library-container .PMC-Body .pmc-economy-row .gas-button:focus,
+#library-container .PMC-Body .pmc-economy-row .fuel-button,
+#library-container .PMC-Body .pmc-economy-row .fuel-button:hover,
+#library-container .PMC-Body .pmc-economy-row .fuel-button:focus,
+#library-container .PMC-Body .pmc-economy-row .mccc-button,
+#library-container .PMC-Body .pmc-economy-row .mccc-button:hover,
+#library-container .PMC-Body .pmc-economy-row .mccc-button:focus,
+#library-container .PMC-Body .pmc-economy-row .favourite-button,
+#library-container .PMC-Body .pmc-economy-row .favourite-button:hover,
+#library-container .PMC-Body .pmc-economy-row .favourite-button:focus {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 56px !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  padding: 10px 12px !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-radius: 16px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#library-container .PMC-Body .pmc-economy-row .mccc-button,
+#library-container .PMC-Body .pmc-economy-row .mccc-button:hover,
+#library-container .PMC-Body .pmc-economy-row .mccc-button:focus {
+  border-radius: 16px !important;
+  border-color: rgb(0, 255, 255) !important;
+}
+
+#library-container .PMC-Body .pmc-economy-row .favourite-button {
+  flex: 0 0 72px;
+  max-width: 96px !important;
+  font-size: 28px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tinteraction siblings — replace float/negative-offset hacks with a stable grid */
+#library-container .PMC-Body .tinteraction-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 14px 0 10px;
+  clear: both;
+  align-items: stretch;
+}
+
+#library-container .PMC-Body .tinteraction-buttons br {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons dialog:not([open]) {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .u-btn,
+#library-container .PMC-Body .playtime-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 72px;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  display: grid !important;
+  /* emoji | name | total | spacer | solo */
+  grid-template-columns: auto auto auto 1fr auto;
+  grid-template-rows: auto;
+  grid-template-areas: "emoji text count1 . count2";
+  align-items: center;
+  column-gap: 10px;
+  padding: 14px 16px !important;
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .listens-btn {
+  grid-column: 1 / -1;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .tinteraction-spacer {
+  display: none !important;
+}
+
+body:not(.mc-mobile-web) #library-container .PMC-Body .tinteraction-buttons .follow-btn {
+  grid-column: 1 / -1;
+  width: calc(50% - 8px) !important;
+  max-width: calc(50% - 8px) !important;
+  justify-self: center;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transform: translateX(-36px);
+}
+
+#library-container .PMC-Body .playtime-btn {
+  margin: 8px 0 12px !important;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas: "emoji text count1 count2";
+}
+
+#library-container .PMC-Body .tinteraction-buttons + br,
+#library-container .PMC-Body .playtime-btn + br {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tbtn-icon.u-emoji,
+#library-container .PMC-Body .u-emoji {
+  grid-area: emoji;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+#library-container .PMC-Body .tbtn-text {
+  grid-area: text;
+  float: none !important;
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+#library-container .PMC-Body .u-blink,
+#library-container .PMC-Body .button-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+#library-container .PMC-Body .u-check {
+  display: none;
+}
+
+/* Total count — left, right after the name */
+#library-container .PMC-Body .u-counter {
+  grid-area: count1 !important;
+  left: auto !important;
+  position: static !important;
+  display: inline-block;
+  margin: 0 !important;
+  justify-self: start;
+  align-self: center;
+  white-space: nowrap;
+  font-size: 1em;
+  max-width: 100%;
+}
+
+/* Solo / personal count — flush right */
+#library-container .PMC-Body .u-counter-solo-likes,
+#library-container .PMC-Body .u-counter-solo-boosts,
+#library-container .PMC-Body .u-counter-solo-comments,
+#library-container .PMC-Body .u-counter-solo-downloads,
+#library-container .PMC-Body .u-counter-solo-track-followers,
+#library-container .PMC-Body .u-counter-solo-listens,
+#library-container .PMC-Body .u-counter-playtime,
+#library-container .PMC-Body .u-counter-unique-listeners {
+  grid-area: count2 !important;
+  left: auto !important;
+  position: static !important;
+  display: inline-block;
+  margin: 0 !important;
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+  font-size: 1em;
+  max-width: 100%;
+  text-align: right;
+}
+
+#library-container .PMC-Body .playtime-btn .u-counter,
+#library-container .PMC-Body .playtime-btn .u-counter-playtime {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 1em;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .u-btn .u-counter:first-of-type,
+#library-container .PMC-Body .playtime-btn .u-counter:first-of-type {
+  margin-left: 0;
+}
+
+@media (max-width: 1100px) {
+  #library-container .PMC-Body .tinteraction-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #library-container .PMC-Body .tinteraction-buttons .u-btn,
+  #library-container .PMC-Body .playtime-btn {
+    font-size: 22px !important;
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  #library-container .PMC-Body .tinteraction-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  #library-container .PMC-Body .tinteraction-buttons .tinteraction-spacer {
+    display: none;
+  }
+}
+
+/* Mobile / narrow — no absolute desktop offsets, no zoom crush */
+@media (max-width: 900px) {
+  #library-container .PMC-Body {
+    zoom: 1 !important;
+    transform: none !important;
+    margin-bottom: 0 !important;
+    padding: 12px 10px 20px !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #library-container .PMC,
+  #library-container .track {
+    overflow: visible !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  #library-container .PMC-Body .tinteraction-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  #library-container .PMC-Body .tinteraction-buttons .listens-btn {
+    grid-column: 1 / -1;
+  }
+
+  #library-container .PMC-Body .tinteraction-buttons .tinteraction-spacer {
+    display: block;
+    min-height: 1px;
+  }
+
+  #library-container .PMC-Body .playtime-container {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #library-container .PMC-Body .playtime-container .player-controls {
+    display: flex !important;
+    flex-direction: row;
+    gap: 8px;
+    flex: 1 1 auto;
+    margin: 0 !important;
+  }
+
+  #library-container .PMC-Body .playtime-container .play-button,
+  #library-container .PMC-Body .playtime-container .pause-button,
+  #library-container .PMC-Body .playtime-container .Restricted {
+    flex: 0 0 auto;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 72px;
+    min-height: 44px !important;
+    font-size: 18px !important;
+    border-width: 4px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  #library-container .PMC-Body .pmc-economy-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #library-container .PMC-Body .pmc-economy-row .gas-button2,
+  #library-container .PMC-Body .pmc-economy-row .fuel-button2,
+  #library-container .PMC-Body .pmc-economy-row .mccc-button2 {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  #library-container .PMC-Body .pmc-economy-row .favourite-button {
+    flex: 0 0 56px;
+    margin: 0 !important;
+  }
+
+  #library-container .PMC-Body .play-button,
+  #library-container .PMC-Body .play-button:hover,
+  #library-container .PMC-Body .play-button:focus,
+  #library-container .PMC-Body .play-button.snake-border,
+  #library-container .PMC-Body .pause-button,
+  #library-container .PMC-Body .pause-button:hover,
+  #library-container .PMC-Body .pause-button:focus,
+  #library-container .PMC-Body .gas-button,
+  #library-container .PMC-Body .gas-button:hover,
+  #library-container .PMC-Body .gas-button:focus,
+  #library-container .PMC-Body .fuel-button,
+  #library-container .PMC-Body .fuel-button:hover,
+  #library-container .PMC-Body .fuel-button:focus,
+  #library-container .PMC-Body .mccc-button,
+  #library-container .PMC-Body .mccc-button:hover,
+  #library-container .PMC-Body .mccc-button:focus,
+  #library-container .PMC-Body .favourite-button,
+  #library-container .PMC-Body .Restricted {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    float: none !important;
+    height: auto !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+    border-width: 4px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  #library-container .PMC-Body .video-container,
+  #library-container .PMC-Body .video-container video,
+  #library-container .PMC-Body .waveform-container,
+  #library-container .PMC-Body [id^="waveform-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  #library-container .PMC-Body .video-container video {
+    max-height: 280px !important;
+    height: auto !important;
+  }
+
+  #library-container .PMC-Body .waveform-container,
+  #library-container .PMC-Body [id^="waveform-"] {
+    height: 58px !important;
+    max-height: 58px !important;
+  }
+
+  #library-container .PMC-Body .track-image,
+  #library-container .PMC-Body .Info-Lib {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 8px 0 !important;
+  }
+}
+
+/* Mobile web library — full flow layout */
+body.mc-mobile-web.page-library #library-container .PMC-Body {
+  zoom: 1 !important;
+  padding: 10px 8px 16px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body.mc-mobile-web.page-library #library-container .PMC,
+body.mc-mobile-web.page-library #library-container .track {
+  overflow: visible !important;
+}
+
+body.mc-mobile-web.page-library #library-container .PMC-Body .video-container video {
+  max-height: 264px !important;
+}
+
+body.mc-mobile-web.page-library #library-container .PMC-Body .waveform-container,
+body.mc-mobile-web.page-library #library-container .PMC-Body [id^="waveform-"] {
+  height: 58px !important;
+  max-height: 58px !important;
+}
+
+body.mc-mobile-web #library-container .PMC-Body .tinteraction-buttons {
+  grid-template-columns: 1fr !important;
+  gap: 10px;
+}
+
+body.mc-mobile-web #library-container .PMC-Body .tinteraction-buttons .tinteraction-spacer {
+  display: none;
+}
+
+body.mc-mobile-web #library-container .PMC-Body .tinteraction-buttons .follow-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none;
+}
+
+body.mc-mobile-web #library-container .PMC-Body .tinteraction-buttons .u-btn,
+body.mc-mobile-web #library-container .PMC-Body .playtime-btn {
+  font-size: 20px !important;
+  min-height: 60px;
+  padding: 12px 14px !important;
+}
+
+body.mc-mobile-web.page-library #library-container .PMC-Body .play-button,
+body.mc-mobile-web.page-library #library-container .PMC-Body .pause-button,
+body.mc-mobile-web.page-library #library-container .PMC-Body .gas-button,
+body.mc-mobile-web.page-library #library-container .PMC-Body .fuel-button,
+body.mc-mobile-web.page-library #library-container .PMC-Body .mccc-button,
+body.mc-mobile-web.page-library #library-container .PMC-Body .favourite-button {
+  bottom: auto !important;
+  left: auto !important;
+  top: auto !important;
+  position: relative !important;
+  min-height: 44px !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Manual alignment tweaks: playtime controls +7px, video +4px (visual, after 0.8 zoom) */
+#library-container .PMC-Body .playtime-container {
+  margin-top: 15px !important;
+}
+
+#library-container .PMC-Body .video-container {
+  margin-top: 5px !important;
+}
+
+/* Keep the report control visible under the compact zoom. */
+#library-container.PMC,
+#library-container .track,
+#library-container .PMC-Body {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#library-container .mc-track-report-row {
+  display: flex !important;
+  visibility: visible !important;
+  position: relative !important;
+  z-index: 6 !important;
+  height: auto !important;
+  overflow: visible !important;
+}

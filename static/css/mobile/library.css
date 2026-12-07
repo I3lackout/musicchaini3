@@ -1,0 +1,333 @@
+/**
+ * Mobile overrides for library — app-like aligned PMC layout
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+body.mc-mobile-web.page-library #library-container,
+body.mc-mobile-web.page-library .PMC,
+body.mc-mobile-web.page-library .track,
+body.mc-mobile-web.page-library .PMC-Body {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body.mc-mobile-web.page-library .PMC {
+  margin: 8px 0 !important;
+  border-width: 10px !important;
+  overflow: visible !important;
+}
+
+body.mc-mobile-web.page-library .PMC-Body {
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 10px 8px 16px !important;
+  zoom: 1 !important;
+}
+
+body.mc-mobile-web.page-library #SecondaryNavigation {
+  display: none !important;
+}
+
+body.mc-mobile-web.page-library .library-hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+body.mc-mobile-web.page-library .track-row,
+body.mc-mobile-web.page-library .library-track {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip;
+}
+
+body.mc-mobile-web.page-library table {
+  font-size: 0.85rem;
+}
+
+/* Interaction buttons — name + total left, solo on right */
+body.mc-mobile-web.page-library .tinteraction-buttons {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: 100%;
+  align-items: stretch;
+}
+
+body.mc-mobile-web.page-library .tinteraction-buttons br {
+  display: none !important;
+}
+
+body.mc-mobile-web.page-library .tinteraction-buttons dialog:not([open]) {
+  display: none !important;
+}
+
+body.mc-mobile-web.page-library .tinteraction-buttons .listens-btn {
+  grid-column: 1 / -1;
+}
+
+body.mc-mobile-web.page-library .tinteraction-buttons .tinteraction-spacer {
+  display: none;
+}
+
+body.mc-mobile-web.page-library .u-btn,
+body.mc-mobile-web.page-library .playtime-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+  min-height: 60px;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  padding: 12px 14px !important;
+  display: grid !important;
+  grid-template-columns: auto auto auto 1fr auto !important;
+  grid-template-areas: "emoji text count1 . count2" !important;
+  align-items: center;
+  column-gap: 10px;
+}
+
+body.mc-mobile-web.page-library .playtime-btn {
+  margin: 8px 0 10px !important;
+  grid-column: 1 / -1;
+  grid-template-columns: auto auto 1fr auto !important;
+  grid-template-areas: "emoji text count1 count2" !important;
+}
+
+body.mc-mobile-web.page-library .tbtn-text {
+  grid-area: text;
+  float: none !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web.page-library .u-emoji {
+  grid-area: emoji;
+  float: none !important;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+body.mc-mobile-web.page-library .u-counter {
+  grid-area: count1 !important;
+  left: auto !important;
+  position: static !important;
+  margin: 0 !important;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web.page-library .u-counter-solo-likes,
+body.mc-mobile-web.page-library .u-counter-solo-boosts,
+body.mc-mobile-web.page-library .u-counter-solo-comments,
+body.mc-mobile-web.page-library .u-counter-solo-downloads,
+body.mc-mobile-web.page-library .u-counter-solo-track-followers,
+body.mc-mobile-web.page-library .u-counter-solo-listens,
+body.mc-mobile-web.page-library .u-counter-playtime {
+  grid-area: count2 !important;
+  left: auto !important;
+  position: static !important;
+  margin: 0 !important;
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web.page-library .playtime-btn .u-counter,
+body.mc-mobile-web.page-library .playtime-btn .u-counter-playtime {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 1em;
+}
+
+/* Playtime row: 00:00 | Play | Pause | …. | duration */
+body.mc-mobile-web.page-library .playtime-container {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+body.mc-mobile-web.page-library .playtime-container .playtime1,
+body.mc-mobile-web.page-library .playtime-container .playtime2 {
+  font-size: 18px !important;
+  min-height: 44px;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.mc-mobile-web.page-library .playtime-container .playtime2 {
+  margin-left: auto !important;
+}
+
+body.mc-mobile-web.page-library .player-controls {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: auto;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+body.mc-mobile-web.page-library .playtime-container .play-button,
+body.mc-mobile-web.page-library .playtime-container .pause-button,
+body.mc-mobile-web.page-library .playtime-container .Restricted,
+body.mc-mobile-web.page-library .playtime-container .play-button:hover,
+body.mc-mobile-web.page-library .playtime-container .pause-button:hover,
+body.mc-mobile-web.page-library .playtime-container .play-button:focus,
+body.mc-mobile-web.page-library .playtime-container .pause-button:focus {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 72px;
+  flex: 0 0 auto;
+  font-size: 18px !important;
+  min-height: 44px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  float: none !important;
+  border-width: 4px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+body.mc-mobile-web.page-library .volume-bar,
+body.mc-mobile-web.page-library #font-size-21px {
+  font-size: 16px !important;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+body.mc-mobile-web.page-library .volume-slider {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 4px 0 10px;
+}
+
+/* Economy: no hover swim */
+body.mc-mobile-web.page-library .pmc-economy-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0;
+}
+
+body.mc-mobile-web.page-library .pmc-economy-row .gas-button2,
+body.mc-mobile-web.page-library .pmc-economy-row .fuel-button2,
+body.mc-mobile-web.page-library .pmc-economy-row .mccc-button2 {
+  display: block;
+  flex: 1 1 calc(50% - 4px);
+  min-width: 0;
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+body.mc-mobile-web.page-library .pmc-economy-row .gas-button,
+body.mc-mobile-web.page-library .pmc-economy-row .fuel-button,
+body.mc-mobile-web.page-library .pmc-economy-row .mccc-button,
+body.mc-mobile-web.page-library .pmc-economy-row .favourite-button,
+body.mc-mobile-web.page-library .pmc-economy-row .gas-button:hover,
+body.mc-mobile-web.page-library .pmc-economy-row .fuel-button:hover,
+body.mc-mobile-web.page-library .pmc-economy-row .mccc-button:hover,
+body.mc-mobile-web.page-library .pmc-economy-row .favourite-button:hover,
+body.mc-mobile-web.page-library .pmc-economy-row .gas-button:focus,
+body.mc-mobile-web.page-library .pmc-economy-row .fuel-button:focus,
+body.mc-mobile-web.page-library .pmc-economy-row .mccc-button:focus,
+body.mc-mobile-web.page-library .pmc-economy-row .favourite-button:focus {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 48px !important;
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  float: none !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  padding: 8px 10px !important;
+  border-width: 4px !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body.mc-mobile-web.page-library .pmc-economy-row .favourite-button {
+  flex: 0 0 56px;
+  max-width: 64px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px !important;
+}
+
+body.mc-mobile-web.page-library .playback-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+body.mc-mobile-web.page-library .MusicChainSearch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+body.mc-mobile-web.page-library .LibrarySearch2 {
+  width: 100% !important;
+}
+
+body.mc-mobile-web.page-library .waveform-container,
+body.mc-mobile-web.page-library .video-container,
+body.mc-mobile-web.page-library .video-container video {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 420px) {
+  body.mc-mobile-web.page-library .tinteraction-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  body.mc-mobile-web.page-library .tinteraction-buttons .tinteraction-spacer {
+    display: none;
+  }
+
+  body.mc-mobile-web.page-library .pmc-economy-row .gas-button2,
+  body.mc-mobile-web.page-library .pmc-economy-row .fuel-button2,
+  body.mc-mobile-web.page-library .pmc-economy-row .mccc-button2 {
+    flex: 1 1 100%;
+  }
+}

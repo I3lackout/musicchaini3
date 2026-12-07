@@ -1,0 +1,778 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dashboard_new{% endblock %}
+{% block page_body_class %}mc-dashboard-page{% endblock %}
+
+{% block additional_head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_new.css') }}?v=20261126trustdark1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/network_terminal.css') }}?v=20261104dash">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_metricz.css') }}?v=20261118darkcards">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<!-- Dashboard Navigation -->
+<div class="dashboard-nav">
+    <div class="nav-container">
+        <h1 class="dashboard-title">🎵 <span data-i18n="dashboard.title">{{ _('dashboard.title') }}</span></h1>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="overview">📊 <span data-i18n="dashboard.tab.overview">{{ _('dashboard.tab.overview') }}</span></button>
+            <button class="nav-tab" data-section="network-terminal">🌐 <span data-i18n="dashboard.tab.network_terminal">{{ _('dashboard.tab.network_terminal') }}</span></button>
+            <button class="nav-tab" data-section="users">👥 <span data-i18n="dashboard.tab.users">{{ _('dashboard.tab.users') }}</span></button>
+            <button class="nav-tab" data-section="resources">💎 <span data-i18n="dashboard.tab.resources">{{ _('dashboard.tab.resources') }}</span></button>
+            <button class="nav-tab" data-section="interactions">⚡ <span data-i18n="dashboard.tab.interactions">{{ _('dashboard.tab.interactions') }}</span></button>
+            <button class="nav-tab" data-section="tracks">🎵 <span data-i18n="dashboard.tab.tracks">{{ _('dashboard.tab.tracks') }}</span></button>
+            <button class="nav-tab" data-section="tiers">🏆 <span data-i18n="dashboard.tab.tiers">{{ _('dashboard.tab.tiers') }}</span></button>
+            <button class="nav-tab" data-section="trust">🛡️ <span data-i18n="dashboard.tab.trust">{{ _('dashboard.tab.trust') }}</span></button>
+            {% set _live_metricz_raw = '/dashboard?view=live' if (is_native_app or request.args.get('app_embed') == '1') else '/dashboard/live' %}
+            {% set _live_metricz_href = mc_mobile_url(_live_metricz_raw) if mc_mobile_url is defined else _live_metricz_raw %}
+            <a href="{{ _live_metricz_href }}" class="nav-tab live-metricz-tab">🔴 <span data-i18n="dashboard.tab.live_metricz">{{ _('dashboard.tab.live_metricz') }}</span></a>
+        </nav>
+    </div>
+</div>
+
+<!-- Dashboard Content -->
+<div class="dashboard-container">
+    {% if dashboard_error %}
+    <div class="dashboard-error-banner" role="alert">{{ dashboard_error }}</div>
+    {% endif %}
+    <!-- Overview Section -->
+    <section id="overview" class="dashboard-section active">
+        <div class="section-header">
+            <h2>📊 <span data-i18n="dashboard.overview.title">{{ _('dashboard.overview.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.overview.subtitle">{{ _('dashboard.overview.subtitle') }}</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <h3>{{ total_users }}</h3>
+                    <p data-i18n="dashboard.stat.total_users">{{ _('dashboard.stat.total_users') }}</p>
+                    <div class="stat-change positive" data-presence="online-badge">{{ _('dashboard.stat.online', count=currently_logged_in_users or 0) }}</div>
+                </div>
+            </div>
+            
+            <div class="stat-card success">
+                <div class="stat-icon">🎵</div>
+                <div class="stat-content">
+                    <h3>{{ total_tracks }}</h3>
+                    <p data-i18n="dashboard.stat.total_tracks">{{ _('dashboard.stat.total_tracks') }}</p>
+                    <div class="stat-change">{{ _('dashboard.stat.listens', listens=total_tracks_listenings, listeners=platform_unique_listeners or 0) }}</div>
+                </div>
+            </div>
+            
+            <div class="stat-card warning">
+                <div class="stat-icon">💎</div>
+                <div class="stat-content">
+                    <h3>{{ "%.2f"|format(total_mccc_done) }}</h3>
+                    <p data-i18n="dashboard.stat.total_mccc">{{ _('dashboard.stat.total_mccc') }}</p>
+                    <div class="stat-change">{{ _('dashboard.stat.generated', amount="%.2f"|format(total_mccc_generated)) }}</div>
+                </div>
+            </div>
+            
+            <div class="stat-card info">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <h3>{{ total_interactions_done }}</h3>
+                    <p data-i18n="dashboard.stat.total_interactions">{{ _('dashboard.stat.total_interactions') }}</p>
+                    <div class="stat-change">{{ _('dashboard.stat.available', count=total_available_interaction_balance) }}</div>
+                </div>
+            </div>
+        </div>
+
+        {% set sn = seed_node or {} %}
+        {% set snr = sn.get('rewards', {}) %}
+        <div class="seed-node-dashboard listening-breakdown">
+            <h3>🌱 <span data-i18n="dashboard.seed.title">{{ _('dashboard.seed.title') }}</span></h3>
+            <p class="section-subtitle">
+                <span data-i18n="dashboard.seed.subtitle">{{ _('dashboard.seed.subtitle') }}</span>
+                · <a href="{{ url_for('seed_node.seed_a_node_page') }}"><span data-i18n="dashboard.seed.open">{{ _('dashboard.seed.open') }}</span></a>
+            </p>
+            <div class="stats-grid seed-node-stats-grid">
+                <div class="stat-card seed-node-stat">
+                    <div class="stat-icon">🌿</div>
+                    <div class="stat-content">
+                        <h3>{{ sn.get('pending', 0) }}</h3>
+                        <p data-i18n="dashboard.seed.growing">{{ _('dashboard.seed.growing') }}</p>
+                        <div class="stat-change" data-i18n="dashboard.seed.growing_hint">{{ _('dashboard.seed.growing_hint') }}</div>
+                    </div>
+                </div>
+                <div class="stat-card seed-node-stat seed-node-stat--validated">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>{{ sn.get('validated', 0) }}</h3>
+                        <p data-i18n="dashboard.seed.validated">{{ _('dashboard.seed.validated') }}</p>
+                        <div class="stat-change">{{ _('dashboard.seed.rooted', count=sn.get('rooted', 0)) }}</div>
+                    </div>
+                </div>
+                <div class="stat-card seed-node-stat seed-node-stat--rewards">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <h3>{{ "%.4f"|format(snr.get('itc', 0)) }}</h3>
+                        <p data-i18n="dashboard.seed.itc_minted">{{ _('dashboard.seed.itc_minted') }}</p>
+                        <div class="stat-change">{{ _('dashboard.seed.itc_from', events=snr.get('events', 0)) }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="seed-node-reward-breakdown">
+                <p class="seed-node-reward-line">
+                    <strong data-i18n="dashboard.seed.resource_impact">{{ _('dashboard.seed.resource_impact') }}</strong>
+                    <span class="itc-c">🏆 {{ "%.6f"|format(snr.get('itc', 0)) }} ITC</span>
+                    <span class="mccc-c">💎 {{ "%.6f"|format(snr.get('mccc', 0)) }} McCC</span>
+                    <span class="fuel-c">⛽ {{ "%.6f"|format(snr.get('fuel', 0)) }} FUEL</span>
+                    <span class="gas-c">🛢️ {{ "%.6f"|format(snr.get('gas', 0)) }} GAS</span>
+                </p>
+                {% if sn.get('by_reason') %}
+                <details class="seed-node-reason-details">
+                    <summary data-i18n="dashboard.seed.breakdown">{{ _('dashboard.seed.breakdown') }}</summary>
+                    <ul class="seed-node-reason-list">
+                    {% for reason, row in (sn.get('by_reason') or {}).items() %}
+                        <li>
+                            <code>{{ reason }}</code> ({{ row.events }}×):
+                            {% if row.itc %}🏆 {{ "%.6f"|format(row.itc) }} ITC{% endif %}
+                            {% if row.mccc %} · 💎 {{ "%.6f"|format(row.mccc) }} McCC{% endif %}
+                            {% if row.fuel %} · ⛽ {{ "%.6f"|format(row.fuel) }} FUEL{% endif %}
+                            {% if row.gas %} · 🛢️ {{ "%.6f"|format(row.gas) }} GAS{% endif %}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                </details>
+                {% endif %}
+            </div>
+        </div>
+
+        {% set ns = discovery_north_star or {} %}
+        <div class="seed-node-dashboard listening-breakdown">
+            <h3>🔭 Successful discoveries</h3>
+            <p class="section-subtitle">
+                North Star — a listener meets a new artist and stays (deep listen, save, follow, or return).
+                · <a href="{{ url_for('seed_node.referral_grants_page') }}">Referral grants</a>
+            </p>
+            <div class="stats-grid seed-node-stats-grid">
+                <div class="stat-card seed-node-stat seed-node-stat--validated">
+                    <div class="stat-icon">✨</div>
+                    <div class="stat-content">
+                        <h3>{{ ns.get('today', 0) }}</h3>
+                        <p>Today</p>
+                        <div class="stat-change">UTC day</div>
+                    </div>
+                </div>
+                <div class="stat-card seed-node-stat">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3>{{ ns.get('window_total', 0) }}</h3>
+                        <p>Last {{ ns.get('window_days', 14) }} days</p>
+                        <div class="stat-change">One count per listener and artist</div>
+                    </div>
+                </div>
+            </div>
+            {% if ns.get('series') %}
+            <div class="seed-node-reward-breakdown">
+                <p class="seed-node-reward-line">
+                    {% for day in ns.get('series') %}
+                    <span title="{{ day.date }}">{{ day.date[5:] }} <strong>{{ day.count }}</strong></span>
+                    {% endfor %}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="activity-feed">
+            <h3>🔥 <span data-i18n="dashboard.activity.title">{{ _('dashboard.activity.title') }}</span></h3>
+            <div class="activity-items">
+                <div class="activity-item">
+                    <div class="activity-icon">🎵</div>
+                    <div class="activity-content">
+                        <p>{{ _('dashboard.activity.tracks_uploaded', count=total_tracks) }}</p>
+                        <span class="activity-time" data-i18n="dashboard.activity.platform_total">{{ _('dashboard.activity.platform_total') }}</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">👥</div>
+                    <div class="activity-content">
+                        <p data-presence="users-online-label">{{ _('dashboard.activity.users_online', count=currently_logged_in_users or 0) }}</p>
+                        <span class="activity-time" data-i18n="dashboard.activity.currently_active">{{ _('dashboard.activity.currently_active') }}</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">⏱️</div>
+                    <div class="activity-content">
+                        <p>{{ _('dashboard.activity.total_playtime', time=total_tracks_playtime | format_time) }}</p>
+                        <span class="activity-time" data-i18n="dashboard.activity.all_time">{{ _('dashboard.activity.all_time') }}</span>
+                    </div>
+                </div>
+                {% if track_listening_highlights %}
+                <div class="activity-item activity-item--highlight">
+                    <div class="activity-icon">🎧</div>
+                    <div class="activity-content">
+                        <p>{{ _('dashboard.activity.listenings', listenings=total_tracks_listenings, listeners=platform_unique_listeners) }}</p>
+                        <span class="activity-time" data-i18n="dashboard.activity.platform_reach">{{ _('dashboard.activity.platform_reach') }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if track_listening_highlights %}
+        <div class="listening-breakdown">
+            <h3>🎧 <span data-i18n="dashboard.listening.title">{{ _('dashboard.listening.title') }}</span></h3>
+            <p class="section-subtitle" data-i18n="dashboard.listening.subtitle">{{ _('dashboard.listening.subtitle') }}</p>
+            <div class="listening-breakdown-list">
+                {% for row in track_listening_highlights[:5] %}
+                <div class="listening-breakdown-item">
+                    <div class="listening-breakdown-rank">#{{ loop.index }}</div>
+                    <div class="listening-breakdown-content">
+                        <p class="listening-breakdown-title">
+                            <strong>{{ row.trackname }}</strong>
+                            {% if row.artistname %}<span class="listening-breakdown-artist">· {{ row.artistname }}</span>{% endif %}
+                        </p>
+                        <p class="listening-breakdown-stat">
+                            {{ _('dashboard.listening.row', listenings=row.total_listenings, listeners=row.unique_listeners) }}
+                            {% if row.avg_listenings_per_listener > 1 %}
+                            <span class="listening-breakdown-avg">{{ _('dashboard.listening.avg', avg=row.avg_listenings_per_listener) }}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+    {% if network_terminal_lazy %}
+    <div id="network-terminal-host">
+      {{ network_terminal_html|safe }}
+    </div>
+    {% elif network_terminal_html %}
+    {{ network_terminal_html|safe }}
+    {% else %}
+    <section id="network-terminal" class="dashboard-section network-terminal-section" aria-label="Network Terminal">
+        <p class="section-subtitle"><span data-i18n="dashboard_new.real_time_musicchain_platform_statistics">{{ _('dashboard_new.real_time_musicchain_platform_statistics') }}</span></p>
+    </section>
+    {% endif %}
+
+    <!-- Creator Live Telemetry Section -->
+    {% if current_user.is_authenticated %}
+    <section id="creator-live" class="dashboard-section">
+        <div class="section-header">
+            <h2>🎬 <span data-i18n="dashboard.telemetry.title">{{ _('dashboard.telemetry.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.telemetry.subtitle">{{ _('dashboard.telemetry.subtitle') }}</p>
+            <button id="toggle-live-telemetry" class="telemetry-toggle">📡 <span data-i18n="dashboard.telemetry.toggle_off">{{ _('dashboard.telemetry.toggle_off') }}</span></button>
+        </div>
+        
+        <div class="telemetry-container">
+            <!-- Live Overview -->
+            <div class="telemetry-overview">
+                <div class="telemetry-stats-grid">
+                    <div class="telemetry-stat-card primary">
+                        <div class="telemetry-icon">👥</div>
+                        <div class="telemetry-content">
+                            <h3 id="live-listeners-count">0</h3>
+                            <p data-i18n="dashboard.telemetry.live_listeners">{{ _('dashboard.telemetry.live_listeners') }}</p>
+                            <div class="telemetry-change positive" data-i18n="dashboard.telemetry.active_now">{{ _('dashboard.telemetry.active_now') }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="telemetry-stat-card success">
+                        <div class="telemetry-icon">💎</div>
+                        <div class="telemetry-content">
+                            <h3 id="live-mccc-rate">0</h3>
+                            <p data-i18n="dashboard.telemetry.mccc_min">{{ _('dashboard.telemetry.mccc_min') }}</p>
+                            <div class="telemetry-change" data-i18n="dashboard.telemetry.projected">{{ _('dashboard.telemetry.projected') }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="telemetry-stat-card warning">
+                        <div class="telemetry-icon">⛽</div>
+                        <div class="telemetry-content">
+                            <h3 id="live-gas-rate">0</h3>
+                            <p data-i18n="dashboard.telemetry.gas_min">{{ _('dashboard.telemetry.gas_min') }}</p>
+                            <div class="telemetry-change negative" data-i18n="dashboard.telemetry.burn_rate">{{ _('dashboard.telemetry.burn_rate') }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="telemetry-stat-card info">
+                        <div class="telemetry-icon">⚡</div>
+                        <div class="telemetry-content">
+                            <h3 id="live-fuel-rate">0</h3>
+                            <p data-i18n="dashboard.telemetry.fuel_min">{{ _('dashboard.telemetry.fuel_min') }}</p>
+                            <div class="telemetry-change" data-i18n="dashboard.telemetry.projected">{{ _('dashboard.telemetry.projected') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Tracks -->
+            <div class="telemetry-tracks">
+                <div class="tracks-header">
+                    <h3>🎵 <span data-i18n="dashboard.telemetry.track_perf">{{ _('dashboard.telemetry.track_perf') }}</span></h3>
+                    <div class="tracks-controls">
+                        <button id="refresh-tracks" class="refresh-btn">🔄 <span data-i18n="dashboard.telemetry.refresh">{{ _('dashboard.telemetry.refresh') }}</span></button>
+                        <span id="last-update" data-i18n="dashboard.telemetry.never">{{ _('dashboard.telemetry.never') }}</span>
+                    </div>
+                </div>
+                <div id="live-tracks-list" class="tracks-list">
+                    <div class="loading-placeholder">
+                        <div class="loading-spinner">🔄</div>
+                        <p data-i18n="dashboard.telemetry.loading">{{ _('dashboard.telemetry.loading') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Users Section -->
+    <section id="users" class="dashboard-section">
+        <div class="section-header">
+            <h2>👥 <span data-i18n="dashboard.users.title">{{ _('dashboard.users.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.users.subtitle">{{ _('dashboard.users.subtitle') }}</p>
+        </div>
+        
+        <div class="tier-distribution">
+            <h3>🏆 <span data-i18n="dashboard.users.tier_distribution">{{ _('dashboard.users.tier_distribution') }}</span></h3>
+            <div class="tier-grid">
+                <div class="tier-card">
+                    <div class="tier-icon">🛠️</div>
+                    <h4><span data-i18n="dashboard_new.iron">{{ _('dashboard_new.iron') }}</span></h4>
+                    <div class="tier-count">{{ iron_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((iron_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">🥉</div>
+                    <h4><span data-i18n="dashboard_new.bronze">{{ _('dashboard_new.bronze') }}</span></h4>
+                    <div class="tier-count">{{ bronze_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((bronze_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">🥈</div>
+                    <h4><span data-i18n="dashboard_new.silver">{{ _('dashboard_new.silver') }}</span></h4>
+                    <div class="tier-count">{{ silver_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((silver_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">🥇</div>
+                    <h4><span data-i18n="dashboard_new.gold">{{ _('dashboard_new.gold') }}</span></h4>
+                    <div class="tier-count">{{ gold_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((gold_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">🔹</div>
+                    <h4><span data-i18n="dashboard_new.platinum">{{ _('dashboard_new.platinum') }}</span></h4>
+                    <div class="tier-count">{{ platinum_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((platinum_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">💚</div>
+                    <h4><span data-i18n="dashboard_new.emerald">{{ _('dashboard_new.emerald') }}</span></h4>
+                    <div class="tier-count">{{ emerald_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((emerald_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">💎</div>
+                    <h4><span data-i18n="dashboard_new.diamond">{{ _('dashboard_new.diamond') }}</span></h4>
+                    <div class="tier-count">{{ diamond_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((diamond_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">♦️</div>
+                    <h4><span data-i18n="dashboard_new.saphir">{{ _('dashboard_new.saphir') }}</span></h4>
+                    <div class="tier-count">{{ saphir_users }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format((saphir_users / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-icon">🦪</div>
+                    <h4><span data-i18n="dashboard_new.pearl">{{ _('dashboard_new.pearl') }}</span></h4>
+                    <div class="tier-count">{{ pearl_users|default(0) }}</div>
+                    <div class="tier-percentage">{{ "%.1f"|format(((pearl_users|default(0)) / total_users * 100) if total_users > 0 else 0) }}%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="user-activity">
+            <h3>📊 <span data-i18n="dashboard.users.activity">{{ _('dashboard.users.activity') }}</span></h3>
+            <div class="activity-stats">
+                <div class="activity-stat">
+                    <div class="activity-number" data-presence="online-count">{{ currently_logged_in_users or 0 }}</div>
+                    <div class="activity-label" data-i18n="dashboard.users.currently_online">{{ _('dashboard.users.currently_online') }}</div>
+                </div>
+                <div class="activity-stat">
+                    <div class="activity-number">{{ total_users }}</div>
+                    <div class="activity-label" data-i18n="dashboard.users.total_registered">{{ _('dashboard.users.total_registered') }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="dashboard-section">
+        <div class="section-header">
+            <h2>💎 <span data-i18n="dashboard.resources.title">{{ _('dashboard.resources.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.resources.subtitle">{{ _('dashboard.resources.subtitle') }}</p>
+        </div>
+        
+        <div class="resource-grid">
+            <div class="resource-card mccc">
+                <div class="resource-header">
+                    <h3><span data-i18n="dashboard_new.mccc">{{ _('dashboard_new.mccc') }}</span></h3>
+                    <div class="resource-icon">💎</div>
+                </div>
+                <div class="resource-stats">
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.total_balance">{{ _('dashboard.resources.total_balance') }}</span>
+                        <span class="value">{{ "%.2f"|format(total_mccc_balance) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.total_generated">{{ _('dashboard.resources.total_generated') }}</span>
+                        <span class="value">{{ "%.2f"|format(total_mccc_done) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.activated">{{ _('dashboard.resources.activated') }}</span>
+                        <span class="value">{{ "%.2f"|format(activated_mccc_sum) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">⛓️ Off-Chain MusicChain</span>
+                        <span class="value">{{ "%.9f"|format(musicchain_balance_mccc|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🏦 On-Chain Treasury</span>
+                        <span class="value">{{ "%.6f"|format(onchain_treasury_mccc|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🔥 Burned into Chain</span>
+                        <span class="value">{{ "%.6f"|format(burned_mccc|default(0)) }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resource-card fuel">
+                <div class="resource-header">
+                    <h3><span data-i18n="dashboard_new.fuel">{{ _('dashboard_new.fuel') }}</span></h3>
+                    <div class="resource-icon">🔥</div>
+                </div>
+                <div class="resource-stats">
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.available">{{ _('dashboard.resources.available') }}</span>
+                        <span class="value">{{ "%.3f"|format(total_fuel_balance) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.activated">{{ _('dashboard.resources.activated') }}</span>
+                        <span class="value">{{ "%.3f"|format(total_activated_fuels) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">⛓️ Off-Chain MusicChain</span>
+                        <span class="value">{{ "%.9f"|format(musicchain_balance_fuel|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🏦 On-Chain Treasury</span>
+                        <span class="value">{{ "%.6f"|format(onchain_treasury_fuel|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🔥 Burned into Chain</span>
+                        <span class="value">{{ "%.6f"|format(burned_fuel|default(0)) }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resource-card gas">
+                <div class="resource-header">
+                    <h3><span data-i18n="dashboard_new.gas">{{ _('dashboard_new.gas') }}</span></h3>
+                    <div class="resource-icon">⚡</div>
+                </div>
+                <div class="resource-stats">
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.available">{{ _('dashboard.resources.available') }}</span>
+                        <span class="value">{{ "%.3f"|format(total_gas_balance) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.activated">{{ _('dashboard.resources.activated') }}</span>
+                        <span class="value">{{ "%.3f"|format(total_activated_gass) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">⛓️ Off-Chain MusicChain</span>
+                        <span class="value">{{ "%.9f"|format(musicchain_balance_gas|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🏦 On-Chain Treasury</span>
+                        <span class="value">{{ "%.6f"|format(onchain_treasury_gas|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🔥 Burned into Chain</span>
+                        <span class="value">{{ "%.6f"|format(burned_gas|default(0)) }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resource-card itc">
+                <div class="resource-header">
+                    <h3><span data-i18n="dashboard_new.itc">{{ _('dashboard_new.itc') }}</span></h3>
+                    <div class="resource-icon">🌟</div>
+                </div>
+                <div class="resource-stats">
+                    <div class="resource-stat">
+                        <span class="label" data-i18n="dashboard.resources.total_balance">{{ _('dashboard.resources.total_balance') }}</span>
+                        <span class="value">{{ "%.2f"|format(total_itc_balance) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">⛓️ Off-Chain MusicChain</span>
+                        <span class="value">{{ "%.9f"|format(musicchain_balance_itc|default(0)) }}</span>
+                    </div>
+                    <div class="resource-stat">
+                        <span class="label">🏦 On-Chain Treasury</span>
+                        <span class="value">{{ "%.6f"|format(onchain_treasury_itc|default(0)) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactions Section -->
+    <section id="interactions" class="dashboard-section">
+        <div class="section-header">
+            <h2>⚡ <span data-i18n="dashboard.interactions.title">{{ _('dashboard.interactions.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.interactions.subtitle">{{ _('dashboard.interactions.subtitle') }}</p>
+        </div>
+        
+        <div class="interaction-overview">
+            <div class="interaction-summary">
+                <div class="summary-card">
+                    <h3>🚀 <span data-i18n="dashboard.interactions.available_title">{{ _('dashboard.interactions.available_title') }}</span></h3>
+                    <div class="summary-number">{{ total_available_interaction_balance }}</div>
+                </div>
+                <div class="summary-card">
+                    <h3>⚡ <span data-i18n="dashboard.interactions.pinteractions">{{ _('dashboard.interactions.pinteractions') }}</span></h3>
+                    <div class="summary-number">{{ total_pinteraction_balance }}</div>
+                    <div class="summary-detail">{{ _('dashboard.interactions.completed', count=total_pinteractions_done) }}</div>
+                </div>
+                <div class="summary-card">
+                    <h3>💥 <span data-i18n="dashboard.interactions.tinteractions">{{ _('dashboard.interactions.tinteractions') }}</span></h3>
+                    <div class="summary-number">{{ total_tinteraction_balance }}</div>
+                    <div class="summary-detail">{{ _('dashboard.interactions.completed', count=total_tinteractions_done) }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section id="tracks" class="dashboard-section">
+        <div class="section-header">
+            <h2>🎵 <span data-i18n="dashboard.tracks.title">{{ _('dashboard.tracks.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.tracks.subtitle">{{ _('dashboard.tracks.subtitle') }}</p>
+        </div>
+        
+        <div class="track-stats">
+            <div class="track-overview">
+                <div class="overview-stat">
+                    <div class="overview-number">{{ total_tracks }}</div>
+                    <div class="overview-label" data-i18n="dashboard.tracks.total_tracks">{{ _('dashboard.tracks.total_tracks') }}</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">{{ total_tracks_listenings }}</div>
+                    <div class="overview-label" data-i18n="dashboard.tracks.total_listenings">{{ _('dashboard.tracks.total_listenings') }}</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">{{ total_tracks_playtime | format_time }}</div>
+                    <div class="overview-label" data-i18n="dashboard.tracks.total_playtime">{{ _('dashboard.tracks.total_playtime') }}</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">~{{ platform_unique_listeners or 0 }}</div>
+                    <div class="overview-label" data-i18n="dashboard.tracks.unique_listeners">{{ _('dashboard.tracks.unique_listeners') }}</div>
+                </div>
+            </div>
+
+            {% if track_listening_highlights %}
+            <div class="listening-breakdown listening-breakdown--tracks">
+                <h3>🎧 <span data-i18n="dashboard.tracks.breakdown_title">{{ _('dashboard.tracks.breakdown_title') }}</span></h3>
+                <p class="section-subtitle" data-i18n="dashboard.tracks.breakdown_subtitle">{{ _('dashboard.tracks.breakdown_subtitle') }}</p>
+                <div class="listening-breakdown-list">
+                    {% for row in track_listening_highlights %}
+                    <div class="listening-breakdown-item">
+                        <div class="listening-breakdown-rank">#{{ loop.index }}</div>
+                        <div class="listening-breakdown-content">
+                            <p class="listening-breakdown-title">
+                                <strong>{{ row.trackname }}</strong>
+                                {% if row.artistname %}<span class="listening-breakdown-artist">· {{ row.artistname }}</span>{% endif %}
+                            </p>
+                            <p class="listening-breakdown-stat">
+                                {{ _('dashboard.listening.row', listenings=row.total_listenings, listeners=row.unique_listeners) }}
+                                {% if row.avg_listenings_per_listener > 1 %}
+                                <span class="listening-breakdown-avg">{{ _('dashboard.listening.avg', avg=row.avg_listenings_per_listener) }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="track-engagement">
+                <h3>📊 <span data-i18n="dashboard.tracks.engagement_title">{{ _('dashboard.tracks.engagement_title') }}</span></h3>
+                <div class="engagement-grid">
+                    <div class="engagement-item">
+                        <div class="engagement-icon">❤️</div>
+                        <div class="engagement-content">
+                            <div class="engagement-number">{{ total_tracks_likes }}</div>
+                            <div class="engagement-label" data-i18n="dashboard.tracks.likes">{{ _('dashboard.tracks.likes') }}</div>
+                        </div>
+                    </div>
+                    <div class="engagement-item">
+                        <div class="engagement-icon">🔋</div>
+                        <div class="engagement-content">
+                            <div class="engagement-number">{{ total_tracks_boosts }}</div>
+                            <div class="engagement-label" data-i18n="dashboard.tracks.boosts">{{ _('dashboard.tracks.boosts') }}</div>
+                        </div>
+                    </div>
+                    <div class="engagement-item">
+                        <div class="engagement-icon">🕵️</div>
+                        <div class="engagement-content">
+                            <div class="engagement-number">{{ total_tracks_track_follows }}</div>
+                            <div class="engagement-label" data-i18n="dashboard.tracks.track_follows">{{ _('dashboard.tracks.track_follows') }}</div>
+                        </div>
+                    </div>
+                    <div class="engagement-item">
+                        <div class="engagement-icon">💾</div>
+                        <div class="engagement-content">
+                            <div class="engagement-number">{{ total_tracks_downloads }}</div>
+                            <div class="engagement-label" data-i18n="dashboard.tracks.downloads">{{ _('dashboard.tracks.downloads') }}</div>
+                        </div>
+                    </div>
+                    <div class="engagement-item">
+                        <div class="engagement-icon">💬</div>
+                        <div class="engagement-content">
+                            <div class="engagement-number">{{ total_tracks_comments }}</div>
+                            <div class="engagement-label" data-i18n="dashboard.tracks.comments">{{ _('dashboard.tracks.comments') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tiers Section -->
+    <section id="tiers" class="dashboard-section">
+        <div class="section-header">
+            <h2>🏆 <span data-i18n="dashboard.tiers.title">{{ _('dashboard.tiers.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.tiers.subtitle">{{ _('dashboard.tiers.subtitle') }}</p>
+        </div>
+        
+        <div class="tier-info">
+            <div class="info-card">
+                <h3>📈 <span data-i18n="dashboard.tiers.benefits_title">{{ _('dashboard.tiers.benefits_title') }}</span></h3>
+                <p data-i18n="dashboard.tiers.benefits_body">{{ _('dashboard.tiers.benefits_body') }}</p>
+            </div>
+            
+            <div class="tier-progress">
+                <h3>🎯 <span data-i18n="dashboard.tiers.upgrade_title">{{ _('dashboard.tiers.upgrade_title') }}</span></h3>
+                <p data-i18n="dashboard.tiers.upgrade_body">{{ _('dashboard.tiers.upgrade_body') }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / Upload Eligibility tutorial -->
+    <section id="trust" class="dashboard-section">
+        <div class="section-header">
+            <h2>🛡️ <span data-i18n="dashboard.trust.title">{{ _('dashboard.trust.title') }}</span></h2>
+            <p class="section-subtitle" data-i18n="dashboard.trust.subtitle">{{ _('dashboard.trust.subtitle') }}</p>
+        </div>
+
+        {% if trust_ledger %}
+        <div class="stats-grid trust-you-grid">
+            <div class="stat-card primary">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <h3>{{ "%.1f"|format(trust_ledger.trust_score) }}<span class="trust-score-max"> / 100</span></h3>
+                    <p data-i18n="dashboard.trust.your_score">{{ _('dashboard.trust.your_score') }}</p>
+                    <div class="stat-change"
+                         data-i18n="dashboard.trust.level_line"
+                         data-i18n-vars='{{ {"level": trust_ledger.level, "label": trust_ledger.level_label}|tojson }}'>
+                      {{ _('dashboard.trust.level_line', level=trust_ledger.level, label=trust_ledger.level_label) }}
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card {% if trust_ledger.eligibility and trust_ledger.eligibility.can_upload %}success{% else %}warning{% endif %}">
+                <div class="stat-icon">📤</div>
+                <div class="stat-content">
+                    <h3>{{ trust_ledger.upload_eligibility }}</h3>
+                    <p data-i18n="dashboard.trust.upload_status">{{ _('dashboard.trust.upload_status') }}</p>
+                    <div class="stat-change"
+                         data-i18n="dashboard.trust.risk_line"
+                         data-i18n-vars='{{ {"risk": trust_ledger.risk_level}|tojson }}'>
+                      {{ _('dashboard.trust.risk_line', risk=trust_ledger.risk_level) }}
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-icon">🧱</div>
+                <div class="stat-content">
+                    <h3>{{ trust_ledger.trust_blocks }}</h3>
+                    <p data-i18n="dashboard.trust.blocks_count">{{ _('dashboard.trust.blocks_count') }}</p>
+                    <div class="stat-change">+{{ trust_ledger.positive_events }} / −{{ trust_ledger.negative_events }}</div>
+                </div>
+            </div>
+        </div>
+        {% elif current_user.is_authenticated %}
+        <p class="trust-sign-in-hint muted" data-i18n="dashboard.trust.subtitle">{{ _('dashboard.trust.subtitle') }}</p>
+        {% else %}
+        <p class="trust-sign-in-hint muted" data-i18n="dashboard.trust.sign_in_hint">{{ _('dashboard.trust.sign_in_hint') }}</p>
+        {% endif %}
+
+        <div class="tier-info trust-tutorial-intro">
+            <div class="info-card">
+                <h3>🔗 <span data-i18n="dashboard.trust.how_title">{{ _('dashboard.trust.how_title') }}</span></h3>
+                <p data-i18n="dashboard.trust.how_body">{{ _('dashboard.trust.how_body') }}</p>
+            </div>
+            <div class="info-card">
+                <h3>🌱 <span data-i18n="dashboard.trust.earn_title">{{ _('dashboard.trust.earn_title') }}</span></h3>
+                <p data-i18n="dashboard.trust.earn_body">{{ _('dashboard.trust.earn_body') }}</p>
+            </div>
+        </div>
+
+        <div class="trust-levels">
+            <h3 class="trust-levels-heading" data-i18n="dashboard.trust.levels_title">{{ _('dashboard.trust.levels_title') }}</h3>
+            <div class="trust-level-grid">
+                <article class="trust-level-card level-0 {% if trust_ledger and trust_ledger.level == 0 %}is-you{% endif %}">
+                    <header><span class="trust-level-badge">0</span> <strong data-i18n="dashboard.trust.l0_name">{{ _('dashboard.trust.l0_name') }}</strong> <em>0–24</em></header>
+                    <p data-i18n="dashboard.trust.l0_body">{{ _('dashboard.trust.l0_body') }}</p>
+                </article>
+                <article class="trust-level-card level-1 {% if trust_ledger and trust_ledger.level == 1 %}is-you{% endif %}">
+                    <header><span class="trust-level-badge">1</span> <strong data-i18n="dashboard.trust.l1_name">{{ _('dashboard.trust.l1_name') }}</strong> <em>25–49</em></header>
+                    <p data-i18n="dashboard.trust.l1_body">{{ _('dashboard.trust.l1_body') }}</p>
+                </article>
+                <article class="trust-level-card level-2 {% if trust_ledger and trust_ledger.level == 2 %}is-you{% endif %}">
+                    <header><span class="trust-level-badge">2</span> <strong data-i18n="dashboard.trust.l2_name">{{ _('dashboard.trust.l2_name') }}</strong> <em>50–69</em></header>
+                    <p data-i18n="dashboard.trust.l2_body">{{ _('dashboard.trust.l2_body') }}</p>
+                </article>
+                <article class="trust-level-card level-3 {% if trust_ledger and trust_ledger.level == 3 %}is-you{% endif %}">
+                    <header><span class="trust-level-badge">3</span> <strong data-i18n="dashboard.trust.l3_name">{{ _('dashboard.trust.l3_name') }}</strong> <em>70–89</em></header>
+                    <p data-i18n="dashboard.trust.l3_body">{{ _('dashboard.trust.l3_body') }}</p>
+                </article>
+                <article class="trust-level-card level-4 {% if trust_ledger and trust_ledger.level == 4 %}is-you{% endif %}">
+                    <header><span class="trust-level-badge">4</span> <strong data-i18n="dashboard.trust.l4_name">{{ _('dashboard.trust.l4_name') }}</strong> <em>90–100</em></header>
+                    <p data-i18n="dashboard.trust.l4_body">{{ _('dashboard.trust.l4_body') }}</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="trust-actions">
+            {% if current_user.is_authenticated %}
+            <a class="trust-action-link" href="{{ url_for('upload_track', username=current_user.username) }}" data-i18n="dashboard.trust.cta_upload">{{ _('dashboard.trust.cta_upload') }}</a>
+            <a class="trust-action-link" href="/userchain/?user_id={{ current_user.id }}" data-i18n="dashboard.trust.cta_ledger">{{ _('dashboard.trust.cta_ledger') }}</a>
+            {% else %}
+            <a class="trust-action-link" href="{{ url_for('auth.login') }}" data-i18n="dashboard.trust.cta_login">{{ _('dashboard.trust.cta_login') }}</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard_new.js') }}"></script>
+{% if network_terminal_lazy %}
+<script src="{{ url_for('static', filename='js/dashboard_network_lazy.js') }}"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/live_metricz.js') }}"></script>
+
+{% endblock %}

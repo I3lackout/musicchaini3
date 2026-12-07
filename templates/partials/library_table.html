@@ -1,0 +1,47 @@
+{# AJAX partial for /library, /tracks, favourites when X-Requested-With: XMLHttpRequest #}
+<div id="library-container" class="PMC">
+{% for track in tracks_data %}
+{% if track.type in ['song', 'mix'] %}
+<div class="track" data-track-id="{{ track.id }}">
+  <div class="PMC-Body" data-track-id="{{ track.id }}">
+    <a href="{{ url_for('track', track_id=track.id, track_title=track.title) }}"
+       class="Description font-size-23-px-mono">
+      {{ track.artistname|default('—') }} ~ {{ track.title|default('Untitled') }}
+      {% if track.genre %} ~ {{ track.genre }}{% endif %}
+    </a>
+    {% include 'partials/track_subgenres.html' %}
+    {% include 'partials/track_thermal_badge.html' %}
+    {% if track.discovery_badge %}
+    <span class="library-discovery-badge" data-discovery-lane="{{ track.discovery_badge.key }}">
+      {{ track.discovery_badge.icon }} {{ track.discovery_badge.label }}
+    </span>
+    {% endif %}
+    {% if track.like_count is defined %}
+    <span class="tbtn-indicator u-counter">💖 {{ track.like_count }}</span>
+    {% endif %}
+    {% if track.boost_count is defined %}
+    <span class="tbtn-indicator u-counter">🚀 {{ track.boost_count }}</span>
+    {% endif %}
+    {% if current_user is defined and current_user.is_authenticated and (track.user_id is not defined or track.user_id is none or (track.user_id|int) != (current_user.id|int)) %}
+    <div class="mc-track-report-row">
+      <button type="button"
+              class="mc-report-trigger"
+              data-mc-report="1"
+              data-target-type="track"
+              data-target-id="{{ track.id }}"
+              data-target-user-id="{{ track.user_id or '' }}"
+              data-target-label="{{ track.title }} — {{ track.artistname }}">
+          🚩 Report
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% else %}
+<p class="library-empty muted"><span data-i18n="library_table.no_tracks_in_this_view">{{ _('library_table.no_tracks_in_this_view') }}</span></p>
+{% endfor %}
+</div>
+{% if page is defined and total_pages is defined %}
+<p id="library-meta" data-page="{{ page }}" data-total-pages="{{ total_pages }}" hidden></p>
+{% endif %}

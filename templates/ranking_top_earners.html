@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}ranking_top_earners{% endblock %}
+
+{% block head %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ meta_description }}">
+<meta name="keywords" content="top earners, MusicChain, MCCC, blockchain music, decentralized music, successful artists, crypto music">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="{{ request.url }}">
+
+<style>
+.ranking-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.ranking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.earner-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.earner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.rank-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 3px solid white;
+}
+
+.rank-1 {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+}
+
+.rank-2 {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+}
+
+.rank-3 {
+    background: linear-gradient(135deg, #cd7f32 0%, #daa06d 100%);
+}
+
+.earner-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.earner-genre {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.mccc-balance {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.mccc-amount {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.mccc-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.earner-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.view-earner-btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 1rem;
+    transition: opacity 0.2s;
+}
+
+.view-earner-btn:hover {
+    opacity: 0.9;
+}
+
+.internal-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.internal-nav a {
+    padding: 0.75rem 1.5rem;
+    background: #f8f9fa;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 25px;
+    border: 2px solid #667eea;
+    transition: all 0.2s;
+}
+
+.internal-nav a:hover {
+    background: #667eea;
+    color: white;
+}
+
+.internal-nav a.active {
+    background: #667eea;
+    color: white;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="ranking-header">
+    <h1><span data-i18n="ranking_top_earners.top_100_musicchain_earners">{{ _('ranking_top_earners.top_100_musicchain_earners') }}</span></h1>
+    <p><span data-i18n="ranking_top_earners.discover_the_most_successful_creators_on_the_decentraliz">{{ _('ranking_top_earners.discover_the_most_successful_creators_on_the_decentraliz') }}</span></p>
+    <p></p>
+</div>
+
+<div class="internal-nav">
+    <a href="{{ url_for('ranking.top_artists') }}"><span data-i18n="ranking_top_earners.top_creators">{{ _('ranking_top_earners.top_creators') }}</span></a>
+    <a href="{{ url_for('ranking.top_tracks') }}"><span data-i18n="ranking_top_earners.top_tracks">{{ _('ranking_top_earners.top_tracks') }}</span></a>
+    <a href="{{ url_for('ranking.top_earners') }}" class="active"><span data-i18n="ranking_top_earners.top_earners">{{ _('ranking_top_earners.top_earners') }}</span></a>
+    <a href="{{ url_for('ranking.rising_artists') }}"><span data-i18n="ranking_top_earners.rising_creators">{{ _('ranking_top_earners.rising_creators') }}</span></a>
+</div>
+
+<div class="ranking-grid">
+    {% for earner in earners %}
+    <div class="earner-card">
+        <div class="rank-badge rank-{{ earner.rank if earner.rank <= 3 else '' }}">
+            #{{ earner.rank }}
+        </div>
+        
+        <div class="earner-name">
+            <a href="{{ url_for('artist.artist_profile', username=earner.username) }}" 
+               style="color: inherit; text-decoration: none;">
+                {{ earner.artistname }}
+            </a>
+        </div>
+        
+        <div class="earner-genre">{{ earner.genre }}</div>
+        
+        <div class="mccc-balance">
+            <div class="mccc-amount">{{ format_unit_template(earner.mccc_balance, 'mccc', show_symbol=False, precision=6) }}</div>
+            <div class="mccc-label">MCCC Balance</div>
+        </div>
+        
+        <div class="earner-stats">
+            <div class="stat-item">
+                <div class="stat-value">{{ earner.track_count }}</div>
+                <div class="stat-label">Tracks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ format_number(earner.followers_count) }}</div>
+                <div class="stat-label">Followers</div>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('artist.artist_profile', username=earner.username) }}" 
+           class="view-earner-btn">
+            View Creator Profile
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Schema.org structured data for ranking page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for earner in earners %}
+    {
+      "@type": "ListItem",
+      "position": {{ earner.rank }},
+      "item": {
+        "@type": "Person",
+        "name": "{{ earner.artistname }}",
+        "url": "{{ request.host_url.rstrip('/') }}/artist/{{ earner.username }}",
+        "genre": "{{ earner.genre }}"
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}

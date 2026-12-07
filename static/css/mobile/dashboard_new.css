@@ -1,0 +1,59 @@
+/**
+ * Mobile overrides for dashboard_new
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+/* Core tab layout — do not rely on body-only stylesheet links (app WebViews). */
+body.mc-mobile-web.mc-dashboard-page .dashboard-section:not(.active) {
+  display: none !important;
+}
+
+body.mc-mobile-web.mc-dashboard-page .dashboard-section.active {
+  display: block !important;
+}
+
+body.mc-mobile-web .dashboard-nav {
+  position: sticky;
+  top: var(--mc-mobile-nav-height, 52px);
+  padding: 12px 0;
+  z-index: 100;
+}
+
+body.mc-mobile-web .dashboard-title {
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  margin-bottom: 12px;
+}
+
+body.mc-mobile-web .nav-tabs {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+body.mc-mobile-web .nav-tab {
+  width: 100%;
+  text-align: center;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+body.mc-mobile-web .dashboard-container {
+  padding: 16px var(--mc-mobile-gutter, 12px);
+}
+
+body.mc-mobile-web .stats-grid,
+body.mc-mobile-web .metrics-grid,
+body.mc-mobile-web .tier-grid {
+  grid-template-columns: 1fr !important;
+  gap: 12px;
+}
+
+body.mc-mobile-web .stat-card,
+body.mc-mobile-web .metric-card {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web .dashboard-section table {
+  font-size: 0.8rem;
+}

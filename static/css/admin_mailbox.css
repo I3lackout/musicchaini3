@@ -1,0 +1,229 @@
+.admin-mailbox {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  color: #eee;
+}
+
+.admin-mailbox-panel .admin-mailbox {
+  width: 100%;
+}
+
+.admin-mailbox-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  color: #7df9ff;
+}
+
+.admin-mailbox-sub {
+  color: #999;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.admin-mailbox-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.admin-mailbox-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 1rem;
+  min-height: 480px;
+}
+
+.admin-mailbox-side {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.admin-mailbox-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.25rem;
+}
+
+.admin-mailbox-select,
+.admin-mailbox-input,
+.admin-mailbox-textarea {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.admin-mailbox-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+
+.admin-mailbox-tab {
+  flex: 1;
+  border: 1px solid #444;
+  background: #1a1a1a;
+  color: #ccc;
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.admin-mailbox-tab.is-active {
+  background: #1db954;
+  border-color: #1db954;
+  color: #fff;
+}
+
+.admin-mailbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.admin-mailbox-item {
+  border-bottom: 1px solid #222;
+  padding: 0.55rem 0.35rem;
+  cursor: pointer;
+}
+
+.admin-mailbox-item:hover,
+.admin-mailbox-item.is-active {
+  background: #1a2420;
+}
+
+.admin-mailbox-item.unread strong {
+  color: #fff;
+}
+
+.admin-mailbox-item-meta {
+  font-size: 0.72rem;
+  color: #777;
+}
+
+.admin-mailbox-detail {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.admin-mailbox-empty {
+  color: #666;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.admin-mailbox-detail h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.admin-mailbox-meta {
+  font-size: 0.82rem;
+  color: #aaa;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.admin-mailbox-body {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #ddd;
+}
+
+.admin-mailbox-btn {
+  border: 1px solid #555;
+  background: #222;
+  color: #eee;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+
+.admin-mailbox-btn-primary {
+  background: #1db954;
+  border-color: #1db954;
+  color: #fff;
+}
+
+.admin-mailbox-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-mailbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 13000;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.admin-mailbox-modal[hidden] {
+  display: none;
+}
+
+.admin-mailbox-modal-card {
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.admin-mailbox-modal-card-wide {
+  max-width: 640px;
+}
+
+.admin-mailbox-newsletter-stats {
+  color: #7df9ff;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.admin-mailbox-newsletter-from,
+.admin-mailbox-newsletter-hint {
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.admin-mailbox-modal-card label {
+  display: block;
+  font-size: 0.82rem;
+  color: #aaa;
+  margin-bottom: 0.75rem;
+}
+
+.admin-mailbox-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-mailbox-status {
+  color: #7df9a0;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 800px) {
+  .admin-mailbox-layout {
+    grid-template-columns: 1fr;
+  }
+}

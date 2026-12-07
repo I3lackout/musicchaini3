@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_view_clean.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_discovery.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_economics.css') }}">
+<script src="{{ url_for('static', filename='js/live_session_notifications.js') }}"></script>
+{% endblock %}
+
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<!-- Premium Banner for Premium Users -->
+{% if current_user and current_user.is_premium %}
+<div class="premium-banner">
+    <div class="premium-content">
+        <span class="premium-badge"><span data-i18n="live_session.premium">{{ _('live_session.premium') }}</span></span>
+        <span class="premium-text"><span data-i18n="live_session.unlimited_hd_streaming_no_ads_priority_support">{{ _('live_session.unlimited_hd_streaming_no_ads_priority_support') }}</span></span>
+    </div>
+</div>
+{% endif %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        {% if selected_session %}
+        <a href="{{ url_for('live_session_view', session_id=selected_session.live_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% elif live_sessions %}
+        <a href="{{ url_for('live_session_view', session_id=live_sessions[0].live_session.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-View" title="Live-Session-Active" width="30" height="28">
+        </a>
+        {% else %}
+        <a href="{{ url_for('live_session_create_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Create-First-Session" width="30" height="28">
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1 id="Headline-Live">🔴 {{ title | default('MusicChain - 🎥🟢 Live-Session 🟢🎥', true) }} 🔴</h1>
+
+<!-- Live Session Attraction Section -->
+<section class="live-session-attraction">
+  <div class="attraction-container">
+    <div class="attraction-header">
+      <h2><span data-i18n="live_session.go_live_on_musicchaini3">{{ _('live_session.go_live_on_musicchaini3') }}</span></h2>
+      <p><span data-i18n="live_session.start_your_live_session_and_connect_with_fans_worldwide">{{ _('live_session.start_your_live_session_and_connect_with_fans_worldwide') }}</span></p>
+      {% if current_user and current_user.is_premium %}
+      <div class="premium-features">
+        <span class="premium-feature"><span data-i18n="live_session.hd_streaming_1080p">{{ _('live_session.hd_streaming_1080p') }}</span></span>
+        <span class="premium-feature"><span data-i18n="live_session.priority_encoding">{{ _('live_session.priority_encoding') }}</span></span>
+        <span class="premium-feature"><span data-i18n="live_session.advanced_analytics">{{ _('live_session.advanced_analytics') }}</span></span>
+      </div>
+      {% endif %}
+    </div>
+    
+    <div class="attraction-stats">
+      <div class="stat-item">
+        <h3>{{ total_live_sessions or 0 }}</h3>
+        <p><span data-i18n="live_session.active_sessions">{{ _('live_session.active_sessions') }}</span></p>
+      </div>
+      <div class="stat-item">
+        <h3>{{ total_viewers or 0 }}</h3>
+        <p><span data-i18n="live_session.viewers_watching">{{ _('live_session.viewers_watching') }}</span></p>
+      </div>
+      <div class="stat-item">
+        <h3>13%</h3>
+        <p><span data-i18n="live_session.platform_fee">{{ _('live_session.platform_fee') }}</span></p>
+      </div>
+      <div class="stat-item">
+        <h3>87%</h3>
+        <p><span data-i18n="live_session.you_keep">{{ _('live_session.you_keep') }}</span></p>
+      </div>
+    </div>
+    
+    <div class="attraction-features">
+      <div class="feature">
+        <span class="icon">💎</span>
+        <h4><span data-i18n="live_session.earn_sia_points">{{ _('live_session.earn_sia_points') }}</span></h4>
+        <p><span data-i18n="live_session.get_rewarded_for_every_viewer_interaction">{{ _('live_session.get_rewarded_for_every_viewer_interaction') }}</span></p>
+      </div>
+      <div class="feature">
+        <span class="icon">🎛️</span>
+        <h4><span data-i18n="live_session.pro_streaming_tools">{{ _('live_session.pro_streaming_tools') }}</span></h4>
+        <p><span data-i18n="live_session.rtmp_ingest_hls_streaming_and_more">{{ _('live_session.rtmp_ingest_hls_streaming_and_more') }}</span></p>
+      </div>
+      <div class="feature">
+        <span class="icon">💬</span>
+        <h4><span data-i18n="live_session.live_chat">{{ _('live_session.live_chat') }}</span></h4>
+        <p><span data-i18n="live_session.engage_with_your_audience_in_real_time">{{ _('live_session.engage_with_your_audience_in_real_time') }}</span></p>
+      </div>
+      <div class="feature">
+        <span class="icon">📊</span>
+        <h4><span data-i18n="live_session.analytics">{{ _('live_session.analytics') }}</span></h4>
+        <p><span data-i18n="live_session.track_your_performance_and_growth">{{ _('live_session.track_your_performance_and_growth') }}</span></p>
+      </div>
+    </div>
+    
+    <div class="attraction-cta">
+      <a href="{{ url_for('live_session_create_new') }}" class="btn btn-primary btn-lg {% if current_user and current_user.is_premium %}btn-premium{% endif %}">
+        <span data-i18n="live_session.start_your_live_session">{{ _('live_session.start_your_live_session') }}</span>
+      </a>
+      <p class="cta-note"><span data-i18n="live_session.cta_note">{{ _('live_session.cta_note') }}</span></p>
+    </div>
+  </div>
+</section>
+<br>
+<br>
+<div class="live-discovery-container">
+    <!-- Page Header -->
+    <div class="discovery-header">
+        <h1><span data-i18n="live_session.discover_live_sessions">{{ _('live_session.discover_live_sessions') }}</span></h1>
+        <p><span data-i18n="live_session.explore_amazing_live_music_sessions_happening_right_now">{{ _('live_session.explore_amazing_live_music_sessions_happening_right_now') }}</span></p>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="search-bar">
+            <input type="text" placeholder="🔍 Search live sessions..." class="search-input">
+            <button class="search-btn" type="submit"><span data-i18n="live_session.search_btn">{{ _('live_session.search_btn') }}</span></button>
+        </div>
+        
+        <div class="genre-filter">
+            <h3><span data-i18n="live_session.browse_by_genre">{{ _('live_session.browse_by_genre') }}</span></h3>
+            <div class="genre-tags">
+                <a href="{{ url_for('live_session_discovery_new') }}" class="genre-tag {{ 'active' if not current_genre else '' }}">
+                    All Sessions
+                </a>
+                {% for genre in genres %}
+                <a href="{{ url_for('live_session_discovery_new', genre=genre.value) }}" 
+                   class="genre-tag {{ 'active' if current_genre == genre.value else '' }}">
+                    {{ genre.name }}
+                    <span class="genre-stats">{{ genre.session_count }} sessions • {{ genre.total_viewers }} viewers</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Sessions Section -->
+    {% if trending_sessions %}
+    <section class="trending-section">
+        <div class="section-header">
+            <h2><span data-i18n="live_session.trending_now">{{ _('live_session.trending_now') }}</span></h2>
+            <p><span data-i18n="live_session.most_popular_live_sessions_right_now">{{ _('live_session.most_popular_live_sessions_right_now') }}</span></p>
+        </div>
+        
+        <div class="trending-grid">
+            {% for session_data in trending_sessions %}
+            {% set session = session_data.live_session %}
+            {% set host = session_data.host %}
+            <article class="trending-session-card {% if current_user and current_user.is_premium %}premium-card{% endif %}">
+                <div class="session-thumbnail">
+                    {% if session.preview_image_url %}
+                    <img src="{{ session.preview_image_url }}" alt="{{ session.title }}">
+                    {% else %}
+                    <div class="thumbnail-placeholder">
+                        🎵 {{ session.session_type.title() }}
+                    </div>
+                    {% endif %}
+                    <div class="live-badge">🔴 LIVE</div>
+                    {% if current_user and current_user.is_premium %}
+                    <div class="premium-badge-small">💎</div>
+                    {% endif %}
+                    <div class="viewer-overlay">
+                        👥 {{ session.viewers_count or 0 }} viewers
+                    </div>
+                    {% if session_data.host and session_data.host.is_premium %}
+                    <div class="host-premium-badge">
+                        <span class="premium-host-icon">👑</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="session-content">
+                    <h3 class="session-title">{{ session.title }}</h3>
+                    <div class="session-host">
+                        🎹 hosted by {{ host.username if host else 'Unknown' }}
+                        {% if session_data.host and session_data.host.is_premium %}
+                        <span class="host-premium-indicator">👑</span>
+                        {% endif %}
+                    </div>
+                    <div class="session-meta">
+                        <span class="meta-item">🎵 {{ session.session_type.title() }}</span>
+                        <span class="meta-item">⏱️ Started {{ session.start_time.strftime('%H:%M') if session.start_time else 'Recently' }}</span>
+                        {% if current_user and current_user.is_premium %}
+                        <span class="meta-item premium-meta"><span data-i18n="live_session.hd_available">{{ _('live_session.hd_available') }}</span></span>
+                        {% endif %}
+                    </div>
+                    {% if session.description %}
+                    <p class="session-description">{{ session.description }}</p>
+                    {% endif %}
+                    <div class="session-actions">
+                        <a href="{{ url_for('live_session_view', session_id=session.id) }}" class="btn-discover btn-join-live {% if current_user and current_user.is_premium %}btn-premium-join{% endif %}">
+                            🎥 Join Live
+                        </a>
+                        <button class="btn-discover btn-notify" data-session-id="{{ session.id }}" type="submit">
+                            🔔 Notify
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- All Live Sessions Section -->
+    <section class="all-sessions-section">
+        <div class="section-header">
+            <h2><span data-i18n="live_session.all_live_sessions">{{ _('live_session.all_live_sessions') }}</span></h2>
+            <p><span data-i18n="live_session.currently_active_sessions_from_all_hosts">{{ _('live_session.currently_active_sessions_from_all_hosts') }}</span></p>
+        </div>
+        
+        {% if discovery_sessions %}
+        <div class="sessions-grid">
+            {% for session_data in discovery_sessions %}
+            {% set session = session_data.live_session %}
+            {% set host = session_data.host %}
+            <article class="session-card {% if current_user and current_user.is_premium %}premium-card{% endif %}">
+                <div class="session-thumbnail">
+                    {% if session.preview_image_url %}
+                    <img src="{{ session.preview_image_url }}" alt="{{ session.title }}">
+                    {% else %}
+                    <div class="thumbnail-placeholder">
+                        🎵 {{ session.session_type.title() }}
+                    </div>
+                    {% endif %}
+                    <div class="live-badge">🔴 LIVE</div>
+                    {% if current_user and current_user.is_premium %}
+                    <div class="premium-badge-small">💎</div>
+                    {% endif %}
+                    <div class="viewer-overlay">
+                        👥 {{ session.viewers_count or 0 }} viewers
+                    </div>
+                    {% if session_data.host and session_data.host.is_premium %}
+                    <div class="host-premium-badge">
+                        <span class="premium-host-icon">👑</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="session-content">
+                    <h3 class="session-title">{{ session.title }}</h3>
+                    <div class="session-host">
+                        🎹 hosted by {{ host.username if host else 'Unknown' }}
+                        {% if session_data.host and session_data.host.is_premium %}
+                        <span class="host-premium-indicator">👑</span>
+                        {% endif %}
+                    </div>
+                    <div class="session-meta">
+                        <span class="meta-item">🎵 {{ session.session_type.title() }}</span>
+                        <span class="meta-item">⏱️ Started {{ session.start_time.strftime('%H:%M') if session.start_time else 'Recently' }}</span>
+                        {% if current_user and current_user.is_premium %}
+                        <span class="meta-item premium-meta"><span data-i18n="live_session.hd_available">{{ _('live_session.hd_available') }}</span></span>
+                        {% endif %}
+                    </div>
+                    {% if session.description %}
+                    <p class="session-description">{{ session.description }}</p>
+                    {% endif %}
+                    <div class="session-actions">
+                        <a href="{{ url_for('live_session_view', session_id=session.id) }}" class="btn-discover btn-join-live {% if current_user and current_user.is_premium %}btn-premium-join{% endif %}">
+                            🎥 Join Live
+                        </a>
+                        <button class="btn-discover btn-notify" data-session-id="{{ session.id }}" type="button">
+                            🔔 Notify
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3><span data-i18n="live_session.no_live_sessions_right_now">{{ _('live_session.no_live_sessions_right_now') }}</span></h3>
+            <p><span data-i18n="live_session.check_back_later_for_amazing_live_sessions_from_our_comm">{{ _('live_session.check_back_later_for_amazing_live_sessions_from_our_comm') }}</span></p>
+            <a href="{{ url_for('live_session_create_new') }}" class="btn-discover btn-create">
+                🎥 Start Your Own Session
+            </a>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Live Session Economics Tracker -->
+    {% if selected_session and selected_session_id %}
+    <section class="live-session-economics" id="economics-tracker"
+             data-session-id="{{ selected_session_id }}"
+             data-session-title="{{ selected_session.live_session.title|e }}">
+        <div class="section-header">
+            <h2>📊 Session Economics — {{ selected_session.live_session.title }}</h2>
+            <p>Real-time resource tracking for session #{{ selected_session_id }}</p>
+        </div>
+        
+        <div class="economics-grid">
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.active_viewers">{{ _('live_session.active_viewers') }}</span></h3>
+                <div class="economics-value" id="active-viewers-count">{{ session_stats.current_viewers|default(0) }}</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_active_viewers_desc">{{ _('live_session.economics_active_viewers_desc') }}</span></p>
+            </div>
+            
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.total_generated">{{ _('live_session.total_generated') }}</span></h3>
+                <div class="economics-value" id="total-generated">💎 {{ '%.6f'|format(session_stats.total_mccc_generated|default(0)) }}</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_total_generated_desc">{{ _('live_session.economics_total_generated_desc') }}</span></p>
+            </div>
+            
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.fuel_rate">{{ _('live_session.fuel_rate') }}</span></h3>
+                <div class="economics-value" id="fuel-rate">⛽ {{ '%.6f'|format(session_stats.fuel_rate_per_min|default(0)) }}/min</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_fuel_rate_desc">{{ _('live_session.economics_fuel_rate_desc') }}</span></p>
+            </div>
+            
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.gas_rate">{{ _('live_session.gas_rate') }}</span></h3>
+                <div class="economics-value" id="gas-rate">🛢️ {{ '%.6f'|format(session_stats.gas_rate_per_min|default(0)) }}/min</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_gas_rate_desc">{{ _('live_session.economics_gas_rate_desc') }}</span></p>
+            </div>
+
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.sia_interactions">{{ _('live_session.sia_interactions') }}</span></h3>
+                <div class="economics-value" id="sia-interactions-count">{{ session_stats.total_sia_interactions|default(0) }}</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_sia_interactions_desc">{{ _('live_session.economics_sia_interactions_desc') }}</span></p>
+            </div>
+
+            <div class="economics-item">
+                <h3><span data-i18n="live_session.watchtime">{{ _('live_session.watchtime') }}</span></h3>
+                <div class="economics-value" id="session-watch-time">{{ (session_stats.total_watch_time_seconds|default(0) // 60) }}:{{ '%02d'|format(session_stats.total_watch_time_seconds|default(0) % 60) }}</div>
+                <p class="economics-description"><span data-i18n="live_session.economics_watchtime_desc">{{ _('live_session.economics_watchtime_desc') }}</span></p>
+            </div>
+        </div>
+        
+        <div class="user-resources" id="user-resources-section" style="display: none;">
+            <h3><span data-i18n="live_session.your_resource_usage">{{ _('live_session.your_resource_usage') }}</span></h3>
+            <div class="resource-breakdown">
+                <div class="resource-item">
+                    <span class="resource-label"><span data-i18n="live_session.mccc_spent">{{ _('live_session.mccc_spent') }}</span></span>
+                    <span class="resource-value" id="user-mccc-spent">💎 -</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label"><span data-i18n="live_session.fuel_used">{{ _('live_session.fuel_used') }}</span></span>
+                    <span class="resource-value" id="user-fuel-used">⛽ -</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label"><span data-i18n="live_session.gas_used">{{ _('live_session.gas_used') }}</span></span>
+                    <span class="resource-value" id="user-gas-used">🛢️ -</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label"><span data-i18n="live_session.session_time">{{ _('live_session.session_time') }}</span></span>
+                    <span class="resource-value" id="user-session-time">⏱️ -</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="economics-status" id="economics-status">
+            <div class="status-indicator active" id="status-indicator"></div>
+            <span class="status-text" id="status-text"><span data-i18n="live_session.live_economics_tracking">{{ _('live_session.live_economics_tracking') }}</span></span>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Live Sessions with Tip & Boost Costs -->
+    <section class="live-session-costs-detail">
+        <div class="section-header">
+            <h2><span data-i18n="live_session.live_session_interaction_costs">{{ _('live_session.live_session_interaction_costs') }}</span></h2>
+            <p><span data-i18n="live_session.current_costs_for_tips_boosts_and_other_live_interaction">{{ _('live_session.current_costs_for_tips_boosts_and_other_live_interaction') }}</span></p>
+        </div>
+        
+        <div class="costs-grid">
+            <div class="cost-item">
+                <h3><span data-i18n="live_session.send_love">{{ _('live_session.send_love') }}</span></h3>
+                <div class="cost-details">
+                    <span class="session-tip-cost">💎 -0.000340</span>
+                    <span class="session-boost-cost">⛽ -0.006000</span>
+                    <span class="session-fee">🛢️ -0.002100</span>
+                </div>
+                <p class="cost-description"><span data-i18n="live_session.cost_send_love_desc">{{ _('live_session.cost_send_love_desc') }}</span></p>
+            </div>
+            
+            <div class="cost-item">
+                <h3><span data-i18n="live_session.boost">{{ _('live_session.boost') }}</span></h3>
+                <div class="cost-details">
+                    <span class="session-tip-cost">💎 -0.001050</span>
+                    <span class="session-boost-cost">⛽ -0.012500</span>
+                    <span class="session-fee">🛢️ -0.004200</span>
+                </div>
+                <p class="cost-description"><span data-i18n="live_session.cost_boost_desc">{{ _('live_session.cost_boost_desc') }}</span></p>
+            </div>
+            
+            <div class="cost-item">
+                <h3><span data-i18n="live_session.tip">{{ _('live_session.tip') }}</span></h3>
+                <div class="cost-details">
+                    <span class="session-tip-cost">💎 -0.003300</span>
+                    <span class="session-boost-cost">⛽ -0.022000</span>
+                    <span class="session-fee">🛢️ -0.009500</span>
+                </div>
+                <p class="cost-description"><span data-i18n="live_session.cost_tip_desc">{{ _('live_session.cost_tip_desc') }}</span></p>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% if selected_session and selected_session_id %}
+<script src="{{ url_for('static', filename='js/live_session_hub_economics.js') }}?v=20260629"></script>
+{% endif %}
+
+{% endblock %} 

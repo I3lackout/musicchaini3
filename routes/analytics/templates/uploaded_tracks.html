@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uploaded Tracks Analytics - MusicChain</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Analytics CSS -->
+    <link href="{{ url_for('analytics.analytics_static', filename='css/analytics.css') }}" rel="stylesheet">
+</head>
+<body data-page="uploaded_tracks">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="fas fa-music"></i> MusicChain
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('analytics.analytics_dashboard') }}">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid analytics-dashboard">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-analytics">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/analytics/">Analytics</a></li>
+                        <li class="breadcrumb-item active">Uploaded Tracks</li>
+                    </ol>
+                </nav>
+                <div class="analytics-header">
+                    <h1><i class="fas fa-music"></i> Uploaded Tracks Analytics</h1>
+                    <p class="text-muted">Track upload statistics and performance metrics</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Metrics -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>{{ total_uploaded or 0 }}</h4>
+                <p>Total Uploaded</p>
+                <small>All time uploads</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ uploaded_30d or 0 }}</h4>
+                <p>Last 30 Days</p>
+                <small>Recent uploads</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ ((uploaded_30d or 0) / 30)|round(1) }}</h4>
+                <p>Upload Rate</p>
+                <small>Per day average</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ tracks_by_genre|length if tracks_by_genre else 0 }}</h4>
+                <p>Total Genres</p>
+                <small>Unique genres</small>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Genre Distribution -->
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-pie"></i> Tracks by Genre</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if tracks_by_genre %}
+                        <div class="chart-container">
+                            <canvas id="genreChart"></canvas>
+                        </div>
+                        <div class="mt-3">
+                            {% for genre in tracks_by_genre[:5] %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>{{ genre.genre }}</span>
+                                <span class="badge bg-primary">{{ genre.count }}</span>
+                            </div>
+                            {% endfor %}
+                            {% if tracks_by_genre|length > 5 %}
+                            <small class="text-muted">... and {{ tracks_by_genre|length - 5 }} more genres</small>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No genre data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Trends -->
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Upload Trends (30 Days)</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if upload_trends %}
+                        <div class="chart-container">
+                            <canvas id="uploadTrendsChart"></canvas>
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No upload trend data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Tracks -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-fire"></i> Most Popular Uploaded Tracks</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if popular_tracks %}
+                        <div class="table-responsive">
+                            <table class="table analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Track Title</th>
+                                        <th>Artist</th>
+                                        <th class="text-end">Interactions</th>
+                                        <th class="text-center">Popularity</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for track in popular_tracks %}
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-music text-primary"></i> {{ track.title }}
+                                        </td>
+                                        <td>{{ track.artist_name }}</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-info">{{ track.interactions }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            {% set max_interactions = popular_tracks[0].interactions %}
+                                            {% set popularity = (track.interactions / max_interactions * 100) %}
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-success progress-bar-animated" style="width: {{ popularity }}%">
+                                                    {{ popularity|round(0) }}%
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No popular tracks data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Analytics JS -->
+    <script src="{{ url_for('analytics.analytics_static', filename='js/analytics.js') }}"></script>
+    <script>
+        // Initialize charts with data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Genre Chart
+            const genreData = {{ tracks_by_genre|tojson if tracks_by_genre else '[]' }};
+            if (genreData.length > 0) {
+                const ctx = document.getElementById('genreChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: genreData.map(item => item.genre),
+                        datasets: [{
+                            data: genreData.map(item => item.count),
+                            backgroundColor: [
+                                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
+                                '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0', '#FF6384'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Upload Trends Chart
+            const trendsData = {{ upload_trends|tojson if upload_trends else '[]' }};
+            if (trendsData.length > 0) {
+                const ctx = document.getElementById('uploadTrendsChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: trendsData.map(item => item.date),
+                        datasets: [{
+                            label: 'Uploads',
+                            data: trendsData.map(item => item.count),
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

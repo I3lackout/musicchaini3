@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}artist_profile{% endblock %}
+{% block page_body_class %}page-user mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+{% endblock %}
+
+{% block head %}
+<!-- Dynamic SEO Meta Tags -->
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ meta_description }}">
+<meta name="keywords" content="{{ profile_user.artistname or profile_user.username }}, MusicChain, {{ profile_user.genre or 'music' }}, blockchain music, decentralized music, {{ profile_user.genre or 'independent' }} artist">
+<meta name="author" content="{{ profile_user.artistname or profile_user.username }}">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{{ request.url }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ meta_description }}">
+<meta property="og:image" content="{% if profile_user.profile_picture_path %}{{ url_for('static', filename='uploads/' ~ profile_user.profile_picture_path) }}{% else %}{{ url_for('static', filename='img/default_profile.png') }}{% endif %}">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="{{ request.url }}">
+<meta property="twitter:title" content="{{ page_title }}">
+<meta property="twitter:description" content="{{ meta_description }}">
+<meta property="twitter:image" content="{% if profile_user.profile_picture_path %}{{ url_for('static', filename='uploads/' ~ profile_user.profile_picture_path) }}{% else %}{{ url_for('static', filename='img/default_profile.png') }}{% endif %}">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ request.url }}">
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{{ schema_data | tojson(indent=2) }}
+</script>
+
+<style>
+.artist-seo-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.artist-seo-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.seo-score-badge {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 1rem;
+}
+
+.artist-biography {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+    line-height: 1.6;
+}
+
+.artist-tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.track-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.track-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.track-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.track-stats {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.internal-links {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #e8f4f8;
+    border-radius: 10px;
+}
+
+.internal-links h3 {
+    margin-top: 0;
+}
+
+.internal-links a {
+    color: #667eea;
+    text-decoration: none;
+    margin-right: 1rem;
+}
+
+.internal-links a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="artist-seo-header">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+            <h1></h1>
+            <p></p>
+            <div class="seo-score-badge">
+                SEO Score: {{ seo_score }}
+            </div>
+        </div>
+        <div>
+            {% if profile_user.profile_picture_path %}
+            <img src="{{ url_for('static', filename='uploads/' ~ profile_user.profile_picture_path) }}" 
+                 alt="{{ profile_user.artistname or profile_user.username }} profile picture" 
+                 style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid white; object-fit: cover;">
+            {% else %}
+            <img src="{{ url_for('static', filename='img/default_profile.png') }}" 
+                 alt="Default profile picture" 
+                 style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid white; object-fit: cover;">
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="artist-seo-stats">
+        <div class="stat-box">
+            <div class="stat-number">{{ format_number(total_listenings) }}</div>
+            <div class="stat-label">Total Plays</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">{{ total_tracks }}</div>
+            <div class="stat-label">Tracks</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">{{ format_number(total_likes) }}</div>
+            <div class="stat-label">Likes</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">{{ format_number(total_playtime) }}s</div>
+            <div class="stat-label">Playtime</div>
+        </div>
+    </div>
+</div>
+
+{% if profile_user.biography %}
+<div class="artist-biography">
+    <h2>About {{ profile_user.artistname or profile_user.username }}</h2>
+    <p>{{ profile_user.biography | nl2br }}</p>
+    {% if profile_user.country or profile_user.town %}
+    <p><strong><span data-i18n="artist_profile.location">{{ _('artist_profile.location') }}</span></strong> {{ profile_user.country }}{% if profile_user.country and profile_user.town %}, {% endif %}{{ profile_user.town }}</p>
+    {% endif %}
+    {% if profile_user.label %}
+    <p><strong><span data-i18n="artist_profile.label">{{ _('artist_profile.label') }}</span></strong> {{ profile_user.label }}</p>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="internal-links">
+    <h3><span data-i18n="artist_profile.explore_more">{{ _('artist_profile.explore_more') }}</span></h3>
+    <a href="{{ url_for('ranking.top_artists') }}"><span data-i18n="artist_profile.top_creators">{{ _('artist_profile.top_creators') }}</span></a>
+    <a href="{{ url_for('ranking.top_tracks') }}"><span data-i18n="artist_profile.top_tracks">{{ _('artist_profile.top_tracks') }}</span></a>
+    <a href="{{ url_for('ranking.top_earners') }}"><span data-i18n="artist_profile.top_earners">{{ _('artist_profile.top_earners') }}</span></a>
+    <a href="{{ url_for('main.home') }}"><span data-i18n="artist_profile.musicchain_home">{{ _('artist_profile.musicchain_home') }}</span></a>
+</div>
+
+<h2></h2>
+<div class="artist-tracks-grid">
+    {% for track in tracks %}
+    <div class="track-card">
+        <div class="track-title">{{ track.title or track.trackname }}</div>
+        <div class="track-stats">
+            <span>🎧 {{ format_number(track.listenings or 0) }} plays</span>
+            <span>💖 {{ track.like_count or 0 }} likes</span>
+        </div>
+        <div class="track-stats">
+            <span>⏱️ {{ format_number(track.playtime or 0) }}s</span>
+            <span>👀 {{ track.track_followers_count or 0 }} follows</span>
+        </div>
+        <a href="{{ url_for('track.track_page', track_id=track.id) }}" 
+           style="display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; 
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                  color: white; text-decoration: none; border-radius: 5px;">
+            Listen Now
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if total_tracks > 10 %}
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('user.user_profile', username=profile_user.username) }}" 
+       style="padding: 1rem 2rem; background: #667eea; color: white; 
+              text-decoration: none; border-radius: 10px;">
+        View All {{ total_tracks }} Tracks
+    </a>
+</div>
+{% endif %}
+
+<!-- Social Links for SEO -->
+{% if profile_user.website or profile_user.soundcloud or profile_user.spotify or profile_user.youtube %}
+<div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+    <h3>🌐 Connect with {{ profile_user.artistname or profile_user.username }}</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        {% if profile_user.website %}
+        <a href="{{ profile_user.website }}" target="_blank" rel="noopener noreferrer" 
+           style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.website">{{ _('artist_profile.website') }}</span></a>
+        {% endif %}
+        {% if profile_user.soundcloud %}
+        <a href="{{ profile_user.soundcloud }}" target="_blank" rel="noopener noreferrer" 
+           style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.soundcloud">{{ _('artist_profile.soundcloud') }}</span></a>
+        {% endif %}
+        {% if profile_user.spotify %}
+        <a href="{{ profile_user.spotify }}" target="_blank" rel="noopener noreferrer" 
+           style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.spotify">{{ _('artist_profile.spotify') }}</span></a>
+        {% endif %}
+        {% if profile_user.youtube %}
+        <a href="{{ profile_user.youtube }}" target="_blank" rel="noopener noreferrer" 
+           style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.youtube">{{ _('artist_profile.youtube') }}</span></a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Breadcrumb for SEO -->
+<nav aria-label="breadcrumb" style="margin-top: 2rem;">
+    <ol style="display: flex; list-style: none; padding: 0; gap: 0.5rem; font-size: 0.9rem;">
+        <li><a href="{{ url_for('main.home') }}" style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.home">{{ _('artist_profile.home') }}</span></a></li>
+        <li>/</li>
+        <li><a href="{{ url_for('ranking.top_artists') }}" style="color: #667eea; text-decoration: none;"><span data-i18n="artist_profile.creators">{{ _('artist_profile.creators') }}</span></a></li>
+        <li>/</li>
+        <li aria-current="page" style="color: #333;">{{ profile_user.artistname or profile_user.username }}</li>
+    </ol>
+</nav>
+{% endblock %}

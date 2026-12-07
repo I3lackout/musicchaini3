@@ -1,0 +1,197 @@
+.container-exchange {
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 30px rgba(255, 166, 0, 0.15);
+  color: #fefefe;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.ExchangeTitle {
+  font-family: 'Share Tech Mono', monospace;
+  color: #ffb300;
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 2.2rem;
+}
+
+/* --- Cards --- */
+.card-exchange {
+  background-color: rgba(30, 30, 40, 0.9);
+  border-radius: 12px;
+  padding: 1.8rem;
+  color: #e8e8e8;
+  font-family: 'Share Tech Mono', monospace;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  border: 1px solid #444;
+  margin-bottom: 1.5rem;
+}
+
+.card-exchange:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(255, 166, 0, 0.25);
+}
+
+.aia-value {
+  font-size: 1.7rem;
+  font-weight: bold;
+}
+
+.progress-wrapper {
+  height: 22px;
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0.7rem 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #00e676);
+  color: #000;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.progress-bar.yellow {
+  background: linear-gradient(90deg, #fbc02d, #ffeb3b);
+}
+
+.hint {
+  color: #9e9e9e;
+  font-size: 0.9rem;
+}
+
+.btn-exchange {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  transition: 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-exchange.green {
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  color: black;
+}
+
+.btn-exchange.yellow {
+  background: linear-gradient(90deg, #fbc02d, #fff176);
+  color: black;
+}
+
+.btn-exchange:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preview-card {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.preview-card h5 {
+  margin-bottom: 0.6rem;
+  color: #ffb300;
+  font-size: 1rem;
+}
+
+.preview-card.total {
+  margin-top: 1.5rem;
+  border-color: rgba(255, 179, 0, 0.3);
+}
+
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.preview-token {
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.preview-net {
+  color: #7fe2ff;
+  font-weight: 500;
+}
+
+.base-note {
+  color: #b0bec5;
+  font-size: 0.8rem;
+}
+
+.delta-note {
+  color: #7cffb2;
+  font-size: 0.8rem;
+}
+
+/* --- History --- */
+.history-wrapper {
+  margin-top: 2.5rem;
+}
+
+.card-history {
+  background: rgba(25, 25, 35, 0.95);
+  border-radius: 12px;
+  padding: 1.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  border: 1px solid #333;
+  color: #fefefe;
+}
+
+.table-history {
+  width: 100%;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #bdbdbd;
+  border-collapse: collapse;
+}
+
+.table-history th {
+  color: #ffb300;
+  border-bottom: 1px solid #555;
+  padding-bottom: 0.3rem;
+}
+
+.table-history td {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table-history tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.burned {
+  color: #ff4c4c;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .ExchangeTitle {
+    font-size: 1.6rem;
+  }
+  .container-exchange {
+    padding: 1rem;
+  }
+  .card-exchange {
+    padding: 1rem;
+  }
+  .table-history {
+    font-size: 0.8rem;
+  }
+}

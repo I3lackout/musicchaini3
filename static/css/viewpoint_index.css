@@ -1,0 +1,178 @@
+/* First-viewpoint index summaries — Insights & Feed hubs (settings/More pattern) */
+
+.mc-viewpoint-index {
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+  padding: 0 0 0.25rem;
+}
+
+.mc-viewpoint-index-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.mc-viewpoint-index-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+  transition: color 0.15s ease;
+}
+
+.mc-viewpoint-index-header h2:hover,
+.mc-viewpoint-index-header h2:focus-visible {
+  font-size: clamp(1.05rem, 4.2vw, 1.45rem) !important;
+  transform: none !important;
+}
+
+h1 + br + .mc-viewpoint-index,
+#Headline-Feed + br + .mc-viewpoint-index {
+  margin-top: 0.35rem;
+}
+
+.mc-viewpoint-index-lead {
+  margin: 0;
+  color: #9aa8c7;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+.mc-viewpoint-index-lead:hover,
+.mc-viewpoint-index-lead:focus-visible {
+  font-size: 0.92rem !important;
+  transform: none !important;
+}
+
+.mc-viewpoint-index-links {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mc-viewpoint-index-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid #2a3550;
+  background: rgba(12, 16, 24, 0.88);
+  color: #e8edf7;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mc-viewpoint-index-link::after {
+  content: "›";
+  color: #6f7f9f;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mc-viewpoint-index-link:hover,
+.mc-viewpoint-index-link:focus-visible {
+  border-color: #4f6fff;
+  background: rgba(24, 32, 52, 0.95);
+  color: #fff;
+}
+
+.mc-viewpoint-index-link.is-active {
+  border-color: rgba(0, 255, 255, 0.55);
+  background: rgba(18, 28, 44, 0.95);
+  pointer-events: none;
+}
+
+.mc-viewpoint-index-link.is-active::after {
+  content: "•";
+  color: #00ffff;
+}
+
+.mc-viewpoint-index-link-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.mc-viewpoint-index-link-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mc-viewpoint-index-link-text strong {
+  font-size: 0.95rem;
+}
+
+.mc-viewpoint-index-link-text small {
+  color: #8b98b3;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.mc-viewpoint-index-link:hover .mc-viewpoint-index-link-text strong,
+.mc-viewpoint-index-link:focus-visible .mc-viewpoint-index-link-text strong {
+  font-size: 0.95rem !important;
+  transform: none !important;
+}
+
+.mc-viewpoint-index-link:hover .mc-viewpoint-index-link-text small,
+.mc-viewpoint-index-link:focus-visible .mc-viewpoint-index-link-text small {
+  font-size: 0.78rem !important;
+  transform: none !important;
+}
+
+.mc-viewpoint-index-jump {
+  margin: 0.85rem 0 0;
+  text-align: center;
+}
+
+.mc-viewpoint-index-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 111, 255, 0.45);
+  background: rgba(24, 32, 52, 0.75);
+  color: #a5b4fc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.mc-viewpoint-index-jump-link:hover,
+.mc-viewpoint-index-jump-link:focus-visible {
+  border-color: #4f6fff;
+  background: rgba(36, 48, 72, 0.95);
+  color: #fff;
+}
+
+.mc-viewpoint-index-target {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px) + 8px);
+}
+
+.mc-viewpoint-index--insights .mc-viewpoint-index-link.is-active {
+  border-color: rgba(255, 123, 0, 0.55);
+}
+
+.mc-viewpoint-index--insights .mc-viewpoint-index-link.is-active::after {
+  color: #ffa94d;
+}
+
+.mc-viewpoint-index--feed .mc-viewpoint-index-link.is-active {
+  border-color: rgba(255, 80, 80, 0.55);
+}
+
+.mc-viewpoint-index--feed .mc-viewpoint-index-link.is-active::after {
+  color: #ff6b6b;
+}
+
+body.mc-mobile-web .mc-viewpoint-index {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 calc(0.5rem + env(safe-area-inset-bottom, 0));
+}
+
+body.mc-mobile-web .mc-viewpoint-index-link {
+  min-height: 56px;
+}

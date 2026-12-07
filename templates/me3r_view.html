@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}me3r_view{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<h1><span data-i18n="me3r_view.motorx_server_debug_console">{{ _('me3r_view.motorx_server_debug_console') }}</span></h1>
+
+<!-- MotorX Controls -->
+<h2><span data-i18n="me3r_view.motorx_diagnostics">{{ _('me3r_view.motorx_diagnostics') }}</span></h2>
+<div>
+  <label><span data-i18n="me3r_view.filter_by_level">{{ _('me3r_view.filter_by_level') }}</span></label>
+  <select id="level-filter">
+    <option value=""><span data-i18n="me3r_view.all">{{ _('me3r_view.all') }}</span></option>
+    <option value="green"><span data-i18n="me3r_view.green">{{ _('me3r_view.green') }}</span></option>
+    <option value="yellow"><span data-i18n="me3r_view.yellow">{{ _('me3r_view.yellow') }}</span></option>
+    <option value="orange"><span data-i18n="me3r_view.orange">{{ _('me3r_view.orange') }}</span></option>
+    <option value="red"><span data-i18n="me3r_view.red">{{ _('me3r_view.red') }}</span></option>
+  </select>
+
+  <label><span data-i18n="me3r_view.filter_by_anchor">{{ _('me3r_view.filter_by_anchor') }}</span></label>
+  <input type="text" id="anchor-filter" placeholder="e.g., playtime_route">
+
+  <button id="refresh-btn"><span data-i18n="me3r_view.refresh">{{ _('me3r_view.refresh') }}</span></button>
+  <button id="run-solver"><span data-i18n="me3r_view.run_motorx_solver">{{ _('me3r_view.run_motorx_solver') }}</span></button>
+</div>
+
+<ul id="messages-list"></ul>
+
+<!-- Live Logs -->
+<h2><span data-i18n="me3r_view.unified_logs_server_motorx">{{ _('me3r_view.unified_logs_server_motorx') }}</span></h2>
+<div id="all-logs" class="log-container"></div>
+
+<h2><span data-i18n="me3r_view.server_only">{{ _('me3r_view.server_only') }}</span></h2>
+<div id="server-logs" class="log-container"></div>
+
+<h2><span data-i18n="me3r_view.motorx_only">{{ _('me3r_view.motorx_only') }}</span></h2>
+<div id="motorx-logs" class="log-container"></div>
+
+<!-- External JS -->
+{% if current_user.is_admin %}
+<script src="{{ url_for('static', filename='js/motorx_diagnostics.js') }}"></script>
+{% endif %}
+
+{% endblock %}

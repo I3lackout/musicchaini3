@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}mci3-premium mci3-cyan page-i3ank{% endblock %}
+{% block mobile_page_css %}i3ank{% endblock %}
+
+{% block additional_head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/i3ank.css') }}?v=20261112b">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124cyan1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/i3ank.css') }}?v=20261112b">
+<script src="{{ url_for('static', filename='js/i3ank.js') }}?v=20261111a" defer></script>
+
+<section class="i3ank-hub" id="i3ank-root"
+  data-poll-url="{{ url_for('i3ank.i3ank_status_api') }}"
+  data-simulate-url="{{ url_for('i3ank.i3ank_twin_preview_api') }}"
+  data-experience-url="{{ url_for('i3ank.i3ank_experience_cycle_api') }}"
+  data-apply-url="{{ url_for('i3ank.i3ank_apply_api') }}"
+  data-is-admin="{{ 'true' if is_admin else 'false' }}"
+  {% if i3ank.balance.primary %}data-recommendation='{{ i3ank.balance.primary|tojson }}'{% endif %}
+  {% if i3ank.twin_preview is defined and i3ank.twin_preview %}data-twin-preview='{{ i3ank.twin_preview|tojson }}'{% endif %}>
+  {% set chain_nav_active = 'i3bank' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+
+  <header class="i3ank-header i3ank-header-compact">
+    <h1><span data-i18n="i3ank.i_ank">{{ _('i3ank.i_ank') }}</span></h1>
+    <p class="i3ank-subtitle"><span data-i18n="i3ank.i3ank_subtitle">{{ _('i3ank.i3ank_subtitle') }}</span></p>
+    <p class="i3ank-policy"><span data-i18n="i3ank.i3ank_policy">{{ _('i3ank.i3ank_policy') }}</span></p>
+  </header>
+
+  {% include 'i3ank/_ithree_overview.html' %}
+
+  {% include 'partials/i3ank_ledger_hero.html' %}
+
+  <div class="i3ank-pipeline" aria-label="I³ pipeline status">
+    <div class="i3ank-stage i3ank-stage-observe">
+      <span class="i3ank-stage-icon">👁️</span>
+      <span class="i3ank-stage-title"><span data-i18n="i3ank.i_observe">{{ _('i3ank.i_observe') }}</span></span>
+      <span class="i3ank-stage-status" data-pipeline="observe">{{ i3ank.pipeline.observe.label }}</span>
+    </div>
+    <div class="i3ank-pipeline-arrow">→</div>
+    <div class="i3ank-stage i3ank-stage-learn">
+      <span class="i3ank-stage-icon">🧠</span>
+      <span class="i3ank-stage-title"><span data-i18n="i3ank.i_learn">{{ _('i3ank.i_learn') }}</span></span>
+      <span class="i3ank-stage-status" data-pipeline="learn">{{ i3ank.pipeline.learn.label }}</span>
+    </div>
+    <div class="i3ank-pipeline-arrow">→</div>
+    <div class="i3ank-stage i3ank-stage-balance">
+      <span class="i3ank-stage-icon">⚖️</span>
+      <span class="i3ank-stage-title"><span data-i18n="i3ank.i_balance">{{ _('i3ank.i_balance') }}</span></span>
+      <span class="i3ank-stage-status" data-pipeline="balance">{{ i3ank.pipeline.balance.label }}</span>
+    </div>
+  </div>
+
+  <aside class="i3ank-radio" aria-live="polite" aria-label="I³ Radio">
+    <h2 class="i3ank-radio-title"><span data-i18n="i3ank.i3ank_radio_title">{{ _('i3ank.i3ank_radio_title') }}</span></h2>
+    <div id="i3ank-radio-feed">
+      {% for item in i3ank.radio %}
+      <article class="i3ank-radio-item i3ank-radio-{{ item.channel }}">
+        <h3>{{ item.headline }}</h3>
+        <p>{{ item.body }}</p>
+        {% if item.confidence is defined and item.confidence %}
+        <span class="i3ank-confidence">Confidence {{ (item.confidence * 100)|round(0)|int }}%</span>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="i3ank-muted"><span data-i18n="i3ank.i3ank_muted">{{ _('i3ank.i3ank_muted') }}</span></p>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <div class="i3ank-grid">
+    <section class="i3ank-panel i3ank-panel-gold">
+      <h2><span data-i18n="i3ank.health_signals">{{ _('i3ank.health_signals') }}</span></h2>
+      {% set res = i3ank.observe.resources %}
+      <ul class="i3ank-resource-list">
+        <li><span><span data-i18n="i3ank.mccc">{{ _('i3ank.mccc') }}</span></span><strong>{{ res.mccc.emoji }} {{ res.mccc.label }}</strong></li>
+        <li><span><span data-i18n="i3ank.itc">{{ _('i3ank.itc') }}</span></span><strong>{{ res.itc.emoji }} {{ res.itc.label }}{% if res.itc.trend_pct is defined %} ({{ res.itc.trend_pct|round(1) }}%){% endif %}</strong></li>
+        <li><span><span data-i18n="i3ank.fuel">{{ _('i3ank.fuel') }}</span></span><strong>{{ res.fuel.emoji }} {{ res.fuel.label }}</strong><small>stability {{ res.fuel.stability|round(0)|int }}/100</small></li>
+        <li><span><span data-i18n="i3ank.gas">{{ _('i3ank.gas') }}</span></span><strong>{{ res.gas.emoji }} {{ res.gas.label }}</strong><small>score {{ res.gas.balance_score|round(0)|int }}/100</small></li>
+      </ul>
+      <p class="i3ank-ehi">Ecosystem Health Index <strong>{{ i3ank.observe.ecosystem_health_index }}%</strong></p>
+    </section>
+
+    <section class="i3ank-panel">
+      <h2>Triad Field <small>{{ i3ank.triad.activist_creator_ratio }}:1 activist:creator</small></h2>
+      <ul class="i3ank-kv">
+        <li><span><span data-i18n="i3ank.activists">{{ _('i3ank.activists') }}</span></span><strong>{{ i3ank.triad.activists }}</strong></li>
+        <li><span><span data-i18n="i3ank.creators">{{ _('i3ank.creators') }}</span></span><strong>{{ i3ank.triad.creators }}</strong></li>
+        <li><span><span data-i18n="i3ank.contributors">{{ _('i3ank.contributors') }}</span></span><strong>{{ i3ank.triad.contributors }}</strong></li>
+        <li><span><span data-i18n="i3ank.fsi">{{ _('i3ank.fsi') }}</span></span><strong>{{ i3ank.triad.fsi }}</strong></li>
+      </ul>
+    </section>
+
+    <section class="i3ank-panel i3ank-panel-wide" id="i3ank-experience-panel">
+      <h2>XP · Economics · I³ank Experience Pool</h2>
+      <p class="i3ank-muted">The Test Pilot XP score below is a participation score. The Experience Pool is a separate, read-only economic scenario; it does not award XP or transfer resources.</p>
+      <p><a class="i3ank-btn i3ank-btn-ghost" href="{{ url_for('private_membership_evolution', username=current_user.username) }}">Open Membership Evolution Analytics</a></p>
+      <div class="i3ank-xp-summary" aria-label="Your Test Pilot XP summary">
+        <strong>Test Pilot · Level {{ test_pilot_xp.level }}</strong>
+        <span>{{ test_pilot_xp.xp }} XP</span>
+        <span>{{ test_pilot_xp.suggestions_submitted|default(0) }} contributions</span>
+        {% if not test_pilot_xp.available %}<small>XP snapshot is temporarily unavailable.</small>{% endif %}
+      </div>
+      <form id="i3ank-experience-form" class="i3ank-experience-form">
+        <label class="i3ank-field-wide">Eligible runtime event source names
+          <input id="i3ank-experience-sources" type="text" maxlength="600" placeholder="For example: listen_listener, listen_creator" required>
+          <small>Use exact source_type values. Claims and settlement events are excluded.</small>
+        </label>
+        <fieldset>
+          <legend>Scenario contribution rates (%)</legend>
+          <label>Favourites <input data-exp-rate="favourites" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>Neutral <input data-exp-rate="neutral" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>High <input data-exp-rate="high" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>Inactivity <input data-exp-rate="inactivity" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+        </fieldset>
+        <fieldset>
+          <legend>Scenario pool allocation (%) · must sum to 100</legend>
+          <label>Sustainability <input data-exp-share="sustainability" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>Experience <input data-exp-share="experience" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>Reserve <input data-exp-share="reserve" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          <label>Fees <input data-exp-share="fees" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+        </fieldset>
+        <button class="i3ank-btn i3ank-btn-primary" type="submit">Run 132-day scenario</button>
+      </form>
+      <p id="i3ank-experience-status" class="i3ank-apply-status" role="status" aria-live="polite"></p>
+      <div id="i3ank-experience-results" class="i3ank-experience-results" hidden>
+        <div id="i3ank-experience-scenario-cards" class="i3ank-experience-scenarios"></div>
+        <canvas id="i3ank-experience-chart" aria-label="Experience Pool scenario comparison"></canvas>
+        <details><summary>Simulation details and data coverage</summary><pre id="i3ank-experience-json"></pre></details>
+      </div>
+    </section>
+
+    {% if i3ank.balance.primary %}
+    {% set rec = i3ank.balance.primary %}
+    {% set policy = i3ank.active_policy if i3ank.active_policy is defined else none %}
+    <section class="i3ank-panel i3ank-panel-rec i3ank-panel-wide" id="i3ank-rec-panel">
+      <h2><span data-i18n="i3ank.i_recommendation">{{ _('i3ank.i_recommendation') }}</span></h2>
+      <p class="i3ank-rec-action">{{ rec.action }}{% if rec.target_knob != 'POLICY_HOLD' %} <span class="i3ank-rec-delta">{{ rec.delta_pct|round(1) }}%</span> on <code>{{ rec.target_knob }}</code>{% endif %}</p>
+      <p class="i3ank-rec-mode"><span data-i18n="i3ank.i3ank_rec_mode">{{ _('i3ank.i3ank_rec_mode') }}</span></p>
+
+      <div class="i3ank-policy-controls">
+        <label>Balancing mode
+          <select id="i3ank-mode-select" class="i3ank-select">
+            {% for mode in i3ank.balance.modes %}
+            <option value="{{ mode.id }}" {% if mode.id == (rec.mode or 'adaptive') %}selected{% endif %}>{{ mode.emoji }} {{ mode.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Manual trigger
+          <select id="i3ank-trigger-select" class="i3ank-select">
+            <option value="recommendation"><span data-i18n="i3ank.use_recommendation">{{ _('i3ank.use_recommendation') }}</span></option>
+            {% for t in i3ank.balance.manual_triggers %}
+            <option value="{{ t.id }}">{{ t.symbol }} {{ t.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      {% if policy and policy.multipliers %}
+      <p class="i3ank-active-policy"><span data-i18n="i3ank.i3ank_active_policy">{{ _('i3ank.i3ank_active_policy') }}</span></p>
+      {% endif %}
+
+      <div class="i3ank-rec-reasons">
+        <h3><span data-i18n="i3ank.reason">{{ _('i3ank.reason') }}</span></h3>
+        <ul>
+          {% for r in rec.reasons %}
+          <li><span>{{ r.signal|replace('_', ' ') }}</span> <strong>{{ r.value }}</strong></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="i3ank-rec-expected">
+        <h3><span data-i18n="i3ank.expected_outcome">{{ _('i3ank.expected_outcome') }}</span></h3>
+        <ul>
+          {% for k, v in rec.expected_outcomes.items() %}
+          <li><span>{{ k|replace('_', ' ') }}</span> <strong>{{ v }}</strong></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="i3ank-actions">
+        <button type="button" class="i3ank-btn i3ank-btn-primary" id="i3ank-simulate-btn"><span data-i18n="i3ank.run_simulation">{{ _('i3ank.run_simulation') }}</span></button>
+        <button type="button" class="i3ank-btn i3ank-btn-gold{% if not is_admin %} i3ank-btn-disabled{% endif %}" id="i3ank-apply-btn" {% if not is_admin %}disabled title="Admin approval required"{% endif %}><span data-i18n="i3ank.apply_parameters">{{ _('i3ank.apply_parameters') }}</span></button>
+        <a href="{{ i3ank.links.protocol_twin }}" class="i3ank-btn i3ank-btn-ghost"><span data-i18n="i3ank.open_full_twin">{{ _('i3ank.open_full_twin') }}</span></a>
+      </div>
+      <p class="i3ank-twin-disclaimer">Simulation clones balances in memory — no database writes, no blockchain writes. Only <strong><span data-i18n="i3ank.apply">{{ _('i3ank.apply') }}</span></strong><span data-i18n="i3ank.commits_sec_rate_knobs">{{ _('i3ank.commits_sec_rate_knobs') }}</span></p>
+      <div id="i3ank-sim-result" class="i3ank-sim-result"{% if i3ank.twin_preview is defined and i3ank.twin_preview %} hidden{% else %} hidden{% endif %} aria-live="polite"></div>
+      <div id="i3ank-apply-status" class="i3ank-apply-status" hidden aria-live="polite"></div>
+    </section>
+    {% endif %}
+
+    <section class="i3ank-panel i3ank-panel-wide">
+      <h2><span data-i18n="i3ank.i_patterns">{{ _('i3ank.i_patterns') }}</span></h2>
+      {% for p in i3ank.learn.patterns %}
+      <article class="i3ank-pattern">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.insight }}</p>
+        <p class="i3ank-muted"><span data-i18n="i3ank.i3ank_muted">{{ _('i3ank.i3ank_muted') }}</span></p>
+        <span class="i3ank-confidence">Confidence {{ (p.confidence * 100)|round(0)|int }}%</span>
+      </article>
+      {% else %}
+      <p class="i3ank-muted"><span data-i18n="i3ank.i3ank_muted">{{ _('i3ank.i3ank_muted') }}</span></p>
+      {% endfor %}
+    </section>
+
+    {% if i3ank.active_policy is defined and i3ank.active_policy.history %}
+    <section class="i3ank-panel i3ank-panel-wide">
+      <h2><span data-i18n="i3ank.policy_chronicle">{{ _('i3ank.policy_chronicle') }}</span></h2>
+      <ul class="i3ank-policy-history">
+        {% for snap in i3ank.active_policy.history %}
+        <li class="i3ank-policy-row i3ank-policy-{{ snap.status }}">
+          <span class="i3ank-policy-status">{{ snap.status }}</span>
+          <strong>{{ snap.primary_knob }}</strong>
+          <span>{{ snap.delta_pct|round(2) }}%</span>
+          <small>{{ snap.mode }} · {{ snap.trigger }}</small>
+          {% if snap.status == 'pending' and is_admin %}
+          <button type="button" class="i3ank-btn i3ank-btn-ghost i3ank-approve-btn" data-policy-id="{{ snap.id }}"><span data-i18n="i3ank.approve">{{ _('i3ank.approve') }}</span></button>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="i3ank-panel">
+      <h2><span data-i18n="i3ank.role_flow_efficiency">{{ _('i3ank.role_flow_efficiency') }}</span></h2>
+      <ul class="i3ank-flows">
+        {% for f in i3ank.flows %}
+        <li>
+          <span class="i3ank-flow-edge">{{ f.from }} → {{ f.to }}</span>
+          <span class="i3ank-flow-metric">{{ f.metric }}</span>
+          <strong class="i3ank-flow-eff i3ank-eff-{{ f.efficiency_label }}">{{ f.efficiency_pct|int }}%</strong>
+        </li>
+        {% else %}
+        <li class="i3ank-muted"><span data-i18n="i3ank.flow_data_populates_as_triad_activity_accrues">{{ _('i3ank.flow_data_populates_as_triad_activity_accrues') }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="i3ank-panel">
+      <h2><span data-i18n="i3ank.balancing_modes">{{ _('i3ank.balancing_modes') }}</span></h2>
+      <ul class="i3ank-modes">
+        {% for mode in i3ank.balance.modes %}
+        <li><span>{{ mode.emoji }} {{ mode.label }}</span><small>{{ mode.hint }}</small></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <nav class="i3ank-footer-nav">
+    <a href="{{ url_for('main.musicchainiThree') }}"><span data-i18n="i3ank.treasury_balances">{{ _('i3ank.treasury_balances') }}</span></a>
+    <a href="{{ url_for('economic_history.protocol_twin_page') }}"><span data-i18n="i3ank.digital_twin">{{ _('i3ank.digital_twin') }}</span></a>
+    <a href="{{ url_for('dashboard') }}"><span data-i18n="i3ank.dashboard">{{ _('i3ank.dashboard') }}</span></a>
+    <a href="/in_depth_score_board"><span data-i18n="i3ank.scoreboard">{{ _('i3ank.scoreboard') }}</span></a>
+  </nav>
+</section>
+{% endblock %}

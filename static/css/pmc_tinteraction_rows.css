@@ -1,0 +1,156 @@
+/**
+ * Favourite recordings, track, tracks, and profile.
+ * Like, boost, comment, download, and follow each take a full row,
+ * the same way listens and playtime already do.
+ */
+#library-container .PMC-Body .tinteraction-buttons,
+.page-track .PMC-Body .tinteraction-buttons,
+.user-profile-page .PMC-Body .tinteraction-buttons {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px;
+  width: 100%;
+  margin: 14px 0 10px;
+  clear: both;
+  align-items: stretch;
+}
+
+#library-container .PMC-Body .tinteraction-buttons br,
+.page-track .PMC-Body .tinteraction-buttons br,
+.user-profile-page .PMC-Body .tinteraction-buttons br,
+#library-container .PMC-Body .tinteraction-buttons + br,
+.page-track .PMC-Body .tinteraction-buttons + br,
+.user-profile-page .PMC-Body .tinteraction-buttons + br,
+#library-container .PMC-Body .playtime-btn + br,
+.page-track .PMC-Body .playtime-btn + br,
+.user-profile-page .PMC-Body .playtime-btn + br {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons dialog:not([open]),
+.page-track .PMC-Body .tinteraction-buttons dialog:not([open]),
+.user-profile-page .PMC-Body .tinteraction-buttons dialog:not([open]) {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .tinteraction-spacer,
+.page-track .PMC-Body .tinteraction-buttons .tinteraction-spacer,
+.user-profile-page .PMC-Body .tinteraction-buttons .tinteraction-spacer {
+  display: none !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .u-btn,
+.page-track .PMC-Body .tinteraction-buttons .u-btn,
+.user-profile-page .PMC-Body .tinteraction-buttons .u-btn,
+#library-container .PMC-Body .playtime-btn,
+.page-track .PMC-Body .playtime-btn,
+.user-profile-page .PMC-Body .playtime-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 72px;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: auto auto auto 1fr auto !important;
+  grid-template-rows: auto !important;
+  grid-template-areas: "emoji text count1 . count2" !important;
+  align-items: center;
+  column-gap: 10px;
+  padding: 14px 16px !important;
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+}
+
+#library-container .PMC-Body .playtime-btn,
+.page-track .PMC-Body .playtime-btn,
+.user-profile-page .PMC-Body .playtime-btn {
+  margin: 8px 0 12px !important;
+  grid-template-columns: auto auto 1fr auto !important;
+  grid-template-areas: "emoji text count1 count2" !important;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .u-emoji,
+.page-track .PMC-Body .tinteraction-buttons .u-emoji,
+.user-profile-page .PMC-Body .tinteraction-buttons .u-emoji,
+#library-container .PMC-Body .playtime-btn .u-emoji,
+.page-track .PMC-Body .playtime-btn .u-emoji,
+.user-profile-page .PMC-Body .playtime-btn .u-emoji {
+  grid-area: emoji;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .tbtn-text,
+.page-track .PMC-Body .tinteraction-buttons .tbtn-text,
+.user-profile-page .PMC-Body .tinteraction-buttons .tbtn-text,
+#library-container .PMC-Body .playtime-btn .tbtn-text,
+.page-track .PMC-Body .playtime-btn .tbtn-text,
+.user-profile-page .PMC-Body .playtime-btn .tbtn-text {
+  grid-area: text;
+  float: none !important;
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+#library-container .PMC-Body .tinteraction-buttons .u-counter,
+.page-track .PMC-Body .tinteraction-buttons .u-counter,
+.user-profile-page .PMC-Body .tinteraction-buttons .u-counter,
+#library-container .PMC-Body .playtime-btn .u-counter,
+.page-track .PMC-Body .playtime-btn .u-counter,
+.user-profile-page .PMC-Body .playtime-btn .u-counter {
+  grid-area: count1 !important;
+  left: auto !important;
+  position: static !important;
+  display: inline-block;
+  margin: 0 !important;
+  justify-self: start;
+  align-self: center;
+  white-space: nowrap;
+}
+
+#library-container .PMC-Body .u-counter-solo-likes,
+#library-container .PMC-Body .u-counter-solo-boosts,
+#library-container .PMC-Body .u-counter-solo-comments,
+#library-container .PMC-Body .u-counter-solo-downloads,
+#library-container .PMC-Body .u-counter-solo-track-followers,
+#library-container .PMC-Body .u-counter-solo-listens,
+#library-container .PMC-Body .u-counter-playtime,
+.page-track .PMC-Body .u-counter-solo-likes,
+.page-track .PMC-Body .u-counter-solo-boosts,
+.page-track .PMC-Body .u-counter-solo-comments,
+.page-track .PMC-Body .u-counter-solo-downloads,
+.page-track .PMC-Body .u-counter-solo-track-followers,
+.page-track .PMC-Body .u-counter-solo-listens,
+.page-track .PMC-Body .u-counter-playtime,
+.user-profile-page .PMC-Body .u-counter-solo-likes,
+.user-profile-page .PMC-Body .u-counter-solo-boosts,
+.user-profile-page .PMC-Body .u-counter-solo-comments,
+.user-profile-page .PMC-Body .u-counter-solo-downloads,
+.user-profile-page .PMC-Body .u-counter-solo-track-followers,
+.user-profile-page .PMC-Body .u-counter-solo-listens,
+.user-profile-page .PMC-Body .u-counter-playtime {
+  grid-area: count2 !important;
+  left: auto !important;
+  position: static !important;
+  display: inline-block;
+  margin: 0 !important;
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+  text-align: right;
+}

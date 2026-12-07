@@ -1,0 +1,19 @@
+<!-- Secondary Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+
+        <a href="{{ url_for('insights') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/insight.png') }}" class="Insights" alt="Insights" title="Insights" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('insights_diary') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/diary.png') }}" class="Insights" alt="Daily Diary" title="Daily Diary" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('effectificienty.effectificienty') }}" id="Effectificienty">
+            <img src="{{ url_for('static', filename='img/visionary_aspiration.png') }}" class="Effectificienty" alt="Effectificienty" title="Effectificienty" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('ki_district.district_home') }}" class="ki-district-nav-link" title="KI">KI</a>
+    </div>
+</nav>

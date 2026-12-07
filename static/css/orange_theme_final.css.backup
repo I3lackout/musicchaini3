@@ -1,0 +1,301 @@
+
+/* ==========================================================
+   MusicChain Final Orange/Golden Theme
+   Using !important for style overrides
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;      /* Dark orange */
+    --golden-orange: #ffa500;       /* Golden orange */
+    --light-orange: #ffb347;        /* Light orange */
+    --focus-red: #ff0000;           /* Keep red for focus */
+    --bg-dark: #1a1a1a;
+    --bg-light: #2d2d2d;
+    --bg-panel: #404040;
+}
+
+/* ==========================================================
+   GLOBAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden (!important) */
+body {
+    background-color: var(--bg-dark) !important;
+    color: var(--golden-orange) !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: var(--primary-orange) !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: var(--golden-orange) !important;
+    color: white !important;
+    border: 2px solid var(--primary-orange) !important;
+}
+
+/* Focus Elements - Keep Red (!important) */
+a:link, a:visited, a:hover {
+    color: var(--focus-red) !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: var(--focus-red) !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers - Orange/Golden (!important) */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--golden-orange) !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--primary-orange) !important;
+}
+
+/* Navigation */
+.nav-link, .menu-item {
+    color: var(--golden-orange) !important;
+}
+
+.nav-link:hover, .menu-item:hover {
+    color: var(--light-orange) !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed var(--primary-orange) !important;
+    background-color: var(--bg-light) !important;
+}
+
+.upload-button {
+    background-color: var(--golden-orange) !important;
+    color: white !important;
+}
+
+.upload-button:hover {
+    background-color: var(--light-orange) !important;
+}
+
+/* Tables */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: var(--bg-light) !important;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: var(--light-orange) !important;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-dark) !important;
+    border-top: 3px solid var(--primary-orange) !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: var(--primary-orange) !important;
+}
+
+.mobile-menu a {
+    color: var(--golden-orange) !important;
+}
+
+.mobile-menu a:hover {
+    background-color: var(--light-orange) !important;
+}
+
+/* Status Indicators */
+.status-online { color: var(--golden-orange) !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: var(--focus-red) !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid var(--golden-orange) !important;
+}
+
+.transaction-pending {
+    color: var(--light-orange) !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: var(--golden-orange) !important;
+    color: white !important;
+    border: 3px solid var(--primary-orange) !important;
+}
+
+.play-button:hover {
+    background-color: var(--light-orange) !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: var(--primary-dark-orange) !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: var(--golden-orange) !important;
+}
+
+/* Utility Classes */
+.text-orange { color: var(--golden-orange) !important; }
+.text-light-orange { color: var(--light-orange) !important; }
+.bg-orange { background-color: var(--primary-dark-orange) !important; }
+.bg-light-orange { background-color: var(--light-orange) !important; }
+.border-orange { border-color: var(--primary-dark-orange) !important; }
+.border-golden { border-color: var(--golden-orange) !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: var(--primary-orange) !important;
+    }
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

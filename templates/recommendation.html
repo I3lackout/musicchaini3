@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}recommendation{% endblock %}
+{% block page_body_class %}page-recommendation mci3-premium{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_intelligence_cards.css') }}?v=20261123all">
+
+{% set feed_nav_active = 'recommendation' %}
+{% include 'partials/feed_secondary_nav.html' %}
+
+<h1 id="Headline-Feed">💡 {{ title | default('Recommendations', true) }} 💡</h1>
+
+{% set feed_index_active = 'recommendation' %}
+{% set feed_index_lead_key = 'feed_index.lead' %}
+{% set feed_index_jump_anchor = 'feed-content-start' %}
+{% include 'partials/feed_index_summary.html' %}
+
+<span id="feed-content-start" class="mc-viewpoint-index-target" aria-hidden="true"></span>
+
+<div class="mci3-track-grid">
+  {% for rec in recommendations %}
+  {% set ti_title = rec.track.title or rec.track.trackname %}
+  {% set ti_creator = rec.track.artistname or 'Unknown Artist' %}
+  {% set ti_uploader = rec.owner.username %}
+  {% set ti_intel = rec.intel if rec.intel is defined else none %}
+  {% set ti_mccc_fallback = rec.total_mccc %}
+  {% set ti_playtime_fallback = rec.track.playtime %}
+  {% set ti_interactions_fallback = (rec.like_count|default(0,true)|int) + (rec.boost_count|default(0,true)|int) + (rec.comment_count|default(0,true)|int) + (rec.download_count|default(0,true)|int) + (rec.follow_count|default(0,true)|int) %}
+  {% set ti_video_clip_url = none %}
+  {% set ti_subline = none %}
+  {% set ti_show_play_hint = true %}
+  {% if rec.track.track_image_filename and rec.track.track_image_filename != 'default_cover.jpg' and not rec.track.track_image_filename.startswith('img/') %}
+    {% set ti_image_url = url_for('static', filename='uploads/' ~ rec.track.track_image_filename) %}
+  {% else %}
+    {% set ti_image_url = url_for('static', filename='img/default_cover.jpg') %}
+  {% endif %}
+  <a href="{{ url_for('track', track_id=rec.track.id, track_title=(rec.encoded_title or rec.track.title or rec.track.trackname)|replace(' ', '+')) }}">
+    <div class="track-container ti-feed-card" id="track-{{ rec.track.id }}" data-track-id="{{ rec.track.id }}">
+      <div class="mci3-card-top">
+        <span class="mci3-rank-badge">
+          ✨ Rec #{{ loop.index }}
+        </span>
+        <div class="ti-card-badges">
+          {% if rec.track.genre %}<span class="ti-pill">🏷️ {{ rec.track.genre }}</span>{% endif %}
+          {% if rec.track.uploaded_at %}<span class="ti-pill">📅 {{ rec.track.uploaded_at.strftime('%Y-%m-%d') if rec.track.uploaded_at.strftime is defined else rec.track.uploaded_at }}</span>{% endif %}
+        </div>
+      </div>
+
+      {% include 'partials/track_intelligence_card_body.html' %}
+
+      {% if rec.gas_balance is defined or rec.owner.gas_balance is defined %}
+      <div class="ti-card-foot">
+        <span>🛢️ <strong>{{ rec.gas_balance if rec.gas_balance is defined else rec.owner.gas_balance }}</strong> GAS</span>
+      </div>
+      {% endif %}
+    </div>
+  </a>
+  {% else %}
+  <div class="mci3-empty-state">
+    <div class="mci3-empty-icon">💡</div>
+    <h3 class="mci3-empty-title">No Personal Recommendations Yet</h3>
+    <p class="mci3-empty-desc">Listen to a few tracks across different genres so our AI engine can build your personal sonic feed!</p>
+    <a href="{{ url_for('feed') }}" class="mci3-gold-btn">🔥 Explore Top Tracks</a>
+  </div>
+  {% endfor %}
+</div>
+
+<br><br>
+{% endblock %}

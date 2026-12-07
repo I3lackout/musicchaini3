@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="itc_impact.itc_impact">{{ _('itc_impact.itc_impact') }}</span></h2>
+    <p><span data-i18n="itc_impact.inter_track_credit_impact_and_distribution_information">{{ _('itc_impact.inter_track_credit_impact_and_distribution_information') }}</span></p>
+    
+    <div class="itc-stats">
+        <h3><span data-i18n="itc_impact.itc_statistics">{{ _('itc_impact.itc_statistics') }}</span></h3>
+        <p><span data-i18n="itc_impact.total_itc_supply_1_000_000">{{ _('itc_impact.total_itc_supply_1_000_000') }}</span></p>
+        <p><span data-i18n="itc_impact.itc_in_circulation_234_567">{{ _('itc_impact.itc_in_circulation_234_567') }}</span></p>
+        <p><span data-i18n="itc_impact.current_epoch_42">{{ _('itc_impact.current_epoch_42') }}</span></p>
+    </div>
+    
+    <div class="itc-distribution">
+        <h3><span data-i18n="itc_impact.recent_distribution">{{ _('itc_impact.recent_distribution') }}</span></h3>
+        <ul>
+            <li><span data-i18n="itc_impact.user_1_125_itc">{{ _('itc_impact.user_1_125_itc') }}</span></li>
+            <li><span data-i18n="itc_impact.user_2_98_itc">{{ _('itc_impact.user_2_98_itc') }}</span></li>
+            <li><span data-i18n="itc_impact.user_3_76_itc">{{ _('itc_impact.user_3_76_itc') }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

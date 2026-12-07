@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}vibes_radar{% endblock %}
+
+{% block title %}Resonance & Vibe Radar | MusicChain-i3{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/personalized.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon" alt="Feed" title="Feed" width="30" height="28">
+        </a>
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon" alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon" alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon" alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon" alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon" alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon" alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+
+<div class="hub-container" style="max-width: 1100px; margin: 30px auto; padding: 20px; color: #fff;">
+  <header class="hub-header" style="text-align: center; margin-bottom: 30px;">
+    <h1 style="color: #bf7fff; font-size: 2.4rem;">🧠 Mind-blown &amp; 💡 Inspire Radar</h1>
+    <p style="color: rgba(255, 255, 255, 0.75);">Discover creators who blew your mind, inspired your taste, gave you huggs, or boosted your music</p>
+    <div style="margin-top: 10px;">
+      <a href="{{ url_for('personalized') }}" style="color: #ffd166; text-decoration: underline; font-weight: bold;">← Back to Personalized Hub</a>
+    </div>
+  </header>
+
+  <!-- Resonance Stats Pill Counters -->
+  <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;">
+    <div style="background: rgba(191,127,255,0.12); border: 1px solid #bf7fff; padding: 10px 16px; border-radius: 8px;">
+      <span>🧠 Mind-blown:</span>
+      <strong style="color: #bf7fff; margin-left: 6px;">{{ received_counts.get('mindblown', 0) }} received / {{ sent_counts.get('mindblown', 0) }} sent</strong>
+    </div>
+    <div style="background: rgba(255,209,102,0.12); border: 1px solid #ffd166; padding: 10px 16px; border-radius: 8px;">
+      <span>💡 Inspire:</span>
+      <strong style="color: #ffd166; margin-left: 6px;">{{ received_counts.get('inspire', 0) }} received / {{ sent_counts.get('inspire', 0) }} sent</strong>
+    </div>
+    <div style="background: rgba(255,105,180,0.12); border: 1px solid #ff69b4; padding: 10px 16px; border-radius: 8px;">
+      <span>🤗 Hugg:</span>
+      <strong style="color: #ff69b4; margin-left: 6px;">{{ received_counts.get('hugg', 0) }} received / {{ sent_counts.get('hugg', 0) }} sent</strong>
+    </div>
+    <div style="background: rgba(0,255,204,0.12); border: 1px solid #00ffcc; padding: 10px 16px; border-radius: 8px;">
+      <span>🍬 Peek:</span>
+      <strong style="color: #00ffcc; margin-left: 6px;">{{ received_counts.get('peek', 0) }} received / {{ sent_counts.get('peek', 0) }} sent</strong>
+    </div>
+    <div style="background: rgba(255,159,28,0.12); border: 1px solid #ff9f1c; padding: 10px 16px; border-radius: 8px;">
+      <span>📢 Promote:</span>
+      <strong style="color: #ff9f1c; margin-left: 6px;">{{ received_counts.get('promote', 0) }} received / {{ sent_counts.get('promote', 0) }} sent</strong>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+    <!-- Received Vibes -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(191, 127, 255, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #bf7fff; font-size: 1.4rem; margin-top: 0;">✨ Resonance Received ({{ received_vibes|length }})</h2>
+      {% if received_vibes %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+          {% for item in received_vibes %}
+            {% set sender = users_by_id.get(item.user_id) %}
+            <li style="padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div>
+                  {% if item.interaction_type == 'mindblown' %}🧠 <strong>Mind-blown</strong>
+                  {% elif item.interaction_type == 'inspire' %}💡 <strong>Inspire</strong>
+                  {% elif item.interaction_type == 'hugg' %}🤗 <strong>Hugg</strong>
+                  {% elif item.interaction_type == 'peek' %}🍬 <strong>Peek</strong>
+                  {% elif item.interaction_type == 'promote' %}📢 <strong>Promote</strong>
+                  {% else %}{{ item.interaction_type|capitalize }}{% endif %}
+                  from 
+                  <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="color: #bf7fff; font-weight: bold; text-decoration: none;">
+                    @{{ sender.username if sender else 'User #' ~ item.user_id }}
+                  </a>
+                </div>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="padding: 5px 12px; background: #bf7fff; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Return Vibe</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.95rem; margin-top: 15px;">No resonance received yet. Share more tracks to blow minds across the feed!</p>
+      {% endif %}
+    </article>
+
+    <!-- Sent Vibes -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(255, 209, 102, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #ffd166; font-size: 1.4rem; margin-top: 0;">💫 Resonance You Sent ({{ sent_vibes|length }})</h2>
+      {% if sent_vibes %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+          {% for item in sent_vibes %}
+            {% set target = users_by_id.get(item.target_user_id) %}
+            <li style="padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div>
+                  {% if item.interaction_type == 'mindblown' %}🧠 <strong>Mind-blown</strong>
+                  {% elif item.interaction_type == 'inspire' %}💡 <strong>Inspire</strong>
+                  {% elif item.interaction_type == 'hugg' %}🤗 <strong>Hugg</strong>
+                  {% elif item.interaction_type == 'peek' %}🍬 <strong>Peek</strong>
+                  {% elif item.interaction_type == 'promote' %}📢 <strong>Promote</strong>
+                  {% else %}{{ item.interaction_type|capitalize }}{% endif %}
+                  sent to 
+                  <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="color: #ffd166; font-weight: bold; text-decoration: none;">
+                    @{{ target.username if target else 'User #' ~ item.target_user_id }}
+                  </a>
+                </div>
+                <div style="font-size: 0.8rem; color: #aaa;">{{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="padding: 5px 12px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Creator Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.95rem; margin-top: 15px;">You haven't sent any vibe PIAs yet. Explore the feed and inspire or promote creators!</p>
+      {% endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}

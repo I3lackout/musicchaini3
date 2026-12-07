@@ -1,0 +1,14 @@
+{# Listens — outside PMC-Body; two counts like Like(s) / Boost(s) #}
+<div class="track-listen-stats-row" data-track-id="{{ track.id }}">
+  <button type="button"
+          class="u-btn tbtn listens-button listens-btn {% if 'listened' in track.actions %}active{% endif %}"
+          id="tbtn-listens-{{ track.id }}"
+          data-action="listens"
+          data-track-id="{{ track.id }}">
+    <span class="tbtn-icon u-emoji">🎵</span>
+    <span class="tbtn-text u-text-li">Listen(s):</span>
+    <div class="button-indicator u-blink {% if 'listened' in track.actions %}active{% endif %}"></div>
+    {% if 'listens' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+    {% include 'partials/track_listen_counters.html' ignore missing %}
+  </button>
+</div>

@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block page_body_class %}mci3-premium mci3-cyan page-advertising{% endblock %}
+{% block mobile_page_css %}advertising_active{% endblock %}
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_active.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pmc.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124cyan1">
+{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising" title="Advertising" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_active', campaign_id=campaign.id) }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Active" title="Advertising-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_manage') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Manage" title="Advertising-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_create') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Create" title="Advertising-Create" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_settings') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Settings" title="Advertising-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_exchange') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>📺{{ title }} 📢📺</h1>
+<br>
+
+<div class="track advertising-track" data-ad-id="{{ campaign.id }}">
+  <div class="track-media position-relative">
+
+    {% if embed.mode == 'youtube' and embed.video_id %}
+      <div class="video-container ad-video-container reduced-height" data-bg="{{ embed.poster_image }}">
+        <div id="youtubeAdPlayer" class="{% if not can_engage %}ad-disabled{% endif %}"></div>
+      </div>
+
+    {% elif embed.mode == 'youtube' %}
+      <div class="video-container ad-video-container reduced-height" data-bg="{{ embed.poster_image }}">
+        <iframe id="adCreativeFrame" 
+                src="{{ embed.src }}" 
+                title="{{ campaign.title }}" 
+                frameborder="0"
+                {% if not can_engage %}class="ad-disabled"{% endif %}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen"
+                disallowpictureinpicture></iframe>
+      </div>
+
+    {% elif embed.mode == 'video' and embed.src %}
+      <div class="video-container ad-video-container reduced-height" data-bg="{{ embed.poster_image }}">
+        <video id="adCreativeVideo"
+               data-track-id="{{ campaign.id }}"
+               preload="none"
+               controls
+               {% if not can_engage %}class="ad-disabled ad-blur"{% else %}class="ad-blur"{% endif %}
+               controlslist="nodownload noplaybackrate nofullscreen"
+               disablepictureinpicture
+               {% if embed.poster_image %}poster="{{ embed.poster_image }}"{% endif %}>
+          <source src="{{ embed.src }}">
+          Your browser does not support embedded videos.
+        </video>
+        <div id="adVideoOverlay" class="ad-overlay">
+          <p><span data-i18n="advertising_active.click_play_to_start_watching">{{ _('advertising_active.click_play_to_start_watching') }}</span></p>
+        </div>
+      </div>
+
+    {% elif embed.mode == 'audio' and embed.src %}
+      <div class="audio-container ad-audio-container" data-bg="{{ embed.audio_background }}">
+        <audio id="adCreativeAudio"
+               data-track-id="{{ campaign.id }}"
+               preload="none"
+               controls
+               {% if not can_engage %}class="ad-disabled ad-blur"{% else %}class="ad-blur"{% endif %}
+               controlslist="nodownload noplaybackrate nofullscreen"
+               disablepictureinpicture>
+          <source src="{{ embed.src }}">
+          Your browser does not support the audio element.
+        </audio>
+        <div id="adAudioOverlay" class="ad-overlay">
+          <p><span data-i18n="advertising_active.click_play_to_start_listening">{{ _('advertising_active.click_play_to_start_listening') }}</span></p>
+        </div>
+      </div>
+
+    {% elif embed.mode == 'iframe' and embed.src %}
+      <div class="video-container ad-video-container reduced-height" data-bg="{{ embed.poster_image }}">
+        <iframe id="adCreativeFrame"
+                src="{{ embed.src }}"
+                width="100%"
+                height="{{ embed.height or 360 }}"
+                frameborder="0"
+                {% if not can_engage %}class="ad-disabled"{% endif %}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen"
+                disallowpictureinpicture></iframe>
+      </div>
+
+    {% elif embed.mode == 'banner' and embed.src %}
+      <div class="track-background-image banner-display">
+        <img src="{{ embed.src }}" alt="{{ campaign.title }}" class="img-fluid rounded ad-disabled">
+      </div>
+
+    {% else %}
+      <div class="alert alert-warning mb-0">
+        ⚠️ We could not load the campaign creative yet. Please check the content URL.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+  {% set track_bg = campaign.audio_background_url or campaign.poster_image_url %}
+  {% set subtle_class = 'text-white-50' if track_bg else 'text-muted' %}
+  <div class="track-body position-relative overflow-hidden"
+       {% if track_bg %}style="background-image: url('{{ track_bg }}'); background-size: cover; background-position: center;"{% endif %}>
+    {% if track_bg %}
+      <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.55);"></div>
+    {% endif %}
+    <div class="{% if track_bg %}position-relative text-white{% endif %}">
+      <div class="Info-Lib2 mb-3">
+        <p class="Artist-Lib mb-1"><span class="p-c-red">{{ advertiser.brand_name if advertiser else "Unknown advertiser" }}</span></p>
+        <p class="Title-Lib mb-2">{{ campaign.title }}</p>
+        {% if campaign.description %}
+          <p class="Description2">{{ campaign.description | nl2br }}</p>
+        {% endif %}
+      </div>
+
+      <div class="player-controls d-flex flex-wrap align-items-center gap-2 mb-3">
+        <button type="button" class="play-button snake-border active" id="adPlayBtn" {% if not can_engage %}disabled{% endif %}>
+          <span data-i18n="advertising_active.play">{{ _('advertising_active.play') }}</span>
+        </button>
+        <button type="button" class="pause-button" id="adPauseBtn" disabled>
+          <span data-i18n="advertising_active.pause">{{ _('advertising_active.pause') }}</span>
+        </button>
+        <button type="button" class="btn btn-success" id="adClaimBtn" disabled>
+          <span data-i18n="advertising_active.claim_rewards">{{ _('advertising_active.claim_rewards') }}</span>
+        </button>
+        <button type="button" class="btn btn-outline-secondary" id="adResetBtn" disabled>
+          <span data-i18n="advertising_active.reset">{{ _('advertising_active.reset') }}</span>
+        </button>
+      </div>
+
+      <div class="small mb-2">
+        <strong><span data-i18n="advertising_active.playback">{{ _('advertising_active.playback') }}</span></strong> <span id="adCurrentTime">00:00</span> / <span id="adTotalDuration">--:--</span>
+      </div>
+      <div class="small mb-2">
+        <strong><span data-i18n="advertising_active.elapsed">{{ _('advertising_active.elapsed') }}</span></strong> <span id="adElapsedSeconds">0</span>s
+        <span class="ms-3"><strong><span data-i18n="advertising_active.projected_aia">{{ _('advertising_active.projected_aia') }}</span></strong> <span id="adProjectedAia">0</span></span>
+      </div>
+      <div class="small mb-2">
+        <strong><span data-i18n="advertising_active.status">{{ _('advertising_active.status') }}</span></strong>
+        {% if is_active %}
+          <span class="text-success"><span data-i18n="advertising_active.active">{{ _('advertising_active.active') }}</span></span>
+        {% else %}
+          <span class="text-danger"><span data-i18n="advertising_active.inactive">{{ _('advertising_active.inactive') }}</span></span>
+        {% endif %}
+      </div>
+      <div id="adStatusMessage" class="small {{ subtle_class }} mb-3">{% if viewer_is_owner %}⚠️ You cannot engage with your own campaign.{% endif %}</div>
+      {% if viewer_is_owner %}
+        <div class="alert alert-warning small">
+          👋 Heads up! You created this campaign, so engagement tracking and rewards are disabled for you.
+        </div>
+      {% endif %}
+
+      <div class="alt-engagements my-3">
+        <h5 class="mb-3"><span data-i18n="advertising_active.community_engagements">{{ _('advertising_active.community_engagements') }}</span></h5>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-warning btn-sm" id="rateAdBtn"><span data-i18n="advertising_active.rate_campaign">{{ _('advertising_active.rate_campaign') }}</span></button>
+        </div>
+        <div id="crowdStats" class="mt-3 small {{ subtle_class }}">
+          <span data-i18n="advertising_active.current_backers">{{ _('advertising_active.current_backers') }}</span> {{ campaign_data.crowdfund_backers or 0 }} |
+          <span data-i18n="advertising_active.raised">{{ _('advertising_active.raised') }}</span> {{ campaign_data.crowdfund_raised_fmt or '0.00 McCC' }} /
+          <span data-i18n="advertising_active.goal">{{ _('advertising_active.goal') }}</span> {{ campaign_data.crowdfund_goal_fmt or '∞' }}
+        </div>
+      </div>
+
+      <div class="ad-metrics">
+        <p class="mb-1"><strong><span data-i18n="advertising_active.reward_mode">{{ _('advertising_active.reward_mode') }}</span></strong> {{ campaign_data.reward_mode_label or campaign_data.reward_mode|upper }}</p>
+        {% if campaign.ad_genre or campaign.ad_subgenre %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.category">{{ _('advertising_active.category') }}</span></strong> {{ campaign.ad_genre or '—' }}{% if campaign.ad_subgenre %} / {{ campaign.ad_subgenre }}{% endif %}</p>
+        {% endif %}
+        {% if embed.provider %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.provider">{{ _('advertising_active.provider') }}</span></strong> {{ embed.provider.replace("_", " ")|title }}</p>
+        {% endif %}
+        <p class="mb-1"><strong><span data-i18n="advertising_active.total_views">{{ _('advertising_active.total_views') }}</span></strong> {{ campaign.total_views }}{% if campaign.max_views %} / {{ campaign.max_views }}{% endif %}</p>
+        <p class="mb-1"><strong><span data-i18n="advertising_active.rewards_per_second">{{ _('advertising_active.rewards_per_second') }}</span></strong>
+          McCC {{ '%.6f'|format(campaign.reward_mccc or 0) }} |
+          FUEL {{ '%.6f'|format(campaign.reward_fuel or 0) }} |
+          GAS {{ '%.6f'|format(campaign.reward_gas or 0) }}
+        </p>
+        {% if campaign_data.viewer_rate_preview %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.base_reward_per_second">{{ _('advertising_active.base_reward_per_second') }}</span></strong>
+            McCC {{ '%.10f'|format(campaign_data.viewer_rate_preview.base.mccc) }} |
+            FUEL {{ '%.10f'|format(campaign_data.viewer_rate_preview.base.fuel) }} |
+            GAS {{ '%.10f'|format(campaign_data.viewer_rate_preview.base.gas) }}
+          </p>
+          <p class="mb-1"><strong><span data-i18n="advertising_active.bonus_reward_per_second">{{ _('advertising_active.bonus_reward_per_second') }}</span></strong>
+            McCC {{ '%.10f'|format(campaign_data.viewer_rate_preview.bonus_net.mccc) }} |
+            FUEL {{ '%.10f'|format(campaign_data.viewer_rate_preview.bonus_net.fuel) }} |
+            GAS {{ '%.10f'|format(campaign_data.viewer_rate_preview.bonus_net.gas) }}
+          </p>
+          <p class="mb-1"><strong><span data-i18n="advertising_active.total_reward_per_second">{{ _('advertising_active.total_reward_per_second') }}</span></strong>
+            McCC {{ '%.10f'|format(campaign_data.viewer_rate_preview.total_net.mccc) }} |
+            FUEL {{ '%.10f'|format(campaign_data.viewer_rate_preview.total_net.fuel) }} |
+            GAS {{ '%.10f'|format(campaign_data.viewer_rate_preview.total_net.gas) }}
+          </p>
+          <p class="mb-1"><strong><span data-i18n="advertising_active.burn_per_second">{{ _('advertising_active.burn_per_second') }}</span></strong>
+            McCC {{ '%.10f'|format(campaign_data.viewer_rate_preview.burn.mccc) }} |
+            FUEL {{ '%.10f'|format(campaign_data.viewer_rate_preview.burn.fuel) }} |
+            GAS {{ '%.10f'|format(campaign_data.viewer_rate_preview.burn.gas) }}
+          </p>
+        {% endif %}
+        <p class="mb-1"><strong><span data-i18n="advertising_active.budgets">{{ _('advertising_active.budgets') }}</span></strong>
+          McCC {{ '%.3f'|format(campaign.budget_mccc or 0) }},
+          FUEL {{ '%.3f'|format(campaign.budget_fuel or 0) }},
+          GAS {{ '%.3f'|format(campaign.budget_gas or 0) }}
+        </p>
+        {% if campaign_data.budget_remaining is not none %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.remaining_mccc_budget">{{ _('advertising_active.remaining_mccc_budget') }}</span></strong> {{ campaign_data.budget_remaining_fmt }}</p>
+        {% endif %}
+        {% if campaign.region_target %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.region_target">{{ _('advertising_active.region_target') }}</span></strong> {{ campaign.region_target }}</p>
+        {% endif %}
+        {% if campaign.genre_target %}
+          <p class="mb-1"><strong><span data-i18n="advertising_active.genre_target">{{ _('advertising_active.genre_target') }}</span></strong> {{ campaign.genre_target }}</p>
+        {% endif %}
+        <p class="mb-1"><strong><span data-i18n="advertising_active.run">{{ _('advertising_active.run') }}</span></strong>
+          {% if campaign.start_date %}{{ campaign.start_date.strftime('%Y-%m-%d') }}{% else %}?{% endif %}
+          —
+          {% if campaign.end_date %}{{ campaign.end_date.strftime('%Y-%m-%d') }}{% else %}Open-ended{% endif %}
+        </p>
+      </div>
+
+      <div class="card shadow-sm mt-3 text-dark bg-light bg-opacity-90">
+        <div class="card-body small">
+          <h5 class="card-title"><span data-i18n="advertising_active.your_engagement">{{ _('advertising_active.your_engagement') }}</span></h5>
+          <ul class="list-unstyled mb-0">
+            <li><strong><span data-i18n="advertising_active.seconds_viewed">{{ _('advertising_active.seconds_viewed') }}</span></strong> {{ campaign_data.totals.seconds_viewed_fmt }}</li>
+            <li><strong><span data-i18n="advertising_active.aia_points">{{ _('advertising_active.aia_points') }}</span></strong> {{ campaign_data.totals.aia_points_fmt }}</li>
+            <li><strong><span data-i18n="advertising_active.rewards_paid">{{ _('advertising_active.rewards_paid') }}</span></strong></li>
+            <li class="ms-3">• McCC {{ campaign_data.totals.viewer_rewards.mccc_fmt }}</li>
+            <li class="ms-3">• FUEL {{ campaign_data.totals.viewer_rewards.fuel_fmt }}</li>
+            <li class="ms-3">• GAS {{ campaign_data.totals.viewer_rewards.gas_fmt }}</li>
+          </ul>
+        </div>
+      </div>
+      <br>
+      <div class="d-grid gap-2 mt-3">
+        <a href="{{ url_for('advertising') }}" class="btn btn-primary2"><span data-i18n="advertising_active.back_to_active_campaigns">{{ _('advertising_active.back_to_active_campaigns') }}</span></a>
+        <a href="{{ url_for('advertising_manage') }}" class="btn btn-outline-primary2"><span data-i18n="advertising_active.manage_my_campaigns">{{ _('advertising_active.manage_my_campaigns') }}</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="adCampaignMeta"
+     data-record-url="{{ url_for('record_ad_view', campaign_id=campaign.id) }}"
+     data-campaign-id="{{ campaign.id }}"
+     data-campaign-title="{{ campaign.title }}"
+     data-reward-mode="{{ campaign_data.reward_mode }}"
+     data-embed-mode="{{ embed.mode }}"
+     data-embed-provider="{{ embed.provider or '' }}"
+     data-youtube-id="{{ embed.video_id or '' }}"
+     data-embed-src="{{ embed.src or '' }}"
+     data-content-url="{{ campaign.content_url or '' }}"
+     data-poster-image="{{ embed.poster_image or campaign.poster_image_url or '' }}"
+     data-audio-background="{{ embed.audio_background or campaign.audio_background_url or '' }}"
+     data-ad-genre="{{ campaign.ad_genre or '' }}"
+     data-ad-subgenre="{{ campaign.ad_subgenre or '' }}"
+     data-aia-rate="{{ aia_points_per_second }}"
+     data-aia-min="{{ aia_min_seconds }}"
+     data-is-active="{{ '1' if is_active else '0' }}"
+     data-can-engage="{{ '1' if can_engage else '0' }}">
+</div>
+<script src="{{ url_for('static', filename='js/advertising_active.js') }}?v=20261118banner90"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{# KAI bubble — scrolls with #smoothScroll at 50% (not viewport-fixed) #}
+<div class="kai-within-scroll" id="kai-within-scroll">
+  <div class="kai-fixed-assistant" id="kai-assistant" aria-label="MusicChain KAI">
+    <a href="/ki-musicchain-district/district-home/" title="KI District — Ask KAI" id="kai-assistant-link">
+      <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" alt="KAI" width="60" height="60">
+      <span class="kai-assistant-label">
+        Ask KAI
+        <button type="button" class="kai-hide-btn" title="Hide KAI">Hide!</button>
+      </span>
+    </a>
+  </div>
+
+  <button type="button" class="kai-domino-toggle" id="kai-domino" title="Show KAI" aria-label="Show KAI">
+    <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" alt="KAI" width="30" height="30">
+  </button>
+</div>

@@ -1,0 +1,642 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}Video{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<h1>{{ title }}</h1>
+<form method="get" action="{{ url_for('mix_section') }}">
+    <input type="text" name="search_query" value="{{ search_query }}" placeholder="Search..." class="LibrarySearch2" />
+    <select name="filter_by" class="LibrarySearch2">
+        <option value="username" {% if filter_by == 'username' %}selected{% endif %}><span data-i18n="Video.username">{{ _('Video.username') }}</span></option>
+        <option value="genre" {% if filter_by == 'genre' %}selected{% endif %}><span data-i18n="Video.genre">{{ _('Video.genre') }}</span></option>
+        <option value="user_id" {% if filter_by == 'user_id' %}selected{% endif %}><span data-i18n="Video.user_id">{{ _('Video.user_id') }}</span></option>
+    </select>
+    <button type="submit" class="LibrarySearch"><span data-i18n="Video.search">{{ _('Video.search') }}</span></button>
+</form>
+
+<div class="PMC">
+    {% for track in tracks_data %}
+    {% if track.type == 'mix' %}
+    <div class="track">
+        <span>
+            <!-- Track Image -->
+            <img src="{{ url_for('static', filename='uploads/' ~ (track.track_image_filename or 'default_image.png')) }}" alt="Track Image">
+            <p class="Genre" style="text-align: center; color: yellow">
+                <a href="{{ url_for('tracks_by_genre', track_id=track.id, track_genre=track.genre|replace(' ', '+')) }}" style="color: yellow">
+                    {{ track.genre }}
+                </a>
+            </p>
+        </span>
+        <div class="PMC-Header">
+            <p class="Artist">
+                <a href="{{ url_for('user', username=track.artistname) }}" style="color: rgb(255, 81, 0);">
+                    {{ track.artistname }}
+                </a>
+            </p>
+        </br>
+            <p class="Artist">
+                <a href="{{ url_for('user', username=track.username) }}" style="color: red;">
+                    Posted by: {{ track.username }}
+                </a>
+            </p>
+            <p class="Title">
+                <a href="{{ url_for('track', track_id=track.id, track_title=track.encoded_title|replace(' ', '+')) }}" style="color: rgb(255, 81, 0);">
+                    {{ track.title }}
+                </a>
+            </p>                             
+        </div>
+        <div class="PMC-Body">
+            <ul>
+                <li>
+                    <!-- Waveform Container -->
+                    <div class="waveform-container" 
+                            id="waveform-{{ track.id }}" 
+                            data-track-id="{{ track.id }}" 
+                            data-audio-url="{{ url_for('static', filename='uploads/' ~ track.audio_filename) }}">
+                    </div>
+
+                    <!-- Playtime -->
+                    <div class="playtime-container">
+                        <span id="current-time-{{ track.id }}" class="playtime1" style="color: rgb(0, 255, 0);">00:00</span> 
+                        <span id="duration-{{ track.id }}" class="playtime2">00:00</span>
+                    </div>
+
+                    <!-- Volume Control -->
+                    <label for="volume-{{ track.id }}" style="font-weight: bold;"><span data-i18n="Video.volume">{{ _('Video.volume') }}</span></label>
+                    <input type="range" id="volume-{{ track.id }}" min="0" max="1" step="0.01" />
+
+                    <!-- Player Controls -->
+                    <div class="player-controls">
+                        <button class="play-button" data-track-id="{{ track.id }}" id="comment-button-{{ track.id }}"><span data-i18n="Video.play">{{ _('Video.play') }}</span></button>
+                        <button class="pause-button" data-track-id="{{ track.id }}" id="comment-button-{{ track.id }}"><span data-i18n="Video.pause">{{ _('Video.pause') }}</span></button>
+                    </div>
+
+                    <!-- Other Actions -->
+                    <button class="like-button" data-track-id="{{ track.id }}" id="like-button-{{ track.id }}">
+                        <span class="button-text"><span data-i18n="Video.like">{{ _('Video.like') }}</span></span>
+                    </button>
+                    <button class="repost-button" data-track-id="{{ track.id }}" id="repost-button-{{ track.id }}">
+                        <span class="button-text"><span data-i18n="Video.repost">{{ _('Video.repost') }}</span></span>
+                    </button>
+                    <button class="follow-button" data-track-id="{{ track.id }}" id="follow-button-{{ track.id }}">
+                        <span class="button-text"><span data-i18n="Video.follow">{{ _('Video.follow') }}</span></span>
+                    </button>
+                    <button class="download-button" data-filename="{{ track.audio_filename }}" id="download-button-{{ track.id }}">
+                        <span class="button-text"><span data-i18n="Video.download">{{ _('Video.download') }}</span></span>
+                    </button>
+                    <button class="comment-button" data-track-id="{{ track.id }}" id="comment-button-{{ track.id }}">
+                        <span class="button-text">Comment</span>
+                    </button>
+
+                    <!-- Popup for Comment Form -->
+                    <dialog id="commentPopup">
+                        <form method="dialog" id="commentForm">
+                            <textarea id="commentText" placeholder="_.~*'Add a comment..'" required></textarea>
+                            <button type="submit" id="submitButtonComment"><span data-i18n="Video.comment">{{ _('Video.comment') }}</span></button>
+                            <button type="button" id="cancelButton"><span data-i18n="Video.cancel">{{ _('Video.cancel') }}</span></button>
+                        </form>
+                    </dialog>
+
+                    <!-- Track Description -->
+                    <a href="{{ url_for('descriptions', track_id=track.id, track_title=track.encoded_title) }}" style="color: rgb(0, 255, 0);">
+                        <p class="Description">{{ track.description | nl2br }}</p>
+                    </a>
+                </li>
+            </ul>
+        </div>        
+        <center>
+            <div class="PMC-Footer">
+                <a href="{{ url_for('user_listenings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <a href="{{ url_for('tracklikenings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <a href="{{ url_for('repostings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <a href="{{ url_for('trackfollowings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <a href="{{ url_for('downloadings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <a href="{{ url_for('commentings', username=track.username) }}"><p class="Footer-Button"><span data-i18n="Video.footer_button">{{ _('Video.footer_button') }}</span></p></a>
+                <br><br>
+                <button class="NextTrackButton" id="nextTrackButton" onclick="nextTrack()"><span data-i18n="Video.nexttrackbutton_id_nexttrackbutton_onclick_nexttra">{{ _('Video.nexttrackbutton_id_nexttrackbutton_onclick_nexttra') }}</span></button>
+            </div>
+        </center>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+</body>
+</html>
+<script src="https://unpkg.com/wavesurfer.js@6.6.3"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let wavesurfers = {};
+    let lastPlayedTrackId = null;
+    let listeningIncremented = {};
+    let accumulatedPlaytime = {};
+    let lastPlayStart = {};
+
+    document.querySelectorAll(".waveform-container").forEach(container => {
+        let trackId = container.dataset.trackId;
+        let audioUrl = container.dataset.audioUrl;
+
+        if (!audioUrl) {
+            console.error(`Missing audio URL for track ID: ${trackId}`);
+            return;
+        }
+
+        let wavesurfer = WaveSurfer.create({
+            container: `#waveform-${trackId}`,
+            waveColor: 'rgb(0, 225, 0)',
+            progressColor: 'red',
+            cursorColor: '#000',
+            barWidth: 2.5,
+            height: 69,
+            responsive: true,
+            pixelRatio: 2,
+            normalize: true,
+            audioRate: 1.0
+        });
+
+        wavesurfer.load(audioUrl);
+        wavesurfers[trackId] = wavesurfer;
+        accumulatedPlaytime[trackId] = 0;
+
+        wavesurfer.on("ready", () => {
+            console.log(`Waveform ready for ${trackId}`);
+            document.getElementById(`duration-${trackId}`).textContent = formatTime(wavesurfer.getDuration());
+        });
+
+        wavesurfer.on("audioprocess", () => {
+            document.getElementById(`current-time-${trackId}`).textContent = formatTime(wavesurfer.getCurrentTime());
+        });
+
+        wavesurfer.on("finish", () => handleTrackEnd(trackId));
+
+        document.querySelector(`.play-button[data-track-id="${trackId}"]`).addEventListener("click", () => {
+            switchTrack(trackId, wavesurfer);
+        });
+
+        document.querySelector(`.pause-button[data-track-id="${trackId}"]`).addEventListener("click", () => {
+            handleTrackPause(trackId, wavesurfer);
+        });
+
+        document.querySelector(`#volume-${trackId}`).addEventListener("input", function () {
+            wavesurfer.setVolume(parseFloat(this.value));
+        });
+
+        function switchTrack(newTrackId, wavesurfer) {
+            if (lastPlayedTrackId && lastPlayedTrackId !== newTrackId) {
+                sendPlaytimeUpdate(lastPlayedTrackId, accumulatedPlaytime[lastPlayedTrackId]);
+                accumulatedPlaytime[lastPlayedTrackId] = 0;
+                wavesurfers[lastPlayedTrackId]?.pause();
+            }
+
+            lastPlayedTrackId = newTrackId;
+            wavesurfer.play();
+
+            if (!listeningIncremented[newTrackId]) {
+                incrementListenCount(newTrackId);
+                listeningIncremented[newTrackId] = true;
+            }
+
+            lastPlayStart[newTrackId] = Date.now();
+        }
+
+        function handleTrackPause(trackId, wavesurfer) {
+            const currentTime = wavesurfer.getCurrentTime();
+            accumulatedPlaytime[trackId] = currentTime;
+            sendPlaytimeUpdate(trackId, currentTime);
+            wavesurfer.pause();
+        }
+
+        function handleTrackEnd(trackId) {
+            const totalTime = wavesurfers[trackId].getDuration();
+            sendPlaytimeUpdate(trackId, totalTime);
+            fetch(`/track/${trackId}/end_track`, { method: 'POST' })
+                .then(response => response.json())
+                .then(() => updateListenings(trackId))
+                .catch(error => console.error('Error ending track:', error));
+        }
+
+        function sendPlaytimeUpdate(trackId, playtime) {
+            fetch(`/track/${trackId}/playtime`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ current_playtime: playtime })
+            })
+            .then(response => response.json())
+            .then(data => console.log("Playtime updated:", data))
+            .catch(error => console.error("Error updating playtime:", error));
+        }
+
+        function incrementListenCount(trackId) {
+            fetch(`/track/${trackId}/increment_listening`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ playtime: wavesurfer.getCurrentTime() })
+            })
+            .then(response => response.json())
+            .then(data => updateUI(data))
+            .catch(error => console.error('Error updating listen count:', error));
+        }
+
+        function updateListenings(trackId) {
+            fetch(`/track/${trackId}/get_listenings`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById(`listenings-count-${trackId}`).textContent = `Listenings: ${data.listenings}`;
+                })
+                .catch(error => console.error('Error fetching listenings:', error));
+        }
+
+        function updateUI(data) {
+            const trackElement = document.getElementById(`track-${data.track_id}`);
+            if (trackElement) {
+                trackElement.querySelector('.track-playtime').textContent = formatTime(data.track_total_playtime);
+                trackElement.querySelector('.track-listenings').textContent = `Listenings: ${data.new_listenings_count}`;
+            }
+        }
+
+        function formatTime(seconds) {
+            let minutes = Math.floor(seconds / 60);
+            let secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function pauseAllTracksExcept(trackId) {
+            Object.keys(wavesurfers).forEach(id => {
+                if (id !== trackId) {
+                    wavesurfers[id].pause();
+                    accumulatedPlaytime[id] = 0;
+                }
+            });
+        }
+    });
+
+    document.addEventListener("click", resumeAudioContext);
+    document.addEventListener("keydown", resumeAudioContext);
+    document.addEventListener("touchstart", resumeAudioContext);
+
+    function resumeAudioContext() {
+        document.removeEventListener("click", resumeAudioContext);
+        document.removeEventListener("keydown", resumeAudioContext);
+        document.removeEventListener("touchstart", resumeAudioContext);
+        if (window.AudioContext && !window.audioContextResumed) {
+            Object.values(wavesurfers).forEach(wavesurfer => {
+                let audioContext = wavesurfer.backend.ac;
+                if (audioContext.state === "suspended") {
+                    audioContext.resume().then(() => {
+                        console.log("AudioContext resumed");
+                        window.audioContextResumed = true;
+                    });
+                }
+            });
+        }
+    }
+});
+    </script>
+     <script>
+        document.getElementById('follow-button').addEventListener('click', function () {
+            const action = this.innerText.trim().toLowerCase();  // 'follow' or 'unfollow'
+            
+            fetch(window.location.href, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',  // Ensure correct headers
+                },
+                body: `action=${action}`
+            })
+            .then(response => {
+                // Check if the response is JSON
+                if (response.headers.get('content-type')?.includes('application/json')) {
+                    return response.json();
+                } else {
+                    // If response isn't JSON, throw an error
+                    throw new Error('Received HTML instead of JSON');
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    if (action === 'follow') {
+                        document.getElementById('follow-button').innerText = 'Unfollow';
+                    } else {
+                        document.getElementById('follow-button').innerText = 'Follow';
+                    }
+                    console.log(data.message);  // Log the success message
+                } else {
+                    console.error(data.message);  // Log the error message
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Optionally, display the error on the page for the user
+                alert('An error occurred. Please try again.');
+            });
+        });
+        </script>
+             <script>
+                 let currentTrackIndex = 0; // Start with the first track
+         
+         function nextTrack() {
+             // Get all track elements
+             const tracks = document.querySelectorAll('.track');
+             
+             // Hide the current track
+             if (tracks.length > 0) {
+                 tracks[currentTrackIndex].classList.remove('current-track');
+                 tracks[currentTrackIndex].style.display = 'none';
+                 
+                 // Update the index to the next track
+                 currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+                 
+                 // Show the next track
+                 tracks[currentTrackIndex].classList.add('current-track');
+                 tracks[currentTrackIndex].style.display = 'block';
+             }
+         }
+         
+             // Initialize the first track as visible
+             document.addEventListener('DOMContentLoaded', (event) => {
+                 const tracks = document.querySelectorAll('.track');
+                 if (tracks.length > 0) {
+                     tracks[0].classList.add('current-track');
+                     tracks[0].style.display = 'block';
+                 }
+             });
+         
+             </script>
+    <script>
+        function updateSortOrder() {
+            const sortOrder = document.getElementById('sort-order').value;
+            console.log(`Selected sort order: ${sortOrder}`); // Debugging
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set('sort_order', sortOrder);
+            console.log(`Updated URL: ${currentUrl}`); // Debugging
+            window.location.href = currentUrl;
+        }
+    </script>
+    <script>
+     document.addEventListener('DOMContentLoaded', function () {
+        // Select all repost buttons (make sure the button has a data attribute for track_id)
+        document.querySelectorAll('.repost-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const trackId = this.getAttribute('data-track-id');
+                repostTrack(trackId);
+            });
+        });
+    
+        function repostTrack(trackId) {
+            // Send a POST request to the backend to repost the track
+            fetch(`/repost_track`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ track_id: trackId }) // Sending the trackId in the request body
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Successfully reposted, update repost count on the page
+                    updateRepostCount(trackId);
+                } else {
+                    // Handle error from the server
+                    console.error('Failed to repost:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error posting repost request:', error);
+            });
+        }
+    
+        function updateRepostCount(trackId) {
+            // This assumes you have an element with an id like 'repost-count-[trackId]'
+            const repostCountElement = document.querySelector(`#repost-count-${trackId}`);
+            if (repostCountElement) {
+                // Here, you might want to fetch the updated repost count from the server
+                // or use the value returned from the response to update the count on the page
+                repostCountElement.textContent = parseInt(repostCountElement.textContent) + 1;
+            } else {
+                console.error('Repost count element not found');
+            }
+        }
+    });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".like-button").forEach(button => {
+            button.addEventListener("click", function () {
+                let trackId = this.dataset.trackId; // Assuming each like button has a data-track-id attribute
+                let likeUrl = "/like_track"; // Your Flask route
+    
+                fetch(likeUrl, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCSRFToken() // Include CSRF token if needed
+                    },
+                    body: JSON.stringify({ track_id: trackId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "Liked") {
+                        this.innerText = "Liked"; // Change button text
+                        this.classList.add("liked"); // Optionally change button style
+                    } else {
+                        alert(data.error); // Show error message if already liked
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+            });
+        });
+    });
+    
+    // Function to get CSRF token (if required)
+    function getCSRFToken() {
+        let token = document.querySelector("meta[name='csrf-token']");
+        return token ? token.getAttribute("content") : "";
+    }
+    </script>
+    <script>
+        document.getElementById('follow-button').addEventListener('click', function () {
+            const action = this.innerText.trim().toLowerCase();  // 'follow' or 'unfollow'
+            
+            fetch(window.location.href, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',  // Ensure correct headers
+                },
+                body: `action=${action}`
+            })
+            .then(response => {
+                // Check if the response is JSON
+                if (response.headers.get('content-type')?.includes('application/json')) {
+                    return response.json();
+                } else {
+                    // If response isn't JSON, throw an error
+                    throw new Error('Received HTML instead of JSON');
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    if (action === 'follow') {
+                        document.getElementById('follow-button').innerText = 'Unfollow';
+                    } else {
+                        document.getElementById('follow-button').innerText = 'Follow';
+                    }
+                    console.log(data.message);  // Log the success message
+                } else {
+                    console.error(data.message);  // Log the error message
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Optionally, display the error on the page for the user
+                alert('An error occurred. Please try again.');
+            });
+        });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                console.log("Follow script loaded!"); 
+            
+                document.querySelectorAll(".follow-button").forEach(button => {
+                    console.log("Follow button detected:", button); 
+            
+                    button.addEventListener("click", function () {
+                        let trackId = this.dataset.trackId;
+                        let followUrl = `/follow_track/${trackId}`;
+                        
+                        console.log(`Sending follow request for Track ID: ${trackId}`); 
+            
+                        fetch(followUrl, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRFToken": getCSRFToken() 
+                            }
+                        })
+                        .then(response => {
+                            console.log("Received response:", response); 
+                            if (!response.ok) throw new Error("Network response was not ok");
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log("Response data:", data); 
+            
+                            if (data.status === "followed") {
+                                this.innerText = "Unfollow";  
+                                this.classList.add("followed"); 
+                            } else if (data.status === "unfollowed") {
+                                this.innerText = "Follow";  
+                                this.classList.remove("followed"); 
+                            } else {
+                                alert(data.error); 
+                            }
+            
+                            let followCountElement = document.getElementById(`followCount_${trackId}`);
+                            if (followCountElement) {
+                                followCountElement.innerText = `Followers: ${data.follow_count}`;
+                            }
+                        })
+                        .catch(error => console.error("Error:", error));
+                    });
+                });
+            });
+            
+            // Function to get CSRF token (if required)
+            function getCSRFToken() {
+                let token = document.querySelector("meta[name='csrf-token']");
+                return token ? token.getAttribute("content") : "";
+            }
+            </script>
+            <script>
+ document.querySelectorAll(".download-button").forEach(button => {
+    button.addEventListener("click", function () {
+        let filename = this.dataset.filename;
+        let downloadUrl = `/download_file/${filename}`;  // Updated Flask route for direct download
+
+        // Initiate the download
+        let link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = filename;  // Set the filename for the download
+        link.click();
+    });
+});
+                    // Comment handling
+                 document.querySelectorAll('.track').forEach(track => {
+                     const trackId = track.getAttribute('data-track-id');
+                     loadComments(trackId);
+                     updateCommentCount(trackId);
+                 });
+             
+                 document.querySelectorAll('.comment-button').forEach(button => {
+                     button.addEventListener('click', function() {
+                         const trackId = this.getAttribute('data-track-id');
+                         document.getElementById('commentForm').dataset.trackId = trackId;
+                         document.getElementById('commentPopup').showModal();
+                         loadComments(trackId);
+                     });
+                 });
+             
+                 document.getElementById('cancelButton').addEventListener('click', function() {
+                     document.getElementById('commentPopup').close();
+                 });
+             
+                 document.getElementById('commentForm').addEventListener('submit', function(event) {
+                     event.preventDefault();
+                     const trackId = this.dataset.trackId;
+                     const commentText = document.getElementById('commentText').value.trim();
+                     if (!commentText) return alert('Comment cannot be empty.');
+             
+                     fetch(`/track/${trackId}/comment`, {
+                         method: 'POST',
+                         headers: { 'Content-Type': 'application/json' },
+                         body: JSON.stringify({ text: commentText, user_id: {{ user.id | tojson }} })
+                     })
+                     .then(response => response.json())
+                     .then(data => {
+                         if (data.success) {
+                             alert('Comment posted successfully!');
+                             document.getElementById('commentPopup').close();
+                             updateCommentCount(trackId, data.comment_count);
+                             loadComments(trackId);
+                         } else {
+                             alert('Failed to post comment.');
+                         }
+                     })
+                     .catch(error => console.error('Error:', error));
+                 });
+             
+                 function updateCommentCount(trackId, commentCount) {
+                     const commentCountElement = document.querySelector(`#commentCount_${trackId}`);
+                     if (commentCountElement) commentCountElement.textContent = `Comments: ${commentCount}`;
+                 }
+             
+                 function loadComments(trackId) {
+                     fetch(`/track/${trackId}/comment`, {
+                         method: 'GET',
+                         headers: { 'Content-Type': 'application/json' }
+                     })
+                     .then(response => response.json())
+                     .then(data => {
+                         const commentsList = document.getElementById('comments-list-' + trackId);
+                         if (commentsList) {
+                             commentsList.innerHTML = '';
+                             const esc = window.escapeHtml || ((value) => String(value ?? ''));
+                             data.comments.forEach(comment => {
+                                 commentsList.innerHTML += `<p><strong>${esc(comment.username)}:</strong> ${esc(comment.text)} <small>(${esc(new Date(comment.created_at).toLocaleString())})</small></p>`;
+                             });
+                         }
+                     })
+                     .catch(error => console.error('Fetch error:', error));
+                 }        
+                // Function to get CSRF token (if required)
+                function getCSRFToken() {
+                    let token = document.querySelector("meta[name='csrf-token']");
+                    return token ? token.getAttribute("content") : "";
+                }
+            </script>
+            <script>
+
+            </script>
+    {% endblock %}    
+         

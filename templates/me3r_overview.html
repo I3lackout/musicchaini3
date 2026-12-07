@@ -1,0 +1,241 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+  {% set _pulse = admin_pulse if admin_pulse is defined and admin_pulse else {} %}
+  {% set _cloud = _pulse.get('cloud_guardian', {}) %}
+  <div class="me3r-command-shell">
+    <section id="panel-me3r" class="me3r-card me3r-panel-view">
+      <div class="me3r-card__head">
+        <div>
+          <h2><span data-i18n="me3r_overview.me_r_snapshot">{{ _('me3r_overview.me_r_snapshot') }}</span></h2>
+          <p class="me3r-card__sub"><span data-i18n="me3r_overview.landing_space_for_the_most_critical_resource_counts_and">{{ _('me3r_overview.landing_space_for_the_most_critical_resource_counts_and') }}</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="{{ url_for('me3r.me3r_guardian') }}" class="me3r-btn">🛡️ Guardian &amp; Cloud Cockpit</a>
+          <a href="{{ url_for('me3r.me3r_security') }}" class="me3r-btn me3r-btn--warn">🚩 Moderation &amp; Security</a>
+        </div>
+      </div>
+
+      <div class="me3r-panel-view__grid">
+        <article class="me3r-panel-view__tile">
+          <span><span data-i18n="me3r_overview.active_sessions">{{ _('me3r_overview.active_sessions') }}</span></span>
+          <strong>{{ stats.active_sessions }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span><span data-i18n="me3r_overview.tracks_in_library">{{ _('me3r_overview.tracks_in_library') }}</span></span>
+          <strong>{{ stats.total_tracks }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span><span data-i18n="me3r_overview.registered_users">{{ _('me3r_overview.registered_users') }}</span></span>
+          <strong>{{ stats.total_users }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span><span data-i18n="me3r_overview.trades_logged">{{ _('me3r_overview.trades_logged') }}</span></span>
+          <strong>{{ stats.total_trades }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Open UGC Reports</span>
+          <strong>{{ _pulse.get('open_reports', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Active Sanctions / Appeals</span>
+          <strong>{{ _pulse.get('active_sanctions', 0) }} / {{ _pulse.get('pending_appeals', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Council Ideas Review</span>
+          <strong>{{ _pulse.get('review_ideas', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Unread Security Alerts</span>
+          <strong>{{ _pulse.get('unread_security', 0) }}</strong>
+        </article>
+      </div>
+    </section>
+
+    <div class="me3r-split-grid">
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>☁️ Cloud Guardian WIF Bridge</h3>
+            <p class="me3r-card__sub">Project <code>{{ _cloud.get('target_project', 'musicchain-i3-guardian') }}</code> · Protocol <code>{{ _cloud.get('protocol_version', 'i3-guardian-v0.1') }}</code></p>
+          </div>
+          <span class="me3r-pill {{ 'me3r-pill--ok' if _cloud.get('wif_configured') else 'me3r-pill--warn' }}">
+            {{ 'WIF Ready' if _cloud.get('wif_configured') else 'Local Mode' }}
+          </span>
+        </div>
+        <p class="me3r-card__sub" style="margin-bottom:12px;">
+          Endpoint: <code>{{ _cloud.get('service_url') or 'Not configured' }}</code> · Zero-PII · No Auto-Enforcement
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="me3r-btn" data-cloud-probe-mode="readiness" data-cloud-probe-signal="normal">Test WIF Readiness</button>
+          <button type="button" class="me3r-btn" data-cloud-probe-mode="simulate" data-cloud-probe-signal="normal">Simulate Governance Allow</button>
+          <button type="button" class="me3r-btn me3r-btn--warn" data-cloud-probe-mode="simulate" data-cloud-probe-signal="anomaly">Simulate Governance Anomaly</button>
+        </div>
+        <div id="me3rCloudProbeOutput" class="me3r-probe-output">Click a probe above to verify live WIF STS + Cloud Run i3-guardian-node response.</div>
+      </section>
+
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>💎 MusicChain Treasury &amp; Resource Movement</h3>
+            <p class="me3r-card__sub">Live MusicChain ledger balances and cumulative swap/trade volume</p>
+          </div>
+          <a href="{{ url_for('me3r.me3r_musicchain') }}" class="me3r-btn">Open MusicChain Desk</a>
+        </div>
+        <div class="me3r-panel-view__grid" style="margin-bottom:14px;">
+          <article class="me3r-panel-view__tile">
+            <span>ITC</span>
+            <strong>{{ '{:,.2f}'.format((musicchain.balances.itc if musicchain and musicchain.balances else 0) or 0) }}</strong>
+          </article>
+          <article class="me3r-panel-view__tile">
+            <span>McCC</span>
+            <strong>{{ '{:,.2f}'.format((musicchain.balances.mccc if musicchain and musicchain.balances else 0) or 0) }}</strong>
+          </article>
+          <article class="me3r-panel-view__tile">
+            <span>FUEL</span>
+            <strong>{{ '{:,.2f}'.format((musicchain.balances.fuel if musicchain and musicchain.balances else 0) or 0) }}</strong>
+          </article>
+          <article class="me3r-panel-view__tile">
+            <span>GAS</span>
+            <strong>{{ '{:,.2f}'.format((musicchain.balances.gas if musicchain and musicchain.balances else 0) or 0) }}</strong>
+          </article>
+        </div>
+        <div class="me3r-panel-view__summary">
+          <h3><span data-i18n="me3r_overview.resource_movement_snapshot">{{ _('me3r_overview.resource_movement_snapshot') }}</span></h3>
+          {% if trade_summary %}
+            <ul>
+              {% for resource, total in trade_summary.items() %}
+                <li>
+                  <strong>{{ resource|upper }}</strong>
+                  <span>{{ "{:,.2f}".format(total or 0) }} recovered</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p><span data-i18n="me3r_overview.no_trades_processed_yet">{{ _('me3r_overview.no_trades_processed_yet') }}</span></p>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+
+    <section class="me3r-card">
+      <div class="me3r-card__head">
+        <div>
+          <h3>🧭 All Admin Consoles &amp; Operations</h3>
+          <p class="me3r-card__sub">Direct access to every administrative desk from one unified Me³r workspace</p>
+        </div>
+      </div>
+      <div class="me3r-hub-grid">
+        <a href="{{ url_for('me3r.me3r_guardian') }}" class="me3r-hub-link">
+          <strong><span>🛡️ Guardian &amp; Council</span><span>{{ _pulse.get('review_ideas', 0) }} review</span></strong>
+          <span>Moderate Council Idea Integrity submissions, issue sanctions &amp; test Cloud WIF.</span>
+        </a>
+        <a href="{{ url_for('me3r.me3r_security') }}" class="me3r-hub-link">
+          <strong><span>🚩 Security &amp; UGC Reports</span><span>{{ _pulse.get('open_reports', 0) }} open</span></strong>
+          <span>WAF events, UGC report triage, Guardian appeals &amp; audit trail.</span>
+        </a>
+        <a href="/on_chain/governance" class="me3r-hub-link">
+          <strong><span>⚖️ Council V0.2 Live View</span><span>Penta 5×5</span></strong>
+          <span>Nexus progression, Community Maturity, ObjectXMotor &amp; Guardian Connection.</span>
+        </a>
+        <a href="{{ url_for('me3r.me3r_economics') }}" class="me3r-hub-link">
+          <strong><span>💱 Economics Intelligence</span><span>Digital Twin</span></strong>
+          <span>Macro supply, velocity, Revolut ledger &amp; 60-day scenario simulation.</span>
+        </a>
+        <a href="{{ url_for('itc_epoch.dashboard') }}" class="me3r-hub-link">
+          <strong><span>⏱️ ITC Epoch Governance</span><span>Blocks</span></strong>
+          <span>Epoch allocation, ITC block pacing &amp; release thresholds.</span>
+        </a>
+        <a href="{{ url_for('me3r.me3r_motorx_console') }}" class="me3r-hub-link">
+          <strong><span>⚙️ MotorX &amp; Chunks</span><span>{{ stats.chunk_logs }} logs</span></strong>
+          <span>Live solver telemetry, track reconciliation &amp; chunk backlog control.</span>
+        </a>
+        <a href="{{ url_for('me3r.me3r_accounts') }}" class="me3r-hub-link">
+          <strong><span>👥 Me³r Accounts &amp; Roles</span><span>Act-As</span></strong>
+          <span>Switch operator context &amp; manage connected system accounts.</span>
+        </a>
+        <a href="{{ url_for('me3r.debug_page') }}" class="me3r-hub-link">
+          <strong><span>🧪 Debug SQL &amp; Streams</span><span>SSE</span></strong>
+          <span>Admin diagnostics console &amp; live server/MotorX log stream.</span>
+        </a>
+        {% if has_admin_mailbox_ui %}
+        <a href="{{ url_for('admin_mailbox.mailbox_page') }}" class="me3r-hub-link">
+          <strong><span>📬 Admin Mailbox</span><span>@musicchaini3.com</span></strong>
+          <span>Operator inbox, outbound replies &amp; mail delivery status.</span>
+        </a>
+        {% endif %}
+        {% if has_me3r_db_view_ui %}
+        <a href="{{ url_for('me3r.me3r_db_view') }}" class="me3r-hub-link">
+          <strong><span>🗄️ Safety DB Snapshot</span><span>Read-Only</span></strong>
+          <span>Inspect user snapshot records cleanly inside Me³r.</span>
+        </a>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="me3r-split-grid">
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>📜 Recent Server Logs</h3>
+            <p class="me3r-card__sub">Latest 6 entries from `LogEntry`</p>
+          </div>
+        </div>
+        {% if recent_logs %}
+          <div class="me3r-security-events__list">
+            {% for log in recent_logs %}
+              <article class="me3r-security-event severity-info">
+                <div class="me3r-security-event__meta">
+                  <strong>{{ log.level if log.level is defined else 'INFO' }}</strong>
+                  <time>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') if log.timestamp else '—' }}</time>
+                </div>
+                <p class="me3r-security-event__reason" style="font-size:0.88rem;">{{ log.message }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="me3r-security-events__empty">No recent log entries recorded.</p>
+        {% endif %}
+      </section>
+
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>🔄 Recent Trades</h3>
+            <p class="me3r-card__sub">Latest 6 settled exchanges</p>
+          </div>
+        </div>
+        {% if recent_trades %}
+          <div class="me3r-security-events__list">
+            {% for tr in recent_trades %}
+              <article class="me3r-security-event severity-low">
+                <div class="me3r-security-event__meta">
+                  <strong>#{{ tr.id }} · {{ (tr.resource_from or '')|upper }} → {{ (tr.resource_to or '')|upper }}</strong>
+                  <time>{{ tr.traded_at.strftime('%Y-%m-%d %H:%M:%S') if tr.traded_at else '—' }}</time>
+                </div>
+                <div class="me3r-security-event__details">
+                  <span>From: {{ tr.amount_from }}</span>
+                  <span>To: {{ tr.amount_to }}</span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="me3r-security-events__empty">No recent trades recorded.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    {% if flashed_messages %}
+      <div class="me3r-panel-view__messages">
+        {% for category, message in flashed_messages %}
+          <p class="me3r-flash me3r-flash--{{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  <script src="{{ url_for('static', filename='js/me3r_security_moderation.js') }}?v=20261123me3r1" defer></script>
+{% endblock %}

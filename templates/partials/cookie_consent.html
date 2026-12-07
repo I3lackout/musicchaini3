@@ -1,0 +1,45 @@
+{# Site-wide GDPR-style cookie consent banner + settings modal #}
+<div id="cookie-consent-backdrop" class="cookie-consent-backdrop" hidden aria-hidden="true"></div>
+
+<div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="{{ _('cookie.preferences_title') }}" hidden>
+    <div class="cookie-banner-inner">
+        <p class="cookie-banner-text">
+            {{ _('cookie.banner_text') }}
+            <a href="{{ url_for('cookies.cookies') }}" class="cookie-policy-link">{{ _('cookie.policy') }}</a>
+            {{ _('cookie.banner_and') }}
+            <a href="{{ url_for('dataprivacy.dataprivacy') }}" class="cookie-policy-link">{{ _('cookie.dataprivacy') }}</a>.
+        </p>
+        <div class="cookie-banner-actions">
+            <button type="button" id="accept-all" class="accept-all">{{ _('cookie.accept_all') }}</button>
+            <button type="button" id="reject-non-essential" class="reject-cookies">{{ _('cookie.essential_only') }}</button>
+            <button type="button" id="manage-cookies" class="manage-cookies">{{ _('cookie.manage') }}</button>
+        </div>
+    </div>
+</div>
+
+<div id="cookie-settings" class="cookie-settings" role="dialog" aria-labelledby="cookie-settings-title" aria-modal="true" hidden>
+    <h3 id="cookie-settings-title">{{ _('cookie.preferences_title') }}</h3>
+    <p>{{ _('cookie.preferences_lead') }}</p>
+
+    <div class="cookie-pref-row">
+        <label><input type="checkbox" checked disabled> {{ _('cookie.strictly_necessary') }}</label>
+        <span class="cookie-pref-desc">{{ _('cookie.strictly_necessary_desc') }}</span>
+    </div>
+    <div class="cookie-pref-row">
+        <label><input type="checkbox" id="functional"> {{ _('cookie.functional') }}</label>
+        <span class="cookie-pref-desc">{{ _('cookie.functional_desc') }}</span>
+    </div>
+    <div class="cookie-pref-row">
+        <label><input type="checkbox" id="analytics"> {{ _('cookie.analytics') }}</label>
+        <span class="cookie-pref-desc">{{ _('cookie.analytics_desc') }}</span>
+    </div>
+    <div class="cookie-pref-row">
+        <label><input type="checkbox" id="social"> {{ _('cookie.social') }}</label>
+        <span class="cookie-pref-desc">{{ _('cookie.social_desc') }}</span>
+    </div>
+
+    <div class="cookie-settings-actions">
+        <button type="button" id="save-cookies" class="save-cookies">{{ _('cookie.save') }}</button>
+        <button type="button" id="close-settings" class="close-settings">{{ _('cookie.cancel') }}</button>
+    </div>
+</div>

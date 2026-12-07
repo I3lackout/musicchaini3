@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+<br>
+<h1 class="change-email">📧🛡️ MusicChain — Change Email Address 🛡️📧</h1>
+<br>
+<form method="POST" class="td-c-yellow border-radius13px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  
+  <h2>Change Email Address</h2>
+  <br><br>
+  <input type="password" name="current_password" placeholder="Current password" required>
+  <input type="email" name="new_email" placeholder="New email address" required>
+  <input type="email" name="confirm_email" placeholder="Confirm new email address" required>
+  <br><br>
+  <button type="submit" class="btnbtn-success">Update Email</button>
+  <br>
+</form></div>
+
+
+{% endblock %}

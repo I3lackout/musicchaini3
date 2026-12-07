@@ -1,0 +1,16 @@
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.listenings">{{ _('tia_nav.listenings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.likenings">{{ _('tia_nav.likenings') }}</span></a>
+    <a href="{{ url_for('boostings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.boostings">{{ _('tia_nav.boostings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.followings">{{ _('tia_nav.followings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.downloadings">{{ _('tia_nav.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="tia_nav.commentings">{{ _('tia_nav.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="tia_nav.listened">{{ _('tia_nav.listened') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="tia_nav.liked">{{ _('tia_nav.liked') }}</span></a>
+    <a href="{{ url_for('boosted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="tia_nav.boosted">{{ _('tia_nav.boosted') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="tia_nav.followed">{{ _('tia_nav.followed') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="tia_nav.downloaded">{{ _('tia_nav.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="tia_nav.commented">{{ _('tia_nav.commented') }}</span></a>
+</div>

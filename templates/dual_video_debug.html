@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dual Video Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .video-container { border: 2px solid #333; margin: 10px; display: inline-block; }
+        video { width: 400px; height: 300px; background: #000; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1><span data-i18n="dual_video_debug.dual_video_debug_test">{{ _('dual_video_debug.dual_video_debug_test') }}</span></h1>
+    
+    <div class="debug">
+        <h3><span data-i18n="dual_video_debug.debug_console">{{ _('dual_video_debug.debug_console') }}</span></h3>
+        <div id="debugOutput"></div>
+    </div>
+    
+    <div class="video-container">
+        <h3><span data-i18n="dual_video_debug.camera_stream">{{ _('dual_video_debug.camera_stream') }}</span></h3>
+        <video id="hostVideo" autoplay muted playsinline></video>
+    </div>
+    
+    <div class="video-container">
+        <h3><span data-i18n="dual_video_debug.screen_share_stream">{{ _('dual_video_debug.screen_share_stream') }}</span></h3>
+        <video id="screenShareVideo" autoplay muted playsinline></video>
+    </div>
+    
+    <div>
+        <button onclick="testCamera()"><span data-i18n="dual_video_debug.test_camera">{{ _('dual_video_debug.test_camera') }}</span></button>
+        <button onclick="testScreenShare()"><span data-i18n="dual_video_debug.test_screen_share">{{ _('dual_video_debug.test_screen_share') }}</span></button>
+        <button onclick="testBoth()"><span data-i18n="dual_video_debug.test_both">{{ _('dual_video_debug.test_both') }}</span></button>
+        <button onclick="stopAll()"><span data-i18n="dual_video_debug.stop_all">{{ _('dual_video_debug.stop_all') }}</span></button>
+        <button onclick="checkDualVideoManager()"><span data-i18n="dual_video_debug.check_dualvideomanager">{{ _('dual_video_debug.check_dualvideomanager') }}</span></button>
+    </div>
+    
+    <script src="/static/js/dual_video_manager.js"></script>
+    <script>
+        function log(message) {
+            const debugOutput = document.getElementById('debugOutput');
+            debugOutput.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+            debugOutput.scrollTop = debugOutput.scrollHeight;
+            console.log(message);
+        }
+        
+        async function testCamera() {
+            log('📷 Testing camera stream...');
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                log('✅ Camera stream obtained: ' + stream.getTracks().length + ' tracks');
+                
+                if (window.dualVideoManager) {
+                    window.dualVideoManager.setCameraStream(stream);
+                    log('✅ Camera stream passed to DualVideoManager');
+                } else {
+                    log('❌ DualVideoManager not found');
+                }
+            } catch (error) {
+                log('❌ Camera error: ' + error.message);
+            }
+        }
+        
+        async function testScreenShare() {
+            log('🖥️ Testing screen share...');
+            try {
+                const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+                log('✅ Screen share stream obtained: ' + stream.getTracks().length + ' tracks');
+                
+                if (window.dualVideoManager) {
+                    window.dualVideoManager.setScreenShareStream(stream);
+                    log('✅ Screen share stream passed to DualVideoManager');
+                } else {
+                    log('❌ DualVideoManager not found');
+                }
+            } catch (error) {
+                log('❌ Screen share error: ' + error.message);
+            }
+        }
+        
+        async function testBoth() {
+            log('🎥🖥️ Testing both streams...');
+            await testCamera();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testScreenShare();
+        }
+        
+        function stopAll() {
+            log('🛑 Stopping all streams...');
+            if (window.dualVideoManager) {
+                window.dualVideoManager.stopAll();
+                log('✅ All streams stopped');
+            } else {
+                log('❌ DualVideoManager not found');
+            }
+        }
+        
+        function checkDualVideoManager() {
+            log('🔍 Checking DualVideoManager...');
+            if (window.dualVideoManager) {
+                const status = window.dualVideoManager.getStatus();
+                log('✅ DualVideoManager found: ' + JSON.stringify(status, null, 2));
+            } else {
+                log('❌ DualVideoManager not found');
+            }
+            
+            // Check video elements
+            const hostVideo = document.getElementById('hostVideo');
+            const screenVideo = document.getElementById('screenShareVideo');
+            log('📹 Host video element: ' + (hostVideo ? 'found' : 'not found'));
+            log('🖥️ Screen video element: ' + (screenVideo ? 'found' : 'not found'));
+        }
+        
+        // Auto-check on load
+        window.onload = function() {
+            log('🚀 Page loaded, checking DualVideoManager...');
+            setTimeout(checkDualVideoManager, 1000);
+        };
+    </script>
+</body>
+</html>

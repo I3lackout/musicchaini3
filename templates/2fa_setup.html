@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}2fa_setup{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+<div class="container mx-auto mt-10 p-6 bg-gray-900 rounded-xl shadow-lg text-white max-w-md">
+    <h2 class="text-2xl font-bold mb-4 text-pink-500"><span data-i18n="2fa_setup.2fa_setup">{{ _('2fa_setup.2fa_setup') }}</span></h2>
+    <p class="mb-4"><span data-i18n="2fa_setup.scan_the_qr_code_with_your_authenticator_app_google_auth">{{ _('2fa_setup.scan_the_qr_code_with_your_authenticator_app_google_auth') }}</span></p>
+    
+    <div class="flex justify-center mb-4">
+        <img src="{{ url_for('twofa_setup') }}" alt="QR Code for 2FA">
+    </div>
+    
+    <p class="mb-2"><span data-i18n="2fa_setup.enter_the_6_digit_code_to_activate_2fa">{{ _('2fa_setup.enter_the_6_digit_code_to_activate_2fa') }}</span></p>
+    <form method="POST" action="{{ url_for('twofa_activate') }}">
+        <input type="text" name="code" maxlength="6" pattern="\d{6}" required
+               class="w-full p-2 mb-4 rounded text-black" placeholder="123456">
+        <button type="submit"
+                class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded">
+            Activate 2FA
+        </button>
+    </form>
+    
+    <p class="text-sm mt-4 text-gray-400"><span data-i18n="2fa_setup.if_you_have_trouble_make_sure_the_time_on_your_device_is">{{ _('2fa_setup.if_you_have_trouble_make_sure_the_time_on_your_device_is') }}</span></p>
+</div>
+{% endblock %}

@@ -1,0 +1,414 @@
+.matrix313-page {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  background: #020204;
+  color: #00ff41;
+  padding: 1rem 1.25rem 2rem;
+  min-height: 85vh;
+  font-size: 13px;
+}
+
+.matrix313-banner {
+  color: #00ff41;
+  margin: 0 0 1rem;
+  white-space: pre;
+  overflow-x: auto;
+  font-size: 12px;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+}
+
+.matrix313-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.matrix313-toolbar label {
+  color: #6bdc88;
+}
+
+.matrix313-toolbar select {
+  background: #0a140c;
+  color: #00ff41;
+  border: 1px solid #1a5c2e;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  min-width: 220px;
+}
+
+.matrix313-link {
+  color: #7dff9a;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.matrix313-event.is-resource {
+  color: #7dff9a;
+  font-size: 11px;
+  opacity: 0.88;
+}
+
+.matrix313-neural-panel {
+  margin-top: 0.75rem;
+}
+
+.matrix313-neural-dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.75rem;
+  font-size: 11px;
+  margin: 0;
+}
+
+.matrix313-neural-dl dt { color: #6bdc88; }
+.matrix313-neural-dl dd { margin: 0; color: #eaffea; }
+
+.matrix313-neural-hot {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+  font-size: 10px;
+  color: #9effb8;
+}
+
+.matrix313-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #1a5c2e;
+  background: rgba(0, 20, 8, 0.85);
+  font-size: 11px;
+  color: #6bdc88;
+}
+
+.matrix313-status-bar b {
+  color: #eaffea;
+  font-weight: 700;
+}
+
+.matrix313-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.1fr) minmax(0, 1.4fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .matrix313-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.matrix313-rankings-panel {
+  border: 1px solid #1a5c2e;
+  background: rgba(0, 12, 4, 0.92);
+  padding: 0.65rem;
+  max-height: 88vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.matrix313-rankings-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.matrix313-rankings-table {
+  min-width: 46rem;
+}
+
+.matrix313-rankings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.matrix313-rank-meta {
+  font-size: 10px;
+  color: #6bdc88;
+}
+
+.matrix313-rankings-table-head,
+.matrix313-rank-row {
+  --matrix313-cols:
+    2.2rem 3rem minmax(80px, 1.2fr) 3.75rem 4.25rem
+    repeat(3, minmax(10ch, 1fr))
+    2.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: var(--matrix313-cols);
+  gap: 0.35rem 0.45rem;
+  align-items: center;
+  font-size: 10px;
+}
+
+.matrix313-rankings-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(0, 12, 4, 0.98);
+  box-shadow: 0 1px 0 rgba(26, 92, 46, 0.5);
+  color: #6bdc88;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px dashed #1a5c2e;
+  transform: none;
+  transition: background-color 0.15s ease;
+}
+
+.matrix313-rankings-table-head:hover {
+  background: rgba(0, 20, 8, 0.98);
+  transform: none;
+}
+
+.matrix313-col-rank,
+.matrix313-col-lstn,
+.matrix313-col-lnr {
+  text-align: center;
+}
+
+.matrix313-col-track {
+  min-width: 0;
+}
+
+.matrix313-col-glow,
+.matrix313-col-state {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matrix313-col-total {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.matrix313-col-rate {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #7ec8ff;
+}
+
+.matrix313-hour-head {
+  color: #7ec8ff;
+}
+
+.matrix313-rate-unit {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.matrix313-col-thermo {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #ffd166;
+}
+
+.matrix313-rankings-list {
+  margin-top: 0.15rem;
+}
+
+.matrix313-rank-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: 0.2rem 0.1rem;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+
+.matrix313-rank-row:hover,
+.matrix313-rank-row.is-selected {
+  background: rgba(0, 255, 65, 0.06);
+  border-left-color: #00ff41;
+  transform: none;
+  transition: background-color 0.15s ease, border-left-color 0.15s ease;
+}
+
+.matrix313-rank-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matrix313-glow {
+  letter-spacing: -1px;
+  color: #ffd166;
+}
+
+.matrix313-state-emerging { color: #7dff9a; }
+.matrix313-state-quiet { color: #888; }
+.matrix313-state-active { color: #00ff41; }
+.matrix313-state-booming { color: #ffd166; }
+.matrix313-state-exploding { color: #ff6b35; }
+.matrix313-state-supernova { color: #ff3366; }
+
+.matrix313-rate-pos { color: #00ff41; }
+.matrix313-rate-neg { color: #ff6b6b; }
+
+.matrix313-listeners { color: #9effb8; }
+
+.matrix313-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .matrix313-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.matrix313-flow-panel,
+.matrix313-stream-panel {
+  border: 1px solid #0d3d1a;
+  background: rgba(0, 8, 2, 0.95);
+  padding: 0.85rem;
+  box-shadow: inset 0 0 40px rgba(0, 255, 65, 0.03);
+}
+
+.matrix313-track-header {
+  color: #ffd166;
+  font-size: 15px;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.matrix313-bar-row {
+  display: grid;
+  grid-template-columns: 4rem 1fr 5rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.matrix313-bar-label {
+  color: #6bdc88;
+  font-weight: 700;
+}
+
+.matrix313-bar-chars {
+  color: #00ff41;
+  letter-spacing: -1px;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
+}
+
+.matrix313-bar-value {
+  text-align: right;
+  color: #eaffea;
+}
+
+.matrix313-diagram {
+  margin: 1rem 0 0.75rem;
+  color: #00cc33;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: pre;
+}
+
+.matrix313-flow-rates {
+  font-size: 11px;
+  color: #9effb8;
+  line-height: 1.5;
+}
+
+.matrix313-flow-rates .rate-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px dashed #1a3d24;
+  padding-top: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+/* Override global h2 / h2:hover from shared.css (40px underline jump on hover). */
+.matrix313-page h2.matrix313-stream-title,
+.matrix313-page h2.matrix313-stream-title:hover {
+  margin: 0 0 0.5rem;
+  margin-left: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00ff41;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase !important;
+  transform: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.matrix313-rankings-head .matrix313-stream-title {
+  margin-bottom: 0;
+}
+
+.matrix313-stream-frame {
+  position: relative;
+  height: 62vh;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid #0d3d1a;
+  background: #010502;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.matrix313-stream {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 0.5rem 0.75rem;
+}
+
+.matrix313-event {
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: matrix313-fall 8s linear forwards;
+  opacity: 0.92;
+}
+
+.matrix313-event.is-micro {
+  color: #00ff41;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.55);
+}
+
+.matrix313-event.is-detail {
+  color: #6bdc88;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.matrix313-event.is-new {
+  animation: matrix313-flash 0.6s ease-out, matrix313-fall 10s linear forwards;
+}
+
+@keyframes matrix313-fall {
+  from { transform: translateY(-4px); opacity: 0.15; }
+  5% { opacity: 0.95; }
+  to { transform: translateY(12px); opacity: 0.35; }
+}
+
+@keyframes matrix313-flash {
+  0% { color: #fff; text-shadow: 0 0 16px #00ff41; }
+  100% { color: #00ff41; }
+}
+
+.matrix313-stream-hint {
+  margin: 0.5rem 0 0;
+  font-size: 11px;
+  color: #4a6a55;
+}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}blockchain_overview{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<div class="p-6">
+{% set chain_nav_active = 'i3lockchain' %}
+{% include 'partials/chain_explorer_nav.html' %}
+  <h1 class="text-3xl font-bold text-center text-indigo-600 mb-6"><span data-i18n="blockchain_overview.text_3xl_font_bold_text_center_text_indigo_600_mb">{{ _('blockchain_overview.text_3xl_font_bold_text_center_text_indigo_600_mb') }}</span></h1>
+
+    {% if flashed_messages %}
+      {% for category, message in flashed_messages %}
+        <div class="alert alert-{{ category }} bg-{{ category == 'success' and 'green' or 'red' }}-100 text-{{ category == 'success' and 'green' or 'red' }}-800 px-4 py-2 rounded mb-4">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+  <div class="bg-gray-100 p-4 rounded-lg shadow-md mb-6">
+    <p class="text-lg"><strong>👤 Welcome, {{ current_user.username }}!</strong></p>
+    <p>⛓️ <strong><span data-i18n="blockchain_overview.chain_length">{{ _('blockchain_overview.chain_length') }}</span></strong> {{ chain_length }}</p>
+    <p>💰 <strong><span data-i18n="blockchain_overview.total_itc_generated">{{ _('blockchain_overview.total_itc_generated') }}</span></strong> {{ total_itc }} ITC</p>
+  </div>
+
+  <div class="space-y-6">
+    {% if blocks %}
+      {% for block in blocks %}
+        <div class="block">
+          <h3>Block {{ block.index }} ({{ block.block_type }})</h3>
+          <p><strong><span data-i18n="blockchain_overview.hash">{{ _('blockchain_overview.hash') }}</span></strong> {{ block.hash }}</p>
+          <p><strong><span data-i18n="blockchain_overview.previous_hash">{{ _('blockchain_overview.previous_hash') }}</span></strong> {{ block.previous_hash }}</p>
+          <p><strong><span data-i18n="blockchain_overview.timestamp">{{ _('blockchain_overview.timestamp') }}</span></strong> {{ block.timestamp }}</p>
+          <p><strong><span data-i18n="blockchain_overview.transactions">{{ _('blockchain_overview.transactions') }}</span></strong></p>
+
+          {% if block.transactions_rel %}
+            <ul>
+              {% for tx in block.transactions_rel %}
+                <li>{{ tx.tx_type }} from {{ tx.from_user }} to {{ tx.to_user }} – {{ tx.amount }} ITC</li>
+              {% endfor %}
+            </ul>
+          {% elif block.data and block.block_type == 'sia_interaction' %}
+            <ul>
+              {% set transactions = block.data | from_json %}
+              {% for tx in transactions %}
+                <li>{{ tx.tx_type }} from {{ tx.from_user }} to {{ tx.to_user }} – {{ tx.amount }} 
+                    {% if tx.data %}
+                      (MCCC: {{ tx.data.viewer_mccc or tx.data.host_mccc }}, FUEL: {{ tx.data.viewer_fuel or tx.data.host_fuel }}, GAS: {{ tx.data.viewer_gas or tx.data.host_gas }})
+                    {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-sm text-gray-500 mt-2"><span data-i18n="blockchain_overview.text_sm_text_gray_500_mt_2">{{ _('blockchain_overview.text_sm_text_gray_500_mt_2') }}</span></p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-sm text-gray-500 mt-2"><span data-i18n="blockchain_overview.text_sm_text_gray_500_mt_2">{{ _('blockchain_overview.text_sm_text_gray_500_mt_2') }}</span></p>
+    {% endif %}
+  </div>
+
+
+  {% if current_user.is_admin %}
+    <hr class="my-8 border-t-2 border-indigo-300">
+    <div class="bg-indigo-50 p-4 rounded shadow">
+      <h2 class="text-xl font-bold text-indigo-700 mb-2"><span data-i18n="blockchain_overview.text_xl_font_bold_text_indigo_700_mb_2">{{ _('blockchain_overview.text_xl_font_bold_text_indigo_700_mb_2') }}</span></h2>
+      <ul class="list-disc ml-6 space-y-1 text-indigo-800">
+        <h3><span data-i18n="blockchain_overview.pentapool_threshold_progress">{{ _('blockchain_overview.pentapool_threshold_progress') }}</span></h3>
+          <table class="table table-bordered table-sm">
+            <thead>
+              <tr>
+                <th><span data-i18n="blockchain_overview.category">{{ _('blockchain_overview.category') }}</span></th>
+                <th><span data-i18n="blockchain_overview.progress">{{ _('blockchain_overview.progress') }}</span></th>
+                <th><span data-i18n="blockchain_overview.status">{{ _('blockchain_overview.status') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if pentapool_progress %}
+              {% for category, data in pentapool_progress.items() %}
+                <tr>
+                  <td>{{ category.capitalize() }}</td>
+                  <td>{{ data.count }} / {{ data.threshold }} ({{ data.percent }}%)</td>
+                  <td>
+                    {% if data.ready %}
+                      <span class="badge bg-success"><span data-i18n="blockchain_overview.ready">{{ _('blockchain_overview.ready') }}</span></span>
+                    {% else %}
+                      <span class="badge bg-warning text-dark"><span data-i18n="blockchain_overview.waiting">{{ _('blockchain_overview.waiting') }}</span></span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="3"><span data-i18n="blockchain_overview.no_pentapool_progress_data_available">{{ _('blockchain_overview.no_pentapool_progress_data_available') }}</span></td></tr>
+            {% endif %}
+        <h3><span data-i18n="blockchain_overview.pentapool_activity_status">{{ _('blockchain_overview.pentapool_activity_status') }}</span></h3>
+          <ul>
+              {% for key, count in activity.items() %}
+                  <li><strong>{{ key.capitalize() }}</strong>: {{ count }}</li>
+              {% endfor %}
+          </ul>
+          <br>
+        <li><form method="post" action="{{ url_for('manual_mine_pentablock') }}">
+              <button class="btn btn-warning" type="submit"><span data-i18n="blockchain_overview.mine_pentablock_now">{{ _('blockchain_overview.mine_pentablock_now') }}</span></button>
+            </form>
+        </li>
+        <li><a class="hover:underline" href="{{ url_for('view_pentapool') }}"><span data-i18n="blockchain_overview.view_pentapool">{{ _('blockchain_overview.view_pentapool') }}</span></a></li>
+        <li><a class="hover:underline" href="{{ url_for('sync_nodes') }}"><span data-i18n="blockchain_overview.trigger_consensus_sync">{{ _('blockchain_overview.trigger_consensus_sync') }}</span></a></li>
+        <!-- Add more admin tools as needed -->
+      </ul>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

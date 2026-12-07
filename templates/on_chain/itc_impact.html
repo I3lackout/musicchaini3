@@ -1,0 +1,49 @@
+{% extends "base2.html" %}
+{% block title %}ITC Impact | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set pool = pool_snapshot or {'mccc':0,'fuel':0,'gas':0} %}
+  {% set valuations = valuations or {'mccc_per_itc': '102.99', 'fuel_per_itc': '51.00', 'gas_per_itc': '51.99', 'itc_eur': '0'} %}
+  {% set mb = main_block_progress or {'available':0,'required':13,'percent':0} %}
+
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="itc_impact.itc_impact_overview">{{ _('itc_impact.itc_impact_overview') }}</span></h2>
+    <p><span data-i18n="itc_impact.the_inter_token_credit_itc_represents_the_verified_ledge">{{ _('itc_impact.the_inter_token_credit_itc_represents_the_verified_ledge') }}</span></p>
+    <ul class="onchain-uses">
+      <li><span data-i18n="itc_impact.activist_creator_rewards_convert_to_itc_before_entering">{{ _('itc_impact.activist_creator_rewards_convert_to_itc_before_entering') }}</span></li>
+      <li><span data-i18n="itc_impact.smart_contracts_tunnels_amms_oracles_lock_itc_to_secure">{{ _('itc_impact.smart_contracts_tunnels_amms_oracles_lock_itc_to_secure') }}</span></li>
+      <li><span data-i18n="itc_impact.exchanges_escrow_itc_when_off_ramping_to_crypto_fiat">{{ _('itc_impact.exchanges_escrow_itc_when_off_ramping_to_crypto_fiat') }}</span></li>
+      <li><span data-i18n="itc_impact.governance_pools_use_itc_to_open_collaborations_sample">{{ _('itc_impact.governance_pools_use_itc_to_open_collaborations_sample') }}</span></li>
+    </ul>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="itc_impact.forge_ratios">{{ _('itc_impact.forge_ratios') }}</span></h3>
+    <p><span data-i18n="itc_impact.1_itc_currently_equals">{{ _('itc_impact.1_itc_currently_equals') }}</span></p>
+    <ul>
+      <li>{{ valuations.mccc_per_itc }} McCC</li>
+      <li>{{ valuations.fuel_per_itc }} Fuel</li>
+      <li>{{ valuations.gas_per_itc }} Gas</li>
+      <li>≈ {{ valuations.itc_eur }} EUR (mark-to-market)</li>
+    </ul>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="itc_impact.on_chain_treasury">{{ _('itc_impact.on_chain_treasury') }}</span></h3>
+    <p>McCC Pool: {{ pool.mccc }}</p>
+    <p>Fuel Pool: {{ pool.fuel }}</p>
+    <p>Gas Pool: {{ pool.gas }}</p>
+    <p class="mt-2"><span data-i18n="itc_impact.mt_2">{{ _('itc_impact.mt_2') }}</span></p>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="itc_impact.how_itc_is_used">{{ _('itc_impact.how_itc_is_used') }}</span></h3>
+    <ol>
+      <li><strong><span data-i18n="itc_impact.ascension_lots">{{ _('itc_impact.ascension_lots') }}</span></strong><span data-i18n="itc_impact.completed_chunk_sets_are_minted_into_itc_then_fused_into">{{ _('itc_impact.completed_chunk_sets_are_minted_into_itc_then_fused_into') }}</span></li>
+      <li><strong><span data-i18n="itc_impact.bridge_collateral">{{ _('itc_impact.bridge_collateral') }}</span></strong><span data-i18n="itc_impact.every_tunnel_conversion_and_oracle_feed_references_itc_s">{{ _('itc_impact.every_tunnel_conversion_and_oracle_feed_references_itc_s') }}</span></li>
+      <li><strong><span data-i18n="itc_impact.reward_vesting">{{ _('itc_impact.reward_vesting') }}</span></strong><span data-i18n="itc_impact.smart_contract_rewards_often_stream_as_itc_binding_creat">{{ _('itc_impact.smart_contract_rewards_often_stream_as_itc_binding_creat') }}</span></li>
+      <li><strong><span data-i18n="itc_impact.governance_perks">{{ _('itc_impact.governance_perks') }}</span></strong><span data-i18n="itc_impact.access_to_high_society_drops_collabs_and_service_tiers_i">{{ _('itc_impact.access_to_high_society_drops_collabs_and_service_tiers_i') }}</span></li>
+    </ol>
+    <p><span data-i18n="itc_impact.tracking_impact_here_ensures_the_community_sees_exactly">{{ _('itc_impact.tracking_impact_here_ensures_the_community_sees_exactly') }}</span></p>
+  </div>
+{% endblock %}

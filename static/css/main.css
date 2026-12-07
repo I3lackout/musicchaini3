@@ -1,0 +1,3174 @@
+/* maintenance.css */
+.Maintenance {
+    background-color: black;
+}
+
+/* main.fc115ce6.css */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;margin:0}code{font-family:source-code-pro,Menlo,Monaco,Consolas,Courier New,monospace}*{padding:0}header{background-color:#000;margin-top:50px;width:400%}.sticky{background-color:#fff;box-shadow:0 2px 4px #0000001a;position:fixed;top:0;width:400%;z-index:1000}#Main-Nav{background-color:#000;display:flex;letter-spacing:2.5px;list-style:none;margin-right:815px;margin-top:-45px;padding-left:4px;position:center;text-align:center;word-spacing:215px}#Main-Nav,#Nav-1{color:#fff;text-decoration:none}#Nav-1{background-color:red;letter-spacing:2px;list-style-type:none;margin:10px -10px 25px;padding:31px 31px 3px;width:400%;word-spacing:10px}.Logo{height:60px;width:117px}.Nav-1{margin-top:-25px}.Nav-1,.Nav-2{background-color:red;color:#fff;text-decoration:none;width:400%}.Nav-2{display:flex;margin-bottom:13px;margin-right:815px;padding-left:4px;position:center;text-align:center;word-spacing:15px}.Nav-2,ul{list-style:none}ul{margin:0;padding:0}li{display:inline}li a{text-decoration:none}a:before{color:#fff}a{text-decoration:none}a:active,a:hover,a:link,a:visited{color:#fff;text-decoration:none}.Nav-1-Link,.Nav-1-Link:hover{background-color:red;padding:8px}.Nav-1-Link:hover{color:#ff0}button.Profile{background-color:red;border:none}#profile{background-color:red;border-left:5px solid #000}#message,#profile{height:30px;width:30px}#notifications{height:25px;width:25px}#menu{background-color:red;height:30px;width:30px}#menu,button.More{color:red}button.More{background-color:red;border:none}.dropdown{display:inline-block;position:relative}.dropdown-content{background-color:#333;display:none;min-width:130px;padding:15px 25px;position:absolute;z-index:1001}.dropdown:hover .dropdown-content{display:block}.dropdown-content a{color:#fff;display:block;padding:25px;text-decoration:none}.dropdown-content a:hover{background-color:#555}.dropdown-2{display:inline-block;position:relative}.dropdown-content-2{background-color:#333;display:none;min-width:160px;position:absolute;z-index:1001}.dropdown-2:hover .dropdown-content-2{display:block}.dropdown-content-2 a{color:#fff;display:block;padding:12px 16px;text-decoration:none}.dropdown-content-2 a:hover{background-color:#555}.dpd-Link:hover{color:red;text-decoration:underline}.dpd-Link:focus{color:red;text-decoration:overline underline}.btnbtn-primary{color:#000}.btnbtn-primary:hover{color:#fffb00;text-decoration:underline}.btnbtn-primary:focus{color:#000;text-decoration:underline overline}.dropbtn{background-color:#000;color:#fff}.sidebar-nav{background-color:#000;border:5px ridge #ff5900;color:#870000;display:flex;height:68px;margin-left:1000px;margin-top:-44px;padding-bottom:10px;padding-right:7px;padding-top:10px;position:right;width:180px}#Backpage-Link:hover,#Cash-Link:hover,#Frontpage-Link:hover,#Index-Link:hover,#Shop-Link:hover,.sidebar-nav li{color:red}.Nav-1-Link:hover{color:red;text-decoration:underline}#live-search-box:hover{color:#000;text-decoration:none}.Nav-2-Link:before{color:#810000!important}.Nav-2-Link:hover{color:orange;text-decoration:underline}.Nav-2-Link-WB{border-right:2px solid #fff}.Nav-2-Link-WB:hover{border-right:2px solid orange;color:orange;text-decoration:underline}ul li{color:red!important}body{background-color:#000;overflow-x:hidden;overflow-y:auto}.container{color:#fff;display:flex}main{color:#fff;flex:1 1}.sidebar{background-color:#181818;border:4.5px ridge grey;border-top:2.25px solid grey;height:773px;margin-left:auto;width:390px}h1{font-size:30px;text-align:center}.Username{color:#f50!important;font-size:50px;text-decoration:overline}h3{color:red!important;font-family:monospace;font-size:23px}#tracks-container{background-color:#fff}footer{background-color:#000;border-top:10px solid red;color:#fff;margin-top:13%}footer p{font-size:15px}.Logo{height:90px;width:90px}.live-search-box{height:20px;width:100px}.search-result{padding-top:15px;position:left}.FD-Link{color:#fff}.FD-Link:hover{color:red}.Footer-Copyright{color:#fff}.Footer-Copyright:hover{color:red}#library0px{font-size:0}.UL-Index{font-family:arial;font-style:italic;position:center}.List-Index{margin-left:3px;margin-right:3px;padding:3px}.List-Index,.List-Index:hover{display:block}#Index-Link-Index,.Headline-1-Login2{text-decoration:underline}.Headline-1-Login2{color:red}.container-Login{position:relative;width:100%}#Background-Login{height:100%;width:80%;z-index:1}img#Background-Login{display:block}.container-Login{z-index:2}.form-container-Login{background-color:#fff;border-radius:10px;color:red;left:38.5%;margin:10px;padding:36px;position:absolute;text-align:center;top:50%;transform:translate(-50%,-50%);z-index:3}.sidebarLogin{color:#fff;font-family:monospace}.Headline-1-Login{color:red;margin:10px;text-decoration:underline}.Headline-3-Login{color:red;margin:10px;text-decoration:none}.Link-Signup{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:3px;padding:5px;text-decoration:underline}.Link-Signup:hover{color:#fff}.Link-Signup:focus,.Link-Signup:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Signup:focus{color:orange}.Headline-1-Logout2{color:red;text-decoration:underline}.container-Logout{position:relative;width:100%}#Background-Logout{height:100%;width:80%;z-index:1}img#Background-Logout{display:block}.container-Logout{z-index:2}.form-container-Logout{background-color:#fff;border-radius:10px;color:red;left:38.5%;margin:10px;padding:36px;position:absolute;text-align:center;top:50%;transform:translate(-50%,-50%);z-index:3}#username_or_email{background-color:#fff;border:3px solid red;border-radius:12px;color:red;display:flex;margin:5px;padding:7px 20px}.sidebarLogout{color:#fff;font-family:monospace}.Headline-1-Logout{color:red;margin:10px;text-decoration:underline}.Headline-3-Logout{color:red;margin:10px;text-decoration:none}.Link-Logout{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:3px;padding:5px;text-decoration:underline}.Link-Logout:hover{color:#fff}.Link-Logout:focus,.Link-Logout:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Logout:focus{color:orange}.container{position:relative;width:100%}#Background{z-index:1}img#Background{display:block}.container{z-index:2}.form-container{background-color:#ffffff80;border-radius:10px;color:red;left:40%;padding:21px;position:absolute;text-align:center;top:70%;transform:translate(-50%,-50%);z-index:3}label{border-radius:12px;padding:20px 50px}#email,#password,#username{background-color:#fff;border:3px solid red;border-radius:12px;color:red;display:flex;margin:5px;padding:7px 20px}#Button-SU{background-color:red;border:3px solid #8f0000;border-radius:12px;color:#fff;cursor:pointer;display:flex;margin:10px 35px;padding:28px 41px;position:center}#Button-SU:hover{background-color:#7504fe;border:3px solid #40008f;color:#fff}#Button-SU:focus{background-color:#2c0061;border:3px solid #5301b8;color:red}.sidebarSignup{color:#fff;font-family:monospace}.Headline-1-Signup{color:red;margin:10px;text-decoration:underline}.Headline-3-Signup{color:red;margin:10px;text-decoration:none}.Link-Login{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:5px;padding:8px;text-decoration:underline}.Link-Login:hover{color:#fff}.Link-Login:focus,.Link-Login:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Login:focus{color:orange}.green-light{background-color:#0f0}.green-light,.red-light{border-radius:50%;display:inline-block;height:10px;width:10px}.red-light{background-color:red}.orange-light{background-color:orange;border-radius:50%;display:inline-block;height:10px;width:10px}#FrontpageWrapper1{background-color:#000}#FrontpageWrapper2,#FrontpageWrapper3{background-color:#fff}h1{color:red}h1,h1:hover{font-size:40px;text-decoration:underline overline}h1:hover{color:#fff}h2{color:#fff}h2,h2:hover{font-size:33px;text-decoration:underline}h2:hover{color:#ff0}p{font-size:22px}.FrontpageBox-1{background-color:#000;color:red}.FrontpageBox-1,.FrontpageBox-1:hover{border:5px solid #ff4d00;border-radius:25px;display:inline-block;margin-left:5%;padding:18px 75px 25px 30px}.FrontpageBox-1:hover{background-color:red;color:#ff0}.FrontpageBox-1 p{float:left}.FrontpageBox-1 p:hover{color:#ff0;float:left}.dezentralized{background-color:#ff0}.dezentralized,.dezentralized:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:78%;margin-top:-15%;width:130px}.dezentralized:hover{background-color:#000}.FrontpageBox-2{background-color:red;border:5px solid #ff4d00;border-radius:25px;display:inline;float:right;margin:12% 5% 12% 45%;padding:30px 30px 30px 160px}.blockchain{background-color:#ff0}.blockchain,.blockchain:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:-33%;width:130px}.blockchain:hover{background-color:#383d63}.FrontpageBox-2 p{float:right}.FrontpageBox-2 p:hover{color:#ff0;float:right}.FrontpageBox-3{background-color:red;color:#fff;float:left;margin:10% 15% 10% 5%}.FrontpageBox-3,.FrontpageBox-3:hover{border:5px solid #ff4d00;border-radius:25px;display:inline;padding:18px 75px 25px 30px}.FrontpageBox-3:hover{background-color:#000;color:red;margin:10% 10% 10% 5%}.FrontpageBox-3 p{float:left}.FrontpageBox-3 p:hover{color:#ff0;float:left}.MusicChain-Coin{background-color:#ff0}.MusicChain-Coin,.MusicChain-Coin:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:78%;margin-top:-15%;width:130px}.MusicChain-Coin:hover{background-color:red}.FrontpageBox-4{background-color:#383d63;color:#fff}.FrontpageBox-4,.FrontpageBox-4:hover{border:5px solid #ff4d00;border-radius:25px;display:inline;float:right;margin:12% 5% 12% 50%;padding:25px 30px 25px 160px}.FrontpageBox-4:hover{background-color:red;color:#ff0}.FrontpageBox-4 p{float:right}.FrontpageBox-4 p:hover{color:#ff0;float:right}.community{background-color:#ff0}.community,.community:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:-38%;width:130px}.community:hover{background-color:#383d63}.FrontpageBox-5{float:left;margin:15% 15% 10% 5%}.FrontpageBox-5,.FrontpageBox-5:hover{background-color:red;border:5px solid #ff4d00;border-radius:25px;display:inline;padding:18px 75px 25px 30px}.FrontpageBox-5:hover{color:#ff0;margin:15% 10% 10% 5%}.FrontpageBox-5 p{float:left}.FrontpageBox-5 p:hover{color:#ff0;float:left}.gas{background-color:#ff0}.gas,.gas:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:78%;margin-top:-12%;width:130px}.gas:hover{background-color:#000}.FrontpageBox-6{background-color:red}.FrontpageBox-6,.FrontpageBox-6:hover{border:5px solid #ff4d00;border-radius:25px;display:inline;float:right;margin:12% 5% 12% 50%;padding:25px 30px 25px 160px}.FrontpageBox-6:hover{background-color:#383d63;color:red}.FrontpageBox-6 p,.FrontpageBox-6 p:hover{float:right;padding-right:15%}.FrontpageBox-6 p:hover{color:#ff0}.bitcoin{background-color:#ff0}.bitcoin,.bitcoin:hover{border:5px solid #000;border-radius:25px;float:center;height:130px;margin-left:-38%;width:130px}.bitcoin:hover{background-color:red}button.Button-FP{background-color:#f60;border:5px solid #ff0;border-radius:25px;color:#fff;cursor:pointer;font-size:22px;margin-top:13%;padding:13px}button.Button-FP:hover{border:6px solid #ff0;border-radius:25px}button.Button-FP:focus,button.Button-FP:hover{background-color:#000;color:red;cursor:pointer;font-size:22px;padding:13px}button.Button-FP:focus{border:7px solid #fff;border-radius:25px}#ZeroB{color:#fff}#ZeroB:hover{color:red}.BackpageBox-1{color:#ff3700}.BackpageBox-1:hover{color:#fff}
+/*# sourceMappingURL=main.fc115ce6.css.map*/
+
+/* profile.css */
+@media (min-width: 769px) {
+
+#Profile-Navigation {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 5px;
+}
+
+#Profile-Navigation2 {
+    position: relative;
+    top: 5px;
+    right: 152px;
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#Profile-Navigation3 {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.60%;
+    color: yellow !important;
+    width: 105%;
+    top: -28px !important;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: 35px;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 9px;
+}
+
+#Profile-Navigation4 {
+    display: flex;
+    position: relative;
+    top: -835px;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#Profile-Navigation5 {
+    position: relative;
+    top: -835px;
+    right: 103px;
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+#Profile-Navigation-Analytics {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 5%;
+}
+
+#Profile-Navigation-Analytics2 {
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+.Profile-Link {
+    z-index: 10;
+    color: orangered !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    border-top: none;
+    border-right: 5px ridge orangered;
+    border-bottom: 5px ridge orangered;
+    border-left: 5px ridge orangered;
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile2-Link {
+    color: yellow !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge yellow;
+    border-right: 5px ridge yellow;
+    border-left: 5px ridge yellow;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link2 {
+    color: rgb(0, 0, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    border-bottom: 3.5px ridge rgb(43, 255, 0);
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile-Link:hover {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    border-top: 5px ridge rgb(0, 255, 0);
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-bottom: none;
+    border-left: 5px ridge rgb(0, 255, 0);
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link:focus {
+    color: rgb(255, 0, 0) !important;
+    font-weight: bolder;
+    border-top: none;
+    border-right: 5px ridge rgb(255, 0, 0);
+    border-bottom: 5px ridge rgb(255, 0, 0);
+    border-left: 5px ridge rgb(255, 0, 0);
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link2 {
+    color: rgb(255, 255, 255) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    font-size: 18px;
+}
+
+.Profile-Link2:hover {
+    color: yellow !important;
+    font-weight: bolder;
+    border-bottom: 5px solid rgb(238, 255, 0);
+    font-size: 18px;
+}
+
+.Profile3-Link {
+    color: rgb(0, 255, 255) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge rgb(0, 255, 255);
+    border-right: 5px ridge rgb(0, 255, 255);
+    border-left: 5px ridge rgb(0, 255, 255);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:hover {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-bottom: 5px ridge rgb(0, 255, 0);
+    border-left: 5px ridge rgb(0, 255, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:focus {
+    color: red !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge red;
+    border-right: 5px ridge red;
+    border-bottom: none;
+    border-left: 5px ridge red;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link:hover {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-bottom: 5px ridge rgb(0, 255, 0);
+    border-left: 5px ridge rgb(0, 255, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link:focus {
+    color: rgb(255, 0, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge rgb(255, 0, 0);
+    border-right: 5px ridge rgb(255, 0, 0);
+    border-bottom: none;
+    border-left: 5px ridge rgb(255, 0, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link {
+word-spacing: 3px;
+letter-spacing: 2.25px;
+}
+
+.Profile3-Link {
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    }
+/* Settings */
+
+.Settings2 {
+  position: absolute;
+  bottom: 130px;
+  left: 5px;
+  width: 30px;
+  height:28px;
+}
+
+#ProfileSettings {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgb(255, 255, 255);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:hover {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 0, 0);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:focus {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 5px solid rgb(255, 0, 0);
+    border-radius: 13px;
+}
+
+div#ProfileSettings-Buttons {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+#ProfileSettings-Buttons {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+
+#ProfileSettings-Buttons:hover {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+.Settings {
+}
+
+.Settings:hover {
+    z-index: 10;
+    border-right: 5px solid rgb(255, 158, 1) !important;
+    border-left: 5px solid rgb(255, 158, 1)  !important;
+}
+
+.Profile-Background-Picture {
+    position: relative;
+    top: -21px;
+    width: 102%; /* Full width */
+    height: calc(100vh * 0.79);
+    background-size: cover; /* Cover the entire container */
+    background-position: center; /* Center the background image */
+    position: relative; /* Positioning for overlay */
+    overflow: hidden; /* Hide overflow to maintain clean edges */
+    margin-left: -8px;
+}
+
+.Profile-Background-Overlay {
+    position: absolute; /* Overlay positioning */
+    top: 0;
+    left: 25;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0); /* Semi-transparent overlay for better text visibility */
+}
+
+.Default-Background-Image {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 86px; /* Adjust top position as needed */
+    left: 5px; /* Adjust left position as needed */
+    width: 500px; /* Set width for the profile picture */
+    height: 550px; /* Set height for the profile picture */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 5px solid rgb(255, 255, 255);
+}
+
+.ProfilePicture {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 100px; /* Adjust top position as needed */
+    left: 40px; /* Adjust left position as needed */
+    width: 175px; /* Set initial width */
+    height: 175px; /* Set initial height */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 5px solid rgb(255, 255, 255); /* Border for the profile picture */
+    background-color: rgba(255, 255, 255, 0.99); /* Background color */
+    transition: transform 0.3s ease; /* Smooth transition for zoom effect */
+}
+
+.ProfilePicture:hover {
+    transform: scale(1.08); /* Zoom-in effect by scaling the image to 1.2x its size */
+    border: 5px solid rgb(255, 255, 255);
+    cursor: pointer;  
+}
+
+.ProfilePicture:focus {
+    transform: scale(1.08); /* Zoom-in effect by scaling the image to 1.2x its size */
+    border: 5px solid red;
+    cursor: pointer;  
+}
+
+.ProfilePicture:focus {
+    width: 400px; /* Set initial width */
+    height: 400px; /* Set initial height */
+}
+
+.ProfilePicture img {
+    width: 100%; /* Make the image fill the container */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.Upload-ProfilePicture {
+
+}
+
+.Headline {
+    width: auto;
+    padding: 5px 15px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 136, 0) !important;
+    background-color: rgba(0, 0, 0, 0.326) !important;
+    border-bottom: 5px solid rgb(255, 136, 0) !important;
+    border-radius: 13px;
+    text-decoration: overline;
+}
+
+.Headline:hover {
+    color: rgb(255, 136, 0) !important;
+    border-bottom: 5px solid yellow !important;
+}
+
+#follow-button {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 5px solid rgb(255, 255, 255);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:hover {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:focus {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#User-Stats {
+    font-family: monospace;
+    position: absolute;
+    z-index: 10;
+    left: 910px;
+    bottom: 370px;
+    color: rgba(242, 255, 0, 0.9);
+    font-size: 10px;
+    background-color: rgba(0, 0, 0, 0.8);/* Black background with 50% transparency */
+    width: 340px;
+    padding-left: 20px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+}
+
+
+#User-Follower {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Follower {
+    font-size: 15px;
+}
+
+#User-Following {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Following {
+    font-size: 15px;
+}
+
+#User-Received-Playtime {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Playtime {
+    font-size: 15px;
+}
+
+#User-Received-Listenings {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Listenings {
+    font-size: 15px;
+}
+
+#User-Total-Playtime {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Playtime {
+    font-size: 15px;
+}
+#User-Total-Listenings {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Listenings {
+    font-size: 15px;
+}
+
+.Followers {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followings {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followers:hover {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Followings:hover {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Track-Count {
+    font-size: 18px;
+}
+
+.Counts1 {
+    position: relative;
+    bottom: 600px;
+    left: 275px;
+    font-family: monospace;
+    font-size: 22px;
+}
+
+.Counts2 {
+    position: relative;
+    bottom: 340px;
+    left: 220px;
+    font-family: monospace;
+    font-size: 20px !important;
+}
+
+
+.Track-Count-Wrapper1 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+.Track-Count-Wrapper2 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+.Track-Count-Wrapper3 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+        z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+#Track-Count-Xtra {
+    text-decoration: underline;
+}
+
+#Track-Count1 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+.Track-Count {
+    color: rgb(0, 0, 0);
+}
+
+#Track-Count2 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+#Track-Count3 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+.Profile-Information {
+    padding: 0px 66px;
+    position: absolute;
+    bottom: -250px;
+    left: 300px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 255, 255, 0.6);
+    background-color: rgba(0, 0, 0, 0.5);/* Black background with 50% transparency */
+    border-radius: 13%;
+}
+
+.Social-Icons-Wrapper {
+    position: relative;
+    z-index: 10;
+    left: 55px;
+    bottom: 900px;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.Social-Icons1 {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons2 {
+    position: absolute;
+    left: 55px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons3 {
+    position: absolute;
+    left: 105px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons4 {
+    position: absolute;
+    left: 155px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons5 {
+    position: absolute;
+    left: 205px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons6 {
+    position: absolute;
+    left: 255px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons7 {
+    position: absolute;
+    left: 305px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons8 {
+    position: absolute;
+    left: 355px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons9 {
+    position: absolute;
+    left: 405px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons10 {
+    position: absolute;
+    left: 455px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons11 {
+    position: absolute;
+    left: 505px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons12 {
+    position: absolute;
+    left: 555px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons13 {
+    position: absolute;
+    left: 605px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons1:hover {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgb(0, 0, 0); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons2:hover {
+    position: absolute;
+    left: 55px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons3:hover {
+    position: absolute;
+    left: 105px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons4:hover {
+    position: absolute;
+    left: 155px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons5:hover {
+    position: absolute;
+    left: 205px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons6:hover {
+    position: absolute;
+    left: 255px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons7:hover {
+    position: absolute;
+    left: 305px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons8:hover {
+    position: absolute;
+    left: 355px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons9:hover {
+    position: absolute;
+    left: 405px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons10:hover {
+    position: absolute;
+    left: 455px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons11:hover {
+    position: absolute;
+    left: 505px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons12:hover {
+    position: absolute;
+    left: 555px;
+
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgb(0, 0, 0); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons13:hover {
+    position: absolute;
+    left: 605px;
+
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.biography {
+    position: relative;
+    top: -600px;
+    z-index: 10;
+    border: 7px solid orangered;
+    box-shadow: 5px #00ff00;
+    border-radius: 24px;
+    background-color: rgb(0, 0, 0);
+    overflow: hidden;
+    width: 70%;
+    height: auto;
+    color: yellow;
+    font-size: 13px !important;
+    margin-bottom: 3.95%;
+}
+
+p.biography-I {
+    font-size: 20px !important;
+    font-family: monospace !important;
+    padding: 5px;
+}
+
+#Upload-Background-Picture:hover {
+    margin-bottom: 13px;
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+#Profile-Information-Icon:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+
+#Biography:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+#Membership:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+
+
+#Upload-ProfilePicture {
+    color: white;
+    background-color: rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 230%;
+}
+
+#Upload-ProfilePicture:hover {
+    color: rgb(0, 255, 0);
+    width: 100%;
+    height: 180%;
+    text-decoration: underline;
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+/* upload_track */
+/* General form styling */
+#form {
+    padding: 5%;
+    margin: 3%;
+    height: 850px;
+}
+
+#form {
+    padding-left: 31px;
+    padding-right: 31px;
+    background-color:rgb(0, 0, 0);
+    border-top: none;
+    border-right: 10px ridge rgb(255, 0, 0);
+    border-bottom: 10px ridge rgb(255, 0, 0);
+    border-left: 10px ridge rgb(255, 0, 0);
+    width: 75%;
+    height: 130%;
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row {
+    padding: 2% 1.3%;
+    margin-top: -7%;
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row2 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row3 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row4 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row5 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row6 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+div.form-row7 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+
+.form-row7 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row8 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row9 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row10 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row11 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row12 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+
+#audio {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid red;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+.audio-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.audio-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.audio-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+#video {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.video-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.video-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.video-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+#track-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.track-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.track-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.track-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.track-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.track-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid gb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#track-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#background-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid orangered;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid gb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#artistname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-top: 2px solid yellow;
+    border-right: 2px solid yellow;
+    border-bottom: 2px solid yellow;
+    border-left: 2px solid yellow;
+    text-decoration: underline;
+    padding: 10px;
+}
+
+#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding: -10px;
+}
+
+input#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding: 10px;
+}
+
+
+.trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 7% 0%;
+}
+
+.trackname:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.trackname:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#type {
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+.type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.type:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.type:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 6% 0%;
+}
+
+.title:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.title:focus{
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    padding: 10px;
+}
+
+
+.genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.genre:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.genre:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+label {
+    font-family: monospace;
+    font-size: 15px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+#description {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+}
+
+input#description {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-align: center;
+}
+
+.description {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin-top: 2.4%;
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-decoration: underline;
+    
+}
+
+.description:hover {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 3%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+.description:focus {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 3%;
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+textarea#description {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+button.upload {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: rgb(0, 255, 0);
+    border: 6px solid rgb(0, 255, 0);;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:hover {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: yellow;
+    border: 6px solid yellow;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:focus {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 0, 0);
+    border: 6px solid rgb(255, 0, 0);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: nderline;
+}
+
+input#audio {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+/* Optional: Hide default file input appearance */
+input#audio::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#audio::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:focus {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#background-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#artist {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#artist:-moz-file-upload {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#artist::-webkit-file-upload-button {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#trackname {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+}
+
+input#title {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#genre {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding: 10px;
+}
+
+.Track-List {
+    color: red !important;
+}
+
+.Genre {
+    text-align: center; 
+    color: yellow !important;
+    position: relative;
+    bottom: 31px;
+}
+
+.Artist {
+    color: red !important;
+}
+
+.Title {
+    color: red !important;
+}
+
+.user-analytics {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    text-align: center;
+    justify-content: center; /* Center content horizontally */
+    align-items: flex-start; /* Align to top */
+    font-family: monospace;
+    font-size: 13px;
+    list-style: none;
+    padding: 10px;
+}
+
+.user-analytics li {
+    display: flex;
+    flex-wrap: wrap; /* Allow ul elements to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.user-analytics ul {
+    display: flex;
+    flex-direction: column; /* Stack p elements inside ul */
+    align-items: center;
+    list-style: none;
+    padding: 10px;
+    border-radius: 5px;
+    background: rgb(0, 0, 0);
+}
+
+.HoverUnderlineLink1:hover {
+    color: red;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink2:hover {
+    color: yellow;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink3:hover {
+    color: rgb(0, 255, 0);
+    text-decoration: underline !important;
+}
+
+#pinteraction-container {
+    cursor: pointer;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+#pinteraction-type {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 25px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-button {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-type:hover {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 25px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-button:hover {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-type:focus {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 25px;
+    text-align: center;
+    z-index: 1003;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-button:focus {
+    font-family: monospace;
+    position: relative;
+    top: 350px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-history {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: absolute;
+    z-index: 10;
+    left: 530px;
+    bottom: 325px;
+    font-size: 16px;
+    background-color: rgba(0, 0, 0, 0.6);/* Black background with 50% transparency */
+    width: 250px;
+    padding: 13px 5px 13px 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+}
+
+#pinteraction-feedback {
+    position: relative;
+    top: -800px;
+    
+}
+
+#pinteraction-feedback:hover {
+    position: relative;
+    top: -800px;
+}
+
+#pinteraction-feedback:focus {
+    position: relative;
+    top: -800px;
+}
+
+#pinteraction-feedback::after {
+    position: relative;
+    top: -800px;
+}
+
+.Generations {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: relative;
+    z-index: 10;
+    left: 465px;
+    bottom: 630px;
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 1.1);/* Black background with 50% transparency */
+    width: 780px;
+    height: 180px;
+    padding: 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+}
+
+}
+
+
+/* pmc.css */
+.PMC {
+    margin-top: 0%;
+    margin-bottom: 0%;
+    max-width: 950px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 0px 5px rgb(0, 255, 0);
+  }
+
+  .PMC span {
+    height: 150px;
+    display: block;
+    overflow: hidden;
+  }
+  
+  .PMC span {
+    text-align: center;
+  }
+
+  .PMC img {
+    width: 100%;
+    width: 200px;
+    height: auto;
+    display: block;
+    border: 23px solid black;
+    background-color: #000000;
+  }
+  
+  .PMC-Header {
+    padding: 40px;
+    background-color: #000000;
+    color: red;
+  }
+  
+  .PMC-Header p {
+    margin: 0;
+    font-size: 22px;
+    color: #ff0000;
+    display: flexbox;
+  }
+
+  div.PMC-Body {
+    background-color: black;
+  }
+
+  p.Genre {
+    font-size: 22px;
+    font-weight: bolder;
+    float: right;
+    margin-top: -100px;
+    color: yellow;
+    font-weight: bold;
+    padding: 19.5px;
+  }
+
+  p.Genre:hover {
+    font-size: 22px;
+    float: right;
+    margin-top: -100px;
+    color: yellow;
+    text-decoration: underline;
+    font-weight: bold;
+    padding: 19.5px;
+  }
+
+  .Artist {
+    float: left;
+    font-weight: bold;
+    
+  }
+
+  .Title {
+    float: right;
+    font-weight: bold;
+  }
+
+  p.Description {
+    float: center;
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    padding: 1px;
+    border-bottom: 5px solid rgb(0, 255, 0);
+    padding-bottom: 2%;
+    margin-left: -5%;
+    width: 108%;
+  }
+
+  p.Description:hover {
+    float: center;
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    padding: 1px;
+    text-decoration: overline;
+    border-bottom: 5px solid rgb(0, 255, 0);
+    padding-bottom: 2%;
+    margin-left: -5%;
+    width: 108%;
+  }
+
+  p.Description:focus {
+    float: center;
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    padding: 1px;
+    text-decoration: overline underline;
+    border-bottom: 5px solid rgb(0, 255, 0);
+    padding-bottom: 2%;
+    margin-left: -5%;
+    width: 108%;
+  }
+  
+  
+  .PMC-Body {
+    padding: 20px;
+    background-color: whitesmoke;
+  }
+  
+  .player-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .player-controls button {
+    padding: 8px 16px;
+    margin-right: 10px;
+    background-color: #ff0000;
+    color: #fff;
+    border: 2px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .seek-bar {
+    width: 100%;
+  }
+  
+  .PMC-Footer {
+    padding: 10px;
+    color: white;
+    background-color: rgb(255, 0, 0);
+}
+
+.PMC-Footer span {
+  display: inline-block;
+  margin: 10px;
+  padding-right: 10px;
+  height: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+  text-decoration: underline;
+}
+
+.PMC-Footer span:hover {
+  display: inline-block;
+  margin: 10px;
+  padding-right: 10px;
+  height: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+  text-decoration: underline;
+}
+
+.Footer-Button2 {
+  text-decoration: underline !important;
+}
+
+.Description {
+  color:rgb(255, 0, 0);
+}
+
+.NextTrackButton {
+  color:  yellow;
+  background-color: black;
+  border: 5px solid  rgb(0, 255, 0);
+  border-radius: 15px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+  
+.NextTrackButton:hover {
+  color:  rgb(0, 255, 0);
+  background-color: rgb(0, 0, 0);
+  border: 5px solid  yellow;
+  border-radius: 31px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.NextTrackButton:focus {
+  color: rgb(255, 0, 0);
+  background-color: rgb(0, 0, 0);
+  border: 5px solid  red;
+  border-radius: 31px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* CSS for smooth transition */
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Footer Button Styling */
+.Footer-Button {
+  background-color: rgb(255, 0, 0);
+  color: #ffffff;
+  border-radius: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Hover and Focus Effects for Footer Button */
+.Footer-Button:hover,
+.Footer-Button:focus {
+  background-color: rgb(255, 0, 0);
+  color: rgb(255, 255, 255); /* Change text color on hover/focus */
+  outline: none; /* Remove focus outline */
+  border: 2.5px solid rgb(255, 0, 0);
+}
+
+
+.play-button:hover {
+  margin-right: 10px;
+  background-color: black;
+  color: rgb(0, 255, 0);
+  border-width: 5px; 
+}
+
+.pause-button:hover {
+  margin-right: 10px;
+  background-color: black;
+  color: rgb(255, 0, 0);
+  border-width: 5px; 
+} 
+
+.play-button:focus {
+  margin-right: 10px;
+  background-color: rgb(0, 0, 0);
+  color: rgb(0, 255, 0);
+  border-width: 5px;  
+}
+
+.pause-button:focus {
+  margin-right: 10px;
+  background-color: black;
+  color: rgb(255, 0, 0);
+  border-width: 5px; 
+}
+
+.gas-button {
+  position: relative;
+  bottom: -72px;
+  left: -23px;
+  font-family: monospace;
+  margin-left: 7px;
+  margin-right: 10px;
+  background-color: black !important;
+  color: rgb(255, 255, 255) !important;
+  border-color: rgb(255, 89, 0) !important;
+  background-color: black;
+  border-width: 5px; 
+}
+
+.gas-button:hover {
+  position: relative;
+  bottom: -72px;
+  left: -23px;
+  font-family: monospace;
+  margin-left: 7px;
+  margin-right: 10px;
+  background-color: black;
+  color: rgb(0, 255, 255) !important;
+  border-color: rgb(255, 89, 0) !important;
+  border-width: 5px; 
+}
+
+.gas-button:focus {
+  position: relative;
+  bottom: -72px;
+  left: -23px;
+  font-family: monospace;
+  margin-left: 7px;
+  margin-right: 10px;
+  background-color: black;
+  color: red !important;
+  border-color: rgb(0, 255, 255);
+  border-width: 5px; 
+}
+
+.gas-button2 {
+  color: rgb(255, 255, 255);
+}
+
+.gas-button2:hover {
+  color: rgb(0, 255, 255);
+  text-decoration: overline !important;
+}
+
+.gas-button2:focus {
+  color: rgb(255, 0, 0);
+}
+
+.mccc-button {
+  position: relative;
+  left: -153px;
+  bottom: -62px;
+  font-family: monospace;
+  margin-left: 657px;
+  margin-right: 10px;
+  background-color: black !important;
+  color: rgb(0, 255, 255) !important;
+  border-color: rgb(0, 255, 255) !important;
+  background-color: black;
+  border-width: 5px; 
+}
+
+.mccc-button:hover {
+  margin-left: 657px;
+  margin-right: 10px;
+  background-color: black;
+  color: rgb(0, 255, 0) !important;
+  border-color: rgb(0, 255, 255) !important;
+  border-width: 5px; 
+}
+
+.mccc-button:focus {
+  margin-left: 657px;
+  margin-right: 10px;
+  background-color: black;
+  color: red !important;
+  border-color: rgb(0, 255, 255);
+  border-width: 5px; 
+}
+
+.mccc-button2 {
+  color: rgb(0, 255, 255);
+}
+
+.mccc-button2:hover {
+  color: rgb(0, 255, 0);
+  text-decoration: overline !important;
+}
+
+.mccc-button2:focus {
+  color: rgb(255, 0, 0);
+}
+
+/* General Button Styling */
+.player-controls button,
+.like-button,
+.repost-button,
+.download-button,
+.comment-button,
+.follow-button,
+.next-track-button {
+    padding: 8px;
+    margin-right: 10px;
+    background-color: #ff0000;
+    color: #fff;
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+/* Hover and Focus Effects */
+button:hover,
+button:focus,
+.like-button:hover,
+.repost-button:hover,
+.download-button:hover,
+.comment-button:hover,
+.follow-button:hover,
+.like-button:focus,
+.repost-button:focus,
+.download-button:focus,
+.comment-button:focus,
+.follow-button:focus,
+.next-track-button  {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border-color: rgb(255, 0, 0); /* Keep border width same */
+    outline: none; /* Remove focus outline */
+}
+
+.favourite {
+  padding: 6px 6px;
+  margin: 61px 6px;
+  font-size: 31px;
+  background-color: black;
+  color: rgb(0, 255, 0);
+  border: none;
+  border-bottom: 6px solid transparent; /* reserve space */
+}
+
+.favourite:hover {
+  color: yellow;
+  border-bottom-color: rgb(0, 255, 0); /* only change color */
+}
+
+.favourite:focus {
+  color: rgb(255, 255, 0);
+  border-bottom-color: rgb(255, 255, 0);
+}
+
+.unfavourite {
+  padding: 6px 6px;
+  margin: 61px 6px;
+  font-size: 31px;
+  background-color: black;
+  color: rgb(255, 255, 0);
+  box-shadow: 0 0 9px 3px rgb(255, 255, 0);
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+  border: none;
+  border-bottom: 6px solid transparent;
+}
+
+.unfavourite:hover {
+  color: rgb(255, 0, 0);
+  border-bottom-color: red;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.unfavourite:focus {
+  color: rgb(0, 255, 0);
+  border-bottom-color: red;
+  box-shadow: 0 0 9px 3px rgb(255, 0, 0);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+
+.next-track-button {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+  border-color: rgb(0, 255, 0);
+  padding: 10px;
+}
+
+.next-track-button:hover {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+}
+
+.next-track-button:focus {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+  color: rgb(0, 255, 0);
+}
+
+/* Specific states where the button is active (liked, reposted, followed, etc.) */
+#liked,
+#reposted,
+#downloaded,
+#followed,
+#commented {
+    border-color: rgb(0, 255, 0); /* Green border when active */
+    background-color: #000000; /* Keep the same background */
+    color: rgb(0, 255, 0); /* Keep text color white */
+}
+
+span.button-text {
+  height: 15px;
+}
+
+/* Ensure the green border remains on hover for active states */
+.liked:hover,
+.reposted:hover,
+.downloaded:hover,
+.followed:hover,
+.commented:hover,
+.liked:focus,
+.reposted:focus,
+.downloaded:focus,
+.followed:focus,
+.commented:focus {
+    border-color: rgb(0, 255, 0);
+}
+
+/* For play/pause specific buttons */
+.play-button:hover,
+.play-button:focus
+{
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border-color: rgb(0, 255, 0); /* Ensure border width doesn't change */
+}
+.pause-button:focus 
+.pause-button:hover {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border-color: rgb(255, 0, 0); /* Ensure border width doesn't change */
+}
+div.playtime-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0; 
+  padding: 0; 
+  width: 100%;
+  height: 5%; 
+}
+
+.playtime1, .playtime2 {
+  font-size: 20px; /* Adjust as needed */
+  line-height: 1; /* Ensure no extra height is added by line-height */
+  font-family: Roboto;
+}
+
+div.playtime-container span {
+  margin: 0; /* Remove any default margin */
+  padding: 0; /* Remove any default padding */
+  height: 5%;
+}
+
+.playtime {
+  color: rgb(0, 255, 0); /* Adjust text color as needed */
+}
+
+.playtime1 {
+  color: rgb(0, 255, 0); /* Adjust text color as needed */
+}
+
+.playtime2 {
+  color: rgb(255, 0, 0); /* Adjust text color as needed */
+}
+
+
+/* Seek bar */
+.seek-bar {
+    flex: 1;
+}
+
+#commentPopup {
+  height: 160px;
+  color: rgb(255, 89, 0);
+  background-color: rgb(255, 0, 0);
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+
+}
+
+    /* Basic styling for the popup */
+    dialog#commentPopup {
+      color: rgb(255, 89, 0);
+      background-color: black;
+      padding: 20px;
+      height: auto;
+      width: 863px;
+      border: 5px solid black;
+      border-radius: 5px;
+      box-shadow: 0px 0px 5px rgb(0, 255, 0);
+      opacity: 0.75;
+  }
+  
+  dialog#commentPopup textarea {
+      width: 100%;
+      height: 100px;
+      margin-bottom: 10px;
+      color: rgb(255, 89, 0);
+      background-color: rgb(0, 0, 0);
+      border: 2px solid rgb(0, 255, 0);
+  }
+
+  dialog#commentPopup textarea::placeholder {
+    color: rgb(0, 255, 0); /* Change placeholder text color to green */
+    opacity: 1; /* Optional: ensure placeholder text is fully opaque */
+  }
+  
+  #commentText {
+    color:rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+  }
+
+  #submitButtonComment {
+    background-color: rgb(0, 255, 0);
+    color: rgb(0, 0, 0);
+    border: 3.5px solid rgb(0, 0, 0);
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* Style for Cancel Button */
+  button#cancelButton {
+      background-color: rgb(0, 0, 0);
+      color: rgb(0, 255, 0);
+      border: 3.5px solid rgb(0, 255, 0);
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+  }
+
+  .waveform-container{
+    width: 100%;
+    height: 69px; /* Match this with the height in WaveSurfer options */
+    overflow: hidden;
+}
+
+.no-pointer {
+  pointer-events: none; /* Disable pointer events */
+  opacity: 0.5; /* Optional: Make the element look inactive */
+}
+
+/* WebKit browsers (Chrome, Safari) */
+#volume-{{ track.id }}::-webkit-slider-runnable-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-{{ track.id }}::-webkit-slider-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px; /* Centers the thumb on the track */
+}
+
+#volume-{{ track.id }}::-moz-range-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-{{ track.id }}::-moz-range-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+#volume-{{ track.id }}::-ms-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+  border-color: transparent; /* Removes the default border */
+  color: transparent; /* Removes the default track color */
+}
+
+#volume-{{ track.id }}::-ms-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+/* slider */
+#volume-1::-webkit-slider-runnable-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-1::-webkit-slider-thumb {
+  background: #ff0000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px; /* Centers the thumb on the track */
+}
+
+#volume-1::-moz-range-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-1::-moz-range-thumb {
+  background: #e40000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+#volume-1::-ms-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+  border-color: transparent; /* Removes the default border */
+  color: transparent; /* Removes the default track color */
+}
+
+#volume-1::-ms-thumb {
+  background: #ff0000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+textarea#commentText {
+  text-align: center;
+}
+
+input[id^="volume-"] {
+  background-color: black;
+}
+
+
+
+/* main.2bd7f7a8.css */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;margin:0}code{font-family:source-code-pro,Menlo,Monaco,Consolas,Courier New,monospace}*{padding:0}header{background-color:#000;margin-top:50px;width:400%}.sticky{background-color:#fff;box-shadow:0 2px 4px #0000001a;position:fixed;top:0;width:400%;z-index:1000}#Main-Nav{background-color:#000;display:flex;letter-spacing:2.5px;list-style:none;margin-right:815px;margin-top:-45px;padding-left:4px;position:center;text-align:center;word-spacing:215px}#Main-Nav,#Nav-1{color:#fff;text-decoration:none}#Nav-1{background-color:red;letter-spacing:2px;list-style-type:none;margin:10px -10px 25px;padding:31px 31px 3px;width:400%;word-spacing:10px}.Logo{height:60px;width:117px}.Nav-1{margin-top:-25px}.Nav-1,.Nav-2{background-color:red;color:#fff;text-decoration:none;width:400%}.Nav-2{display:flex;margin-bottom:13px;margin-right:815px;padding-left:4px;position:center;text-align:center;word-spacing:15px}.Nav-2,ul{list-style:none}ul{margin:0;padding:0}li{display:inline}li a{text-decoration:none}a:before{color:#fff}a{text-decoration:none}a:active,a:hover,a:link,a:visited{color:#fff;text-decoration:none}.Nav-1-Link,.Nav-1-Link:hover{background-color:red;padding:8px}.Nav-1-Link:hover{color:#ff0}button.Profile{background-color:red;border:none}#profile{background-color:red;border-left:5px solid #000}#message,#profile{height:30px;width:30px}#notifications{height:25px;width:25px}#menu{background-color:red;height:30px;width:30px}#menu,button.More{color:red}button.More{background-color:red;border:none}.dropdown{display:inline-block;position:relative}.dropdown-content{background-color:#333;display:none;min-width:130px;padding:15px 25px;position:absolute;z-index:1001}.dropdown:hover .dropdown-content{display:block}.dropdown-content a{color:#fff;display:block;padding:25px;text-decoration:none}.dropdown-content a:hover{background-color:#555}.dropdown-2{display:inline-block;position:relative}.dropdown-content-2{background-color:#333;display:none;min-width:160px;position:absolute;z-index:1001}.dropdown-2:hover .dropdown-content-2{display:block}.dropdown-content-2 a{color:#fff;display:block;padding:12px 16px;text-decoration:none}.dropdown-content-2 a:hover{background-color:#555}.dpd-Link:hover{color:red;text-decoration:underline}.dpd-Link:focus{color:red;text-decoration:overline underline}.btnbtn-primary{color:#000}.btnbtn-primary:hover{color:#fffb00;text-decoration:underline}.btnbtn-primary:focus{color:#000;text-decoration:underline overline}.dropbtn{background-color:#000;color:#fff}.sidebar-nav{background-color:#000;border:5px ridge #ff5900;color:#870000;display:flex;height:68px;margin-left:1000px;margin-top:-44px;padding-bottom:10px;padding-right:7px;padding-top:10px;position:right;width:180px}#Backpage-Link:hover,#Cash-Link:hover,#Frontpage-Link:hover,#Index-Link:hover,#Shop-Link:hover,.sidebar-nav li{color:red}.Nav-1-Link:hover{color:red;text-decoration:underline}#live-search-box:hover{color:#000;text-decoration:none}.Nav-2-Link:before{color:#810000!important}.Nav-2-Link:hover{color:orange;text-decoration:underline}.Nav-2-Link-WB{border-right:2px solid #fff}.Nav-2-Link-WB:hover{border-right:2px solid orange;color:orange;text-decoration:underline}ul li{color:red!important}body{background-color:#000;overflow-x:hidden;overflow-y:auto}.container{color:#fff;display:flex}main{color:#fff;flex:1 1}.sidebar{background-color:#181818;border:4.5px ridge grey;border-top:2.25px solid grey;height:773px;margin-left:auto;width:390px}h1{font-size:30px;text-align:center}.Username{color:#f50!important;font-size:50px;text-decoration:overline}h3{color:red!important;font-family:monospace;font-size:23px}#tracks-container{background-color:#fff}footer{background-color:#000;border-top:10px solid red;color:#fff;margin-top:13%}footer p{font-size:15px}.Logo{height:90px;width:90px}.live-search-box{height:20px;width:100px}.search-result{padding-top:15px;position:left}.FD-Link{color:#fff}.FD-Link:hover{color:red}.Footer-Copyright{color:#fff}.Footer-Copyright:hover{color:red}#library0px{font-size:0}.UL-Index{font-family:arial;font-style:italic;position:center}.List-Index{margin-left:3px;margin-right:3px;padding:3px}.List-Index,.List-Index:hover{display:block}#Index-Link-Index,.Headline-1-Login2{text-decoration:underline}.Headline-1-Login2{color:red}.container-Login{position:relative;width:100%}#Background-Login{height:100%;width:80%;z-index:1}img#Background-Login{display:block}.container-Login{z-index:2}.form-container-Login{background-color:#fff;border-radius:10px;color:red;left:38.5%;margin:10px;padding:36px;position:absolute;text-align:center;top:50%;transform:translate(-50%,-50%);z-index:3}.sidebarLogin{color:#fff;font-family:monospace}.Headline-1-Login{color:red;margin:10px;text-decoration:underline}.Headline-3-Login{color:red;margin:10px;text-decoration:none}.Link-Signup{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:3px;padding:5px;text-decoration:underline}.Link-Signup:hover{color:#fff}.Link-Signup:focus,.Link-Signup:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Signup:focus{color:orange}.Headline-1-Logout2{color:red;text-decoration:underline}.container-Logout{position:relative;width:100%}#Background-Logout{height:100%;width:80%;z-index:1}img#Background-Logout{display:block}.container-Logout{z-index:2}.form-container-Logout{background-color:#fff;border-radius:10px;color:red;left:38.5%;margin:10px;padding:36px;position:absolute;text-align:center;top:50%;transform:translate(-50%,-50%);z-index:3}#username_or_email{background-color:#fff;border:3px solid red;border-radius:12px;color:red;display:flex;margin:5px;padding:7px 20px}.sidebarLogout{color:#fff;font-family:monospace}.Headline-1-Logout{color:red;margin:10px;text-decoration:underline}.Headline-3-Logout{color:red;margin:10px;text-decoration:none}.Link-Logout{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:3px;padding:5px;text-decoration:underline}.Link-Logout:hover{color:#fff}.Link-Logout:focus,.Link-Logout:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Logout:focus{color:orange}.container{position:relative;width:100%}#Background{z-index:1}img#Background{display:block}.container{z-index:2}.form-container{background-color:#ffffff80;border-radius:10px;color:red;left:40%;padding:21px;position:absolute;text-align:center;top:70%;transform:translate(-50%,-50%);z-index:3}label{border-radius:12px;padding:20px 50px}#email,#password,#username{background-color:#fff;border:3px solid red;border-radius:12px;color:red;display:flex;margin:5px;padding:7px 20px}#Button-SU{background-color:red;border:3px solid #8f0000;border-radius:12px;color:#fff;cursor:pointer;display:flex;margin:10px 35px;padding:28px 41px;position:center}#Button-SU:hover{background-color:#7504fe;border:3px solid #40008f;color:#fff}#Button-SU:focus{background-color:#2c0061;border:3px solid #5301b8;color:red}.sidebarSignup{color:#fff;font-family:monospace}.Headline-1-Signup{color:red;margin:10px;text-decoration:underline}.Headline-3-Signup{color:red;margin:10px;text-decoration:none}.Link-Login{background-color:#000;border:5px ridge red;border-radius:13px;color:red!important;margin:5px;padding:8px;text-decoration:underline}.Link-Login:hover{color:#fff}.Link-Login:focus,.Link-Login:hover{background-color:#000;border:5px ridge orange;border-radius:13px;padding:5px;text-decoration:underline}.Link-Login:focus{color:orange}.green-light{background-color:#0f0}.green-light,.red-light{border-radius:50%;display:inline-block;height:10px;width:10px}.red-light{background-color:red}.orange-light{background-color:orange;border-radius:50%;display:inline-block;height:10px;width:10px}
+/*# sourceMappingURL=main.2bd7f7a8.css.map*/
+
+/* trafficlights.css */
+.green-light {
+    width: 10px;
+    height: 10px;
+    background-color: rgb(0, 255, 0);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red-light {
+    width: 10px;
+    height: 10px;
+    background-color: rgb(255, 0, 0);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.orange-light {
+    width: 10px;
+    height: 10px;
+    background-color: rgb(255, 81, 0);
+    box-shadow: 0 0 6px 2px rgb(255, 81, 0);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.light::after {
+  content: "";
+    width: 10px;
+    height: 10px;
+  margin-top: 5px;
+  border-radius: 3px;
+}
+
+.green-light::after {
+        width: 10px;
+    height: 10px;
+  background-color: rgb(0, 255, 0);
+  box-shadow: 0 0 6px 2px rgb(0, 255, 0);
+}
+
+.orange-light::after {
+        width: 10px;
+    height: 10px;
+  background-color: rgb(255, 81, 0);
+  box-shadow: 0 0 6px 2px rgb(255, 81, 0);
+}
+
+.red-light::after {
+        width: 10px;
+    height: 10px;
+  background-color: rgb(255, 0, 0);
+  box-shadow: 0 0 6px 2px rgb(255, 0, 0);
+}
+

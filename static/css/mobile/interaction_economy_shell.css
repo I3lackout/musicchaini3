@@ -1,0 +1,178 @@
+/**
+ * Shared mobile app shell for Stream + MusicChain economy pages.
+ * Imported by mobile/stream.css and mobile/musicchain.css
+ */
+
+body.mc-mobile-web .mc-economy-app-page {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 var(--mc-mobile-gutter, 12px);
+  overflow-x: clip;
+}
+
+body.mc-mobile-web .mc-economy-app-page center {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+body.mc-mobile-web .interaction-mode-switcher,
+body.mc-mobile-web .listening-mode-switcher {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 12px 0 !important;
+  font-size: 0.82rem !important;
+}
+
+body.mc-mobile-web .interaction-mode-switcher a,
+body.mc-mobile-web .listening-mode-switcher a {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-width: 2px !important;
+  box-shadow: none !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+
+body.mc-mobile-web .stat-item1,
+body.mc-mobile-web .stat-item2,
+body.mc-mobile-web .stat-item3,
+body.mc-mobile-web .stat-item4,
+body.mc-mobile-web .stat-item5,
+body.mc-mobile-web .stat-item-orange,
+body.mc-mobile-web .stat-item5-chunks {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 12px 0 !important;
+  padding: 14px 12px !important;
+  border-width: 2px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.45 !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+  text-align: left !important;
+}
+
+body.mc-mobile-web .stat-item4 {
+  border-width: 2px !important;
+}
+
+body.mc-mobile-web .stat-item5 {
+  border-width: 2px !important;
+}
+
+body.mc-mobile-web .h2Resources,
+body.mc-mobile-web .mc-economy-app-page h2 {
+  font-size: clamp(1rem, 4vw, 1.2rem) !important;
+  line-height: 1.35 !important;
+  margin: 8px 0 !important;
+}
+
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange table,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 table,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 table,
+body.mc-mobile-web .mc-economy-app-page .stat-item1 table,
+body.mc-mobile-web .mc-economy-app-page .stat-item2 table,
+body.mc-mobile-web .mc-economy-app-page .stat-item3 table {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.72rem !important;
+  border-width: 1px !important;
+}
+
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange table thead,
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange table tbody,
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange table tr,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 table thead,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 table tbody,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 table tr,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 table thead,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 table tbody,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 table tr {
+  width: max-content;
+  min-width: 100%;
+}
+
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange th,
+body.mc-mobile-web .mc-economy-app-page .stat-item-orange td,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 th,
+body.mc-mobile-web .mc-economy-app-page .stat-item4 td,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 th,
+body.mc-mobile-web .mc-economy-app-page .stat-item5 td {
+  padding: 6px 8px !important;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web .musicchain-table-scroll,
+body.mc-mobile-web .musicchain-tracks-table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.mc-mobile-web .resource-row,
+body.mc-mobile-web .mc-economy-app-page .mccc-c,
+body.mc-mobile-web .mc-economy-app-page .fuel-c,
+body.mc-mobile-web .mc-economy-app-page .gas-c {
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
+  word-break: break-word;
+}
+
+body.mc-mobile-web .mc-economy-app-page .listener-breakdown,
+body.mc-mobile-web .mc-economy-app-page .artist-breakdown,
+body.mc-mobile-web .mc-economy-app-page .live-artist-breakdown,
+body.mc-mobile-web .mc-economy-app-page .ad-viewer-breakdown,
+body.mc-mobile-web .mc-economy-app-page .ad-advertiser-breakdown,
+body.mc-mobile-web .mc-economy-app-page td.td-c-cyan:has(.resource-row) {
+  min-width: 10.75rem !important;
+  width: auto !important;
+  max-width: none !important;
+  white-space: normal !important;
+  vertical-align: top !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.25 !important;
+}
+
+body.mc-mobile-web .mc-economy-app-page .resource-row {
+  display: block;
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+body.mc-mobile-web .mc-economy-app-page .resource-row:last-child {
+  margin-bottom: 0;
+}
+
+body.mc-mobile-web .mc-economy-app-page .resource-row small,
+body.mc-mobile-web .mc-economy-app-page .resource-row .base-note,
+body.mc-mobile-web .mc-economy-app-page .resource-row .delta-note {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72em;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+body.mc-mobile-web .mc-economy-app-page .li-c-itc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

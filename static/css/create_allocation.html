@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1>💰 Create Governance Allocation</h1>
+            <p>Allocate ITC from closed epochs to governance funds and initiatives</p>
+        </div>
+        
+        <!-- Epoch Selection -->
+        <div class="card">
+            <h2>📋 Select Epoch</h2>
+            
+            {% if available_epochs %}
+            <div class="epoch-selector">
+                <h3>Available Epochs for Allocation</h3>
+                {% for epoch in available_epochs %}
+                <div class="epoch-info">
+                    <div>
+                        <strong>{{ epoch.epoch_id }}</strong>
+                        <span class="status-badge status-{{ epoch.status }}">{{ epoch.status }}</span>
+                        <br>
+                        <small>Available: {{ "%.2f"|format(epoch.itc_in_total - epoch.itc_out_total) }} ITC</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm select-epoch-btn" data-epoch-id="{{ epoch.epoch_id }}" data-available="{{ epoch.itc_in_total - epoch.itc_out_total }}">
+                        Select
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                ⚠️ No closed epochs available for allocation. Close an epoch first before creating allocations.
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Allocation Form -->
+        <div class="card" id="allocationForm" class="hidden-form">
+            <h2>💸 Allocation Details</h2>
+            
+            <!-- Success/Error Messages -->
+            {% if success_message %}
+            <div class="alert alert-success">
+                ✅ {{ success_message }}
+            </div>
+            {% endif %}
+            
+            {% if error_message %}
+            <div class="alert alert-error">
+                ❌ {{ error_message }}
+            </div>
+            {% endif %}
+            
+            <form method="POST" id="createAllocationForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" id="selected_epoch_id" name="epoch_id" required>
+                
+                <div class="form-group">
+                    <label>Selected Epoch</label>
+                    <input type="text" id="epoch_display" readonly class="readonly-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Available ITC</label>
+                    <input type="text" id="available_itc" readonly class="readonly-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="allocation_type">Allocation Type *</label>
+                    <div class="allocation-types" id="allocationTypes">
+                        {% for type_key, type_name in allocation_types.items() %}
+                        <div class="allocation-type" data-type="{{ type_key }}">
+                            <h4>{{ type_name }}</h4>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="allocation_type" name="allocation_type" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount_itc">Amount (ITC) *</label>
+                        <input type="number" id="amount_itc" name="amount_itc" step="0.00000001" min="0.00000001" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipient_id">Recipient User ID</label>
+                        <input type="number" id="recipient_id" name="recipient_id" placeholder="Leave empty for fund allocation">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Brief description of this allocation">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Detailed explanation of this allocation..."></textarea>
+                </div>
+                
+                <div class="actions">
+                    <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                        ❌ Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        💰 Create Allocation
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Info Box -->
+        <div class="card">
+            <h2>📖 About Governance Allocations</h2>
+            <div class="info-box">
+                <h4>Allocation Process</h4>
+                <ul>
+                    <li><strong>Select Epoch:</strong> Choose a closed epoch with available ITC</li>
+                    <li><strong>Choose Type:</strong> Select from predefined allocation categories</li>
+                    <li><strong>Set Amount:</strong> Specify ITC amount (cannot exceed available)</li>
+                    <li><strong>Add Details:</strong> Provide title and description for transparency</li>
+                    <li><strong>Execute:</strong> Allocations start as 'proposed' and can be executed</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>Allocation Categories</h4>
+                <ul>
+                    <li><strong>Creator Pool:</strong> Rewards for content creators</li>
+                    <li><strong>Dev Fund:</strong> Development and maintenance</li>
+                    <li><strong>Marketing:</strong> Promotion and user acquisition</li>
+                    <li><strong>Ops Fund:</strong> Operational expenses</li>
+                    <li><strong>Liquidity:</strong> Market liquidity provision</li>
+                    <li><strong>Buyback & Burn:</strong> Token buyback programs</li>
+                    <li><strong>Grants:</strong> Community grants and initiatives</li>
+                    <li><strong>Insurance:</strong> Risk coverage fund</li>
+                    <li><strong>Staking Rewards:</strong> Validator rewards</li>
+                    <li><strong>Emergency Fund:</strong> Emergency reserves</li>
+                    <li><strong>Reserve:</strong> General reserve fund</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <h3>⚡ Quick Actions</h3>
+            <div class="actions actions-left">
+                <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                    📊 Dashboard
+                </a>
+                <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-secondary">
+                    📋 View Epochs
+                </a>
+                <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-secondary">
+                    🎨 Visual View
+                </a>
+                <a href="{{ url_for('itc_epoch.create_epoch') }}" class="btn btn-secondary">
+                    🆕 Create Epoch
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/itc_create_allocation.js') }}"></script>
+</body>
+</html>

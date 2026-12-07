@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}commented<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/trackcommenteds.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+<br>
+<form method="get" action="{{ url_for('commented', username=user.username) }}" class="MusicChainSearch" id="commentedSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="commented.search">{{ _('commented.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+</form>
+<br>
+{% if commented_tracks %}
+<h3 class="mccc-c"><span data-i18n="commented.total_rewards_across_your_comments">{{ _('commented.total_rewards_across_your_comments') }}</span></h3>
+<ul id="b-wbt-c-comment" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽You⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="commented.fuel">{{ _('commented.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️You🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="commented.gas">{{ _('commented.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎You💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="commented.mccc">{{ _('commented.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creators⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="commented.fuel">{{ _('commented.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creators🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="commented.gas">{{ _('commented.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creators💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="commented.mccc">{{ _('commented.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="commented.fuel">{{ _('commented.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="commented.gas">{{ _('commented.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="commented.mccc">{{ _('commented.mccc') }}</span></span></li>
+</ul>
+<br>
+{% endif %}
+<br>
+{% if commented_tracks %}
+<div class="musicchain-table-scroll">
+    <table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="commented.ix_id">{{ _('commented.ix_id') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="commented.track_id">{{ _('commented.track_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="commented.comment_id">{{ _('commented.comment_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="commented.activist">{{ _('commented.activist') }}</span></th>
+            <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="commented.activist_balance">{{ _('commented.activist_balance') }}</span></th>
+            <th class="b-c-white"><span data-i18n="commented.comment_count">{{ _('commented.comment_count') }}</span></th>
+            <th class="b-c-white"><span data-i18n="commented.comment">{{ _('commented.comment') }}</span></th>
+            <th class="b-c-white"><span data-i18n="commented.comment_time">{{ _('commented.comment_time') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="commented.creator">{{ _('commented.creator') }}</span></th>
+            <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="commented.creator_balance">{{ _('commented.creator_balance') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="commented.track_title">{{ _('commented.track_title') }}</span></th>
+        </tr>
+    </thead>
+    <tbody class="centered">
+        {% for comment in commented_tracks %}
+        <tr class="ix-id-row searchable-row" data-genre="{{ comment.track_genre or '' }}" data-ts="{{ comment.comment_time|timestamp_to_unix if comment.comment_time else 0 }}"
+            data-listener-fuel="{{ comment.rewards.listener.fuel }}"
+            data-listener-gas="{{ comment.rewards.listener.gas }}"
+            data-listener-mccc="{{ comment.rewards.listener.mccc }}"
+            data-creator-fuel="{{ comment.rewards.creator.fuel }}"
+            data-creator-gas="{{ comment.rewards.creator.gas }}"
+            data-creator-mccc="{{ comment.rewards.creator.mccc }}"
+            data-musicchain-fuel="{{ comment.rewards.musicchain.fuel }}"
+            data-musicchain-gas="{{ comment.rewards.musicchain.gas }}"
+            data-musicchain-mccc="{{ comment.rewards.musicchain.mccc }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-gas track-title"><span class="gas-c underlined">{{ comment.track_id }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ loop.index }}</span></td>
+            <td class="td-c-fuel">
+                <span class="fuel-c underlined">{{ user.username }}</span>{{ render_user_badges(user) }}
+            </td>
+            <td class="b-c-cyan breakdown-element listener-breakdown">
+                <span class="mccc-c underlined">💎+{{ '%.10f' | format(comment.rewards.listener.mccc) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ '%.10f' | format(comment.rewards.listener.gas) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽{{ '%.10f' | format(comment.rewards.listener.fuel) }} FUEL 🤑</span>
+            </td>
+            <td class="b-c-green"><span class="p-c-green underlined">💬 {{ comment.track_comment_count }} 💬</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">{{ comment.comment_text }}</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">📆 {{ comment.comment_time }} 📆</span></td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('user', username=comment.artist_username) }}" class="gas-c underlined">
+                    {{ comment.artist_display }}
+                </a>{{ render_user_badges(comment.artist_username) }}
+            </td>
+            <td class="b-c-cyan breakdown-element artist-breakdown">
+                <span class="mccc-c underlined">💎+{{ '%.10f' | format(comment.rewards.creator.mccc) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ '%.10f' | format(comment.rewards.creator.gas) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽+{{ '%.10f' | format(comment.rewards.creator.fuel) }} FUEL</span>
+            </td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('track', track_id=comment.track_id, track_title=comment.encoded_title) }}" class="gas-c underlined">
+                    {{ comment.track_title }}
+                </a>
+            
+                {% if comment.track_genre %}
+                    <br><a href="{{ url_for('tracks_by_genre', track_genre=comment.track_genre|urlencode, track_id=comment.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ comment.track_genre }}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </div>
+{% else %}
+<p><span data-i18n="commented.no_comments_available">{{ _('commented.no_comments_available') }}</span></p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Followers</title>
+</head>
+<body>
+    <h1>Followers</h1>
+    <ul>
+        {% for follower in followers %}
+            <li>{{ follower.username }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

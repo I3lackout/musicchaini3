@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}favorite_hub{% endblock %}
+
+{% block title %}Favorites Hub | MusicChain-i3{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon"
+                 alt="Feed" title="Feed" width="30" height="28">
+        </a>
+
+        <!-- Feed-Icon Page Link -->
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon"
+                 alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon"
+                 alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+
+        <!-- Profile Picture Upload -->
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon"
+                 alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+
+        <!-- Background Picture Upload -->
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon"
+                 alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon"
+                 alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon"
+                 alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+<div class="hub-container">
+  <header class="hub-header">
+    <h1><span data-i18n="favorite_hub.favorites_hub">{{ _('favorite_hub.favorites_hub') }}</span></h1>
+    <p><span data-i18n="favorite_hub.profiles_you_follow_plus_the_latest_alerts_from_your_fav">{{ _('favorite_hub.profiles_you_follow_plus_the_latest_alerts_from_your_fav') }}</span></p>
+  </header>
+
+  <section class="hub-grid">
+    <article class="hub-card">
+      <h2><span data-i18n="favorite_hub.favorite_creators">{{ _('favorite_hub.favorite_creators') }}</span></h2>
+      {% if favorite_creators %}
+        <ul>
+          {% for creator in favorite_creators %}
+            <li>
+              <a href="{{ url_for('user', username=creator.username, user_id=creator.id) }}">{{ creator.username }}</a>
+              · <a href="{{ url_for('stalk_bp.creator_favorites', target_id=creator.id) }}"><span data-i18n="favorite_hub.favoured_tracks">{{ _('favorite_hub.favoured_tracks') }}</span></a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% elif has_follow_targets %}
+        <p><span data-i18n="favorite_hub.no_favorite_creators_matched_yet">{{ _('favorite_hub.no_favorite_creators_matched_yet') }}</span></p>
+      {% else %}
+        <p><span data-i18n="favorite_hub.combine_a_pinteraction_favourite_stalk_to_unlock_favorit">{{ _('favorite_hub.combine_a_pinteraction_favourite_stalk_to_unlock_favorit') }}</span></p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2><span data-i18n="favorite_hub.alerts">{{ _('favorite_hub.alerts') }}</span></h2>
+      {% if favorite_alerts and favorite_creators %}
+        <ul>
+          {% for track in favorite_alerts %}
+            <li>{{ track.title }} · <a href="{{ url_for('user', username=track.user.username, user_id=track.user_id) }}">{{ track.user.username }}</a> ({{ track.uploaded_at.strftime('%Y-%m-%d') }})</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="favorite_hub.no_alerts_yet_drop_a_favourite_stalk_on_someone_to_start">{{ _('favorite_hub.no_alerts_yet_drop_a_favourite_stalk_on_someone_to_start') }}</span></p>
+      {% endif %}
+    </article>
+  </section>
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hub.css') }}">
+{% endblock %}

@@ -1,0 +1,747 @@
+{% extends 'base.html' %}
+{% block content %}
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+
+<!-- Multi-KI Search Integration -->
+<div class="ki-search-integration">
+    <div class="ki-search-header">
+        <h3>🔍 Multi-KI IX Search</h3>
+        <p>Advanced search across listenings and tracks with economic intelligence</p>
+        <button class="ki-search-toggle-btn" onclick="kiSearch.toggle()">
+            <span class="ki-icon">🔍</span>
+            <span class="ki-text">Open Advanced Search</span>
+            <small>Ctrl+Space</small>
+        </button>
+    </div>
+    
+    <!-- Quick Search Examples -->
+    <div class="ki-search-examples">
+        <div class="example-chip" onclick="kiSearch.quickSearch('tier:gold')">
+            💰 Gold Tier
+        </div>
+        <div class="example-chip" onclick="kiSearch.quickSearch('fuel<0')">
+            ⛽ Negative Fuel
+        </div>
+        <div class="example-chip" onclick="kiSearch.quickSearch('mccc>0.001')">
+            💎 High MCCC
+        </div>
+        <div class="example-chip" onclick="kiSearch.quickSearch('source:stream OR source:library')">
+            📊 All Sources
+        </div>
+        <div class="example-chip" onclick="kiSearch.quickSearch('ts:2026-02-15..2026-02-22')">
+            📅 Recent
+        </div>
+    </div>
+</div>
+
+<style>
+.ki-search-integration {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.ki-search-header h3 {
+    color: #00ff88;
+    margin: 0 0 10px 0;
+    font-size: 1.4em;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.ki-search-header p {
+    color: #888;
+    margin: 0 0 15px 0;
+    font-size: 0.9em;
+}
+
+.ki-search-toggle-btn {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+}
+
+.ki-search-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+}
+
+.ki-icon {
+    font-size: 1.2em;
+    margin-right: 8px;
+}
+
+.ki-text {
+    font-size: 1.1em;
+}
+
+.ki-search-toggle-btn small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+.ki-search-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.example-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.example-chip:hover {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .ki-search-examples {
+        gap: 8px;
+    }
+    
+    .example-chip {
+        font-size: 0.75em;
+        padding: 6px 12px;
+    }
+    
+    .ki-search-toggle-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+</style>
+
+<h1 id="Headline-MusicChain" class="MusicChain">⛓️ {{ title }} ⛓️</h1>
+
+{% if not user.is_authenticated %}
+<br>
+<p class="MusicChain-p">
+    Be Part of the First "effectivicient" MusicChain from iThree.<br>
+    This Project is for Everyone who loves Music & Cryptocurrencie(s)..<br>
+    ..Just in One!
+</p>
+<br>
+<p class="MusicChain-p2">
+    <a href="{{ url_for('start', username='guest') }}" class="Start-1">~ Start ~</a>
+</p>
+<br><br>
+<p class="MusicChain-p3"> .. ,.~* Only upload your very own Tracks, please. *~., </p>
+
+{% else %}
+
+{% set token_order = ['mccc', 'fuel', 'gas'] %}
+{% set role_labels = {'listener': 'Listener', 'artist': 'Creator', 'musicchain': 'Chain'} %}
+{% set token_emojis = {'mccc': '💎', 'fuel': '⛽', 'gas': '🛢️'} %}
+{% set token_labels = {'mccc': 'McCC', 'fuel': 'Fuel', 'gas': 'Gas'} %}
+
+{% macro render_resource_breakdown(tier_fmt, base_fmt, diff_fmt) %}
+{% set tier_dict = tier_fmt or {} %}
+{% set base_dict = base_fmt or {} %}
+{% set diff_dict = diff_fmt or {} %}
+{% for token in token_order %}
+  {% set tier_val = tier_dict.get(token, '+0.0000000000') %}
+  {% set base_val = base_dict.get(token, '+0.0000000000') %}
+  {% set diff_val = diff_dict.get(token, '+0.0000000000') %}
+  <div class="resource-row {{ token }}-c">
+    <span class="{{ token }}-c-span">
+      {{ token_emojis[token] }} Tiered {{ tier_val }} {{ token|upper }}
+    </span><br>
+    <small class="base-note {{ token }}-c">🛠️ Iron {{ base_val }} {{ token|upper }}</small><br>
+    <small class="delta-note {{ token }}-c">Δ {{ diff_val }} {{ token|upper }}</small>
+  </div>
+{% endfor %}
+{% endmacro %}
+
+{% macro render_token_stack(data, show_token_label=True) -%}
+    {% set source = data or {} %}
+    {% for token in token_order %}
+        {% set value = source.get(token, '+0.0000000000') %}
+        <div class="{{ token }}-c">
+            {{ token_emojis[token] }}
+            <span class="{{ token }}-c-span">
+                {{ value }}{% if show_token_label %} {{ token|upper }}{% endif %}
+            </span>
+        </div>
+    {% endfor %}
+{%- endmacro %}
+
+<br>
+<center>
+  <div class="listening-mode-switcher">
+    <a href="{{ url_for('musicchain', view='tracks') }}"
+       class="{% if view != 'live' and view != 'ads' %}active{% endif %}">💿 Track Listenings 💿</a>
+    <a href="{{ url_for('musicchain', view='live') }}"
+       class="{% if view == 'live' %}active{% endif %}">🎛️ Live Watchtime 🎛️</a>
+    <a href="{{ url_for('musicchain', view='ads') }}"
+       class="{% if view == 'ads' %}active{% endif %}">📺 Advertising Activisions 📺</a>
+  </div>
+</center>
+<br>
+
+{% if view == 'tracks' %}
+  <div class="stat-item4">
+    <h2 class="h2Resources">⛓️ MusicChain Track Listening Resources 🌾</h2>
+    <br>
+    <p class="mccc-c">
+      Passive MusicChain McCC's (Burned Into MusicChain):
+      <span class="mccc-c-span">💎 {{ '%.10f' | format(burned_resources.mccc or 0.0) }} McCC 💎</span>
+    </p>
+    <p class="fuel-c">
+      Passive MusicChain FUEL's (Burned Into MusicChain):
+      <span class="fuel-c-span">⛽ {{ '%.10f' | format(burned_resources.fuel or 0.0) }} FUEL ⛽</span>
+    </p>
+    <p class="gas-c">
+      Passive MusicChain GAS's (Burned Into MusicChain):
+      <span class="gas-c-span">🛢️ {{ '%.10f' | format(burned_resources.gas or 0.0) }} GAS 🛢️</span>
+    </p>
+  </div>
+
+  <div class="stat-item-orange">
+    <h2 class="h2Resources">🎶 Total Listening Resources 🌾</h2>
+    <br>
+    <center>
+    <table border="2" cellspacing="5" cellpadding="5">
+      <thead>
+        <tr>
+          <th class="b-c-white">Resource</th>
+          <th class="b-c-white">Role</th>
+          <th class="b-c-white">Tier-Adjusted</th>
+          <th class="b-c-white">Iron Base</th>
+          <th class="b-c-white">Δ vs Iron</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for token in token_order %}
+          {% for role_key, role_label in role_labels.items() %}
+            <tr>
+              {% if loop.first %}
+                <td class="b-c-white" rowspan="{{ role_labels|length }}">
+                  {{ token_emojis[token] }} {{ token|upper }}
+                </td>
+              {% endif %}
+              <td class="b-c-white">{{ role_label }}</td>
+              <td class="td-c-cyan">{{ total_rewards_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ total_rewards_base_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ total_rewards_diff_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+    </center>
+  </div>
+
+  <br>
+  <form class="MusicChainSearch" id="musicchainSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query">🔍 Search:</label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, artist, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+  </form>
+
+  {% if tracks_data %}
+  <br>
+  <h2>💿 Listenings & Playtime 💿</h2>
+  <br>
+  <table border="2" cellspacing="4" cellpadding="4" class="TrackListenedClass">
+    <thead>
+      <tr>
+        <th class="b-c-white ix-id-header" style="display: none;">IX-ID</th>
+        <th class="b-c-white">Track ID</th>
+        <th class="b-c-white">Listen ID</th>
+        <th class="b-c-white">Listener</th>
+        <th class="b-c-white">Listener Breakdown</th>
+        <th class="b-c-white">User Given Playtime</th>
+        <th class="b-c-white">Listened At</th>
+        <th class="b-c-white">Track Total Listenings</th>
+        <th class="b-c-white">Track Total Playtime</th>
+        <th class="b-c-white">Artist</th>
+        <th class="b-c-white">Artist Breakdown</th>
+        <th class="b-c-white">Track Title</th>
+        <th class="b-c-white">Genre</th>
+      </tr>
+    </thead>
+    <tbody class="centered">
+      {% for track in tracks_data %}
+      <tr id="track-row-{{ loop.index }}" class="ix-id-row" 
+          data-ix1="{{ loop.index }}"
+          data-ix2="{{ track.listening_id }}"
+          data-ix5="IX5::L::track_listen::{{ track.listening_id }}"
+          data-track-id="{{ track.track_id }}"
+          data-listener="{{ track.listener_username }}"
+          data-artist="{{ track.artist_username }}"
+          data-ts="{{ track.listened_at|timestamp_to_unix or 0 }}"
+          data-playtime="{{ track.user_total_given_playtime or 0 }}">
+        <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+        <td class="td-c-gas"><span class="gas-c-span">{{ track.track_id }}</span></td>
+        <td class="td-c-fuel"><span class="fuel-c-span">{{ track.listening_id }}</span></td>
+
+        <td class="td-c-fuel">
+          <a href="{{ url_for('user', username=track.listener_username, user_id=user.id) }}" class="fuel-c">
+            <span class="fuel-c-span">{{ track.listener_username }}</span>
+          </a>
+        </td>
+
+        <td class="td-c-cyan listener-breakdown"
+            data-tier="{{ track.rewards.listener.tier_fmt.tier or 'Iron' }}"
+            data-mccc="{{ track.rewards.listener.tier_fmt.mccc or 0.0 }}"
+            data-fuel="{{ track.rewards.listener.tier_fmt.fuel or 0.0 }}"
+            data-gas="{{ track.rewards.listener.tier_fmt.gas or 0.0 }}"
+            data-dmccc="{{ track.rewards.listener.delta_fmt.mccc or 0.0 }}"
+            data-dfuel="{{ track.rewards.listener.delta_fmt.fuel or 0.0 }}"
+            data-dgas="{{ track.rewards.listener.delta_fmt.gas or 0.0 }}">
+          {{ render_resource_breakdown(track.rewards.listener.tier_fmt, track.rewards.listener.base_fmt, track.rewards.listener.delta_fmt) }}
+        </td>
+
+        <td class="td-c-green">🎶 {{ track.user_total_given_playtime | default(0) | format_time }} 🎶</td>
+        <td class="td-c-green">📆 {{ track.listened_at }} 📆</td>
+        <td class="td-c-green">➕ {{ track.total_listenings }} ➕</td>
+        <td class="td-c-green">🎶 {{ track.total_playtime | format_time }} 🎶</td>
+
+        <td class="td-c-gas">
+          <a href="{{ url_for('user', username=track.artist_username, user_id=user.id) }}" class="gas-c underlined">
+            {{ track.artist_username }}
+          </a>
+        </td>
+
+        <td class="td-c-cyan artist-breakdown"
+            data-tier="{{ track.rewards.creator.tier_fmt.tier or 'Iron' }}"
+            data-mccc="{{ track.rewards.creator.delta_fmt.mccc or 0.0 }}"
+            data-fuel="{{ track.rewards.creator.delta_fmt.fuel or 0.0 }}"
+            data-gas="{{ track.rewards.creator.delta_fmt.gas or 0.0 }}">
+          {{ render_resource_breakdown(track.rewards.creator.tier_fmt, track.rewards.creator.base_fmt, track.rewards.creator.delta_fmt) }}
+        </td>
+
+        <td class="td-c-gas">
+          <a href="{{ url_for('track', track_id=track.track_id, track_title=track.trackname|urlencode) }}" class="gas-c">
+            <span class="gas-c-span">{{ track.trackname }}</span>
+          </a>
+        </td>
+
+        <td class="td-c-yellow">
+          <a href="{{ url_for('tracks_by_genre', track_id=track.track_id, track_genre=track.genre|replace(' ', '+')) }}" class="a-c-yellow">
+            {{ track.genre }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+{% elif view == 'live' %}
+
+  {% set summary = live_watch_summary or {} %}
+<div class="stat-item4">
+  <h2 class="h2Resources">🎛️ MusicChain Live Watchtime Resources 🌾</h2>
+  <br>
+  <p class="mccc-c">
+    Passive MusicChain McCC's (Burned Into MusicChain):
+    <span class="mccc-c-span">💎 {{ '%.10f' | format(live_burned_resources.mccc|default(0.0)) }} McCC 💎</span>
+  </p>
+  <p class="fuel-c">
+    Passive MusicChain FUEL's (Burned Into MusicChain):
+    <span class="fuel-c-span">⛽ {{ '%.10f' | format(live_burned_resources.fuel|default(0.0)) }} FUEL ⛽</span>
+  </p>
+  <p class="gas-c">
+    Passive MusicChain GAS's (Burned Into MusicChain):
+    <span class="gas-c-span">🛢️ {{ '%.10f' | format(live_burned_resources.gas|default(0.0)) }} GAS 🛢️</span>
+  </p>
+</div>
+
+<div class="stat-item-orange">
+  <h2 class="h2Resources">🎥 Total Live Watch Resources 🌾</h2>
+  <br>
+  <center>
+    <table border="2" cellspacing="5" cellpadding="5">
+      <thead>
+        <tr>
+          <th class="b-c-white">Resource</th>
+          <th class="b-c-white">Role</th>
+          <th class="b-c-white">Tier-Adjusted</th>
+          <th class="b-c-white">Iron Base</th>
+          <th class="b-c-white">Δ vs Iron</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for token in token_order %}
+          {% for role_key, role_label in {'activist':'Activist','artist':'Artist','chain':'MusicChain'}.items() %}
+            <tr>
+              {% if loop.first %}
+                <td class="b-c-white" rowspan="3">{{ token_emojis[token] }} {{ token|upper }}</td>
+              {% endif %}
+              <td class="b-c-white">{{ role_label }}</td>
+              <td class="td-c-cyan">{{ live_watch_totals_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ live_watch_totals_base_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ live_watch_totals_diff_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </center>
+  <br>
+  <p class="fuel-c">
+    Aggregated Seconds Viewed:
+    <span class="fuel-c-span">{{ '%.2f' | format(summary.total_seconds|default(0.0)) }}</span>
+  </p>
+  <p class="mccc-c">
+    Unique Viewers:
+    <span class="mccc-c-span">{{ summary.unique_viewers|default(0) }}</span>
+  </p>
+</div>
+
+<div class="stat-item-orange">
+  <h2 class="h2Resources">⚡ Live Interaction Resources 🌾</h2>
+  <br>
+  <center>
+    <table border="2" cellspacing="5" cellpadding="5">
+      <thead>
+        <tr>
+          <th class="b-c-white">Resource</th>
+          <th class="b-c-white">Role</th>
+          <th class="b-c-white">Tier-Adjusted</th>
+          <th class="b-c-white">Iron Base</th>
+          <th class="b-c-white">Δ vs Iron</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for token in token_order %}
+          {% for role_key, role_label in {'viewer':'Viewer','host':'Host','chain':'MusicChain'}.items() %}
+            <tr>
+              {% if loop.first %}
+                <td class="b-c-white" rowspan="3">{{ token_emojis[token] }} {{ token|upper }}</td>
+              {% endif %}
+              <td class="b-c-white">{{ role_label }}</td>
+              <td class="td-c-cyan">{{ live_interaction_totals_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ live_interaction_totals_base_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ live_interaction_totals_diff_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </center>
+  <br>
+  <p class="mccc-c">
+    Total SIA Points:
+    <span class="mccc-c-span">{{ '%.2f' | format(live_points_total|default(0.0)) }}</span>
+  </p>
+</div>
+
+  <form class="MusicChainSearch" id="liveSearchForm" onsubmit="return false;">
+    <label for="search_query_live">🔍 Search:</label>
+    <input type="text" id="search_query_live" name="search_query" placeholder="Search by viewer, host, action, session..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch">
+  </form>
+
+  {% if live_watch_sessions %}
+    <br>
+    <h2>🎥 Top Live Sessions</h2>
+    <br>
+    <table border="2" cellspacing="4" cellpadding="4" id="liveSessionsTable">
+      <thead>
+        <tr>
+          <th class="b-c-white ix-id-header" style="display: none;">IX-ID</th>
+          <th class="b-c-white">Session ID</th>
+          <th class="b-c-white">Total Watchtime</th>
+          <th class="b-c-white">Host</th>
+          <th class="b-c-white">Artist Resources</th>
+          <th class="b-c-white">Session</th>
+          <th class="b-c-white">Active</th>
+          <th class="b-c-white">Current Viewers</th>
+        </tr>
+      </thead>
+      <tbody class="centered">
+        {% for session in live_watch_sessions %}
+          {% set activist = session.rewards.get('activist') %}
+          {% set artist = session.rewards.get('artist') %}
+          {% set chain = session.rewards.get('chain') %}
+          <tr id="live-session-{{ loop.index }}" class="live-session-row"
+            data-ix-id="{{ loop.index }}"
+            data-session-id="{{ session.session_id }}"
+            data-host="{{ session.host_username }}"
+            data-artist="{{ session.rewards.artist.tier_fmt.tier if session.rewards.artist else 'Unknown' }}"
+            data-activist="{{ session.rewards.activist.tier_fmt.tier if session.rewards.activist else 'Unknown' }}"
+            data-viewers="{{ session.viewers_count or 0 }}"
+            data-seconds="{{ session.total_seconds or 0 }}"
+            data-ts="{{ session.created_at|timestamp_to_unix or 0 }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-gas"><span class="gas-c-span">#{{ session.session_id }}</span></td>
+            <td class="td-c-green"><span class="p-c-green">{{ session.total_seconds|default(0.0)|format_time }}</span></td>
+            <td class="td-c-gas">
+              <a href="{{ url_for('user', username=session.host_username, user_id=session.host_id) }}" class="gas-c underlined">
+                {{ session.host_username }}
+              </a>
+            </td>
+            <td class="td-c-cyan live-artist-breakdown"
+                data-tier="{{ session.rewards.artist.tier_fmt.tier if session.rewards.artist else 'Iron' }}"
+                data-mccc="{{ session.rewards.artist.delta_fmt.mccc if session.rewards.artist else 0.0 }}"
+                data-fuel="{{ session.rewards.artist.delta_fmt.fuel if session.rewards.artist else 0.0 }}"
+                data-gas="{{ session.rewards.artist.delta_fmt.gas if session.rewards.artist else 0.0 }}">
+              {% if artist %}
+                {{ render_resource_breakdown(artist.tier_fmt, artist.base_fmt, artist.delta_fmt) }}
+              {% else %}
+                <span class="fuel-c">-</span>
+              {% endif %}
+            </td>
+            <td class="td-c-gas"><span class="gas-c-span">{{ session.session_title or ('Session #' ~ session.session_id) }}</span></td>
+            <td class="td-c-yellow"><span class="p-c-yellow">{{ 'Yes' if session.is_active else 'No' }}</span></td>
+            <td class="td-c-cyan"><span class="mccc-c-span">{{ session.viewers_count }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% if live_watch_details %}
+    <br>
+    <h2>👥 Viewer Watchtime</h2>
+   <br>
+    <table border="2" cellspacing="4" cellpadding="4" id="liveViewerTable">
+      <thead>
+        <tr>
+          <th class="b-c-white ix-id-header" style="display: none;">IX-ID</th>
+          <th class="b-c-white">Session ID</th>
+          <th class="b-c-white">Viewer</th>
+          <th class="b-c-white">Viewer Resources</th>
+          <th class="b-c-white">Watchtime</th>
+          <th class="b-c-white">Last Seen</th>
+          <th class="b-c-white">Host</th>
+          <th class="b-c-white">Host Resources</th>
+          <th class="b-c-white">Session</th>
+          <th class="b-c-white">Status</th>
+        </tr>
+      </thead>
+      <tbody class="centered">
+        {% for watch in live_watch_details %}
+          {% set viewer_rewards = watch.rewards.get('viewer') %}
+          {% set host_rewards = watch.rewards.get('host') %}
+          {% set chain_rewards = watch.rewards.get('chain') %}
+          <tr id="live-viewer-{{ loop.index }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-gas"><span class="gas-c-span">#{{ watch.session_id }}</span></td>
+            <td class="td-c-fuel">
+              {% if watch.viewer_username %}
+                <a href="{{ url_for('user', username=watch.viewer_username, user_id=watch.viewer_id) }}" class="fuel-c underlined">
+                  {{ watch.viewer_username }}
+                </a>
+              {% else %}
+                <span class="fuel-c">Unknown</span>
+              {% endif %}
+            </td>
+            <td class="td-c-cyan">
+              {% if viewer_rewards %}
+                {{ render_resource_breakdown(viewer_rewards.tier_fmt, viewer_rewards.base_fmt, viewer_rewards.delta_fmt) }}
+              {% else %}
+                <span class="fuel-c">-</span>
+              {% endif %}
+            </td>
+            <td class="td-c-green"><span class="p-c-green">{{ watch.seconds_viewed|default(0.0)|format_time }}</span></td>
+            <td class="td-c-green">
+              <span class="p-c-green">
+                {{ watch.last_watched_at.strftime('%Y-%m-%d %H:%M:%S') if watch.last_watched_at else '-' }}
+              </span>
+            </td>
+            <td class="td-c-gas">
+              {% if watch.host_username %}
+                <a href="{{ url_for('user', username=watch.host_username, user_id=watch.host_id) }}" class="gas-c underlined">
+                  {{ watch.host_username }}
+                </a>
+              {% else %}
+                <span class="gas-c">Unknown</span>
+              {% endif %}
+            </td>
+            <td class="td-c-cyan">
+              {% if host_rewards %}
+                {{ render_resource_breakdown(host_rewards.tier_fmt, host_rewards.base_fmt, host_rewards.delta_fmt) }}
+              {% else %}
+                <span class="fuel-c">-</span>
+              {% endif %}
+            </td>
+            <td class="td-c-gas">
+              <span class="gas-c-span">{{ watch.session_title or ('Session #' ~ watch.session_id) }}</span>
+            </td>
+            <td class="td-c-yellow"><span class="p-c-yellow">{{ 'Live' if watch.is_active else 'Ended' }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="mccc-c">No live session watchtime recorded yet.</p>
+  {% endif %}
+
+{% elif view == 'ads' %}
+
+  {% set ads_role_labels = {'viewer': 'Viewer', 'advertiser': 'Advertiser', 'chain': 'MusicChain'} %}
+  <div class="stat-item4">
+  <h2 class="h2Resources">📺 MusicChain Advertising Activisions Resources 🌾</h2>
+  <br>
+  <p class="mccc-c">
+    Passive MusicChain McCC's (Burned Into MusicChain):
+    <span class="mccc-c-span">💎 {{ '%.10f' | format(ads_burned_resources.mccc|default(0.0)) }} McCC 💎</span>
+  </p>
+  <p class="fuel-c">
+    Passive MusicChain FUEL's (Burned Into MusicChain):
+    <span class="fuel-c-span">⛽ {{ '%.10f' | format(ads_burned_resources.fuel|default(0.0)) }} FUEL ⛽</span>
+  </p>
+  <p class="gas-c">
+    Passive MusicChain GAS's (Burned Into MusicChain):
+    <span class="gas-c-span">🛢️ {{ '%.10f' | format(ads_burned_resources.gas|default(0.0)) }} GAS 🛢️</span>
+  </p>
+</div>
+
+<div class="stat-item-orange">
+  <h2 class="h2Resources">📊 Total Advertising Activisions Resources 🌾</h2>
+  <br>
+  <center>
+    <table border="2" cellspacing="5" cellpadding="5">
+      <thead>
+        <tr>
+          <th class="b-c-white">Resource</th>
+          <th class="b-c-white">Role</th>
+          <th class="b-c-white">Tier-Adjusted</th>
+          <th class="b-c-white">Iron Base</th>
+          <th class="b-c-white">Δ vs Iron</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for token in token_order %}
+          {% for role_key, role_label in {'viewer':'Viewer','advertiser':'Advertiser','musicchain':'Chain'}.items() %}
+            <tr>
+              {% if loop.first %}
+                <td class="b-c-white" rowspan="3">{{ token_emojis[token] }} {{ token|upper }}</td>
+              {% endif %}
+              <td class="b-c-white">{{ role_label }}</td>
+              <td class="td-c-cyan">{{ ads_totals_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ ads_totals_base_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+              <td class="td-c-cyan">{{ ads_totals_diff_formatted.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </center>
+  <br>
+  <p class="fuel-c">
+    Aggregated Seconds Viewed:
+    <span class="fuel-c-span">{{ '%.2f' | format(ads_seconds_total|default(0.0)) }}</span>
+  </p>
+  <p class="itc-c">
+    Total AIA Points:
+    <span class="itc-c-span">{{ '%.2f' | format(ads_aia_points_total|default(0.0)) }}</span>
+  </p>
+</div>
+<br>
+
+  {% if ads_listenings %}
+  <form class="MusicChainSearch" id="adsSearchForm" onsubmit="return false;">
+    <label for="search_query_ads">🔍 Search:</label>
+    <input type="text" id="search_query_ads" name="search_query" placeholder="Search viewer, advertiser, campaign..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch">
+  </form>
+  <button id="ads_ix_id_toggle" class="ix-id-toggle">Ads IX-ID: OFF</button>
+    <br>
+    <h2>📢 Advertising Activisions</h2>
+    <br>
+    <table border="2" cellspacing="4" cellpadding="4" id="adsListeningsTable">
+      <thead>
+        <tr>
+          <th class="b-c-white ix-id-header" style="display: none;">IX-ID</th>
+          <th class="b-c-white">View ID</th>
+          <th class="b-c-white">Viewer</th>
+          <th class="b-c-white">Viewer Balance</th>
+          <th class="b-c-white">Seconds Viewed</th>
+          <th class="b-c-white">Timestamp</th>
+          <th class="b-c-white">Advertiser</th>
+          <th class="b-c-white">Advertiser Balance</th>
+          <th class="b-c-white">Campaign</th>
+          <th class="b-c-white">AIA Points</th>
+        </tr>
+      </thead>
+      <tbody class="centered">
+        {% for ad in ads_listenings %}
+          <tr id="ad-row-{{ loop.index }}" class="ad-row"
+            data-ix-id="{{ loop.index }}"
+            data-view-id="{{ ad.view_id }}"
+            data-viewer="{{ ad.viewer_username or 'Guest' }}"
+            data-advertiser="{{ ad.advertiser_username or 'N/A' }}"
+            data-seconds="{{ ad.seconds_viewed or 0 }}"
+            data-campaign="{{ ad.campaign_title or 'Unknown' }}"
+            data-ts="{{ ad.timestamp|timestamp_to_unix or 0 }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c-span">{{ ad.view_id }}</span></td>
+            <td class="td-c-fuel">
+              {% if ad.viewer_username %}
+                <a href="{{ url_for('user', username=ad.viewer_username, user_id=ad.viewer_id) }}" class="fuel-c">
+                  {{ ad.viewer_username }}
+                </a>
+              {% else %}
+                <span class="fuel-c">Guest</span>
+              {% endif %}
+            </td>
+            <td class="td-c-cyan ad-viewer-breakdown"
+              data-tier="{{ ad.rewards.viewer.tier_fmt.tier if ad.rewards.viewer else 'Iron' }}"
+              data-mccc="{{ ad.rewards.viewer.delta_fmt.mccc if ad.rewards.viewer else 0.0 }}"
+              data-fuel="{{ ad.rewards.viewer.delta_fmt.fuel if ad.rewards.viewer else 0.0 }}"
+              data-gas="{{ ad.rewards.viewer.delta_fmt.gas if ad.rewards.viewer else 0.0 }}">
+              {{ render_resource_breakdown(ad.rewards.viewer.tier_fmt, ad.rewards.viewer.base_fmt, ad.rewards.viewer.delta_fmt) }}
+            </td>
+            <td class="td-c-green"><span class="p-c-green">{{ '%.2f'|format(ad.seconds_viewed) }}</span></td>
+            <td class="td-c-green"><span class="p-c-green">{{ ad.timestamp }}</span></td>
+            <td class="td-c-gas">
+              {% if ad.advertiser_username %}
+                <a href="{{ url_for('user', username=ad.advertiser_username, user_id=ad.advertiser_user_id) }}" class="gas-c underlined">
+                  {{ ad.advertiser_username }}
+                </a>
+              {% else %}
+                <span class="gas-c">N/A</span>
+              {% endif %}
+            </td>
+            <td class="td-c-cyan ad-advertiser-breakdown"
+                data-tier="{{ ad.rewards.advertiser.tier_fmt.tier if ad.rewards.advertiser else 'Iron' }}"
+                data-mccc="{{ ad.rewards.advertiser.delta_fmt.mccc if ad.rewards.advertiser else 0.0 }}"
+                data-fuel="{{ ad.rewards.advertiser.delta_fmt.fuel if ad.rewards.advertiser else 0.0 }}"
+                data-gas="{{ ad.rewards.advertiser.delta_fmt.gas if ad.rewards.advertiser else 0.0 }}">
+              {{ render_resource_breakdown(ad.rewards.advertiser.tier_fmt, ad.rewards.advertiser.base_fmt, ad.rewards.advertiser.delta_fmt) }}
+          <td class="td-c-gas">
+            {% if ad.campaign_id %}
+              <span class="gas-c-span">{{ ad.campaign_title }}</span>
+            {% else %}
+              <span class="gas-c-span">Campaign {{ ad.campaign_title or 'N/A' }}</span>
+            {% endif %}
+          </td>
+          <td class="td-c-itc"><span class="itc-c">{{ '%.2f'|format(ad.aia_points) }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="mccc-c">No advertising activisions recorded yet.</p>
+  {% endif %}
+
+{% endif %}
+
+{% endif %}
+{% endblock %}

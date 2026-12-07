@@ -1,0 +1,70 @@
+.button-indicator { display: none; }
+
+.button-indicator.active {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.u-btn {
+  position: relative;
+  width: 100px;
+  height: 80px;
+  background-color: #d95ddc; /* default magenta */
+  border: none;
+  border-radius: 8px;
+  display: grid;
+  grid-template-areas: 
+    "emoji blink"
+    "text text"
+    "check counter";
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 50px 20px 50px; /* LEFT 50, MID 20, RIGHT 50 */
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* Grid placements */
+.u-emoji { grid-area: emoji; align-self: start; justify-self: start; }
+.u-blink { grid-area: blink; width: 10px; height: 10px; border-radius: 50%; background-color: cyan; align-self: start; justify-self: end; animation: blink 1s infinite; }
+.u-text { grid-area: text; justify-self: center; align-self: center; font-weight: bold; color: white; }
+.u-check { grid-area: check; justify-self: start; align-self: end; }
+.u-counter { grid-area: counter; justify-self: end; align-self: end; }
+
+/* Blink animation */
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* Variant colors for U-Tetris buttons */
+.like-btn { background-color: #d95ddc; }
+.boost-btn { background-color: #39ff14; }
+.follow-btn { background-color: #ff0000; }
+.download-btn { background-color: #800080; }
+.comment-btn { background-color: #ce7dc7; }
+
+/* Blink colors per button */
+.like-btn .u-blink { background-color: #ff69b4; }
+.boost-btn .u-blink { background-color: #00ff00; }
+.follow-btn .u-blink { background-color: #ff4500; }
+.download-btn .u-blink { background-color: #9370db; }
+.comment-btn .u-blink { background-color: #ce7dc7; }
+
+
+.u-btn.like-btn { background-color: #d95ddc; }
+.u-btn.boost-btn { background-color: #39ff14; }
+.u-btn.follow-btn { background-color: #ff0000; }
+.u-btn.download-btn { background-color: #800080; }
+.u-btn.comment-btn { background-color: #ce7dc7; }
+
+/* Blink colors */
+.u-btn.like-btn .u-blink { background-color: #ff69b4; }
+.u-btn.boost-btn .u-blink { background-color: #00ff00; }
+.u-btn.follow-btn .u-blink { background-color: #ff4500; }
+.u-btn.download-btn .u-blink { background-color: #9370db; }
+.u-btn.comment-btn .u-blink { background-color: #ce7dc7; }

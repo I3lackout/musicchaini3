@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}development{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="development">🛠️🧑👨‍💻🧩 <span data-i18n="development.development">{{ _('development.development') }}</span> 🧩👨‍💻🧑🛠️</h1>
+    </br>
+    <p><span data-i18n="development.welcome_to_the_musicchain_development_information_page_t">{{ _('development.welcome_to_the_musicchain_development_information_page_t') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_overview">{{ _('development.heading_overview') }}</span></h3>
+    <p><span data-i18n="development.body_overview">{{ _('development.body_overview') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_technologies">{{ _('development.heading_technologies') }}</span></h3>
+    <p><span data-i18n="development.musicchain_leverages_several_cutting_edge_technologies_t">{{ _('development.musicchain_leverages_several_cutting_edge_technologies_t') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="development.blockchain_technology">{{ _('development.blockchain_technology') }}</span></strong><span data-i18n="development.musicchain_uses_blockchain_to_provide_a_transparent_and">{{ _('development.musicchain_uses_blockchain_to_provide_a_transparent_and') }}</span></li>
+        <li><strong><span data-i18n="development.smart_contracts">{{ _('development.smart_contracts') }}</span></strong><span data-i18n="development.smart_contracts_are_used_to_automate_various_processes">{{ _('development.smart_contracts_are_used_to_automate_various_processes') }}</span></li>
+        <li><strong><span data-i18n="development.ethereum_network">{{ _('development.ethereum_network') }}</span></strong><span data-i18n="development.musicchain_is_built_on_the_ethereum_blockchain_utilizin">{{ _('development.musicchain_is_built_on_the_ethereum_blockchain_utilizin') }}</span></li>
+        <li><strong><span data-i18n="development.web3_js">{{ _('development.web3_js') }}</span></strong><span data-i18n="development.web3_js_is_used_to_interact_with_the_ethereum_blockchai">{{ _('development.web3_js_is_used_to_interact_with_the_ethereum_blockchai') }}</span></li>
+        <li><strong><span data-i18n="development.ipfs_interplanetary_file_system">{{ _('development.ipfs_interplanetary_file_system') }}</span></strong><span data-i18n="development.musicchain_uses_ipfs_for_decentralized_storage_of_music">{{ _('development.musicchain_uses_ipfs_for_decentralized_storage_of_music') }}</span></li>
+        <li><strong><span data-i18n="development.decentralized_identity_did">{{ _('development.decentralized_identity_did') }}</span></strong><span data-i18n="development.users_on_musicchain_are_identified_using_decentralized">{{ _('development.users_on_musicchain_are_identified_using_decentralized') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_roadmap">{{ _('development.heading_roadmap') }}</span></h3>
+    <p><span data-i18n="development.the_development_of_musicchain_is_an_ongoing_process_here">{{ _('development.the_development_of_musicchain_is_an_ongoing_process_here') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="development.phase_1_platform_launch">{{ _('development.phase_1_platform_launch') }}</span></strong><span data-i18n="development.the_initial_launch_of_the_musicchain_platform_with_core">{{ _('development.the_initial_launch_of_the_musicchain_platform_with_core') }}</span></li>
+        <li><strong><span data-i18n="development.phase_2_smart_contract_integration">{{ _('development.phase_2_smart_contract_integration') }}</span></strong><span data-i18n="development.full_integration_of_smart_contracts_for_automated_royal">{{ _('development.full_integration_of_smart_contracts_for_automated_royal') }}</span></li>
+        <li><strong><span data-i18n="development.phase_3_creator_tools">{{ _('development.phase_3_creator_tools') }}</span></strong><span data-i18n="development.development_of_advanced_tools_for_creators_to_manage_th">{{ _('development.development_of_advanced_tools_for_creators_to_manage_th') }}</span></li>
+        <li><strong><span data-i18n="development.phase_4_decentralized_governance">{{ _('development.phase_4_decentralized_governance') }}</span></strong><span data-i18n="development.introduction_of_decentralized_governance_features_allow">{{ _('development.introduction_of_decentralized_governance_features_allow') }}</span></li>
+        <li><strong><span data-i18n="development.phase_5_cross_platform_integration">{{ _('development.phase_5_cross_platform_integration') }}</span></strong><span data-i18n="development.integration_with_other_decentralized_platforms_and_musi">{{ _('development.integration_with_other_decentralized_platforms_and_musi') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_contributing">{{ _('development.heading_contributing') }}</span></h3>
+    <p><span data-i18n="development.musicchain_is_an_open_source_project_and_we_welcome_cont">{{ _('development.musicchain_is_an_open_source_project_and_we_welcome_cont') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="development.github_repository">{{ _('development.github_repository') }}</span></strong> <span data-i18n="development.visit_our">{{ _('development.visit_our') }}</span> <a href="https://github.com/I3lackout/MusicChainIThree" target="_blank" rel="noopener"><span data-i18n="development.github_repository">{{ _('development.github_repository') }}</span></a><span data-i18n="development.to_access_the_source_code_report_bugs_and_contribute_to">{{ _('development.to_access_the_source_code_report_bugs_and_contribute_to') }}</span></li>
+        <li><strong><span data-i18n="development.bug_reports">{{ _('development.bug_reports') }}</span></strong><span data-i18n="development.if_you_encounter_any_bugs_or_issues_please_submit_a_bug">{{ _('development.if_you_encounter_any_bugs_or_issues_please_submit_a_bug') }}</span></li>
+        <li><strong><span data-i18n="development.feature_requests">{{ _('development.feature_requests') }}</span></strong><span data-i18n="development.we_value_feedback_from_the_community_if_you_have_any_id">{{ _('development.we_value_feedback_from_the_community_if_you_have_any_id') }}</span></li>
+        <li><strong><span data-i18n="development.development_documentation">{{ _('development.development_documentation') }}</span></strong><span data-i18n="development.our_comprehensive_development_documentation_is_availabl">{{ _('development.our_comprehensive_development_documentation_is_availabl') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_community">{{ _('development.heading_community') }}</span></h3>
+    <p><span data-i18n="development.musicchain_is_powered_by_a_vibrant_and_active_community">{{ _('development.musicchain_is_powered_by_a_vibrant_and_active_community') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="development.discord">{{ _('development.discord') }}</span></strong> <span data-i18n="development.join_our_official">{{ _('development.join_our_official') }}</span> <a href="https://discord.gg/Eqpu63UK9D" target="_blank" rel="noopener"><span data-i18n="development.discord_server">{{ _('development.discord_server') }}</span></a><span data-i18n="development.to_chat_with_other_community_members_ask_questions_and_g">{{ _('development.to_chat_with_other_community_members_ask_questions_and_g') }}</span></li>
+        <li><strong><span data-i18n="development.twitter">{{ _('development.twitter') }}</span></strong> <span data-i18n="development.follow_us_on">{{ _('development.follow_us_on') }}</span> <a href="https://twitter.com/musicchain" target="_blank" rel="noopener"><span data-i18n="development.twitter">{{ _('development.twitter') }}</span></a> <span data-i18n="development.for_updates_and_news_about_the_platform">{{ _('development.for_updates_and_news_about_the_platform') }}</span></li>
+        <li><strong><span data-i18n="development.reddit">{{ _('development.reddit') }}</span></strong> <span data-i18n="development.participate_in_discussions_and_share_ideas_on_our">{{ _('development.participate_in_discussions_and_share_ideas_on_our') }}</span> <a href="https://reddit.com/r/musicchain" target="_blank" rel="noopener"><span data-i18n="development.reddit_community">{{ _('development.reddit_community') }}</span></a>.</li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="development.heading_learn_more">{{ _('development.heading_learn_more') }}</span></h3>
+    <p><span data-i18n="development.to_dive_deeper_into_the_technical_details_of_musicchain">{{ _('development.to_dive_deeper_into_the_technical_details_of_musicchain') }}</span></p>
+    <ul>
+        <li><a href="/whitepaper" target="_blank"><span data-i18n="development.read_the_musicchain_whitepaper">{{ _('development.read_the_musicchain_whitepaper') }}</span></a></li>
+        <li><a href="/developer-docs" target="_blank"><span data-i18n="development.visit_developer_documentation">{{ _('development.visit_developer_documentation') }}</span></a></li>
+    </ul>
+
+</div>
+{% endblock %}

@@ -1,0 +1,205 @@
+/* I³ank embed — bottom strip on MusicChain balances (/musicchainiThree) */
+
+.i3ank-balance-embed {
+  margin-top: 2rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid rgba(245, 215, 110, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(24, 18, 8, 0.92), rgba(8, 14, 24, 0.95));
+  box-shadow: 0 0 28px rgba(245, 215, 110, 0.1);
+}
+
+.i3ank-embed-lead {
+  font-size: 0.9rem;
+  color: #b8bcc0;
+  margin: 0.35rem 0 0.85rem;
+  line-height: 1.45;
+}
+
+.i3ank-embed-link {
+  color: #7ee8fa;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.i3ank-embed-link:hover {
+  text-decoration: underline;
+}
+
+.i3ank-embed-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+  color: #7df9a8;
+  margin-bottom: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(126, 232, 250, 0.15);
+}
+
+.i3ank-embed-arrow {
+  opacity: 0.45;
+}
+
+.i3ank-embed-bridge {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.i3ank-embed-cell {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.i3ank-embed-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  margin-bottom: 0.2rem;
+}
+
+.i3ank-embed-value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.i3ank-embed-health {
+  display: block;
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #7df9a8;
+  margin-top: 0.2rem;
+}
+
+.i3ank-embed-knob {
+  display: block;
+  font-size: 0.72rem;
+  color: #f5d76e;
+  margin-top: 0.15rem;
+}
+
+.i3ank-embed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  color: #9aa0a6;
+}
+
+.i3ank-embed-meta strong {
+  color: #e8e6e3;
+}
+
+.i3ank-embed-rec {
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid rgba(245, 215, 110, 0.55);
+  background: rgba(245, 215, 110, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+.i3ank-embed-rec h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+}
+
+.i3ank-embed-rec p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.i3ank-embed-rec code {
+  font-size: 0.82rem;
+  color: #f5d76e;
+}
+
+.i3ank-embed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.i3ank-embed-btn {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(126, 232, 250, 0.35);
+  background: rgba(126, 232, 250, 0.08);
+  color: #e8f4ff;
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.i3ank-embed-btn:hover {
+  background: rgba(126, 232, 250, 0.18);
+}
+
+.i3ank-embed-btn-gold {
+  border-color: rgba(245, 215, 110, 0.5);
+  background: rgba(245, 215, 110, 0.1);
+  color: #f5d76e;
+}
+
+.i3ank-embed-btn-admin {
+  border-color: rgba(255, 138, 128, 0.45);
+  color: #ff8a80;
+}
+
+.i3ank-embed-foot {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+}
+
+.i3ank-embed-equiv {
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 215, 110, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.i3ank-embed-equiv h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+}
+
+.i3ank-embed-equiv-grid {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.i3ank-embed-equiv-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  align-items: baseline;
+}
+
+.i3ank-embed-equiv-row em {
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.i3ank-embed-equiv-negative strong:first-of-type {
+  color: #ff8a80;
+}
+
+.i3ank-embed-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.76rem;
+  color: #7ee8fa;
+}

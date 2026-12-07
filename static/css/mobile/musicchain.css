@@ -1,0 +1,124 @@
+/**
+ * Mobile overrides for musicchain — app-style economy view
+ */
+@import url('interaction_economy_shell.css');
+
+body.mc-mobile-web .MusicChain,
+body.mc-mobile-web #Headline-MusicChain {
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  text-align: center;
+}
+
+body.mc-mobile-web .resource-grid,
+body.mc-mobile-web .token-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body.mc-mobile-web .MusicChain-p,
+body.mc-mobile-web .MusicChain-p2 {
+  font-size: 0.95rem;
+  padding-inline: var(--mc-mobile-gutter, 12px);
+}
+
+body.mc-mobile-web .MusicChainSearch {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web .MusicChainSearch input {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+body.mc-mobile-web .musicchain-table-scroll,
+body.mc-mobile-web .musicchain-tracks-table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.mc-mobile-web .musicchain-listenings-table.TrackListenedClass {
+  display: table !important;
+  table-layout: auto !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  font-size: clamp(0.68rem, 2.8vw, 0.82em) !important;
+}
+
+body.mc-mobile-web .musicchain-listenings-table th,
+body.mc-mobile-web .musicchain-listenings-table td {
+  white-space: normal !important;
+  vertical-align: top !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+body.mc-mobile-web .musicchain-listenings-table th.breakdown-element,
+body.mc-mobile-web .musicchain-listenings-table td.breakdown-element,
+body.mc-mobile-web .musicchain-listenings-table .listener-breakdown,
+body.mc-mobile-web .musicchain-listenings-table .artist-breakdown,
+body.mc-mobile-web .mc-mobile-musicchain-page .live-artist-breakdown,
+body.mc-mobile-web .mc-mobile-musicchain-page .ad-viewer-breakdown,
+body.mc-mobile-web .mc-mobile-musicchain-page .ad-advertiser-breakdown,
+body.mc-mobile-web .mc-mobile-musicchain-page td.td-c-cyan:has(.resource-row) {
+  min-width: 10.75rem !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+body.mc-mobile-web .musicchain-listenings-table .resource-row,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row {
+  display: block;
+  margin-bottom: 0.4rem;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+}
+
+body.mc-mobile-web .musicchain-listenings-table .resource-row:last-child,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row:last-child {
+  margin-bottom: 0;
+}
+
+body.mc-mobile-web .musicchain-listenings-table .resource-row small,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.68rem !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+}
+
+body.mc-mobile-web .musicchain-listenings-table .mccc-c-span,
+body.mc-mobile-web .musicchain-listenings-table .fuel-c-span,
+body.mc-mobile-web .musicchain-listenings-table .gas-c-span,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row .mccc-c-span,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row .fuel-c-span,
+body.mc-mobile-web .mc-mobile-musicchain-page .resource-row .gas-c-span {
+  font-size: 0.74rem !important;
+  white-space: normal !important;
+  word-break: break-word;
+}
+
+body.mc-mobile-web .mc-mobile-musicchain-page #liveSessionsTable,
+body.mc-mobile-web .mc-mobile-musicchain-page #liveViewerTable,
+body.mc-mobile-web .mc-mobile-musicchain-page #adsListeningsTable,
+body.mc-mobile-web .mc-mobile-musicchain-page table.TrackListenedClass {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+}
+
+body.mc-mobile-web .mc-mobile-musicchain-page #liveSessionsTable th,
+body.mc-mobile-web .mc-mobile-musicchain-page #liveSessionsTable td,
+body.mc-mobile-web .mc-mobile-musicchain-page #liveViewerTable th,
+body.mc-mobile-web .mc-mobile-musicchain-page #liveViewerTable td,
+body.mc-mobile-web .mc-mobile-musicchain-page #adsListeningsTable th,
+body.mc-mobile-web .mc-mobile-musicchain-page #adsListeningsTable td {
+  white-space: normal !important;
+  vertical-align: top !important;
+}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+    <!-- Display Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else ('warning' if category == 'warning' else 'danger') }}" style="color: {{ '#25d32b' if category == 'success' else ('#ff9800' if category == 'warning' else '#ff4444') }}; font-weight: bold; margin: 10px auto; max-width: 600px; padding: 12px; border: 1px solid currentColor; border-radius: 8px; background: rgba(0,0,0,0.5); text-align: center;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if mobile_web_view and success_message %}
+    <div class="alert alert-success" style="color: rgb(0, 255, 0); margin: 10px auto; max-width: 600px; text-align: center;">
+        {{ success_message }}
+    </div>
+    {% elif mobile_web_view and error_message %}
+    <div class="alert alert-danger" style="color: red; margin: 10px auto; max-width: 600px; text-align: center;">
+        {{ error_message }}
+    </div>
+    {% endif %}
+<br>
+<h1>📱✅ MusicChain-Verify Mobile Phone ✅📱</h1>
+<br>
+<div class="td-c-yellow border-radius13px" id="Width73P">
+    <br>
+    <h2>Verify Mobile Phone Number</h2>
+    <p>A verification code has been dispatched for: <b class="p-c-orange">{{ phone_number }}</b></p>
+    {% if user and user.telegram_verified %}
+    <p style="color: #29b6f6; font-size: 0.95em;">
+        ✈️ <b>Telegram Delivery Active:</b> The 6-digit code has also been sent to your Telegram app via bot <a href="https://t.me/iThreeVerifyBot" target="_blank" style="color: #29b6f6; text-decoration: underline;">@iThreeVerifyBot</a>.
+    </p>
+    {% endif %}
+
+    {% if dev_code %}
+    <div style="background: rgba(255, 152, 0, 0.12); border: 1px solid #ff9800; border-radius: 8px; padding: 12px; margin: 15px auto; max-width: 480px;">
+        <strong style="color: #ff9800;">⚙️ Development / Local Mode:</strong><br>
+        <span style="color: #ccc; font-size: 0.9em;">SMS gateway is not configured in <code>.env</code>. Your code is:</span><br>
+        <div style="margin-top: 8px;">
+            <code style="font-size: 1.5em; letter-spacing: 4px; color: #25d32b; font-weight: bold; background: #111; padding: 4px 12px; border-radius: 6px; border: 1px solid #333;">{{ dev_code }}</code>
+        </div>
+    </div>
+    {% endif %}
+
+    <p>Please enter the 6-digit code below to verify your phone number.</p>
+    <br>
+    <form method="POST" class="td-c-yellow border-radius13px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="verification_code" class="overlined">Enter 6-digit verification code:</label><br><br>
+        <input type="text" name="verification_code" placeholder="123456" required pattern="[0-9]{6}" maxlength="6" title="Enter the 6-digit code sent to your phone" style="font-size: 1.2em; text-align: center; letter-spacing: 3px; max-width: 200px;">
+        <br>
+        <br>
+        <button type="submit" class="btnbtn-success">Verify Phone Number</button>
+        <br>
+    </form>
+    <br>
+    <p>Didn't receive the code? <a href="{{ url_for('resend_phone_verification') }}" style="color: #25d32b; font-weight: bold;">[Resend Verification Code]</a></p>
+    {% if not (user and user.telegram_verified) %}
+    <p style="font-size: 0.88em; color: #888; margin-top: 5px;">
+        Want instant free codes on your phone? <a href="{{ url_for('telegram_verification.telegram_settings') }}" style="color: #29b6f6;">[Connect Telegram Bot]</a>
+    </p>
+    {% endif %}
+    <br>
+</div></div>
+
+{% endblock %}

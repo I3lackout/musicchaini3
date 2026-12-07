@@ -1,0 +1,11 @@
+{% if track.thermal_badge %}
+<span class="track-thermal-badge {{ thermal_badge_class | default("") }}"
+      data-thermal-state="{{ track.thermal_state }}"
+      aria-label="{{ track.thermal_badge }} · {{ track.thermal_pressure_name }} · {{ track.thermal_velocity_name }} {{ track.thermal_direction }}">
+      <span>{{ track.thermal_badge }}</span>
+      {% if track.thermal_pressure_name and track.thermal_velocity_name %}
+      <span class="track-thermal-terms">🔊 {{ track.thermal_pressure_name }}</span>
+      <span class="track-thermal-terms">{{ track.thermal_velocity_name }} {{ track.thermal_direction }}</span>
+      {% endif %}
+</span>
+{% endif %}

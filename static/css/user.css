@@ -1,0 +1,848 @@
+/*.success-msg {
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.error-msg {
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* === MOBILE ONLY STYLING === */
+@media (max-width: 767px) {
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* dark bg looks better on mobile */
+    color: #fff;
+    font-size: 16px !important;
+  }
+
+  .Headline {
+    font-size: 1.6rem;
+    margin: 10px 0;
+    text-align: center;
+    display: block;
+  }
+
+  p {
+    display: block;
+  }
+
+  .Profile-Background-Picture {
+    display: block;
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    height: clamp(140px, 42vw, 240px);
+    margin: 0 auto 14px;
+    margin-left: 0;
+    border-radius: 12px;
+  }
+
+  .Profile-Background-Picture .BackgroundPicture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .Profile-Background-Overlay {
+    display: block;
+    left: 0;
+  }
+
+  .Profile-Picture {
+    justify-content: center;
+    display: block;
+  }
+  .ProfilePictureWrapper img,
+  .ProfilePicture {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: block;
+  }
+
+  #pinteraction-container,
+  #User-Stats,
+  .Counts1, .Counts2,
+  .Generations,
+  #pinteraction-history,
+  .Social-Icons-Wrapper,
+  #Profile-Navigation4,
+  #Profile-Navigation5,
+  #pinteraction-feedback,
+  .biography {
+    display: block;
+    width: 94%;
+    margin: 15px auto;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(20,20,20,0.8);
+    text-align: center !important;
+    font-size: 17px !important;
+  }
+
+  #pinteraction-history li.font-size-17 {
+    font-size: 17px !important;
+  }
+
+/* More specific rule to override any other CSS */
+div#pinteraction-history ul li.font-size-17 {
+    font-size: 17px !important;
+  }
+
+  #pinteraction-type, #pinteraction-button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 5px solid rgb(255, 106, 0);
+    background: rgb(0, 255, 0);
+  }
+
+  #pinteraction-button {
+    background: rgb(0, 255, 0);
+    color: #fff;
+    font-weight: bold;
+        border: 5px solid rgb(255, 106, 0);
+  }
+
+  .Track-Count {
+    margin: 4px 0;
+  }
+
+  .Social-Icons-Wrapper ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 0;
+    justify-content: center;
+  }
+  .Social-Icons-Wrapper li {
+    list-style: none;
+  }
+  .Social-Icons-Wrapper img {
+    width: 32px;
+    height: 32px;
+  }
+
+  #Profile-Navigation4, #Profile-Navigation5 {
+    text-align: center;
+  }
+  #Profile-Navigation4 a, #Profile-Navigation5 a {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 10px;
+    background: #222;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .biography-I {
+    margin: 6px 0;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+/* Hide on desktop */
+.mobile-only-pmc {
+  display: none;
+}
+
+/* === MOBILE ONLY STYLING FOR PMC === */
+@media (max-width: 767px) {
+    .PMC {
+        display: none;
+    }
+  .mobile-only-pmc {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    background: #000;
+    color: #fff;
+  }
+
+  .Track-List {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .track {
+    background: rgba(25, 25, 25, 0.9);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+
+  .track img {
+    width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .PMC-Header {
+    margin: 0px 0;
+    text-align: center;
+  }
+  .PMC-Header p {
+    margin: 0px 0;
+  }
+
+  .PMC-Body {
+    margin-top: 10px;
+  }
+
+  /* Responsive video */
+  .video-container {
+    width: 100%;
+    height: auto;
+  }
+  .video-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  /* Waveform */
+  .waveform-container {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  /* Playtime */
+  .playtime-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 0.9rem;
+  }
+
+  /* Controls */
+  .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .player-controls button {
+    flex: 1 1 45%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    color: #fff;
+    background: #ff0000;
+  }
+
+  .like-button, .repost-button, .follow-button,
+  .download-button, .comment-button, .favourite, .unfavourite {
+    display: inline-block;
+    width: 48%;
+    margin: 0px 0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: none;
+    background: #222;
+    color: yellow;
+  }
+
+  /* Footer */
+  .PMC-Footer {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .Footer-Button2 {
+    display: inline-block;
+    margin: 0px 0px;
+    padding: 0px 0px;
+    border-radius: 6px;
+    background: #111;
+    color: #0f0;
+  }
+
+}
+/* Fixed footer player */
+@media (max-width: 767px) {
+.footer-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-top: 2px solid #333;
+  z-index: 9999;
+}
+
+/* Track info */
+.footer-track-info {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.footer-track-info .title {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ff5100;
+}
+.footer-track-info .artist {
+  font-size: 0.85rem;
+  color: #0f0;
+}
+
+/* Controls */
+.footer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.footer-controls button {
+  background: #222;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Progress bar */
+.progress-container {
+  width: 90%;
+  margin: 8px auto;
+}
+.progress-container input[type=range] {
+  width: 100%;
+}
+}
+/* Hide the big PMC audio/video players */
+@media (max-width: 767px) {
+  .mobile-only-pmc .PMC-Body video,
+  .mobile-only-pmc .PMC-Body audio,
+  .mobile-only-pmc .waveform-container {
+    display: none !important;
+  }
+}
+
+/* === DYNAMICAL SECTION-PULSED-ZOOM-IN EFFECT === */
+@keyframes pulsedZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02) translateY(-5px);
+  }
+  70% {
+    transform: scale(0.98) translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.section-pulsed-zoom-in {
+  opacity: 0;
+  animation: pulsedZoomIn 0.8s ease-out forwards;
+}
+
+/* Staggered animation delays for sections */
+.section-pulsed-zoom-in:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.section-pulsed-zoom-in:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.section-pulsed-zoom-in:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.section-pulsed-zoom-in:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.section-pulsed-zoom-in:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.section-pulsed-zoom-in:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.section-pulsed-zoom-in:nth-child(7) {
+  animation-delay: 0.7s;
+}
+.section-pulsed-zoom-in:nth-child(8) {
+  animation-delay: 0.8s;
+}
+.section-pulsed-zoom-in:nth-child(9) {
+  animation-delay: 0.9s;
+}
+.section-pulsed-zoom-in:nth-child(10) {
+  animation-delay: 1.0s;
+}
+
+/* Apply to specific sections */
+#User-Stats,
+.Counts1,
+.Counts2,
+#Profile-Navigation4,
+#Profile-Navigation5,
+#pinteraction-feedback,
+#trackblocks-section,
+#followers-section,
+#i3log-section,
+.musicchain-description-section,
+.promotion-section,
+.kai-chat-section {
+  opacity: 0;
+  animation: pulsedZoomIn 0.8s ease-out forwards;
+}
+
+/* Staggered delays for user.html sections */
+#User-Stats {
+  animation-delay: 0.1s;
+}
+.Counts1 {
+  animation-delay: 0.2s;
+}
+.Counts2 {
+  animation-delay: 0.3s;
+}
+#Profile-Navigation4 {
+  animation-delay: 0.4s;
+}
+#Profile-Navigation5 {
+  animation-delay: 0.5s;
+}
+#pinteraction-feedback {
+  animation-delay: 0.6s;
+}
+#trackblocks-section {
+  animation-delay: 0.7s;
+}
+#followers-section {
+  animation-delay: 0.8s;
+}
+
+/* Staggered delays for MusicChain_user.html sections */
+#User-Stats.musicchain-user {
+  animation-delay: 0.1s;
+}
+.Counts1.musicchain-user {
+  animation-delay: 0.2s;
+}
+.Counts2.musicchain-user {
+  animation-delay: 0.3s;
+}
+#Profile-Navigation4.musicchain-user {
+  animation-delay: 0.4s;
+}
+#Profile-Navigation5.musicchain-user {
+  animation-delay: 0.5s;
+}
+#i3log-section {
+  animation-delay: 0.6s;
+}
+.musicchain-description-section {
+  animation-delay: 0.7s;
+}
+.promotion-section {
+  animation-delay: 0.8s;
+}
+.kai-chat-section {
+  animation-delay: 0.9s;
+}
+
+/* === User profile + library tracks — thermo below player (full width) === */
+#tracks-section .PMC {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 1230px;
+  overflow: visible;
+}
+
+#tracks-section .PMC .track {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  clear: both;
+  margin: 0 auto 1.5rem;
+}
+
+#tracks-section .PMC-Body {
+  max-height: none !important;
+  overflow: visible;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.track-thermo-field,
+.user-profile-track-field {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  clear: both;
+  margin: 0;
+  padding: 16px 20px 20px;
+  border-top: 1px solid rgba(125, 249, 255, 0.12);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.user-profile-track-field .track-soul-panel,
+.user-profile-track-field .mc-energy-field,
+.user-profile-track-field .mc-analytics-dashboard,
+.track-thermo-field .track-soul-panel,
+.track-thermo-field .mc-energy-field,
+.track-thermo-field .mc-analytics-dashboard {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.user-profile-track-field .mc-analytics-dashboard {
+  overflow-x: auto;
+}
+
+.user-profile-track-field .mc-field {
+  min-width: 0;
+}
+
+.user-profile-track-field h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+@media (max-width: 767px) {
+  .user-profile-track-field {
+    padding: 12px 10px 14px;
+  }
+}
+
+/* === Desktop user profile layout (replaces legacy absolute positioning) === */
+@media (min-width: 768px) {
+  body:not(.mc-mobile-web) .user-profile-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Headline-Div {
+    position: static;
+    top: auto;
+    left: auto;
+    margin: 16px 0;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Headline {
+    position: static;
+    left: auto;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-hero {
+    position: relative;
+    margin: 0 0 88px;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Profile-Background-Picture {
+    position: relative;
+    top: auto;
+    margin-left: 0;
+    width: 100%;
+    height: clamp(280px, 38vw, 420px);
+    max-height: none;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Profile-Background-Overlay {
+    left: 0;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Profile-Picture {
+    position: absolute;
+    left: 32px;
+    top: 16px;
+    bottom: auto;
+    z-index: 12;
+    margin: 0;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .ProfilePicture {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 180px;
+    height: 180px;
+    display: block;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-container {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    left: auto;
+    z-index: 15;
+    background: rgba(0, 0, 0, 0.78);
+    padding: 12px 16px;
+    border-radius: 13px;
+    border: 2px solid rgba(0, 255, 0, 0.6);
+    min-width: 220px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-type,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-button {
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    display: block;
+    width: 100%;
+    margin: 8px 0 0;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-type:hover,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-button:hover,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-type:focus,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-button:focus {
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-balances {
+    margin: 8px 0 20px;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Generations {
+    position: static;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 16px 20px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-stats-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    gap: 20px;
+    margin: 20px 0;
+    align-items: start;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #User-Stats {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Counts1 {
+    position: static;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Counts1 > br {
+    display: none;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Counts2 {
+    position: static;
+    bottom: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Track-Count-Wrapper1,
+  body:not(.mc-mobile-web) .user-profile-page .Track-Count-Wrapper2,
+  body:not(.mc-mobile-web) .user-profile-page .Track-Count-Wrapper3 {
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    opacity: 1;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons-Wrapper {
+    position: static;
+    left: auto;
+    bottom: auto;
+    opacity: 1;
+    margin: 20px 0;
+    padding: 12px 16px;
+    border-radius: 13px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons-Wrapper ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    position: static;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons-Wrapper li {
+    position: static;
+    list-style: none;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons1,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons2,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons3,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons4,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons5,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons6,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons7,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons8,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons9,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons10,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons11,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons12,
+  body:not(.mc-mobile-web) .user-profile-page .Social-Icons13 {
+    position: static;
+    left: auto;
+    bottom: auto;
+    width: 52px;
+    height: 52px;
+    display: block;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-nav {
+    margin: 20px 0;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #Profile-Navigation4,
+  body:not(.mc-mobile-web) .user-profile-page #Profile-Navigation5 {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding: 8px 0;
+    margin: 12px 0;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .smooth-jump-nav,
+  body:not(.mc-mobile-web) .user-profile-page #smooth-jump-nav {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-feedback {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px auto;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-feedback:hover,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-feedback:focus,
+  body:not(.mc-mobile-web) .user-profile-page #pinteraction-feedback::after {
+    position: static;
+    top: auto;
+    left: auto;
+  }
+
+  body:not(.mc-mobile-web) .user-profile-page .biography {
+    position: static;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px auto;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) #tracks-section.Tracks {
+    position: static;
+    top: auto;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) #trackblocks-section {
+    position: static;
+    top: auto;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  body:not(.mc-mobile-web) #followers-section,
+  body:not(.mc-mobile-web) #followers-section.followers-section {
+    position: static;
+    top: auto;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="nodes.network_nodes">{{ _('nodes.network_nodes') }}</span></h2>
+    <p><span data-i18n="nodes.blockchain_network_nodes_and_validator_information">{{ _('nodes.blockchain_network_nodes_and_validator_information') }}</span></p>
+    
+    <div class="node-stats">
+        <h3><span data-i18n="nodes.node_statistics">{{ _('nodes.node_statistics') }}</span></h3>
+        <p><span data-i18n="nodes.total_nodes_23">{{ _('nodes.total_nodes_23') }}</span></p>
+        <p><span data-i18n="nodes.active_nodes_21">{{ _('nodes.active_nodes_21') }}</span></p>
+        <p><span data-i18n="nodes.validator_nodes_7">{{ _('nodes.validator_nodes_7') }}</span></p>
+    </div>
+    
+    <div class="node-list">
+        <h3><span data-i18n="nodes.active_nodes">{{ _('nodes.active_nodes') }}</span></h3>
+        <ul>
+            <li><span data-i18n="nodes.node_1_validator_online">{{ _('nodes.node_1_validator_online') }}</span></li>
+            <li><span data-i18n="nodes.node_2_regular_online">{{ _('nodes.node_2_regular_online') }}</span></li>
+            <li><span data-i18n="nodes.node_3_validator_online">{{ _('nodes.node_3_validator_online') }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

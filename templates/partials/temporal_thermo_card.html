@@ -1,0 +1,101 @@
+{% set tt = temporal_thermo or {} %}
+<div id="temporal-thermo-panel" class="section-box" style="margin: 1.25rem auto; max-width: 960px; border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 14px; padding: 1.25rem 1.5rem; background: rgba(10, 14, 24, 0.88); text-align: left;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+    <div>
+      <h3 style="margin: 0; color: #00e5ff; font-size: 1.2rem;">🌡️ i+3 — Temporal ThermoBoost (310 min)</h3>
+      <small style="color: rgba(255,255,255,0.72);">
+        Consistency-regulated Claim &amp; 3-Day GEN amplification · Humane grace windows ({{ (tt.tolerance or {}).get('daily_plateau_hours', '20h–32h') }} Daily · {{ (tt.tolerance or {}).get('gen_plateau_hours', '72h–96h') }} GEN)
+      </small>
+    </div>
+    <div style="padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid rgba(255, 200, 87, 0.55); background: rgba(255, 200, 87, 0.12); color: #ffc857; font-weight: 700; font-size: 0.9rem;">
+      {{ tt.get('band_label', 'Stable') }} ·
+      {% if tt.get('active') %}
+        Active +{{ "%.2f"|format(tt.get('active_combined_boost_pct', 0.0)) }}%
+      {% else %}
+        Next up to +{{ "%.2f"|format(tt.get('next_combined_boost_pct', 12.50)) }}%
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
+    <div style="padding: 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+      <div style="font-size: 0.8rem; color: rgba(255,255,255,0.65);">Daily Claim Window (310m)</div>
+      <div style="font-size: 1.15rem; font-weight: 700; color: #7df9ff;">
+        {% if tt.get('daily_active') %}
+          +{{ "%.2f"|format(tt.get('active_daily_boost_pct', 0.0)) }}% · {{ tt.get('daily_remaining_label') }} left
+        {% else %}
+          Next: +{{ "%.2f"|format(tt.get('next_daily_boost_pct', 5.00)) }}% ({{ "%.0f"|format(tt.get('daily_consistency_pct', 50.0)) }}% consistency)
+        {% endif %}
+      </div>
+    </div>
+    <div style="padding: 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+      <div style="font-size: 0.8rem; color: rgba(255,255,255,0.65);">3-Day GEN Window (310m)</div>
+      <div style="font-size: 1.15rem; font-weight: 700; color: #ffd166;">
+        {% if tt.get('gen_active') %}
+          +{{ "%.2f"|format(tt.get('active_gen_boost_pct', 0.0)) }}% · {{ tt.get('gen_remaining_label') }} left
+        {% else %}
+          Next: +{{ "%.2f"|format(tt.get('next_gen_boost_pct', 7.50)) }}% ({{ "%.0f"|format(tt.get('gen_consistency_pct', 50.0)) }}% consistency)
+        {% endif %}
+      </div>
+    </div>
+    <div style="padding: 0.75rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+      <div style="font-size: 0.8rem; color: rgba(255,255,255,0.65);">Combined Ceiling (1.154× Cap)</div>
+      <div style="font-size: 1.15rem; font-weight: 700; color: #4ade80;">
+        {% if tt.get('active') %}
+          +{{ "%.2f"|format(tt.get('active_combined_boost_pct', 0.0)) }}% active now
+        {% else %}
+          9.60% min · 12.50% stable · 15.40% max
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <details style="margin-top: 0.5rem;">
+    <summary style="cursor: pointer; color: #00e5ff; font-weight: 600; font-size: 0.92rem;">
+      🎛️ Open Temporal Thermo Simulator (±1.45 pp · 0% – 15.40% max)
+    </summary>
+    <div style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+        <label style="display: block; color: rgba(255,255,255,0.85); font-size: 0.88rem;">
+          Daily Claim Temporal Thermo: <strong id="ttSimDailyLabel">{{ "%.0f"|format(tt.get('daily_consistency_pct', 50.0)) }}%</strong>
+          <input id="ttSimDailyRange" type="range" min="0" max="100" step="1" value="{{ tt.get('daily_consistency_pct', 50.0)|int }}" style="width: 100%; margin-top: 0.35rem;">
+        </label>
+        <label style="display: block; color: rgba(255,255,255,0.85); font-size: 0.88rem;">
+          3-Day GEN Temporal Thermo: <strong id="ttSimGenLabel">{{ "%.0f"|format(tt.get('gen_consistency_pct', 50.0)) }}%</strong>
+          <input id="ttSimGenRange" type="range" min="0" max="100" step="1" value="{{ tt.get('gen_consistency_pct', 50.0)|int }}" style="width: 100%; margin-top: 0.35rem;">
+        </label>
+      </div>
+      <p style="margin: 0.75rem 0 0; font-size: 0.92rem; color: rgba(255,255,255,0.9);">
+        Claim Boost <strong id="ttSimDailyBoost" style="color: #7df9ff;">+5.00%</strong> ·
+        GEN Boost <strong id="ttSimGenBoost" style="color: #ffd166;">+7.50%</strong> ·
+        Combined active ThermoBoost <strong id="ttSimCombinedBoost" style="color: #4ade80;">+12.50%</strong>
+        <small style="color: rgba(255,255,255,0.6);">(310 min independent windows · hard cap +15.40%)</small>
+      </p>
+    </div>
+  </details>
+</div>
+<script>
+(function () {
+  var dSlider = document.getElementById("ttSimDailyRange");
+  var gSlider = document.getElementById("ttSimGenRange");
+  if (!dSlider || !gSlider) return;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function updateSim() {
+    var dPct = Number(dSlider.value || 0);
+    var gPct = Number(gSlider.value || 0);
+    var dNorm = clamp(dPct / 100.0, 0, 1);
+    var gNorm = clamp(gPct / 100.0, 0, 1);
+    var dBoost = clamp(5.0 + 1.45 * (2.0 * dNorm - 1.0), 3.55, 6.45);
+    var gBoost = clamp(7.5 + 1.45 * (2.0 * gNorm - 1.0), 6.05, 8.95);
+    var comb = clamp(dBoost + gBoost, 9.60, 15.40);
+    document.getElementById("ttSimDailyLabel").textContent = dPct + "%";
+    document.getElementById("ttSimGenLabel").textContent = gPct + "%";
+    document.getElementById("ttSimDailyBoost").textContent = "+" + dBoost.toFixed(2) + "%";
+    document.getElementById("ttSimGenBoost").textContent = "+" + gBoost.toFixed(2) + "%";
+    document.getElementById("ttSimCombinedBoost").textContent = "+" + comb.toFixed(2) + "%";
+  }
+  dSlider.addEventListener("input", updateSim);
+  gSlider.addEventListener("input", updateSim);
+  updateSim();
+})();
+</script>

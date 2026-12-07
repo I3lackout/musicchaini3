@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_intelligence_cards.css') }}?v=20261128spotlightheading">
+<section class="i3-spotlight" id="i3-spotlight" aria-label="Spotlight">
+  <div class="i3-spotlight-head">
+    <h2>Spotlight</h2>
+  </div>
+  {% if spotlights %}
+  <div class="i3-spotlight-row">
+    {% for track in spotlights %}
+      {% set ti_title = track.title %}
+      {% set ti_creator = track.artistname %}
+      {% set ti_intel = track.intel if track.intel is defined else none %}
+      {% set ti_mccc_fallback = track.mccc if track.mccc is defined else 0 %}
+      {% set ti_playtime_fallback = track.playtime if track.playtime is defined else 0 %}
+      {% set ti_interactions_fallback = ((track.like_count | default(0, true)) | int) + ((track.boost_count | default(0, true)) | int) + ((track.comment_count | default(0, true)) | int) + ((track.downloads_count | default(0, true)) | int) + ((track.track_followers_count | default(0, true)) | int) %}
+      {% set ti_video_clip_url = track.video_clip_url %}
+      {% set ti_uploader = none %}
+      {% set ti_show_play_hint = false %}
+      {% set _sub = namespace(parts=[]) %}
+      {% if track.bpm %}{% set _sub.parts = _sub.parts + [track.bpm ~ ' BPM'] %}{% endif %}
+      {% if track.energy is not none %}{% set _sub.parts = _sub.parts + [track.energy ~ '% energy'] %}{% endif %}
+      {% if track.mood_tag %}{% set _sub.parts = _sub.parts + [track.mood_tag] %}{% endif %}
+      {% set ti_subline = _sub.parts | join(' · ') %}
+      {% if track.track_image_filename and track.track_image_filename != 'default_cover.jpg' and not track.track_image_filename.startswith('img/') %}
+        {% set ti_image_url = url_for('static', filename='uploads/' ~ track.track_image_filename) %}
+      {% else %}
+        {% set ti_image_url = url_for('static', filename='img/default_cover.jpg') %}
+      {% endif %}
+      <a class="i3-spotlight-card ti-card" href="{{ url_for('track', track_id=track.id, track_title=track.encoded_title) }}">
+        <div class="ti-card-head">
+          <span class="ti-card-eyebrow">⚡ Spotlight · Track Intelligence V1</span>
+          <span class="ti-card-badges">
+            {% if track.genre %}<span class="ti-pill">🏷️ {{ track.genre }}</span>{% endif %}
+            <span class="ti-pill {{ 'ti-pill--paid' if track.source == 'paid' else 'ti-pill--algo' }}">{{ 'Paid' if track.source == 'paid' else 'Algorithm' }}</span>
+          </span>
+        </div>
+
+        {% include 'partials/track_intelligence_card_body.html' %}
+
+        {% if track.reason or track.video_clip_url %}
+        <div class="ti-card-foot">
+          {% if track.reason %}<span>{{ track.reason }}</span>{% endif %}
+          {% if track.video_clip_url %}<span class="i3-spotlight-hint">hover to peek the reel</span>{% endif %}
+        </div>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  {% if spotlight_up_next %}
+  <p class="i3-spotlight-upnext">
+    Up next: <strong>{{ spotlight_up_next.title }}</strong> by {{ spotlight_up_next.artistname }} takes the floor
+    {{ spotlight_up_next.starts_at.strftime('%b %d, %H:%M') if spotlight_up_next.starts_at }} UTC
+  </p>
+  {% endif %}
+  {% else %}
+  <div class="i3-spotlight-empty">
+    <span class="ti-pill ti-pill--paid">Two floor slots · paid picks lead</span>
+    <p>No track holds the floor right now. Buy a Spotlight for your track in Economics to claim the next slot, or scan an upload in the Theater — if it clears the dance-floor window it can fill a free slot.</p>
+    <p class="i3-spotlight-empty-cta">
+      <a href="{{ url_for('ki_district.theater') }}">Open the Theater</a>
+      or
+      <a href="{{ url_for('economics_page') }}">reserve a paid Spotlight slot</a>
+    </p>
+  </div>
+  {% endif %}
+</section>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.i3-spotlight-card');
+  for (var i = 0; i < cards.length; i++) {
+    var video = cards[i].querySelector('.i3-spotlight-peek');
+    if (!video) continue;
+    cards[i].addEventListener('mouseenter', function () { var v = this.querySelector('.i3-spotlight-peek'); if (v) v.play().catch(function () {}); });
+    cards[i].addEventListener('mouseleave', function () { var v = this.querySelector('.i3-spotlight-peek'); if (v) { v.pause(); v.currentTime = 0; } });
+  }
+})();
+</script>

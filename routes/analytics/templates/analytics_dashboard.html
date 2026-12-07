@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - MusicChain</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Analytics CSS -->
+    <link href="{{ url_for('analytics.analytics_static', filename='css/analytics.css') }}" rel="stylesheet">
+</head>
+<body data-page="dashboard">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="fas fa-music"></i> MusicChain
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('analytics.analytics_dashboard') }}">Analytics</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> {{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid analytics-dashboard">
+        <div class="row">
+            <div class="col-12">
+                <div class="analytics-header">
+                    <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+                    <p class="text-muted">Comprehensive analytics for MusicChain platform</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="export-buttons">
+            <button class="btn-export" onclick="exportAnalytics('csv')">
+                <i class="fas fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn-export" onclick="exportAnalytics('json')">
+                <i class="fas fa-file-code"></i> Export JSON
+            </button>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4 id="total-users">-</h4>
+                <p>Total Users</p>
+                <small id="new-users-30d">Loading...</small>
+            </div>
+            <div class="stat-item">
+                <h4 id="total-tracks">-</h4>
+                <p>Total Tracks</p>
+                <small id="new-tracks-30d">Loading...</small>
+            </div>
+            <div class="stat-item">
+                <h4 id="total-interactions">-</h4>
+                <p>Total Interactions</p>
+                <small>All interactions</small>
+            </div>
+            <div class="stat-item">
+                <h4 id="active-users">-</h4>
+                <p>Active Users</p>
+                <small>Last 30 days</small>
+            </div>
+        </div>
+
+        <!-- Analytics Categories -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-bar"></i> Core Analytics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <a href="{{ url_for('analytics.general_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-globe"></i> General Analytics
+                                <small class="text-muted float-end">Platform overview</small>
+                            </a>
+                            <a href="{{ url_for('analytics.uploaded_tracks_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-music"></i> Uploaded Tracks
+                                <small class="text-muted float-end">Track statistics</small>
+                            </a>
+                            <a href="{{ url_for('analytics.tias_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-hand-pointer"></i> TIAS
+                                <small class="text-muted float-end">Track Interactions</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-pie"></i> Advanced Analytics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <a href="{{ url_for('analytics.pias_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-play"></i> PIAS
+                                <small class="text-muted float-end">Performance Interactions</small>
+                            </a>
+                            <a href="{{ url_for('analytics.sias_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-users"></i> SIAS
+                                <small class="text-muted float-end">Social Interactions</small>
+                            </a>
+                            <a href="{{ url_for('analytics.aias_analytics') }}" class="list-group-item list-group-item-action">
+                                <i class="fas fa-ad"></i> AIAS
+                                <small class="text-muted float-end">Advertising Interactions</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trends Chart -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card chart-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-chart-line"></i> Platform Trends</h5>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-period="7">7 Days</button>
+                            <button type="button" class="btn btn-sm btn-primary active" data-period="30">30 Days</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-period="90">90 Days</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Analytics JS -->
+    <script src="{{ url_for('analytics.analytics_static', filename='js/analytics.js') }}"></script>
+</body>
+</html>

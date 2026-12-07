@@ -1,0 +1,2259 @@
+#Profile-Navigation {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 5px;
+}
+
+#Profile-Navigation2 {
+    position: relative;
+    top: 5px;
+    right: 152px;
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#Profile-Navigation3 {
+    display: flex;
+    position: relative;
+    top: -1300px;
+    gap: 15px;
+    margin-bottom: 0.60%;
+    color: rgb(0, 255, 0);
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: 31px;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 9px;
+}
+
+#Profile-Navigation4 {
+    display: flex;
+    position: relative;
+    top: -1300px;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: -95px;
+}
+
+#Profile-Navigation5 {
+    position: relative;
+    top: -600px;
+    right: 103px;
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+#Profile-Navigation-Analytics {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: orangered;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 5%;
+}
+
+#Profile-Navigation-Analytics2 {
+    margin-bottom: 3.95%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+.Profile-Link {
+    z-index: 10;
+    color: orangered !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    border-top: none;
+    border-right: 5px ridge orangered;
+    border-bottom: 5px ridge orangered;
+    border-left: 5px ridge orangered;
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile2-Link {
+    color: yellow !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge yellow;
+    border-right: 5px ridge yellow;
+    border-left: 5px ridge yellow;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link2 {
+    color: rgb(0, 0, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    border-bottom: 3.5px ridge rgb(43, 255, 0);
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile-Link:hover {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    border-top: 5px ridge rgb(0, 255, 0);
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-bottom: none;
+    border-left: 5px ridge rgb(0, 255, 0);
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link:focus {
+    color: rgb(255, 0, 0) !important;
+    font-weight: bolder;
+    border-top: none;
+    border-right: 5px ridge rgb(255, 0, 0);
+    border-bottom: 5px ridge rgb(255, 0, 0);
+    border-left: 5px ridge rgb(255, 0, 0);
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link2 {
+    color: rgb(255, 255, 255) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    font-size: 18px;
+}
+
+.Profile-Link2:hover {
+    color: yellow !important;
+    font-weight: bolder;
+    border-bottom: 5px solid rgb(238, 255, 0);
+    font-size: 18px;
+}
+
+.Profile3-Link {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge rgb(0, 255, 0);
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-left: 5px ridge rgb(0, 255, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:hover {
+    color: rgb(255, 0, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge rgba(255, 0, 0, 0.982);
+    border-bottom: 5px ridge rgb(255, 0, 0);
+    border-left: 5px ridge rgb(255, 0, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:focus {
+    color: yellow !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge yellow;
+    border-right: 5px ridge yellow;
+    border-bottom: none;
+    border-left: 5px ridge yellow;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link:hover {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge rgb(0, 255, 0);
+    border-bottom: 5px ridge rgb(0, 255, 0);
+    border-left: 5px ridge rgb(0, 255, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link:focus {
+    color: rgb(255, 0, 0) !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge rgb(255, 0, 0);
+    border-right: 5px ridge rgb(255, 0, 0);
+    border-bottom: none;
+    border-left: 5px ridge rgb(255, 0, 0);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link {
+word-spacing: 3px;
+letter-spacing: 2.25px;
+}
+
+.Profile3-Link {
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    }
+/* Settings */
+
+#ProfileSettings {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgb(255, 255, 255);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:hover {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 0, 0);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:focus {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 5px solid rgb(255, 0, 0);
+    border-radius: 13px;
+}
+
+div#ProfileSettings-Buttons {
+    position: relative;
+    top: -5px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+#ProfileSettings-Buttons {
+    position: relative;
+    top: -5px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+
+#ProfileSettings-Buttons:hover {
+    position: relative;
+    top: -5px; /* Moves it up */
+    left: -10px;
+    width: 103%;
+    background-color: rgb(255, 0, 0);
+    color: red;
+    z-index: 10;
+}
+
+.Settings {
+}
+
+.Settings:hover {
+    z-index: 10;
+    border-right: 5px solid rgb(255, 158, 1) !important;
+    border-left: 5px solid rgb(255, 158, 1)  !important;
+}
+
+.Profile-Background-Picture {
+    position: relative;
+    top: -21px;
+    width: 102%; /* Full width */
+    height: calc(100vh * 0.79);
+    background-size: cover; /* Cover the entire container */
+    background-position: center; /* Center the background image */
+    position: relative; /* Positioning for overlay */
+    overflow: hidden; /* Hide overflow to maintain clean edges */
+    margin-left: -8px;
+}
+
+.Profile-Background-Overlay {
+    position: absolute; /* Overlay positioning */
+    top: 0;
+    left: 25;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0); /* Semi-transparent overlay for better text visibility */
+}
+
+.Default-Background-Image {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 86px; /* Adjust top position as needed */
+    left: 5px; /* Adjust left position as needed */
+    width: 500px; /* Set width for the profile picture */
+    height: 550px; /* Set height for the profile picture */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 5px solid rgb(255, 255, 255);
+}
+
+.ProfilePicture {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 31px; /* Adjust top position as needed */
+    left: 13px; /* Adjust left position as needed */
+    width: 175px; /* Set initial width */
+    height: 175px; /* Set initial height */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 5px solid rgb(0, 0, 0); /* Border for the profile picture */
+    background-color: rgba(255, 255, 255, 0.99); /* Background color */
+    transition: transform 0.3s ease; /* Smooth transition for zoom effect */
+}
+
+.ProfilePicture:hover {
+    transform: scale(1.08); /* Zoom-in effect by scaling the image to 1.2x its size */
+    border: 5px solid rgb(255, 255, 255);
+    cursor: pointer;  
+}
+
+.ProfilePicture:focus {
+    width: 400px; /* Set initial width */
+    height: 400px; /* Set initial height */
+}
+
+.ProfilePicture img {
+    width: 100%; /* Make the image fill the container */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.Upload-ProfilePicture {
+
+}
+
+.Headline {
+    position: absolute;
+    padding: 5px 15px;
+    left: 210px;
+    bottom: 450px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 136, 0) !important;
+    background-color: rgba(0, 0, 0, 0.326) !important;
+    border-right: 5px solid rgb(255, 0, 0) !important;
+    border-bottom: 5px solid rgb(255, 0, 0) !important;
+    border-left: 5px solid rgb(255, 0, 0) !important;
+    border-radius: 13px;
+    text-decoration: overline;
+}
+
+.Headline:hover {
+    color: rgb(255, 136, 0) !important;
+    border-right: 5px solid yellow !important;
+    border-bottom: 5px solid yellow !important;
+    border-left: 5px solid yellow !important;
+}
+
+#follow-button {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 5px solid rgb(255, 255, 255);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:hover {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:focus {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#User-Stats {
+    font-family: monospace;
+    position: absolute;
+    z-index: 10;
+    left: 1190px;
+    bottom: 190px;
+    color: rgba(242, 255, 0, 0.9);
+    font-size: 10px;
+    background-color: rgba(0, 0, 0, 0.8);/* Black background with 50% transparency */
+    width: 300px;
+    padding-left: 20px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+}
+
+
+#User-Follower {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Follower {
+    font-size: 15px;
+}
+
+#User-Following {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Following {
+    font-size: 15px;
+}
+
+#User-Received-Playtime {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Playtime {
+    font-size: 15px;
+}
+
+#User-Received-Listenings {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Listenings {
+    font-size: 15px;
+}
+
+#User-Total-Playtime {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Playtime {
+    font-size: 15px;
+}
+#User-Total-Listenings {
+    font-size: 15px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Listenings {
+    font-size: 15px;
+}
+
+.Followers {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followings {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followers:hover {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Followings:hover {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Track-Count {
+    font-size: 15px;
+}
+
+.Counts1 {
+    position: relative;
+    bottom: 550px;
+    left: 275px;
+}
+
+.Counts2 {
+    position: relative;
+    bottom: 300px;
+    left: 220px;
+}
+
+
+.Track-Count-Wrapper1 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+.Track-Count-Wrapper2 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+.Track-Count-Wrapper3 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+        z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    font-size: 10px !important;
+    font-weight: bolder;
+}
+
+#Track-Count-Xtra {
+    text-decoration: underline;
+}
+
+#Track-Count1 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+.Track-Count {
+    color: rgb(0, 0, 0);
+}
+
+#Track-Count2 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+#Track-Count3 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+.Profile-Information {
+    padding: 0px 66px;
+    position: absolute;
+    bottom: -250px;
+    left: 300px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 255, 255, 0.6);
+    background-color: rgba(0, 0, 0, 0.5);/* Black background with 50% transparency */
+    border-radius: 13%;
+}
+
+.Social-Icons-Wrapper {
+    position: relative;
+    z-index: 10;
+    left: 855px;
+    bottom: 1333px;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.Social-Icons1 {
+    position: absolute;
+    left: 5px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons2 {
+    position: absolute;
+    left: 55px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons3 {
+    position: absolute;
+    left: 105px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons4 {
+    position: absolute;
+    left: 155px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons5 {
+    position: absolute;
+    left: 205px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons6 {
+    position: absolute;
+    left: 255px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons7 {
+    position: absolute;
+    left: 305px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons8 {
+    position: absolute;
+    left: 355px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons9 {
+    position: absolute;
+    left: 405px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons10 {
+    position: absolute;
+    left: 455px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons11 {
+    position: absolute;
+    left: 505px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons12 {
+    position: absolute;
+    left: 555px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons13 {
+    position: absolute;
+    left: 605px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.Social-Icons1:hover {
+    position: absolute;
+    left: 5px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgb(0, 0, 0); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons2:hover {
+    position: absolute;
+    left: 55px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons3:hover {
+    position: absolute;
+    left: 105px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons4:hover {
+    position: absolute;
+    left: 155px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons5:hover {
+    position: absolute;
+    left: 205px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons6:hover {
+    position: absolute;
+    left: 255px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons7:hover {
+    position: absolute;
+    left: 305px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons8:hover {
+    position: absolute;
+    left: 355px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons9:hover {
+    position: absolute;
+    left: 405px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons10:hover {
+    position: absolute;
+    left: 455px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons11:hover {
+    position: absolute;
+    left: 505px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons12:hover {
+    position: absolute;
+    left: 555px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgb(0, 0, 0); /* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.Social-Icons13:hover {
+    position: absolute;
+    left: 605px;
+    bottom: 150px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    background-color: rgba(0, 0, 0, 1);/* Black background with 50% transparency */
+    border-radius: 50px;
+    border: 3px solid rgb(0, 0, 0);
+}
+
+.biography {
+    position: relative;
+    top: -61px;
+    z-index: 10;
+    border: 7px solid orangered;
+    box-shadow: 5px #00ff00;
+    border-radius: 24px;
+    background-color: rgb(0, 0, 0);
+    overflow: hidden;
+    width: 70%;
+    height: auto;
+    color: yellow;
+    font-size: 13px !important;
+    margin-bottom: 3.95%;
+}
+
+p.biography-I {
+    font-size: 20px !important;
+    font-family: monospace !important;
+    padding: 5px;
+}
+
+#Upload-Background-Picture:hover {
+    margin-bottom: 13px;
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+#Profile-Information-Icon:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+
+#Biography:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+#Membership:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+
+
+#Upload-ProfilePicture {
+    color: white;
+    background-color: rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 230%;
+}
+
+#Upload-ProfilePicture:hover {
+    color: rgb(0, 255, 0);
+    width: 100%;
+    height: 180%;
+    text-decoration: underline;
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+/* upload_track */
+/* General form styling */
+#form {
+    padding: 5%;
+    margin: 3%;
+    height: 850px;
+}
+
+#form {
+    display: flex;
+    padding-left: 5%;
+    padding-right: 12%;
+    margin-top: 0%;
+    background-color:rgb(0, 0, 0);
+    border-top: none;
+    border-right: 10px ridge rgb(255, 0, 0);
+    border-bottom: 10px ridge rgb(255, 0, 0);
+    border-left: 10px ridge rgb(255, 0, 0);
+    width: 75%;
+}
+
+.form-row {
+    float: left;
+    background-color: rgb(0, 0, 0);
+    margin-left: -3%;
+}
+
+.form-row2 {
+    float: right;
+    position: relative;
+    left: 130px;
+    bottom: 65px;
+    background-color: rgb(0, 0, 0);
+    margin-left: 3%;
+}
+
+.form-row3 {
+    float: left;
+    margin-top: 5%;
+    margin-left: -3%;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row4 {
+    float: right;
+    position: relative;
+    left: 158px;
+    bottom: 15px;
+    margin-right: 2%;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row5 {
+    float: left;
+    position: relative;
+    left: -35px;
+    bottom: -50px;
+    background-color: rgb(0, 0, 0);
+
+}
+
+.form-row6 {
+    float: right;
+    position: relative;
+    left: -180px;
+    bottom: -30px;
+    background-color: rgb(0, 0, 0);
+
+}
+div.form-row7 {
+    background-color: rgb(0, 0, 0);
+    margin-top: 7%;
+}
+
+
+.form-row7 {
+    float: center;
+    position: relative;
+    bottom: -400px;
+    padding: 2%;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row8 {
+    float: right;
+    position: relative;
+    left: -120px;
+    bottom: -30px;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row9 {
+    float: right;
+    position: relative;
+    left: -120px;
+    bottom: -75px;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row10 {
+    float: right;
+    position: relative;
+    left: -370px;
+    bottom: -95px;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row11 {
+    float: right;
+    position: relative;
+    left: 0px;
+    bottom: 0px;
+    background-color: rgb(0, 0, 0);
+}
+
+.form-row12 {
+    float: left;
+    position: relative;
+    left: -35px;
+    bottom: 80px;
+    background-color: rgb(0, 0, 0);
+}
+
+
+#audio {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid red;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+.audio-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+.audio-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+.audio-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+#video {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+.video-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+.video-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+.video-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 5%;
+    padding-bottom: 5%;
+    text-decoration: underline;
+}
+
+#track-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+}
+
+label.track-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.track-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.track-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.track-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.track-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid gb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+#track-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+#background-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+}
+
+input#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid orangered;
+    text-align: center;
+}
+
+#artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+#artist:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid gb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+input#artistname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-top: 2px solid yellow;
+    border-right: 2px solid yellow;
+    border-bottom: 2px solid yellow;
+    border-left: 2px solid yellow;
+    text-decoration: underline;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+}
+
+input#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+}
+
+
+.trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.trackname:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.trackname:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+#type {
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding: 5px;
+}
+
+input#type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+}
+
+
+.type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.type:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.type:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+}
+
+input#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+}
+
+.title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.title:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.title:focus{
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+}
+
+input#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+.genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+}
+
+.genre:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+.genre:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+label {
+    font-family: monospace;
+    font-size: 15px;
+}
+
+
+#description {
+    margin-top: 2.4%;
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+}
+
+input#description {
+    margin-top: 2.4%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-align: center;
+}
+
+.description {
+    padding: 8%;
+    margin-top: 2.4%;
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-decoration: underline;
+    
+}
+
+.description:hover {
+    padding: 8%;
+    margin: 3%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+.description:focus {
+    padding: 8%;
+    margin: 3%;
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+textarea#description {
+    position: relative;
+    top: -130px;
+}
+
+button.upload {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    margin-right: -75%;
+    background-color: rgb(0, 0, 0);
+    color: rgb(0, 255, 0);
+    border: 6px solid rgb(0, 255, 0);;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:hover {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    margin-right: -75%;
+    background-color: rgb(0, 0, 0);
+    color: yellow;
+    border: 6px solid yellow;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:focus {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    margin-right: -75%;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 0, 0);
+    border: 6px solid rgb(255, 0, 0);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: nderline;
+}
+
+input#audio {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+/* Optional: Hide default file input appearance */
+input#audio::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#audio::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:focus {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#background-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#artist {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#artist:-moz-file-upload {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#artist::-webkit-file-upload-button {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#trackname {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#title {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#genre {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+.Track-List {
+    color: red !important;
+}
+
+.Genre {
+    text-align: center; 
+    color: yellow !important;
+    position: relative;
+    bottom: 31px;
+}
+
+.Artist {
+    color: red !important;
+}
+
+.Title {
+    color: red !important;
+}
+
+.user-analytics {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    text-align: center;
+    justify-content: center; /* Center content horizontally */
+    align-items: flex-start; /* Align to top */
+    font-family: monospace;
+    font-size: 13px;
+    list-style: none;
+    padding: 10px;
+}
+
+.user-analytics li {
+    display: flex;
+    flex-wrap: wrap; /* Allow ul elements to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.user-analytics ul {
+    display: flex;
+    flex-direction: column; /* Stack p elements inside ul */
+    align-items: center;
+    list-style: none;
+    padding: 10px;
+    border-radius: 5px;
+    background: rgb(0, 0, 0);
+}
+
+.HoverUnderlineLink1:hover {
+    color: red;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink2:hover {
+    color: yellow;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink3:hover {
+    color: rgb(0, 255, 0);
+    text-decoration: underline !important;
+}
+
+#pinteraction-type {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-button {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-type:hover {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-button:hover {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-type:focus {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    left: 13px;
+    text-align: center;
+    z-index: 1003;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-button:focus {
+    font-family: monospace;
+    position: relative;
+    top: -900px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-history {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: absolute;
+    z-index: 10;
+    left: 790px;
+    bottom: 195px;
+    font-size: 16px;
+    background-color: rgba(0, 0, 0, 0.6);/* Black background with 50% transparency */
+    width: 250px;
+    padding: 13px 5px 13px 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+}
+
+#pinteraction-feedback {
+    position: relative;
+    top: -131px;
+}
+
+.Generations {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: absolute;
+    z-index: 10;
+    left: 738px;
+    bottom: 0px;
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 0.8);/* Black background with 50% transparency */
+    width: 760px;
+    height: 150px;
+    padding: 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+}

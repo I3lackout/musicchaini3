@@ -1,0 +1,481 @@
+.motorx-console {
+    --bg: #120608;
+    --border: rgba(90, 24, 36, 0.65);
+    --text: #fdeff4;
+    --scrollbar: rgba(65, 18, 28, 0.9);
+    --scrollbar-thumb: #a5334d;
+    --accent: #ff6b81;
+    --shadow: rgba(38, 10, 16, 0.55);
+
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    height: 320px;
+    overflow-y: auto;
+    font-family: "IBM Plex Mono", "Fira Code", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    box-shadow: 0 18px 34px var(--shadow);
+    backdrop-filter: blur(8px);
+    position: relative;
+}
+
+.motorx-console::before {
+    content: attr(data-title);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.92;
+    position: sticky;
+    top: -10px;
+    padding-bottom: 8px;
+    background: linear-gradient(180deg, rgba(6, 7, 17, 0.95) 0%, rgba(6, 7, 17, 0) 100%);
+    width: 100%;
+}
+
+.motorx-console::-webkit-scrollbar {
+    width: 10px;
+}
+
+.motorx-console::-webkit-scrollbar-track {
+    background: var(--scrollbar);
+    border-radius: 8px;
+}
+
+.motorx-console::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.motorx-console::-webkit-scrollbar-thumb:hover {
+    background: #5961b0;
+}
+
+.motorx-console .msg {
+    display: block;
+    margin-bottom: 6px;
+    padding-left: 12px;
+    border-left: 2px solid transparent;
+    transition: color 0.2s ease, border-left-color 0.2s ease;
+}
+
+.motorx-console .msg:last-child {
+    margin-bottom: 0;
+}
+
+.motorx-console .msg.green {
+    color: #84ffb8;
+    border-left-color: rgba(132, 255, 184, 0.35);
+}
+
+.motorx-console .msg.yellow {
+    color: #ffe27f;
+    border-left-color: rgba(255, 226, 127, 0.35);
+}
+
+.motorx-console .msg.orange {
+    color: #ff9d6b;
+    border-left-color: rgba(255, 157, 107, 0.35);
+}
+
+.motorx-console .msg.red {
+    color: #ff6b81;
+    border-left-color: rgba(255, 107, 129, 0.45);
+}
+
+.motorx-console .msg.info {
+    color: #ff9ec4;
+    border-left-color: rgba(255, 158, 196, 0.35);
+}
+
+.motorx-console .msg.warning {
+    color: #ffc76b;
+    border-left-color: rgba(255, 199, 107, 0.35);
+}
+
+.motorx-console .msg.debug {
+    color: #ff92aa;
+    border-left-color: rgba(255, 146, 170, 0.25);
+}
+
+.motorx-console .timestamp {
+    opacity: 0.6;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.motorx-console .anchor {
+    color: #9bb3ff;
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+.motorx-console .level {
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-right: 6px;
+}
+
+.motorx-panel {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.motorx-panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.motorx-panel__filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.motorx-panel__filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: rgba(253, 239, 244, 0.7);
+    text-transform: uppercase;
+}
+
+.motorx-select,
+.motorx-input {
+    background: rgba(30, 9, 13, 0.9);
+    color: #fdeff4;
+    border: 1px solid rgba(165, 51, 77, 0.7);
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-width: 220px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.motorx-select:focus,
+.motorx-input:focus {
+    outline: none;
+    border-color: rgba(255, 107, 129, 0.85);
+    box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.18);
+}
+
+.motorx-panel__actions {
+    display: flex;
+    gap: 12px;
+}
+
+.motorx-btn {
+    background: rgba(32, 10, 16, 0.92);
+    color: #fdeff4;
+    border: 1px solid rgba(255, 107, 129, 0.55);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.motorx-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 118, 140, 0.75);
+    box-shadow: 0 10px 24px rgba(46, 12, 18, 0.4);
+}
+
+.motorx-btn--accent {
+    background: linear-gradient(135deg, #ff6b81 0%, #ff9aa8 100%);
+    border: none;
+    color: #320910;
+    font-weight: 600;
+}
+
+.motorx-btn--ghost {
+    background: rgba(255, 107, 129, 0.12);
+    border: 1px dashed rgba(255, 143, 163, 0.65);
+    color: rgba(255, 207, 218, 0.95);
+}
+
+.motorx-btn--ghost:hover {
+    border-style: solid;
+    background: rgba(255, 107, 129, 0.18);
+    color: #fff2f5;
+}
+
+.motorx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.motorx-card {
+    background: rgba(30, 8, 13, 0.92);
+    border: 1px solid rgba(95, 22, 34, 0.75);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 28px rgba(11, 16, 36, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.motorx-card__title {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 124, 149, 0.82);
+}
+
+.motorx-messages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 240px;
+    overflow-y: auto;
+    display: grid;
+    gap: 10px;
+    font-family: "IBM Plex Mono", "Fira Code", monospace;
+    font-size: 13px;
+}
+
+.motorx-messages li {
+    background: rgba(32, 7, 12, 0.92);
+    border: 1px solid rgba(158, 44, 58, 0.55);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 4px;
+    color: rgba(255, 225, 232, 0.92);
+    border-left: 3px solid transparent;
+}
+
+.motorx-messages li.green {
+    border-left-color: rgba(132, 255, 184, 0.85);
+    background: rgba(21, 53, 36, 0.62);
+    color: #b8ffd1;
+}
+
+.motorx-messages li.yellow {
+    border-left-color: rgba(255, 226, 127, 0.85);
+    background: rgba(82, 61, 22, 0.55);
+    color: #ffeaa2;
+}
+
+.motorx-messages li.orange {
+    border-left-color: rgba(255, 172, 115, 0.85);
+    background: rgba(84, 40, 22, 0.62);
+    color: #ffc49a;
+}
+
+.motorx-messages li.red {
+    border-left-color: rgba(255, 107, 129, 0.9);
+    background: rgba(94, 22, 32, 0.65);
+    color: #ff99ad;
+}
+
+.motorx-messages li .anchor {
+    color: rgba(255, 153, 174, 0.88);
+    font-weight: 600;
+}
+
+.motorx-messages-legend {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 195, 205, 0.75);
+}
+
+.motorx-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 107, 129, 0.1);
+    border: 1px solid rgba(255, 133, 152, 0.3);
+}
+
+.motorx-legend::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.motorx-legend--green::before { background: #84ffb8; }
+.motorx-legend--yellow::before { background: #ffe27f; }
+.motorx-legend--orange::before { background: #ff9d6b; }
+.motorx-legend--red::before { background: #ff6b81; }
+.motorx-legend--info::before { background: #ff9ec4; }
+.motorx-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.motorx-controls__actions {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

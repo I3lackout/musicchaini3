@@ -1,0 +1,16 @@
+/**
+ * Mobile overrides — welcome_panel_clean_new
+ */
+body.mc-mobile-web .mc-welcome-clean {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 12px var(--mc-mobile-gutter, 12px) 20px !important;
+}
+
+body.mc-mobile-web .mc-welcome-clean-cards {
+  gap: 8px;
+}
+
+body.mc-mobile-web .mc-welcome-clean-title {
+  font-size: 1.5rem;
+}

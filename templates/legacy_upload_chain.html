@@ -1,0 +1,389 @@
+{% extends "base.html" %}
+
+{% block page_body_class %}mci3-premium page-legacy-chain{% endblock %}
+
+{% block title %}{{ title | default('Legacy Upload → Chain Entry Studio | MusicChain i3', true) }}{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124studio1">
+{% endblock %}
+
+{% block content %}
+{% set summary = chain_snapshot.summary if chain_snapshot and chain_snapshot.summary else {'total': 0, 'declared': 0, 'partial': 0, 'undeclared': 0} %}
+{% set tracks = chain_snapshot.tracks if chain_snapshot and chain_snapshot.tracks else [] %}
+
+<section class="mci3-studio-shell" id="legacyChainStudio" data-scope="{{ scope|default('mine') }}">
+  <header class="mci3-studio-hero">
+    <div class="mci3-studio-hero-top">
+      <span class="mci3-studio-eyebrow">MUSICCHAIN I³ · RETROACTIVE CHAIN LEDGER</span>
+      <span class="mci3-guarantee-pill" role="note">Zero Balance Mutation · Idempotent · Auditable</span>
+    </div>
+    <h1 class="mci3-studio-title">Legacy Upload → Chain Entry Studio</h1>
+    <p class="mci3-studio-lead">
+      Inspect pre-chain or partially indexed track uploads and declare any missing Gold
+      <strong>ActionBlock</strong> (<code>UPLOAD_TRACK</code>), linked <strong>BlockModel</strong>,
+      and genesis <strong>TrackChain</strong> entries deterministically—without touching user balances.
+    </p>
+    <div class="mci3-studio-nav-actions">
+      <a class="mci3-ghost-btn" href="{{ url_for('upload_track', username=current_user.username) }}">← Back to Upload Track</a>
+      <a class="mci3-ghost-btn" href="{{ safe_url_for('proof_explorer.index') }}">Open Proof Explorer</a>
+      {% if is_admin %}
+      <div class="mci3-scope-switch" role="group" aria-label="Track scope">
+        <a class="mci3-scope-btn {% if scope != 'all' %}is-active{% endif %}"
+           href="{{ url_for('legacy_chain.legacy_uploads_studio', scope='mine') }}">My Uploads</a>
+        <a class="mci3-scope-btn {% if scope == 'all' %}is-active{% endif %}"
+           href="{{ url_for('legacy_chain.legacy_uploads_studio', scope='all') }}">All Platform Uploads</a>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="mci3-kpi-grid" aria-label="Chain declaration coverage summary">
+    <article class="mci3-kpi-card">
+      <span class="mci3-kpi-label">Total Tracks</span>
+      <strong class="mci3-kpi-value" id="kpiTotal">{{ summary.total }}</strong>
+    </article>
+    <article class="mci3-kpi-card mci3-kpi-card--ok">
+      <span class="mci3-kpi-label">Fully Declared</span>
+      <strong class="mci3-kpi-value" id="kpiDeclared">{{ summary.declared }}</strong>
+    </article>
+    <article class="mci3-kpi-card mci3-kpi-card--warn">
+      <span class="mci3-kpi-label">Partially Linked</span>
+      <strong class="mci3-kpi-value" id="kpiPartial">{{ summary.partial }}</strong>
+    </article>
+    <article class="mci3-kpi-card mci3-kpi-card--missing">
+      <span class="mci3-kpi-label">Undeclared Legacy</span>
+      <strong class="mci3-kpi-value" id="kpiUndeclared">{{ summary.undeclared }}</strong>
+    </article>
+  </div>
+
+  <div class="mci3-studio-toolbar">
+    <div class="mci3-studio-toolbar-actions">
+      <button type="button" class="mci3-ghost-btn" id="btnPreviewAllMissing">
+        Preview Missing (Dry-Run)
+      </button>
+      <button type="button" class="mci3-gold-btn" id="btnDeclareAllMissing">
+        Declare All Missing into Chain
+      </button>
+    </div>
+    <p class="mci3-studio-status" id="legacyChainStatus" role="status" aria-live="polite">
+      Ready. Select a track or run a dry-run preview before writing missing chain entries.
+    </p>
+  </div>
+
+  <div class="mci3-table-scroll">
+    <table class="mci3-studio-table" id="legacyChainTable">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Uploaded</th>
+          <th>Gold ActionBlock</th>
+          <th>BlockModel</th>
+          <th>TrackChain</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if tracks %}
+        {% for item in tracks %}
+        <tr data-track-id="{{ item.track_id }}" data-status="{{ item.status }}">
+          <td>
+            <div class="mci3-track-cell-title">{{ item.title }}</div>
+            <div class="mci3-track-cell-sub">#{{ item.track_id }} · {{ item.artistname }}</div>
+          </td>
+          <td class="mci3-mono-cell">{{ (item.uploaded_at or '—')[:19].replace('T', ' ') }}</td>
+          <td data-col="action_block">
+            {% if item.has_action_block %}
+              <span class="mci3-chain-pill mci3-chain-pill--ok">OK #{{ item.action_block_id }}</span>
+            {% else %}
+              <span class="mci3-chain-pill mci3-chain-pill--missing">Missing</span>
+            {% endif %}
+          </td>
+          <td data-col="block_model">
+            {% if item.has_block_model %}
+              <span class="mci3-chain-pill mci3-chain-pill--ok">OK #{{ item.block_model_index }}</span>
+            {% else %}
+              <span class="mci3-chain-pill mci3-chain-pill--missing">Missing</span>
+            {% endif %}
+          </td>
+          <td data-col="track_chain">
+            {% if item.has_track_chain %}
+              <span class="mci3-chain-pill mci3-chain-pill--ok">OK #{{ item.track_chain_id }}</span>
+            {% else %}
+              <span class="mci3-chain-pill mci3-chain-pill--missing">Missing</span>
+            {% endif %}
+          </td>
+          <td data-col="status">
+            {% if item.status == 'declared' %}
+              <span class="mci3-chain-pill mci3-chain-pill--ok">Declared</span>
+            {% elif item.status == 'partial' %}
+              <span class="mci3-chain-pill mci3-chain-pill--partial">Partial</span>
+            {% else %}
+              <span class="mci3-chain-pill mci3-chain-pill--missing">Undeclared</span>
+            {% endif %}
+          </td>
+          <td class="mci3-row-actions">
+            <button type="button"
+                    class="mci3-row-btn mci3-row-btn--ghost"
+                    data-action="preview"
+                    data-track-id="{{ item.track_id }}"
+                    {% if item.status == 'declared' %}disabled{% endif %}>
+              Preview
+            </button>
+            <button type="button"
+                    class="mci3-row-btn mci3-row-btn--gold"
+                    data-action="declare"
+                    data-track-id="{{ item.track_id }}"
+                    {% if item.status == 'declared' %}disabled{% endif %}>
+              {% if item.status == 'declared' %}Declared{% else %}Declare{% endif %}
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="7" class="mci3-empty-cell">No active tracks found in this scope.</td>
+        </tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function () {
+  var studio = document.getElementById('legacyChainStudio');
+  if (!studio) return;
+
+  var statusEl = document.getElementById('legacyChainStatus');
+  var tableEl = document.getElementById('legacyChainTable');
+  var btnPreviewAll = document.getElementById('btnPreviewAllMissing');
+  var btnDeclareAll = document.getElementById('btnDeclareAllMissing');
+
+  function getCsrfToken() {
+    var meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? (meta.getAttribute('content') || '') : '';
+  }
+
+  function setStatus(message, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.toggle('is-error', Boolean(isError));
+  }
+
+  function buildPill(text, variant) {
+    var span = document.createElement('span');
+    span.className = 'mci3-chain-pill mci3-chain-pill--' + variant;
+    span.textContent = text;
+    return span;
+  }
+
+  function replaceCellPill(row, col, text, variant) {
+    var cell = row.querySelector('td[data-col="' + col + '"]');
+    if (!cell) return;
+    while (cell.firstChild) cell.removeChild(cell.firstChild);
+    cell.appendChild(buildPill(text, variant));
+  }
+
+  function updateRowFromDeclaration(decl) {
+    if (!decl || !tableEl) return;
+    var row = tableEl.querySelector('tr[data-track-id="' + String(decl.track_id) + '"]');
+    if (!row) return;
+
+    row.setAttribute('data-status', decl.status || 'undeclared');
+    replaceCellPill(
+      row,
+      'action_block',
+      decl.has_action_block ? ('OK #' + String(decl.action_block_id || '')) : 'Missing',
+      decl.has_action_block ? 'ok' : 'missing'
+    );
+    replaceCellPill(
+      row,
+      'block_model',
+      decl.has_block_model ? ('OK #' + String(decl.block_model_index || '')) : 'Missing',
+      decl.has_block_model ? 'ok' : 'missing'
+    );
+    replaceCellPill(
+      row,
+      'track_chain',
+      decl.has_track_chain ? ('OK #' + String(decl.track_chain_id || '')) : 'Missing',
+      decl.has_track_chain ? 'ok' : 'missing'
+    );
+
+    if (decl.status === 'declared') {
+      replaceCellPill(row, 'status', 'Declared', 'ok');
+      var previewBtn = row.querySelector('button[data-action="preview"]');
+      var declareBtn = row.querySelector('button[data-action="declare"]');
+      if (previewBtn) previewBtn.disabled = true;
+      if (declareBtn) {
+        declareBtn.disabled = true;
+        declareBtn.textContent = 'Declared';
+      }
+    } else if (decl.status === 'partial') {
+      replaceCellPill(row, 'status', 'Partial', 'partial');
+    } else {
+      replaceCellPill(row, 'status', 'Undeclared', 'missing');
+    }
+  }
+
+  function recalcKpis() {
+    if (!tableEl) return;
+    var rows = tableEl.querySelectorAll('tbody tr[data-track-id]');
+    var total = 0, declared = 0, partial = 0, undeclared = 0;
+    rows.forEach(function (r) {
+      total += 1;
+      var st = r.getAttribute('data-status');
+      if (st === 'declared') declared += 1;
+      else if (st === 'partial') partial += 1;
+      else undeclared += 1;
+    });
+    var elT = document.getElementById('kpiTotal');
+    var elD = document.getElementById('kpiDeclared');
+    var elP = document.getElementById('kpiPartial');
+    var elU = document.getElementById('kpiUndeclared');
+    if (elT) elT.textContent = String(total);
+    if (elD) elD.textContent = String(declared);
+    if (elP) elP.textContent = String(partial);
+    if (elU) elU.textContent = String(undeclared);
+  }
+
+  function getMissingTrackIds() {
+    if (!tableEl) return [];
+    var ids = [];
+    tableEl.querySelectorAll('tbody tr[data-track-id]').forEach(function (row) {
+      if (row.getAttribute('data-status') !== 'declared') {
+        var tid = parseInt(row.getAttribute('data-track-id'), 10);
+        if (!isNaN(tid)) ids.push(tid);
+      }
+    });
+    return ids.slice(0, 25);
+  }
+
+  function postJson(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCsrfToken(),
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify(body || {})
+    }).then(function (resp) {
+      return resp.json().then(function (data) {
+        return { ok: resp.ok, status: resp.status, data: data };
+      });
+    });
+  }
+
+  function handleSingleTrack(trackId, dryRun, triggerBtn) {
+    if (triggerBtn) triggerBtn.disabled = true;
+    setStatus((dryRun ? 'Previewing' : 'Declaring') + ' track #' + String(trackId) + '...', false);
+    postJson('/api/chain/legacy-uploads/' + String(trackId) + '/declare', { dry_run: dryRun })
+      .then(function (res) {
+        var d = res.data || {};
+        if (!d.ok) {
+          setStatus(d.error || ('Request failed (' + String(res.status) + ').'), true);
+          if (triggerBtn) triggerBtn.disabled = false;
+          return;
+        }
+        if (d.declaration) {
+          updateRowFromDeclaration(d.declaration);
+          recalcKpis();
+        }
+        if (dryRun) {
+          var would = Array.isArray(d.would_create) ? d.would_create.join(', ') : 'none';
+          setStatus(
+            'Dry-run for track #' + String(trackId) + ': would create [' + would + '] with zero balance mutation.',
+            false
+          );
+          if (triggerBtn && (!d.declaration || d.declaration.status !== 'declared')) {
+            triggerBtn.disabled = false;
+          }
+        } else {
+          var created = Array.isArray(d.created_entries) && d.created_entries.length
+            ? d.created_entries.join(', ')
+            : 'already complete';
+          setStatus('Track #' + String(trackId) + ' declared (' + created + '). Zero balance mutation verified.', false);
+        }
+      })
+      .catch(function () {
+        setStatus('Network error while contacting the legacy chain API.', true);
+        if (triggerBtn) triggerBtn.disabled = false;
+      });
+  }
+
+  function handleBatch(dryRun) {
+    var ids = getMissingTrackIds();
+    if (!ids.length) {
+      setStatus('All visible tracks are already declared into the chain.', false);
+      return;
+    }
+    if (btnPreviewAll) btnPreviewAll.disabled = true;
+    if (btnDeclareAll) btnDeclareAll.disabled = true;
+    setStatus(
+      (dryRun ? 'Running dry-run preview for ' : 'Declaring ') + String(ids.length) + ' track(s)...',
+      false
+    );
+    postJson('/api/chain/legacy-uploads/declare-batch', { track_ids: ids, dry_run: dryRun })
+      .then(function (res) {
+        var d = res.data || {};
+        if (Array.isArray(d.results)) {
+          d.results.forEach(function (entry) {
+            if (entry && entry.declaration) {
+              updateRowFromDeclaration(entry.declaration);
+            }
+          });
+          recalcKpis();
+        }
+        var declaredCount = typeof d.declared === 'number' ? d.declared : 0;
+        var alreadyCount = typeof d.already_declared === 'number' ? d.already_declared : 0;
+        var failed = typeof d.failed === 'number' ? d.failed : 0;
+        if (dryRun) {
+          setStatus(
+            'Batch dry-run complete: ' + String(declaredCount) + ' ready, ' + String(alreadyCount) + ' already declared, ' + String(failed) + ' failed. Zero rows written.',
+            failed > 0
+          );
+        } else {
+          setStatus(
+            'Batch declaration complete: ' + String(declaredCount) + ' declared, ' + String(alreadyCount) + ' already complete, ' + String(failed) + ' failed. Zero balance mutation.',
+            failed > 0
+          );
+        }
+      })
+      .catch(function () {
+        setStatus('Network error during batch declaration.', true);
+      })
+      .finally(function () {
+        if (btnPreviewAll) btnPreviewAll.disabled = false;
+        if (btnDeclareAll) btnDeclareAll.disabled = false;
+      });
+  }
+
+  if (tableEl) {
+    tableEl.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-action]') : null;
+      if (!btn || btn.disabled) return;
+      var action = btn.getAttribute('data-action');
+      var tid = parseInt(btn.getAttribute('data-track-id'), 10);
+      if (isNaN(tid)) return;
+      if (action === 'preview') handleSingleTrack(tid, true, btn);
+      if (action === 'declare') handleSingleTrack(tid, false, btn);
+    });
+  }
+
+  if (btnPreviewAll) {
+    btnPreviewAll.addEventListener('click', function () {
+      handleBatch(true);
+    });
+  }
+  if (btnDeclareAll) {
+    btnDeclareAll.addEventListener('click', function () {
+      handleBatch(false);
+    });
+  }
+})();
+</script>
+{% endblock %}

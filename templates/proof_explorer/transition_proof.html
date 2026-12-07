@@ -1,0 +1,79 @@
+{% extends "proof_explorer/layout.html" %}
+
+{% block pe_content %}
+<div class="pe-container" id="transition-root" data-edge-sequence="{{ edge_sequence }}">
+  <header class="pe-hero pe-hero-compact">
+    <div class="pe-breadcrumb">
+      <a href="{{ url_for('proof_explorer.index') }}" class="pe-back-link">← All Epochs</a>
+      <span class="pe-breadcrumb-sep">/</span>
+      <span class="pe-mono">Transition #{{ edge_sequence }}</span>
+    </div>
+    <h1>⚡ Transition Proof #{{ edge_sequence }}</h1>
+    <p class="pe-subtitle">Cryptographic pre-state → edge → post-state commitment and deterministic state delta payload.</p>
+    <div class="pe-hero-actions">
+      {% if edge_sequence > 1 %}
+      <a href="{{ url_for('proof_explorer.transition_detail', edge_sequence=edge_sequence - 1) }}" class="pe-btn pe-btn-ghost">← Edge #{{ edge_sequence - 1 }}</a>
+      {% endif %}
+      <a href="{{ url_for('proof_explorer.transition_detail', edge_sequence=edge_sequence + 1) }}" class="pe-btn pe-btn-ghost">Edge #{{ edge_sequence + 1 }} →</a>
+    </div>
+  </header>
+
+  <div id="verify-banner" class="pe-banner pe-banner-loading">
+    <span class="pe-status-dot" aria-hidden="true"></span>
+    <span class="pe-banner-text">Loading transition proof…</span>
+  </div>
+
+  <div class="pe-chain-flow" id="pe-chain-flow" hidden>
+    <div class="pe-flow-node">
+      <span class="pe-flow-label">Pre-State Hash</span>
+      <code class="pe-flow-hash" id="pe-flow-pre">—</code>
+    </div>
+    <div class="pe-flow-arrow" aria-hidden="true">→</div>
+    <div class="pe-flow-node pe-flow-node-edge">
+      <span class="pe-flow-label">Edge #{{ edge_sequence }}</span>
+      <code class="pe-flow-hash" id="pe-flow-edge">—</code>
+    </div>
+    <div class="pe-flow-arrow" aria-hidden="true">→</div>
+    <div class="pe-flow-node pe-flow-node-post">
+      <span class="pe-flow-label">Post-State Hash</span>
+      <code class="pe-flow-hash" id="pe-flow-post">—</code>
+    </div>
+    <div class="pe-flow-arrow" aria-hidden="true">⇒</div>
+    <div class="pe-flow-node pe-flow-node-commit">
+      <span class="pe-flow-label">Transition Commitment</span>
+      <code class="pe-flow-hash" id="pe-flow-tx">—</code>
+    </div>
+  </div>
+
+  <section class="pe-panel pe-panel-cyan">
+    <div class="pe-panel-head">
+      <h2>🔑 Cryptographic Hashes &amp; Metadata</h2>
+    </div>
+    <dl class="pe-dl" id="hash-fields">
+      <dt>Status</dt><dd class="pe-muted">Loading…</dd>
+    </dl>
+  </section>
+
+  <div class="pe-detail-grid">
+    <section class="pe-panel">
+      <div class="pe-section-header">
+        <h2>📦 State Delta</h2>
+        <button type="button" class="pe-copy-btn" data-copy-target="delta-json">Copy JSON</button>
+      </div>
+      <pre class="pe-code" id="delta-json">{}</pre>
+    </section>
+
+    <section class="pe-panel">
+      <div class="pe-section-header">
+        <h2>✅ Verification</h2>
+        <button type="button" class="pe-copy-btn" data-copy-target="verify-json">Copy JSON</button>
+      </div>
+      <pre class="pe-code" id="verify-json">{}</pre>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/proof_explorer/transition_proof.js') }}?v=20261115a" defer></script>
+{% endblock %}

@@ -1,0 +1,47 @@
+# MusicChain Economic Rules - Real Production Values
+# Rule-driven economic behavior configuration with correct role mappings
+
+# Profile interaction rules
+profile_interactions:
+  mode: mirror  # activist + creator get same rewards
+  category: profile_interactions
+  description: "Profile interactions reward both activist and creator equally"
+  roles: ["activist", "creator"]
+
+# Track interaction rules  
+track_interactions:
+  mode: triad  # activist/creator/chain get different rewards
+  category: track_interactions
+  description: "Track interactions reward activist, creator, and chain differently"
+  roles: ["activist", "creator", "chain"]
+
+# Track playtime rules
+track_playtime:
+  mode: triad  # activist/creator/chain get different rewards
+  category: track_playtime
+  description: "Playtime rewards all three participants with different rates"
+  roles: ["activist", "creator", "chain"]
+
+# SIA (Live Session Interaction) rules
+sia_interactions:
+  mode: triad  # activist/creator/chain get different rewards
+  category: sia_interactions
+  description: "Live session interactions reward activist, creator, and chain"
+  roles: ["activist", "creator", "chain"]
+
+# Advertising rules
+advertising:
+  mode: activist  # only activist gets rewards
+  category: advertising
+  description: "Advertising rewards only the activist with burn rate applied"
+  roles: ["activist"]
+
+# Economic modes explanation:
+# mirror: activist and creator receive identical rewards
+# triad: activist, creator, and chain each receive different rewards
+# activist: only activist receives rewards (used for advertising)
+
+# Real role mappings from app.py:
+# activist = listener/viewer (the person taking the action)
+# creator = track owner/session host (the content creator)
+# chain = MusicChain system (platform rewards)

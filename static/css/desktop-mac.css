@@ -1,0 +1,642 @@
+/**
+ * desktop-mac.css — Mac / desktop Safari & Chrome layout polish
+ * Loaded after shared.css + responsive.css (base.html User-Agent gate: macOS desktop only; mutually exclusive with mobile.css).
+ * Applies html { zoom: 0.85 } for ~85% browser-zoom visual density on Mac desktop.
+ * @supports wrapper is a Chromium/Safari capability guard, not an OS check — do not load this file off macOS.
+ */
+
+@supports (-webkit-appearance: none) and (not (-apple-pay-button-style: none)) {
+  :root {
+    --mc-layout-max: 1320px;
+    --mc-layout-wide: 1560px;
+    --mc-layout-ultra: 1840px;
+    --mc-gutter: clamp(12px, 2vw, 28px);
+    --mc-nav-gap: clamp(0.35rem, 0.9vw, 0.85rem);
+  }
+
+  /* ── Mac desktop visual density (~85% browser zoom) ── */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    zoom: 0.85;
+  }
+
+  @supports not (zoom: 0.85) {
+    html {
+      zoom: unset;
+    }
+
+    body {
+      transform: scale(0.85);
+      transform-origin: top center;
+      width: calc(100% / 0.85);
+      margin-inline: auto;
+      min-height: calc(100vh / 0.85);
+    }
+  }
+
+  /* ── Mac-only: Retina text, safe areas ── */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+
+  /* Kill legacy 400%-width header bleed */
+  header {
+    width: 100% !important;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  #fp {
+    width: min(100%, var(--mc-layout-max)) !important;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  /* ── Main content shell ── */
+  #smoothScroll.container,
+  .container.bg-gray-900 {
+    width: min(100%, var(--mc-layout-max));
+    max-width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--mc-gutter);
+    overflow-x: clip;
+  }
+
+  #smoothScroll .max-w-6xl,
+  .max-w-6xl.mx-auto {
+    width: 100%;
+    max-width: var(--mc-layout-max);
+    margin-inline: auto;
+    padding-inline: var(--mc-gutter);
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .container {
+    width: min(100%, var(--mc-layout-max));
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  /* ── Footer ── */
+  footer {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    padding-inline: var(--mc-gutter);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  footer .Logo,
+  .Footer-Logo .Logo {
+    max-width: min(313px, 72vw);
+    height: auto;
+  }
+
+  footer center,
+  footer .Footer-Disclaimer,
+  footer .dropup {
+    max-width: var(--mc-layout-max);
+    margin-inline: auto;
+  }
+
+  /* ── KI overlay: 100vw scrollbar gutter fix (Safari) ── */
+  .ki-search-overlay {
+    width: 100% !important;
+    inset: 0;
+  }
+
+  /* ── Domino sidebar: respect safe area ── */
+  .i3-domino-sidebar {
+    left: env(safe-area-inset-left, 0);
+  }
+
+  /* ══════════════════════════════════════════
+     Desktop nav reflow (1280px+)
+     ══════════════════════════════════════════ */
+  @media (min-width: 1280px) {
+    #Main-Attraction-First,
+    #Main-Nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--mc-nav-gap) clamp(0.75rem, 2vw, 2rem);
+      width: min(100%, var(--mc-layout-max));
+      max-width: 100%;
+      margin-inline: auto;
+      padding-inline: var(--mc-gutter);
+      word-spacing: normal !important;
+    }
+
+    #Main-Attraction-First > li,
+    #Main-Nav > ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 2rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #Main-Nav ul {
+      gap: clamp(0.75rem, 1.8vw, 1.75rem) !important;
+    }
+
+    #ix3-Tunnel-Switcher-Link,
+    #On-Chain-Switcher-Link {
+      position: relative !important;
+      left: unset !important;
+      bottom: unset !important;
+      float: none !important;
+    }
+
+    #Nav-1 {
+      width: min(calc(100% - 2 * var(--mc-gutter)), var(--mc-layout-max));
+      max-width: 100%;
+      height: auto !important;
+      min-height: 0;
+      margin-inline: auto;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding: clamp(1rem, 2vw, 1.75rem) var(--mc-gutter) clamp(1.25rem, 2.5vw, 2rem);
+      overflow: hidden;
+    }
+
+    #Nav-1 .Nav-1 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      align-items: center;
+      justify-items: center;
+      gap: 0.85rem;
+      width: 100% !important;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    /* Row 1: profile / icons / primary links */
+    #Nav-1 .Nav-1 > .dropdown-2,
+    #Nav-1 .Nav-1 > a.btnbtn-primary,
+    #Nav-1 .Nav-1 > a.gradient-underline,
+    #Nav-1 .Nav-1 > a.btn.btn-primary,
+    #Nav-1 .Nav-1 > a[href*="iThree"],
+    #Nav-1 .Nav-1 > a#Nav-1-Link-13 {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      top: unset !important;
+      right: unset !important;
+      transform: none !important;
+    }
+
+    #Nav-1 .Nav-1 > hr.big-hr,
+    #Nav-1 .Nav-1 > .score-board,
+    #Nav-1 .Nav-1 > .hr-frame,
+    #Nav-1 .Nav-1 > form.search {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    #Nav-1 .Nav-1 > hr.big-hr {
+      margin: 0.25rem 0;
+    }
+
+    #I3,
+    #I3-2 {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      width: 52px !important;
+      height: 52px !important;
+      margin: 0;
+    }
+
+    .Nav-1-Link,
+    .Nav-1-Link:hover,
+    .Nav-1-Link:focus,
+    #Nav-1-Link-13,
+    #Nav-1-Link-13:hover,
+    #Nav-10-Link,
+    #Nav-10-Link:hover,
+    #Nav-10-Link:focus,
+    #Nav-11-Link,
+    #Nav-11-Link:hover,
+    #Nav-11-Link:focus,
+    #Nav-6-Link,
+    #Nav-6-Link:hover,
+    #Nav-6-Link:focus,
+    #Nav-8-Link,
+    #Nav-8-Link:hover,
+    #Nav-8-Link:focus {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0.45rem 0.65rem !important;
+    }
+
+    /* I3oard scoreboard — grid instead of absolute offsets */
+    .score-board,
+    .scoreboard {
+      position: relative !important;
+      left: unset !important;
+      bottom: unset !important;
+      width: 100% !important;
+      max-width: 100%;
+      height: auto !important;
+      min-height: 5.5rem;
+      margin: 0.5rem auto 0;
+      padding: 0.75rem 1rem 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+      gap: 0.35rem 0.75rem;
+      align-items: start;
+      justify-items: start;
+    }
+
+    .score-board h5,
+    .score-board-tracks,
+    .score-board-ia,
+    .score-board-playtime,
+    .score-board-listens,
+    .score-board-fuel,
+    .score-board-gas,
+    .score-board-mccc,
+    .score-board-total_itc,
+    .score-board-logins,
+    .score-board-claims,
+    .score-board-trades {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      display: block;
+      margin: 0;
+      font-size: clamp(0.72rem, 0.85vw, 0.88rem);
+      white-space: nowrap;
+    }
+
+    .score-board-text,
+    .score-board-text:hover,
+    .score-board-text:focus {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      text-align: center;
+      grid-column: 1 / -1;
+      margin: 0 auto;
+    }
+
+    .score-board-text p {
+      margin: 0;
+    }
+
+    /* Sidebar user strip (I3oard auth) */
+    .hr-frame {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .sidebar-nav {
+      position: relative !important;
+      left: unset !important;
+      bottom: unset !important;
+      margin-left: 0 !important;
+      margin-top: 0 !important;
+      width: 100% !important;
+      max-width: 100%;
+      height: auto !important;
+      min-height: 3.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .sidebar-nav ul,
+    .sidebar-nav center {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .sidebar-nav li {
+      display: inline-flex;
+    }
+
+    /* Search bar */
+    form.search {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      max-width: 36rem;
+      margin: 0.25rem auto 0;
+      position: static !important;
+      left: unset !important;
+    }
+
+    .live-search-box,
+    .live-search-box:hover,
+    .live-search-box:focus {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      width: min(100%, 22rem);
+      flex: 1 1 14rem;
+      max-width: 100%;
+    }
+
+    .search-submit,
+    .search-submit:hover {
+      position: static !important;
+      left: unset !important;
+      bottom: unset !important;
+      margin-left: 0 !important;
+      flex-shrink: 0;
+    }
+
+    .dropdown-2 {
+      position: relative;
+    }
+
+    .dropdown-content-2 {
+      -webkit-overflow-scrolling: touch;
+      max-height: min(70vh, 28rem);
+      overflow-y: auto;
+    }
+  }
+
+  /* ── 1440px+: wider canvas, 4-col scoreboard ── */
+  @media (min-width: 1440px) {
+    :root {
+      --mc-layout-max: var(--mc-layout-wide);
+    }
+
+    #Nav-1 {
+      width: min(calc(100% - 2 * var(--mc-gutter)), var(--mc-layout-wide));
+    }
+
+    .score-board,
+    .scoreboard {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dashboard-container,
+    .nav-container {
+      max-width: var(--mc-layout-wide);
+    }
+
+    .live313-page {
+      max-width: var(--mc-layout-wide);
+      margin-inline: auto;
+      padding-inline: var(--mc-gutter);
+    }
+
+    .live313-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(280px, 0.85fr);
+    }
+
+    .membership-container,
+    .index.membership,
+    .membership {
+      max-width: var(--mc-layout-wide);
+      margin-inline: auto;
+    }
+
+    .ix3-content {
+      max-width: var(--mc-layout-wide);
+      margin-inline: auto;
+      padding-inline: var(--mc-gutter);
+    }
+
+    .ix3-console {
+      width: min(92%, var(--mc-layout-wide));
+      margin-inline: auto;
+    }
+
+    #ix3-energy-hud {
+      position: fixed !important;
+      left: auto !important;
+      right: calc(var(--mc-gutter) + env(safe-area-inset-right, 0));
+      top: 5.5rem;
+    }
+  }
+
+  /* ── 1920px+: ultra-wide spacing ── */
+  @media (min-width: 1920px) {
+    :root {
+      --mc-layout-max: var(--mc-layout-ultra);
+    }
+
+    #Main-Nav ul {
+      gap: 2.25rem !important;
+    }
+
+    #Nav-1 .Nav-1 {
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    }
+
+    .score-board,
+    .scoreboard {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: var(--mc-layout-ultra);
+      margin-inline: auto;
+    }
+
+    .dashboard-container,
+    .nav-container {
+      max-width: var(--mc-layout-ultra);
+    }
+
+    .live313-page {
+      max-width: var(--mc-layout-ultra);
+    }
+  }
+
+  /* ══════════════════════════════════════════
+     Page-specific desktop alignment
+     ══════════════════════════════════════════ */
+  @media (min-width: 1280px) {
+    /* Live-313 terminal */
+    .live313-page {
+      width: 100%;
+      max-width: var(--mc-layout-max);
+      margin-inline: auto;
+      overflow-x: clip;
+    }
+
+    .live313-rankings-table {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .live313-rankings-inner {
+      min-width: 102rem;
+    }
+
+    .live313-panel,
+    .live313-grid {
+      min-width: 0;
+    }
+
+    /* Dashboard */
+    .dashboard-container,
+    .nav-container {
+      width: 100%;
+      max-width: var(--mc-layout-max);
+      margin-inline: auto;
+      padding-inline: var(--mc-gutter);
+    }
+
+    .dashboard-nav {
+      width: 100%;
+    }
+
+    .nav-tabs {
+      justify-content: center;
+    }
+
+    /* Membership */
+    .membership-container,
+    .index.membership,
+    .membership {
+      width: 100%;
+      max-width: var(--mc-layout-max);
+      margin-inline: auto;
+      box-sizing: border-box;
+    }
+
+    .requirement-list li {
+      flex-wrap: wrap;
+    }
+
+    /* MusicChain track grid */
+    .tracks-row {
+      width: 100%;
+      max-width: 100%;
+      margin-inline: auto;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: clamp(0.75rem, 1.5vw, 1.25rem);
+      padding-inline: var(--mc-gutter);
+    }
+
+    .track-container {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    h1,
+    h2 {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      left: unset !important;
+      width: min(100%, var(--mc-layout-max));
+    }
+
+    /* ix3 panels */
+    .ix3-content,
+    .ix3-card-grid,
+    .contract-grid,
+    .flow-grid,
+    .ix3-phase-grid,
+    .ix3-data-grid {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .ix3-data-panel {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ix3-data-panel table {
+      min-width: 0;
+      table-layout: fixed;
+      word-break: break-word;
+    }
+
+    .ix3-console {
+      width: min(94%, var(--mc-layout-max));
+      margin-top: clamp(4rem, 8vh, 8rem);
+    }
+
+    #ix3-energy-hud {
+      position: relative !important;
+      left: unset !important;
+      top: unset !important;
+      width: auto;
+      max-width: 12rem;
+      margin: 0 0 1rem auto;
+    }
+
+    /* Matrix 313 layout containment */
+    .matrix313-page,
+    .matrix313-layout {
+      max-width: var(--mc-layout-max);
+      margin-inline: auto;
+      overflow-x: clip;
+    }
+
+    .matrix313-rankings-scroll {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    /* Analytics / index panels */
+    .analytics,
+    .analytics3,
+    .index,
+    .Cash,
+    .Shop {
+      width: min(100%, var(--mc-layout-max));
+      max-width: 100%;
+      margin-inline: auto;
+      box-sizing: border-box;
+    }
+  }
+
+  /* Safari flex/grid min-size quirk */
+  @supports (-webkit-touch-callout: none) {
+    @media (min-width: 1280px) {
+      #Nav-1 .Nav-1 > *,
+      .live313-panel,
+      .live313-col-track,
+      .dashboard-section,
+      .membership-container {
+        min-width: 0;
+      }
+
+      .score-board span[class*="-span"] {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: bottom;
+      }
+    }
+  }
+}

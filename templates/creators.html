@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}creators{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<style>.artist-chart-size { position: relative; height: 360px; }</style>
+<script defer src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/artist_search.js') }}?v=20261115creators"></script>
+<script defer src="{{ url_for('static', filename='js/artistSearch.js') }}?v=20261115creators"></script>
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('library') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/library.png') }}" class="Profile-Information-Icon"
+                 alt="Library" title="Library" width="30" height="28">
+        </a>
+
+
+        <a href="{{ url_for('favourite_recordings') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/favourites.png') }}" class="Profile-Information-Icon"
+                 alt="Favourite-Recordings" title="Favourite-Recordings" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('playlists') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/playlists.png') }}" class="Upload-ProfilePicture"
+                 alt="Playlists" title="Playlists" width="30" height="25"
+                 >
+        </a>
+
+        {% if tracks_data and tracks_data|length > 0 %}
+        <a href="{{ url_for('tracks_by_genre', track_id=tracks_data[0].id, track_genre=((tracks_data[0].genre or 'all')|replace(' ', '+'))) }}" id="Upload-Background-Picture">
+            <img src="{{ url_for('static', filename='img/tracks.png') }}" class="Upload-Background-Picture"
+                alt="Tracks" title="Tracks" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('track', track_id=tracks_data[0].id, track_title=(tracks_data[0].title or tracks_data[0].name or 'track')) }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/track.png') }}" class="Biography"
+                alt="Track" title="{{ _('creators.track') }}" width="30" height="28">
+        </a>
+        {% endif %}
+  
+      <a href="{{ url_for('creators') }}" id="Biography">
+          <img src="{{ url_for('static', filename='img/artists.png') }}" class="Biography"
+              alt="Creators" title="Creators" width="30" height="28">
+      </a>
+
+        <a href="{{ url_for('charts.charts') }}" id="Biography">
+          <img src="{{ url_for('static', filename='img/charts.png') }}" class="Biography"
+              alt="Charts" title="Charts" width="30" height="28">
+      </a>
+    </div>
+</nav>
+
+<h1>🎭 {{ title }} 🎭</h1>
+<br><br>
+<div class="container my-5">
+  <h2 class="mb-4 p-c-orange"><span data-i18n="creators.featured_creators">{{ _('creators.featured_creators') }}</span></h2>
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm chart-container">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="creators.engagement_overview">{{ _('creators.engagement_overview') }}</span></h6>
+          <div class="artist-chart-size">
+            <canvas id="artistEngagementChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm chart-container">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="creators.resource_overview">{{ _('creators.resource_overview') | default('Resource Overview', true) }}</span></h6>
+          <div class="artist-chart-size">
+            <canvas id="artistResourceChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<div class="search-options">
+    <label for="search-query"></label>
+    <input type="text" id="search-query" class="ArtistSearch2" name="search_query" placeholder="ID, Username, Creator or Genre"
+           data-i18n-placeholder="creators_ph.id_username_creator_or_genre" onkeydown="handleSearch(event)"
+           value="{{ search_query }}">
+    <button class="ArtistSearch" onclick="triggerSearch()"><span data-i18n="creators.search">{{ _('creators.search') }}</span></button>
+</div>
+<br>
+<br>
+<br>
+<br>
+<table class="ArtistClass td-c-yellow">
+    <thead>
+        <tr>
+            <th id="b-wbt-c-general"><span data-i18n="creators.user_id">{{ _('creators.user_id') }}</span></th>
+            <th id="b-wbt-c-general"><span data-i18n="creators.user">{{ _('creators.user') }}</span></th>
+            <th id="b-wbt-c-gas"><span data-i18n="creators.creator">{{ _('creators.creator') }}</span></th>
+            <th id="b-wbt-c-gas"><span data-i18n="creators.track_id">{{ _('creators.track_id') }}</span></th>
+            <th id="b-wbt-c-gas"><span data-i18n="creators.track">{{ _('creators.track') }}</span></th>
+            <th id="b-wbt-c-listening"><span data-i18n="creators.listenings">{{ _('creators.listenings') }}</span></th>
+            <th id="b-wbt-c-playtime"><span data-i18n="creators.playtime">{{ _('creators.playtime') }}</span></th>
+            <th id="b-wbt-c-like"><span data-i18n="creators.likes">{{ _('creators.likes') }}</span></th>
+            <th id="b-wbt-c-boost"><span data-i18n="creators.boosts">{{ _('creators.boosts') }}</span></th>
+            <th id="b-wbt-c-track-follow"><span data-i18n="creators.follows">{{ _('creators.follows') }}</span></th>
+            <th id="b-wbt-c-download"><span data-i18n="creators.downloads">{{ _('creators.downloads') }}</span></th>
+            <th id="b-wbt-c-comment"><span data-i18n="creators.comments">{{ _('creators.comments') }}</span></th>
+            <th id="b-wbt-c-general"><span data-i18n="creators.genre">{{ _('creators.genre') }}</span></th>
+        </tr>
+    </thead>
+    <tbody id="ArtistTableBody">
+        {% for user_id, user_data in users.items() %}
+        {% set user = user_data.user %}
+        {% set user_tracks = user_data.tracks %}
+        <!-- First Row: User Info and First Track -->
+        {% for track in user_tracks %}
+        <tr id="ArtistRow">
+            {% if loop.first %}
+            <td rowspan="{{ user_tracks|length }}" id="b-wbt-c-general">{{ user.id }}</td>
+            <td rowspan="{{ user_tracks|length }}" id="b-wbt-c-general">
+                <a href="{{ url_for('user', username=user.username, user_id=user.id) }}" class="p-c-yellow">
+                    {{ user.username }}
+                </a>
+            </td>
+            {% endif %}
+            <td id="b-wbt-c-gas">
+                <a href="{{ url_for('user', username=user.username, user_id=user.id) }}" class="TrackTitle2">
+                    {{ track.artistname or user.username }}
+                </a>
+            </td>
+            <td id="b-wbt-c-gas">{{ track.id }}</td>
+            <td id="b-wbt-c-gas">
+                <a href="{{ url_for('track', track_id=track.id, track_title=((track.title or track.trackname or 'track')|replace(' ', '+'))) }}" class="TrackTitle2">
+                    {{ track.title or track.trackname or ('Track #' ~ track.id) }}
+                </a>
+            </td>
+            <td id="b-wbt-c-listening">
+                <a href="{{ url_for('user_listenings', username=user.username) }}" id="p-c-listening">
+                    <span id="p-c-listening">
+                        {{ track.listenings }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-playtime">
+                <a href="{{ url_for('user_listenings', username=user.username) }}" id="p-c-playtime">
+                    <span id="p-c-playtime">
+                        {{ track.playtime | format_time }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-like">
+                <a href="{{ url_for('tracklikenings', username=user.username) }}" id="p-c-like">
+                    <span id="p-c-like">
+                        {{ track.like_count }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-boost">
+                <a href="{{ url_for('boostings', username=user.username) }}" id="p-c-boost">
+                    <span id="p-c-boost">
+                        {{ track.boost_count }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-track-follow">
+                <a href="{{ url_for('trackfollowings', username=user.username) }}" id="p-c-track-follow">
+                    <span id="p-c-track-follow">
+                        {{ track.track_followers_count }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-download">
+                <a href="{{ url_for('downloadings', username=user.username) }}" id="p-c-download">
+                    <span id="p-c-download">
+                        {{ track.downloads_count }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-comment">
+                <a href="{{ url_for('commentings', username=user.username) }}" id="p-c-comment">
+                    <span id="p-c-comment">
+                        {{ track.comment_count }}
+                    </span>
+                </a>
+            </td>
+            <td id="b-wbt-c-general">
+                <a href="{{ url_for('tracks_by_genre', track_id=track.id, track_genre=((track.genre or 'all')|urlencode)) }}" class="TrackGenre2">
+                    {{ track.genre or 'All' }}
+                </a>
+                {% include 'partials/track_subgenres.html' %}
+            </td>
+        </tr>
+        {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+{% set artist_summary = [] %}
+{% for user_id, user_data in users.items() %}
+  {% set user = user_data.user %}
+  {% set user_tracks = user_data.tracks %}
+  {% set total_listenings = user_tracks | map(attribute='listenings') | select('number') | sum %}
+  {% set total_likes = user_tracks | map(attribute='like_count') | select('number') | sum %}
+  {% set total_boosts = user_tracks | map(attribute='boost_count') | select('number') | sum %}
+  {% set total_comments = user_tracks | map(attribute='comment_count') | select('number') | sum %}
+  {% set total_followers = user_tracks | map(attribute='track_followers_count') | select('number') | sum %}
+  {% set total_downloads = user_tracks | map(attribute='downloads_count') | select('number') | sum %}
+
+  {% set resources = namespace(mccc=0, fuel=0, gas=0) %}
+  {% for track in user_tracks %}
+    {% set totals = track_resources.get(track.id, {}) %}
+    {% set resources.mccc = resources.mccc + totals.get('mccc', 0) %}
+    {% set resources.fuel = resources.fuel + totals.get('fuel', 0) %}
+    {% set resources.gas = resources.gas + totals.get('gas', 0) %}
+  {% endfor %}
+
+  {% set _ = artist_summary.append({
+    "artist": user.username,
+    "listenings": total_listenings,
+    "likes": total_likes,
+    "boosts": total_boosts,
+    "comments": total_comments,
+    "downloads": total_downloads,
+    "followers": total_followers,
+    "mccc": resources.mccc,
+    "fuel": resources.fuel,
+    "gas": resources.gas,
+  }) %}
+{% endfor %}
+<br>
+<div id="artist-data"
+     data-summary="{{ artist_summary|tojson|forceescape }}">
+</div>
+
+{% endblock %}

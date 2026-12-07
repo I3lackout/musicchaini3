@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}uploaded_tracks{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics_modern.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="analytics3">📊 {{ title | default('MusicChain - Analytics', true) }} 📊</h1>
+</div>
+{% if total_pages > 1 %}
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track.id if track else 0, page=page-1) }}"><span data-i18n="uploaded_tracks.laquo_prev">{{ _('uploaded_tracks.laquo_prev') }}</span></a>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+            {% if p == page %}
+                <span class="p-c-green">{{ p }}</span>
+            {% else %}
+                <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track.id if track else 0, page=p) }}" >{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page < total_pages %}
+            <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track.id if track else 0, page=page+1) }}" ><span data-i18n="uploaded_tracks.next_raquo">{{ _('uploaded_tracks.next_raquo') }}</span></a>
+        {% endif %}
+    </div>
+{% endif %}
+</div>
+<br>
+<br>
+<div class="container my-5">
+  <center><h2 class="mb-4"><span data-i18n="uploaded_tracks.uploaded_tracks_analytics">{{ _('uploaded_tracks.uploaded_tracks_analytics') }}</span></h2></center>
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="uploaded_tracks.engagement_overview">{{ _('uploaded_tracks.engagement_overview') }}</span></h6>
+          <div class="chart-container" id="Chart-Size">
+            <canvas id="uploadedEngagementChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="uploaded_tracks.resource_flow_overview">{{ _('uploaded_tracks.resource_flow_overview') }}</span></h6>
+            <div class="chart-container" id="Chart-Size">
+            <canvas id="uploadedResourceChart"></canvas>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+<center>
+<ul>
+    {% for track_info in uploaded_tracks %}
+    <br>
+    <div class="UL-Index">
+        <li class="li-orange-mono underlined font-size-23-px itc-c">
+            <span>
+                <a href="{{ url_for('track', track_id=track_info.track.id, track_title=track_info.encoded_title) }}" class="p-c-red">
+                    {{ track_info.track.trackname }}
+                </a>
+                <a href="{{ url_for('user', username=user.username) }}" class="p-c-orange">
+                    ~ {{ user.username }} ~ 
+                </a>
+                <a href="{{ url_for('tracks_by_genre', track_id=track_info.track.id, track_genre=track_info.genre|replace(' ', '+')) }}" class="p-c-yellow">
+                    {{ track_info.genre }}
+                </a>
+                <br>
+            </span>
+
+            <br><br>
+            <ul>
+                {% if track_info.listenings %}
+                    <a href="{{ url_for('user_track_listenings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="listening-c">Listenings: <span id="underlined">{{ track_info.listenings }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.playtime %}
+                    <a href="{{ url_for('user_track_listenings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="playtime-c">Playtime: <span id="underlined">{{ track_info.formatted_playtime }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.like_count %}
+                    <a href="{{ url_for('user_track_likenings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="like-c">Likenings: <span id="underlined">{{ track_info.like_count }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.boost_count %}
+                    <a href="{{ url_for('user_track_boostings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="boost-c">Boostings: <span id="underlined">{{ track_info.boost_count }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.downloads_count %}
+                    <a href="{{ url_for('user_track_downloadings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="download-c">Downloadings: <span id="underlined">{{ track_info.downloads_count }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.comment_count %}
+                    <a href="{{ url_for('user_track_commentings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="comment-c">Commentings: <span id="underlined">{{ track_info.comment_count }}</span></li>
+                    </a><br>
+                {% endif %}
+
+                {% if track_info.track_followers_count %}
+                    <a href="{{ url_for('user_track_followings', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink3">
+                        <li class="track-follow-c">Track-Followings: <span id="underlined">{{ track_info.track_followers_count }}</span></li>
+                    </a><br><br>
+                {% endif %}
+
+                {% if track_info.total_mccc %}
+                    <a href="{{ url_for('track_resources_breakdown', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink4">
+                        <li class="mccc-c">Track-Worth-Creator-Value~McCC: <span id="underlined">{{ track_info.total_mccc }} McCC</span></li>
+                    </a><br><br>
+                {% endif %}
+
+                {% if track_info.total_fuel %}
+                <a href="{{ url_for('track_resources_breakdown', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink5">
+                    <li class="fuel-c">FUEL-Value: <span id="underlined">{{ track_info.total_fuel }} FUEL</span></li>
+                </a><br><br>
+                {% endif %}
+
+                {% if track_info.total_gas %}
+                <a href="{{ url_for('track_resources_breakdown', username=user.username, track_id=track_info['track_id']) }}" class="HoverUnderlineLink5">
+                    <li class="gas-c">GAS-Value: <span >{{ track_info.total_gas }} GAS</span></li>
+                </a><br><br>
+                {% endif %}
+            </ul>
+        </li>
+        <br>
+        <br>
+        <hr class="itc-c">
+        <br>
+    </div>
+    {% endfor %}
+</ul>
+</center>
+
+{% set track_summary = [] %}
+{% for t in uploaded_tracks %}
+    {% set _ = track_summary.append({
+        "name": (t.track.trackname if t.track and t.track.trackname else "Unknown Track"),
+        "listenings": t.listenings or 0,
+        "playtime": t.playtime or 0,
+        "likes": t.like_count or 0,
+        "boosts": t.boost_count or 0,
+        "downloads": t.downloads_count or 0,
+        "comments": t.comment_count or 0,
+        "followers": t.track_followers_count or 0,
+        "mccc": t.total_mccc or 0,
+        "fuel": t.total_fuel or 0,
+        "gas": t.total_gas or 0
+    }) %}
+{% endfor %}
+
+<div id="uploaded-track-data"
+     data-summary="{{ track_summary|tojson|forceescape }}">
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/uploaded_track_charts.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/uploaded_tracks.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+{% endblock %}

@@ -1,0 +1,619 @@
+:root {
+  --spacing-unit: 12px;
+}
+
+/* Generic helpers */
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 1.5);
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (max-width: 1280px) {
+  .live-session-layout {
+    padding: 20px;
+    margin: 24px auto 70px;
+  }
+
+  .SearchResultsContainer,
+  .UserResultsContainer,
+  .AdResultsContainer,
+  .PortalResultsContainer {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 992px) {
+  .UL-Index {
+    padding: 0 20px;
+  }
+
+  .List-Index a,
+  .List-Index span {
+    font-size: 0.98rem;
+    display: inline-block;
+    line-height: 1.5;
+  }
+
+  .SearchCard,
+  .UserCard,
+  .AdCard {
+    width: 320px;
+  }
+
+  .live-session-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .live-session-sidebar {
+    padding: 18px;
+  }
+
+  nav ul,
+  #SecondaryNavigation {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .SearchInput {
+    width: 90%;
+    font-size: 1rem;
+  }
+
+  #Main-Nav,
+  #Main-Attraction-First {
+    display: none;
+  }
+
+  #SecondaryNavigation,
+  #SecondaryNavigation2 {
+    padding: 0 12px;
+  }
+
+  #SecondaryNavigation .ProfileSettings-Buttons,
+  #SecondaryNavigation2 .ProfileSettings-Buttons,
+  #SecondaryNavigation .Nav-2,
+  #SecondaryNavigation2 .Nav-2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  #SecondaryNavigation img,
+  #SecondaryNavigation2 img {
+    width: 30px;
+    height: 30px;
+  }
+
+  #SecondaryNavigation2 {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .SearchCard,
+  .UserCard,
+  .AdCard {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .UserCard {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .UserCard .UserAvatar {
+    margin: 0 0 12px;
+  }
+
+  .SearchCard .SearchCardImage {
+    height: 190px;
+  }
+
+  .SearchCardInfo {
+    padding: 16px;
+  }
+
+  .SearchStats {
+    justify-content: space-between;
+  }
+
+  .PortalResultsContainer,
+  .page-results {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .PortalCard {
+    padding: 8px 12px;
+    font-size: 0.92rem;
+  }
+
+  .live-session-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "host"
+      "stage"
+      "sidebar";
+    gap: 22px;
+  }
+
+  .live-player video {
+    max-height: 260px;
+  }
+
+  .PortalResultsContainer {
+    gap: 10px;
+  }
+
+  .PortalCard {
+    padding: 8px 12px;
+    font-size: 0.92rem;
+  }
+
+  #Nav-1 .Nav-1,
+  #Navigation ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #Nav-1 {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .SearchTitle {
+    font-size: 1.6rem;
+    margin: 26px 0 12px;
+  }
+
+  .SearchResultsTitle {
+    font-size: 1.1rem;
+  }
+
+  .SectionTitle {
+    font-size: 1.3rem;
+  }
+
+  .SectionTitle--withMeta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ResultCount {
+    margin-top: 4px;
+  }
+
+  .live-session-form {
+    grid-template-columns: 1fr;
+  }
+
+  .live-ad-card .ad-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .MoreResultsLink {
+    width: 100%;
+    text-align: center;
+  }
+
+  #SecondaryNavigation,
+  #SecondaryNavigation2 {
+    padding: 0 10px;
+  }
+
+  #SecondaryNavigation .ProfileSettings-Buttons,
+  #SecondaryNavigation2 .ProfileSettings-Buttons {
+    gap: 10px;
+  }
+
+  .mobile-nav .mobile-links a,
+  .mobile-nav .mobile-actions a {
+    flex: 1 1 100%;
+  }
+
+  .SearchResultsContainer,
+  .UserResultsContainer,
+  .AdResultsContainer {
+    gap: 18px;
+  }
+
+  .PortalResultsContainer,
+  .page-results {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .PortalCard {
+    text-align: center;
+    width: 100%;
+  }
+
+  .SearchCardInfo {
+    font-size: 0.95rem;
+  }
+
+  .UserStats {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-unit: 10px;
+  }
+
+  .UL-Index {
+    padding: 0 12px;
+  }
+
+  .List-Index {
+    margin-bottom: 8px;
+  }
+
+  .List-Index a,
+  .List-Index span {
+    font-size: 0.9rem;
+  }
+
+  .SearchInput {
+    padding: 10px 14px;
+  }
+
+  .SearchStats span {
+    font-size: 0.8rem;
+  }
+
+  .SearchCardInfo p {
+    margin: 4px 0;
+  }
+
+  .UserCard {
+    padding: 16px;
+  }
+
+  .UserStats {
+    font-size: 0.82rem;
+  }
+
+  .interaction-detail,
+  .interaction-totals {
+    font-size: 0.82rem;
+  }
+
+  .live-session-sidebar section {
+    padding-bottom: 12px;
+  }
+
+  #SecondaryNavigation,
+  #SecondaryNavigation2 {
+    padding: 0 8px;
+  }
+
+  #SecondaryNavigation img,
+  #SecondaryNavigation2 img {
+    width: 26px;
+    height: 26px;
+  }
+
+  #SecondaryNavigation .ProfileSettings-Buttons,
+  #SecondaryNavigation2 .ProfileSettings-Buttons {
+    gap: 8px;
+  }
+
+  #SecondaryNavigation .ProfileSettings-Buttons a,
+  #SecondaryNavigation2 .ProfileSettings-Buttons a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+}
+.mobile-nav {
+  display: none;
+  position: relative;
+  background: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  z-index: 1200;
+}
+
+.mobile-nav .mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  gap: 12px;
+}
+
+.mobile-nav .mobile-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-nav .mobile-logo {
+  width: 36px;
+  height: 36px;
+}
+
+.mobile-nav .hamburger {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 42px;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 4px;
+}
+
+.mobile-nav .hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #ff8c1a;
+  border-radius: 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.mobile-nav .hamburger.is-open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.mobile-nav .hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-nav .hamburger.is-open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.mobile-nav .mobile-user {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: #ffdca3;
+  text-align: center;
+}
+
+.mobile-nav .mobile-user-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mobile-nav .mobile-user-link:hover {
+  color: #ffae42;
+}
+
+.mobile-nav .mobile-auth {
+  display: flex;
+  gap: 12px;
+}
+
+.mobile-nav .mobile-auth a {
+  color: #ffae42;
+  text-decoration: none;
+}
+
+.mobile-nav .mobile-panel {
+  position: absolute;
+  top: 100%;
+  right: 12px;
+  width: min(310px, calc(100vw - 24px));
+  background: rgba(12, 12, 12, 0.98);
+  border: 1px solid rgba(255, 136, 0, 0.4);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 120, 0, 0.25);
+  display: none;
+}
+
+.mobile-nav .mobile-panel.is-open {
+  display: block;
+}
+
+.mobile-nav .mobile-links,
+.mobile-nav .mobile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.mobile-nav .mobile-links a,
+.mobile-nav .mobile-actions a {
+  color: rgba(255, 230, 190, 0.92);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  background: rgba(255, 136, 0, 0.08);
+  font-size: 0.92rem;
+  flex: 1 1 calc(50% - 12px);
+  text-align: center;
+}
+
+.mobile-nav .mobile-links a:hover,
+.mobile-nav .mobile-actions a:hover {
+  background: rgba(255, 136, 0, 0.18);
+  color: #ffdca3;
+}
+
+.mobile-nav .mobile-scroll {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 18px;
+}
+
+.mobile-nav .mobile-search form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mobile-nav .mobile-search input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 136, 0, 0.25);
+  background: rgba(15, 15, 15, 0.92);
+  color: #ffeaca;
+}
+
+.mobile-nav .mobile-search button {
+  border: none;
+  background: rgba(255, 136, 0, 0.85);
+  color: #0c0c0c;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-nav .mobile-search button:hover {
+  background: rgba(255, 180, 0, 0.95);
+}
+/* ---------- Library / Track Listings ---------- */
+
+@media (max-width: 992px) {
+  .MusicChainSearch {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .MusicChainSearch .LibrarySearch2 {
+    width: 100%;
+  }
+
+  .inline-keyboard-nav {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .track .Description {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .playtime-container {
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .volume-slider {
+    width: 100%;
+  }
+
+  .tinteraction-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .u-btn {
+    width: 100% !important;
+    max-width: 100%;
+    float: none !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+  }
+
+  .u-counter-solo-likes,
+  .u-counter-solo-boosts,
+  .u-counter-solo-comments,
+  .u-counter-solo-downloads,
+  .u-counter-solo-track-followers,
+  .u-counter-solo-listens,
+  .u-counter-playtime,
+  .u-counter-listens {
+    left: 0 !important;
+    display: inline-block;
+    margin-left: 6px;
+  }
+
+  .play-button,
+  .pause-button,
+  .gas-button,
+  .fuel-button,
+  .mccc-button,
+  .favourite-button {
+    position: static !important;
+    margin: 10px 0;
+    width: 100% !important;
+    max-width: 320px;
+  }
+
+  .track-background-image {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tinteraction-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .u-btn {
+    font-size: 0.95rem !important;
+  }
+
+  .play-button,
+  .pause-button,
+  .gas-button,
+  .fuel-button,
+  .mccc-button {
+    max-width: 100%;
+  }
+
+  .playtime-container span {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-nav {
+    display: block !important;
+    z-index: 9999;
+    position: relative;
+  }
+
+  /* Hide the legacy desktop nav items on small screens */
+  #Navigation,
+  #Nav-1,
+  #SecondaryNavigation {
+    display: none !important;
+  }
+}

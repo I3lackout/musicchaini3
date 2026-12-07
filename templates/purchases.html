@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}purchases{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<div class="container my-4" style="max-width: 1000px; margin: 0 auto; padding: 15px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h1 style="color: #ff8400; font-family: 'Share Tech Mono', monospace; font-size: 1.8rem; text-shadow: 0 0 10px rgba(255,132,0,0.5);">
+            ℹ️📝 {{ title | default('MusicChain - Purchase-History', true) }} 📝ℹ️
+        </h1>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">
+            Your recorded store orders, upload passes, and top-up transactions
+        </p>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px;">
+        <div style="background: rgba(18, 18, 24, 0.85); border: 1px solid rgba(255, 140, 0, 0.3); border-radius: 8px; padding: 14px; text-align: center;">
+            <div style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">All Purchases</div>
+            <div style="color: #ffaa00; font-size: 1.7rem; font-weight: 800; font-family: monospace;">{{ purchases|length }}</div>
+            <div style="color: #888; font-size: 0.72rem;">Orders & Top-ups</div>
+        </div>
+        <div style="background: rgba(18, 18, 24, 0.85); border: 1px solid rgba(76, 217, 100, 0.3); border-radius: 8px; padding: 14px; text-align: center;">
+            <div style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">Active Upload Passes</div>
+            <div style="color: #4cd964; font-size: 1.7rem; font-weight: 800; font-family: monospace;">{{ active_passes_count }}</div>
+            <div style="color: #5cdbb5; font-size: 0.72rem;">Ready for Next Upload</div>
+        </div>
+        <div style="background: rgba(18, 18, 24, 0.85); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 8px; padding: 14px; text-align: center;">
+            <div style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">Studio Vault</div>
+            <div style="color: #60a5fa; font-size: 1.7rem; font-weight: 800; font-family: monospace;">{{ vault_storage.total_gb if vault_storage is defined else 0 }} GB</div>
+            <div style="color: #93c5fd; font-size: 0.72rem;">Base {{ vault_storage.base_gb if vault_storage is defined else 0 }} + purchased {{ vault_storage.purchased_gb if vault_storage is defined else 0 }}</div>
+        </div>
+        <div style="background: rgba(18, 18, 24, 0.85); border: 1px solid rgba(100, 210, 255, 0.3); border-radius: 8px; padding: 14px; text-align: center;">
+            <div style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">Consumed Uploads</div>
+            <div style="color: #64d2ff; font-size: 1.7rem; font-weight: 800; font-family: monospace;">{{ consumed_passes_count }}</div>
+            <div style="color: #888; font-size: 0.72rem;">Extra Tracks Uploaded</div>
+        </div>
+    </div>
+
+    <!-- Upload Passes Section -->
+    <div style="background: rgba(15, 15, 20, 0.95); border: 1px solid rgba(255, 132, 0, 0.35); border-radius: 10px; padding: 18px; margin-bottom: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 140, 0, 0.2); padding-bottom: 10px;">
+            <h2 style="color: #ff9800; font-size: 1.2rem; margin: 0; font-family: 'Share Tech Mono', monospace;">
+                📦 Purchased Upload Passes (Buys)
+            </h2>
+            {% if upload_passes %}
+            <span style="font-size: 0.82rem; color: #4cd964; font-weight: 600;">
+                {{ active_passes_count }} Available / {{ upload_passes|length }} Total
+            </span>
+            {% endif %}
+        </div>
+
+        {% if upload_passes %}
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            {% for pass in upload_passes %}
+            <div style="background: rgba(25, 25, 35, 0.9); border: 1px solid {{ 'rgba(76, 217, 100, 0.4)' if pass.is_active else 'rgba(255, 255, 255, 0.1)' }}; border-left: 4px solid {{ '#4cd964' if pass.is_active else '#8e8e93' }}; border-radius: 6px; padding: 12px 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                        <strong style="color: #fff; font-size: 0.95rem;">+{{ pass.quantity }} {{ pass.product_name }}</strong>
+                        <span class="badge" style="font-size: 0.72rem; padding: 3px 8px; border-radius: 4px; font-weight: 700; margin-left: 8px; background: {{ '#28a745' if pass.is_active else '#6c757d' }}; color: #fff;">
+                            {{ pass.status | upper }}
+                        </span>
+                    </div>
+                    <div>
+                        {% if pass.price_display %}
+                        <span style="color: #ffb74d; font-weight: 700; font-size: 0.9rem;">{{ pass.price_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div style="margin-top: 6px; font-size: 0.82rem;">
+                    {% if pass.is_active %}
+                        <div style="color: #5cdbb5;">
+                            ✨ <strong>Active & Ready:</strong> This entitlement grants an extra track upload beyond base tier quota.
+                        </div>
+                    {% elif pass.is_consumed %}
+                        <div style="color: #64d2ff;">
+                            📼 <strong>Consumed:</strong> Used for track <em>{{ pass.consumed_track_name }}</em>
+                            {% if pass.consumed_at_fmt %} on {{ pass.consumed_at_fmt }}{% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div style="margin-top: 6px; font-size: 0.75rem; color: #888; display: flex; flex-wrap: wrap; gap: 12px;">
+                    <span>📅 Bought: <strong>{{ pass.created_at_fmt }}</strong></span>
+                    {% if pass.order_reference %}
+                    <span>🔖 Order Ref: <strong style="color: #ccc; font-family: monospace;">{{ pass.order_reference }}</strong></span>
+                    {% endif %}
+                    <span>🏷️ SKU: <span style="font-family: monospace;">{{ pass.product_sku }}</span></span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 24px 10px; color: #94a3b8; font-size: 0.88rem;">
+            <p>You have not purchased any upload passes yet.</p>
+            <p style="font-size: 0.8rem; color: #64748b;">
+                Need extra capacity beyond your base tier? You can buy a <strong>+1 Upload Pass</strong> anytime in the store.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Studio Vault purchases -->
+    <div style="background: rgba(15, 15, 20, 0.95); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 10px; padding: 18px; margin-bottom: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(96, 165, 250, 0.2); padding-bottom: 10px;">
+            <h2 style="color: #60a5fa; font-size: 1.2rem; margin: 0; font-family: 'Share Tech Mono', monospace;">
+                💾 Studio Vault Storage
+            </h2>
+            <span style="font-size: 0.82rem; color: #93c5fd; font-weight: 600;">
+                {{ vault_storage.total_gb if vault_storage is defined else 0 }} GB total
+            </span>
+        </div>
+        {% if storage_purchases %}
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            {% for buy in storage_purchases %}
+            <div style="background: rgba(25, 25, 35, 0.9); border: 1px solid rgba(96, 165, 250, 0.35); border-left: 4px solid #60a5fa; border-radius: 6px; padding: 12px 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <strong style="color: #fff; font-size: 0.95rem;">+{{ buy.storage_gb }} GB {{ buy.product_name }}</strong>
+                    <span style="color: #ffb74d; font-weight: 700;">{{ buy.price_display }}</span>
+                </div>
+                <div style="margin-top: 6px; font-size: 0.75rem; color: #888;">
+                    📅 {{ buy.created_at_fmt }} · 🔖 {{ buy.reference }} · {{ buy.status }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 16px 10px; color: #94a3b8; font-size: 0.88rem;">
+            No Studio Vault storage purchases yet.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- All Orders & Transactions Section -->
+    <div style="background: rgba(15, 15, 20, 0.95); border: 1px solid rgba(255, 132, 0, 0.3); border-radius: 10px; padding: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 140, 0, 0.2); padding-bottom: 10px;">
+            <h2 style="color: #ff9800; font-size: 1.2rem; margin: 0; font-family: 'Share Tech Mono', monospace;">
+                💳 All Orders & Transactions
+            </h2>
+            <span style="font-size: 0.8rem; color: #93c5fd;">
+                Studio Vault {{ vault_storage.total_gb if vault_storage is defined else 0 }} GB
+                ({{ vault_storage.base_gb if vault_storage is defined else 0 }} + {{ vault_storage.purchased_gb if vault_storage is defined else 0 }} purchased)
+                · {{ purchases|length }} records
+            </span>
+        </div>
+
+        {% if purchases %}
+        <div style="overflow-x: auto;">
+            <table class="table" style="width: 100%; border-collapse: collapse; font-size: 0.84rem; color: #e2e8f0;">
+                <thead>
+                    <tr style="border-bottom: 2px solid rgba(255, 140, 0, 0.35); text-align: left; color: #ff8400;">
+                        <th style="padding: 10px 8px;">Date</th>
+                        <th style="padding: 10px 8px;">Item / Product</th>
+                        <th style="padding: 10px 8px;">Order Reference</th>
+                        <th style="padding: 10px 8px;">Qty</th>
+                        <th style="padding: 10px 8px;">Amount / Paid</th>
+                        <th style="padding: 10px 8px; text-align: center;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in purchases %}
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.07);">
+                        <td style="padding: 10px 8px; color: #4cd964; white-space: nowrap;">
+                            {{ p.created_at_fmt if p.created_at_fmt else p.created_at }}
+                        </td>
+                        <td style="padding: 10px 8px; font-weight: 600; color: #fff;">
+                            {{ p.product_name or p.bundle_name or 'Purchase' }}
+                        </td>
+                        <td style="padding: 10px 8px; font-family: monospace; color: #94a3b8; font-size: 0.78rem;">
+                            {{ p.reference or p.order_reference or '-' }}
+                        </td>
+                        <td style="padding: 10px 8px; text-align: center; color: #ffb74d;">
+                            {{ p.quantity or 1 }}
+                        </td>
+                        <td style="padding: 10px 8px; font-weight: 700; color: #ff8400; white-space: nowrap;">
+                            {{ p.price_display if p.price_display else ('€' ~ '%.2f'|format(p.amount or 0)) }}
+                        </td>
+                        <td style="padding: 10px 8px; text-align: center;">
+                            <span class="badge" style="font-size: 0.7rem; padding: 3px 7px; border-radius: 4px; background: {{ '#28a745' if (p.status in ['PAID', 'FULFILLED', 'COMPLETED'] or p.is_paid) else ('#dc3545' if p.status in ['EXPIRED', 'CANCELLED'] else '#ffc107') }}; color: {{ '#000' if p.status not in ['PAID', 'FULFILLED', 'COMPLETED', 'EXPIRED', 'CANCELLED'] else '#fff' }};">
+                                {{ p.status | upper }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 24px; color: #94a3b8;">
+            <p>No orders or purchases found.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer link to store & analytics -->
+    <div style="text-align: center; margin-top: 24px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;">
+        <a href="{{ url_for('analytics') }}" class="btn btn-outline-warning" style="font-size: 0.85rem; padding: 6px 16px;">
+            📊 View Analytics & Quota
+        </a>
+        <a href="{{ url_for('economics.orders_page') if 'economics.orders_page' in url_map_names else '#' }}" class="btn btn-outline-success" style="font-size: 0.85rem; padding: 6px 16px;">
+            🛒 Economics Store
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,870 @@
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: auto;
+  max-width: 900px;
+  padding: 15px;
+  margin: 20px auto;
+  color: rgb(0, 255, 0);
+  border: 3px solid rgb(0, 255, 0);
+  background-color: black;
+  font-family:'Courier New', Courier, monospace;
+  border-radius: 10px;
+}
+
+.ix-id-toggle {
+  background: black;
+  color: #00ff88;
+  border: 2px solid #00ff88;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.ix-id-toggle.active {
+  background: #00ff88;
+  color: black;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.ix-id-badge {
+  background: rgba(0, 255, 136, 0.2);
+  color: #00ff88;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid #ff6600;
+  font-weight: bold;
+}
+
+.analytics-search-submit {
+  position: relative;
+  left: -500px;
+  width: auto;
+  padding: 7px;
+  margin: auto;
+  color: rgb(0, 255, 0);
+  border: 5px solid rgb(0, 255, 0);
+  background-color: black;
+  font-family:'Courier New', Courier, monospace;
+}
+
+.style-d {
+    display: flex;
+    border-right: 5px solid rgb(0, 255, 255);
+    border-bottom: 5px solid rgb(0, 255, 255);
+    border-left: 5px solid rgb(0, 255, 255);
+    width: 95%;
+}
+
+.style-m {
+    display: block;
+    border-right: 5px solid rgb(0, 255, 255);
+    border-bottom: 5px solid rgb(0, 255, 255);
+    border-left: 5px solid rgb(0, 255, 255);
+}
+
+table {
+  border: 15px solid goldenrod;
+  background: #151515 !important;
+  border-radius: 25px;
+  width: 91%;
+  box-shadow: 0px 0px 31px rgba(255, 191, 0, 0.7);
+}
+
+
+.b-c-green  {
+    border: 3.1px solid rgb(0, 255, 0);
+}
+
+.b-c-white {
+    border: 3.1px solid yellow;
+    color: yellow;
+}
+
+.b-wbt-c-cyan {
+    color:rgb(0, 255, 255);
+    border: 5px solid rgb(0, 255, 255);
+    border-top: 0px !important;
+}
+
+#b-wbt-c-like {
+    color:#ff6384;
+    border: 5px solid #ff6384;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-boost {
+    color:rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-top: 0px !important;
+}
+
+#b-wbt-c-comment {
+    color:#ce7dc7;
+    border: 5px solid #ce7dc7;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-download {
+    color:#ae00ff;
+    border: 5px solid #ae00ff;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-track-follow {
+    color:red !important;
+    border: 5px solid red !important;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-listening {
+    color:#1e90ff !important;
+    border: 5px solid #1e90ff !important;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-playtime {
+    color:#f9f871 !important;
+    border: 5px solid #f9f871 !important;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-general {
+    color:yellow !important;
+    border: 5px solid yellow!important;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-fuel {
+    color: #ffa500 !important;
+    border: 5px solid #ffa500 !important;
+    border-top: 0px !important;
+}
+
+#b-wbt-c-gas {
+    color: rgb(255, 72, 0) !important;
+    border: 5px solid rgb(255, 72, 0) !important;
+    border-top: 0px !important;
+}
+
+
+#b-p-c-like {
+    color:#ff6384;
+    border: 5px solid #ff6384;
+}
+
+#b-p-c-boost {
+    color:rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+}
+
+#b-p-c-comment {
+    color:#ce7dc7;
+    border: 5px solid #ce7dc7;
+}
+
+#b-p-c-download {
+    color:#ae00ff;
+    border: 5px solid #ae00ff;
+}
+
+#b-p-c-track-follow {
+    color:red !important;
+    border: 5px solid red !important;
+}
+
+#b-p-c-listening {
+    color:#1e90ff !important;
+    border: 5px solid #1e90ff !important;
+}
+
+#b-p-c-playtime {
+    color:#f9f871 !important;
+    border: 5px solid #f9f871 !important;
+}
+
+#b-p-c-general {
+    color:yellow !important;
+}
+
+#p-c-like {
+    color:#ff6384;
+}
+
+#p-c-boost {
+    color:rgb(0, 255, 0);
+}
+
+#p-c-comment {
+    color:#ce7dc7;
+}
+
+#p-c-download {
+    color:#ae00ff;
+}
+
+#p-c-track-follow {
+    color:red !important;
+}
+
+#p-c-listening {
+    color:#1e90ff !important;
+}
+
+#p-c-playtime {
+    color:#f9f871 !important;
+}
+
+#p-c-general {
+    color:yellow !important;
+}
+
+.b-c-cyan {
+    color: rgb(0, 255, 255);
+    border: 3.1px solid rgb(0, 255, 255);
+}
+
+.b-c-green {
+    border: 3.1px solid rgb(0, 255, 0);
+}
+
+.b-c-yellow {
+    border: 3.1px solid yellow !important;
+}
+
+.b-c-orange {
+    border: 3.1px solid rgb(255, 81, 0);
+}
+
+.b-c-red {
+    border: 3.1px solid red;
+}
+
+.b-r-c-fuel {
+    color: #ffa500 !important;
+}
+
+.b-r-c-gas {
+    color:  rgb(255, 72, 0) !important}
+
+.b-r-c-mccc {
+    color: rgb(0, 255, 255) !important;
+}
+
+.table-container {
+    border-collapse: separate;
+    border-spacing: 10px;
+}
+
+/* Mobile-only scroll wrappers — desktop keeps classic .TrackListenedClass layout */
+html.mc-mobile-web .musicchain-table-scroll,
+body.mc-mobile-web .musicchain-table-scroll {
+    --mc-table-width: 91%;
+    width: var(--mc-table-width);
+    max-width: var(--mc-table-width);
+    margin-right: calc(100% - var(--mc-table-width));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+html.mc-mobile-web .musicchain-tracks-table-scroll,
+body.mc-mobile-web .musicchain-tracks-table-scroll {
+    --mc-table-width: 98%;
+    width: var(--mc-table-width);
+    max-width: var(--mc-table-width);
+    margin-right: calc(100% - var(--mc-table-width));
+}
+
+/* /top_chainers — wider leaderboard table (+7.5% vs default 91%) */
+.top-chainers-table-scroll {
+    --tc-table-width: 98.5%;
+    width: var(--tc-table-width);
+    max-width: var(--tc-table-width);
+    margin-right: calc(100% - var(--tc-table-width));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+.top-chainers-table-scroll .top-chainers-table,
+.top-chainers-table-scroll #ArtistTableBody {
+    display: table !important;
+    table-layout: fixed;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+.top-chainers-table-scroll .top-chainers-table th,
+.top-chainers-table-scroll .top-chainers-table td {
+    padding: 4px 6px;
+    vertical-align: middle;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
+/* Desktop MusicChain listenings — classic goldenrod table (no mobile scroll shell) */
+html:not(.mc-mobile-web) .musicchain-table-scroll,
+html:not(.mc-mobile-web) .musicchain-tracks-table-scroll,
+body:not(.mc-mobile-web) .musicchain-table-scroll,
+body:not(.mc-mobile-web) .musicchain-tracks-table-scroll {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    overflow-x: visible;
+}
+
+html:not(.mc-mobile-web) .musicchain-table-scroll .TrackListenedClass.musicchain-listenings-table,
+body:not(.mc-mobile-web) .musicchain-table-scroll .TrackListenedClass.musicchain-listenings-table {
+    display: table;
+    table-layout: auto;
+    width: 91%;
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+html:not(.mc-mobile-web) .musicchain-listenings-table th,
+html:not(.mc-mobile-web) .musicchain-listenings-table td,
+body:not(.mc-mobile-web) .musicchain-listenings-table th,
+body:not(.mc-mobile-web) .musicchain-listenings-table td {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    vertical-align: middle;
+}
+
+html:not(.mc-mobile-web) .musicchain-listenings-table .resource-row small,
+body:not(.mc-mobile-web) .musicchain-listenings-table .resource-row small {
+    display: inline-block;
+    white-space: normal;
+}
+
+/* Mobile MusicChain breakdown layout lives in static/css/mobile/musicchain.css */
+
+.user-listenings-table.TrackListenedClass {
+    min-width: 960px;
+}
+
+.user-listenings-table th,
+.user-listenings-table td {
+    white-space: normal;
+}
+
+.user-listenings-table .listener-breakdown,
+.user-listenings-table .artist-breakdown {
+    min-width: 9.5rem;
+}
+
+.itc-c {
+    color: rgb(195, 0, 255);
+    font-weight: bolder;
+    font-size: 18px !important;
+}
+
+.mccc-c {
+    color: cyan;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.fuel-c {
+    color: #ffa500;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.gas-c {
+    color: rgb(255, 72, 0) !important;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.itc-c-span {
+    color: rgb(195, 0, 255);
+    text-decoration: underline;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.mccc-c-span {
+    color: cyan;
+    text-decoration: underline;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.border-c-cyan {
+  border: 3.1px solid rgb(0, 255, 255) !important;
+}
+
+#cyan-underlined:hover {
+  color: cyan !important;
+  text-decoration: overline !important;
+}
+
+.fuel-c-span {
+    color: #ffa500;
+    text-decoration: underline;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.gas-c-span {
+    color: rgb(255, 72, 0);
+    text-decoration: underline;
+    font-weight: bolder;
+    font-size: 20px;
+}
+
+.li-c-itc {
+    color: rgba(195, 0, 255);
+    font-weight: bold;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.heading-c-itc {
+    color: rgba(195, 0, 255);
+    font-weight: bold;
+}
+
+.h3-c-L {
+    color: rgb(255, 81, 0);
+    text-decoration: overline;
+    font-weight: bolder;
+}
+
+.li-c-L {
+    color: rgb(255, 81, 0);
+    font-weight: bolder;
+}
+
+.h3-c-A {
+    color: rgb(255, 0, 0);
+    text-decoration: overline;
+    font-weight: bolder;
+}
+
+.th-c-yellow {
+    border: 3.1px solid white;
+    color: yellow;
+    font-weight: bolder;
+}
+
+.td-c-red {
+    border: 3.1px solid red;
+    color: red;
+    font-weight: bolder;
+}
+
+.td-c-white {
+    border: 3.1px solid white;
+    color: white;
+    font-weight: bolder;
+}
+
+.td-c-orange {
+    border: 3.1px solid rgb(255, 81, 0) !important;
+    color: rgb(255, 81, 0) !important;
+    font-weight: bolder;
+}
+
+.td-c-orange-span {
+    color: rgb(255, 81, 0) !important;
+    font-weight: bolder;
+}
+
+.td-c-red-span {
+    color: rgb(255, 0, 0);
+    font-weight: bolder;
+}
+
+.a-c-red {
+    color: rgb(255, 0, 0) !important;
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-red:hover {
+    color: rgb(255, 0, 0) !important;
+    text-decoration: underline !important;
+    font-weight: bolder;
+}
+
+.a-c-red:focus {
+    color: rgb(255, 0, 0) !important;
+    text-decoration: overline underline !important;
+    font-weight: bolder;
+}
+
+.a-c-orange {
+    color: rgb(255, 81, 0) !important;
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-orange:hover {
+    color: rgb(255, 81, 0) !important;
+    text-decoration: underline !important;
+    font-weight: bolder;
+}
+
+.a-c-orange:focus {
+    color: rgb(255, 81, 0) !important;
+    text-decoration: overline underline !important;
+    font-weight: bolder;
+}
+
+.td-c-cyan {
+    color: rgb(0, 255, 255);
+    border: 3.1px solid rgb(0, 255, 255);
+}
+
+.a-c-cyan {
+    color: rgb(0, 255, 255) !important;
+    text-decoration: underline !important;
+    font-weight: bolder !important;
+}
+
+.a-c-cyan:hover {
+    color: rgb(0, 255, 255);
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-cyan:focus {
+    color: rgb(0, 255, 255);
+    text-decoration: underline overline !important;
+    font-weight: bolder;
+}
+
+.a-c-itc {
+    color: rgb(195, 0, 255) !important;
+    text-decoration: underline !important;
+    font-weight: bolder !important;
+}
+
+.a-c-itc:hover {
+    color: rgb(195, 0, 255) !important;
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-itc:focus {
+    color: rgb(195, 0, 255) !important;
+    text-decoration: underline overline !important;
+    font-weight: bolder;
+}
+
+.td-c-itc {
+    color: rgb(195, 0, 255) !important;
+    border: 3.1px solid rgb(195, 0, 255) !important;
+}
+
+.td-c-yellow {
+    color: yellow;
+    border: 3.1px solid yellow;
+}
+
+.hr-dashed-yellow {
+    border: 2px dashed yellow;
+}
+
+.td-c-green {
+    color: rgb(0, 255, 0);
+    border: 3.1px solid rgb(0, 255, 0);
+}
+
+.p-c-purple {
+    color: rgb(117, 4, 254) !important;
+    font-weight: bolder !important;
+}
+
+.p-c-purple-b {
+    color: rgb(117, 4, 254) !important;
+    font-weight: bolder !important;
+    border-bottom: 5px solid rgb(117, 4, 254) !important;
+    position: center;
+}
+
+#p-c-white {
+    color: white !important;
+    font-weight: bolder !important;
+}
+
+.p-c-white {
+    color: white !important;
+    font-weight: bolder !important;
+}
+
+.p-c-red {
+    color: red !important;
+    text-align: center !important;
+    font-size: 18px !important;
+}
+
+.p-c-red-span {
+    color: red !important;
+    text-align: center !important;
+    text-decoration: underline !important;
+}
+
+.p-c-green {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+}
+
+.p-c-green-span {
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+}
+
+
+.p-c-orange {
+    color: rgb(255, 81, 0) !important;
+    font-weight: bolder;
+}
+
+.p-c-orange-span {
+    color: rgb(255, 81, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline !important;
+}
+
+
+.a-c-green {
+    color: rgb(0, 255, 0) !important;
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-green:hover {
+    color: rgb(0, 255, 0) !important;
+    text-decoration: underline !important;
+    font-weight: bolder;
+}
+
+.a-c-green:focus {
+    color: rgb(0, 255, 0) !important;
+    text-decoration: overline underline !important;
+    font-weight: bolder;
+}
+
+.td-c-yellow {
+    color: yellow;
+    border: 3.1px solid yellow;
+}
+
+.p-c-yellow {
+    color: yellow !important;
+}
+
+.a-c-yellow {
+    color: yellow !important;
+    text-decoration: overline !important;
+    font-weight: bolder;
+}
+
+.a-c-yellow:hover {
+    color: yellow !important;
+    text-decoration: underline !important;
+    font-weight: bolder;
+}
+
+.a-c-yellow:focus {
+    color: yellow !important;
+    text-decoration: overline underline !important;
+    font-weight: bolder;
+}
+
+.p-c-goldenrod {
+    color: goldenrod !important;
+}
+
+.li-c-white {
+    color: white !important;
+}
+
+.border-13-px {
+    border-radius: 13px;
+}
+
+.no-display {
+    display: none !important;
+}
+
+#Feed-Buttons {
+    background-color: rgba(255, 102, 0, 1) !important;
+    position: relative;
+    top: 1px;
+    left: -10px;
+    width: 103%;
+}
+
+#Feed-Icon:hover {
+    border-bottom: 5px solid rgba(255, 102, 0, 1);
+}
+
+.resource-row {
+    margin-bottom: 0.35rem;
+}
+
+.resource-row:last-child {
+    margin-bottom: 0;
+}
+
+.base-note,
+.delta-note {
+    display: inline-block;
+    font-size: 0.82rem;
+}
+
+.base-note {
+    color: #b0bec5;
+}
+
+.delta-note {
+    color: #7cffb2;
+}
+
+.td-c-red, .p-c-red .p-c-red-span {
+  color: #ff0000 !important;  /* clean gold yellow */
+  text-shadow: none !important;
+  font-weight: 600;
+}
+
+ul.td-c-red{
+  border: 2px solid #ff0000;
+  border-radius: 10px;
+  background: rgba(40, 40, 10, 0.25);
+  padding: 10px;
+}
+
+.p-c-white {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+/* --- TIA & PIA simple color fix --- */
+.td-c-green, .p-c-green, .p-c-green-span {
+  color: #32cd32 !important;  /* bright readable green */
+  text-shadow: none !important;
+  font-weight: 600;
+  font-size: 18px !important;
+}
+
+.td-c-yellow, .p-c-yellow, .p-c-yellow-span {
+  color: #ffd700 !important;  /* clean gold yellow */
+  text-shadow: none !important;
+  font-weight: 600;
+}
+
+/* Force white font color for counter names - override everything */
+.user-analytics p.p-c-yellow,
+.user-analytics .p-c-yellow,
+.p.p-c-yellow {
+  color: #ffffff !important;  /* white font color */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8) !important;
+  font-weight: bold !important;
+  display: block !important;
+  font-size: 18px !important;
+}
+
+/* Additional fallback - force white font color */
+.user-analytics p[class*="p-c-yellow"],
+p.p-c-yellow {
+  color: yellow !important;  /* white font color */
+  background: transparent !important;
+  border: none !important;  /* no border */
+  border-radius: 0 !important;
+  padding: 2px !important;
+  font-size: 18px !important;
+}
+
+/* optional: section box styling */
+ul.td-c-green {
+  border: 2px solid #32cd32;
+  border-radius: 10px;
+  background: rgba(20, 40, 20, 0.25);
+  padding: 10px;
+  font-size: 18px !important;
+}
+
+ul.td-c-yellow {
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  background: rgba(40, 40, 10, 0.25);
+  padding: 10px;
+}
+
+.stat-item-orange {
+    background-color: #000000;
+    border-radius: 1rem;
+    border: 17.3px solid rgb(255, 72, 0); 
+    padding: 2rem;
+    box-shadow: 0px 0px 31px rgba(255, 109, 0, 0.7);
+    margin: 2rem 0;
+    font-weight: bold;
+    font-size: 24px;
+    width: 75%;
+}
+
+.ArtistClass {
+    padding: 13px;
+}
+
+#Chart-Size {
+    position:relative;
+    height:320px;
+    width:100%;
+    background: #141414;
+}
+
+#interactionCountChart {
+    position:relative;
+    height:320px;
+    width:100%;
+    background: #141414;
+}
+
+#interactionResourceChart {
+    background: #141414;
+}
+
+#trackEngagementChart {
+    position:relative;
+    height:220px;
+    width:100%;
+    background: #141414;
+}
+
+#trackResourceChart {
+    background: #141414;
+    height:220px;
+    width:100%;
+}
+
+
+.chart-container {
+  position: relative;
+  height: 350px;
+  min-height: 300px;
+  background: radial-gradient(circle at center, rgba(255,140,0,0.05), rgba(0,0,0,0.95));
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.4);
+}
+
+.bg-glow {
+    background: rgba(40, 40, 10, 0.25);
+}    

@@ -1,0 +1,98 @@
+{% extends 'me3r_base.html' %}
+
+{% block mobile_page_css %}admin{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_mailbox.css') }}?v=20260703b">
+{% endblock %}
+
+{% block me3r_content %}
+<section id="panel-mailbox" class="admin-section me3r-panel-view admin-mailbox-panel">
+<div class="admin-mailbox" id="admin-mailbox"
+     data-list-url="{{ url_for('admin_mailbox.list_messages') }}"
+     data-detail-url="{{ url_for('admin_mailbox.get_message', message_id=0) }}"
+     data-send-url="{{ url_for('admin_mailbox.send_message') }}"
+     data-sync-url="{{ url_for('admin_mailbox.sync_imap') }}"
+     data-newsletter-stats-url="{{ url_for('admin_mailbox.newsletter_stats_api') }}"
+     data-newsletter-send-url="{{ url_for('admin_mailbox.newsletter_send_api') }}"
+     data-imap="{{ '1' if imap_configured else '0' }}">
+
+  <header class="admin-mailbox-header">
+    <h1>📬 Admin Mailbox</h1>
+    <p class="admin-mailbox-sub">Admin Mailbox Sub</p>
+    <div class="admin-mailbox-toolbar">
+      <button type="button" class="admin-mailbox-btn" id="admin-mailbox-sync" {% if not imap_configured %}disabled title="Set MAIL_IMAP_* env vars"{% endif %}>↻ Sync IMAP</button>
+      <button type="button" class="admin-mailbox-btn" id="admin-mailbox-compose">✉ Compose</button>
+      <button type="button" class="admin-mailbox-btn" id="admin-mailbox-newsletter">📰 Newsletter</button>
+    </div>
+  </header>
+
+  <div class="admin-mailbox-layout">
+    <aside class="admin-mailbox-side">
+      <label class="admin-mailbox-label">Admin Mailbox Label</label>
+      <select id="admin-mailbox-select" class="admin-mailbox-select">
+        <option value="">All addresses</option>
+        {% for key, box in mailboxes.items() %}
+        <option value="{{ key }}">{{ box.label }} — {{ box.address }}</option>
+        {% endfor %}
+      </select>
+
+      <div class="admin-mailbox-tabs" role="tablist">
+        <button type="button" class="admin-mailbox-tab is-active" data-direction="inbound">Inbox</button>
+        <button type="button" class="admin-mailbox-tab" data-direction="outbound">Sent</button>
+      </div>
+
+      <ul id="admin-mailbox-list" class="admin-mailbox-list"></ul>
+    </aside>
+
+    <section class="admin-mailbox-detail" id="admin-mailbox-detail">
+      <p class="admin-mailbox-empty">Admin Mailbox Empty</p>
+    </section>
+  </div>
+</div>
+
+<div id="admin-mailbox-compose-modal" class="admin-mailbox-modal" hidden>
+  <div class="admin-mailbox-modal-card">
+    <h2>Compose</h2>
+    <label>To<input type="email" id="compose-to" class="admin-mailbox-input"></label>
+    <label>From
+      <select id="compose-mailbox" class="admin-mailbox-select">
+        {% for key, box in mailboxes.items() if box.can_send %}
+        <option value="{{ key }}">{{ box.address }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Subject<input type="text" id="compose-subject" class="admin-mailbox-input"></label>
+    <label>Message<textarea id="compose-body" class="admin-mailbox-textarea" rows="8"></textarea></label>
+    <div class="admin-mailbox-modal-actions">
+      <button type="button" class="admin-mailbox-btn admin-mailbox-btn-primary" id="compose-send">Send</button>
+      <button type="button" class="admin-mailbox-btn" id="compose-cancel">Cancel</button>
+    </div>
+    <p id="compose-status" class="admin-mailbox-status" hidden></p>
+  </div>
+</div>
+
+<div id="admin-mailbox-newsletter-modal" class="admin-mailbox-modal" hidden>
+  <div class="admin-mailbox-modal-card admin-mailbox-modal-card-wide">
+    <h2>📰 Newsletter broadcast</h2>
+    <p id="newsletter-stats" class="admin-mailbox-newsletter-stats">Loading subscriber count…</p>
+    <p class="admin-mailbox-newsletter-from">From: <strong>newsletter@musicchaini3.com</strong></p>
+    <label>Test send to (optional)<input type="email" id="newsletter-test-to" class="admin-mailbox-input" placeholder="your@email.com"></label>
+    <label>Subject<input type="text" id="newsletter-subject" class="admin-mailbox-input"></label>
+    <label>Message<textarea id="newsletter-body" class="admin-mailbox-textarea" rows="10" placeholder="Write your update…"></textarea></label>
+    <p class="admin-mailbox-newsletter-hint">Admin Mailbox Newsletter Hint</p>
+    <div class="admin-mailbox-modal-actions">
+      <button type="button" class="admin-mailbox-btn" id="newsletter-test-send">Test send</button>
+      <button type="button" class="admin-mailbox-btn admin-mailbox-btn-primary" id="newsletter-broadcast">Broadcast</button>
+      <button type="button" class="admin-mailbox-btn" id="newsletter-cancel">Cancel</button>
+    </div>
+    <p id="newsletter-status" class="admin-mailbox-status" hidden></p>
+  </div>
+</div>
+</section>
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  <script src="{{ url_for('static', filename='js/admin_mailbox.js') }}?v=20260703b" defer></script>
+{% endblock %}

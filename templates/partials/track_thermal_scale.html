@@ -1,0 +1,132 @@
+{# Seven-step track thermal lifecycle scale. Uses the qualified ledger status on
+   the track page, otherwise derives the level from the track's TFPS reading. #}
+{% set scale_steps = [
+    (-3, '🧊', 'Frozen', 'Deep-Silence', 'Zero-Pulse', '•'),
+    (-2, '❄️', 'Cold', 'Sub-Bass-Drag', 'Decelerating', '↘'),
+    (-1, '📉', 'Cooling Down', 'Downstream', 'Down-Drift', '↘'),
+    (0, '⚖️', 'Balanced', 'Harmonic', 'Steady-Flow', '→'),
+    (1, '📈', 'Rising', 'Upbeat-Pressure', 'Up-Drift', '↗'),
+    (2, '🌡️', 'Uplifting', 'High-Resonance', 'Accelerating', '↗'),
+    (3, '🔥', 'Emerging', 'Sonic Boom', 'Peak-Velocity', '↗')
+] %}
+{% macro pressure_level(pressure) -%}
+    {%- if pressure >= 0.75 -%}3
+    {%- elif pressure >= 0.55 -%}2
+    {%- elif pressure >= 0.35 -%}1
+    {%- elif pressure >= 0.15 -%}0
+    {%- elif pressure >= 0.05 -%}-1
+    {%- else -%}-2
+    {%- endif -%}
+{%- endmacro %}
+{% set scale = namespace(level=0, from_level=none, change=0, aggregate='') %}
+{% set fp = (tfps_by_track | default({})).get(track.id, {}) %}
+
+{% if thermal_status %}
+    {% set scale.level = thermal_status.level %}
+    {% if thermal_status.history | length > 1 %}
+        {% set previous = thermal_status.history[-2][1] %}
+        {% set scale.from_level = previous.level %}
+        {% set scale.change = thermal_status.pressure - previous.pressure %}
+    {% endif %}
+    {% if thermal_status.pressure or thermal_status.previous_pressure %}
+        {% set scale.aggregate = 'Σ 7d ' ~ thermal_status.pressure ~ ' · prev ' ~ thermal_status.previous_pressure ~ ' · Δ ' ~ ('%+d'|format(thermal_status.velocity)) %}
+    {% else %}
+        {% set scale.aggregate = 'No qualified activity in the two 7-day windows.' %}
+    {% endif %}
+{% elif fp %}
+    {% set p_final = (fp.get('pressure_final', 0) or 0) | float %}
+    {% set p_current = (fp.get('pressure_current', 0) or 0) | float %}
+    {% if track.thermal_state | default('') == 'frozen' %}
+        {% set scale.level = -3 %}
+        {% set scale.from_level = -3 %}
+        {% set scale.change = p_final - p_current %}
+    {% else %}
+        {% set scale.level = pressure_level(p_final) | int %}
+        {% set scale.from_level = pressure_level(p_current) | int %}
+        {% set scale.change = p_final - p_current %}
+    {% endif %}
+    {% set scale.aggregate = 'Σ P_final ' ~ ('%.3f'|format(p_final)) ~ ' · P_current ' ~ ('%.3f'|format(p_current)) ~ ' · ' ~ fp.get('momentum_display', '—') %}
+{% else %}
+    {% if track.thermal_state | default('') == 'frozen' %}
+        {% set scale.level = -3 %}
+    {% elif track.thermal_state | default('') == 'hot' %}
+        {% set scale.level = 3 %}
+    {% elif track.thermal_state | default('') == 'rising' %}
+        {% set scale.level = 1 %}
+    {% elif track.thermal_state | default('') == 'cold' %}
+        {% set scale.level = -2 %}
+    {% endif %}
+    {% set scale.aggregate = 'Thermal lifecycle scale' %}
+{% endif %}
+
+{% set trend_labels = {
+    -3: ('Thawing', 'Freezing', 'Holding frozen'),
+    -2: ('Warming up', 'Getting colder', 'Holding cold'),
+    -1: ('Recovering', 'Losing heat', 'Holding steady'),
+     0: ('Gaining momentum', 'Losing momentum', 'Holding steady'),
+     1: ('Picking up', 'Cooling off', 'Holding pace'),
+     2: ('Building resonance', 'Cooling', 'Holding resonance'),
+     3: ('Gaining heat', 'Easing off', 'Holding at peak')
+} %}
+{% if scale.from_level is not none %}
+    {% set level_change = scale.level - scale.from_level %}
+    {% set movement = level_change or scale.change %}
+{% endif %}
+{% set ti_mccc = (track.total_mccc if track.total_mccc is defined and track.total_mccc is not none else (track.mccc if track.mccc is defined and track.mccc is not none else (track.stored_mccc if track.stored_mccc is defined and track.stored_mccc is not none else 0))) | float %}
+{% set ti_seconds = (track.playtime | default(0, true)) | float %}
+{% set ti_hours = ti_seconds / 3600.0 %}
+{% set ti_listening_fmt = ('%.1f h'|format(ti_hours)) if (ti_hours >= 0.1 or ti_seconds <= 0) else (('%.1f m'|format(ti_seconds / 60.0)) if ti_seconds >= 60 else ('%.0f s'|format(ti_seconds))) %}
+{% set ti_interactions = ((track.like_count | default(0, true)) | int) + ((track.boost_count | default(0, true)) | int) + ((track.comment_count | default(0, true)) | int) + ((track.downloads_count | default(0, true)) | int) + ((track.track_followers_count | default(0, true)) | int) %}
+<div class="track-thermal-scale" data-thermal-level="{{ scale.level }}" aria-label="Track thermal lifecycle, level {{ scale.level }}">
+    <div class="track-thermal-scale-head">
+        <span class="track-thermal-scale-title">🌡️ Track Thermal Dynamics · Track Intelligence V1</span>
+        {% for level, icon, name, pressure_name, velocity_name, direction in scale_steps %}
+            {% if level == scale.level %}
+            <span class="track-thermal-scale-current">{{ icon }} {{ ('%+d'|format(level)) if level else '0' }} {{ name }}</span>
+            <span class="track-thermal-scale-terms">🔊 {{ pressure_name }}{% if scale.from_level is not none %} · {{ trend_labels[level][0 if movement > 0 else 1 if movement < 0 else 2] }} {{ '↗' if movement > 0 else '↘' if movement < 0 else '→' }}{% endif %}</span>
+            {% endif %}
+        {% endfor %}
+        <span class="track-thermal-scale-aggregate">{{ scale.aggregate }}</span>
+    </div>
+    <div class="track-intelligence-kpis" aria-label="Track Intelligence V1 key metrics">
+        <div class="track-intelligence-kpi">
+            <span class="track-intelligence-kpi-label">💎 McCC earned</span>
+            <strong class="track-intelligence-kpi-value">{{ '%.4f'|format(ti_mccc) }}</strong>
+        </div>
+        <div class="track-intelligence-kpi">
+            <span class="track-intelligence-kpi-label">🎧 Listening</span>
+            <strong class="track-intelligence-kpi-value">{{ ti_listening_fmt }}</strong>
+        </div>
+        <div class="track-intelligence-kpi">
+            <span class="track-intelligence-kpi-label">⚡ Interactions</span>
+            <strong class="track-intelligence-kpi-value">{{ ti_interactions }}</strong>
+        </div>
+    </div>
+    <div class="track-thermal-scale-steps" role="list" aria-label="Thermal levels from Frozen to Emerging">
+        {% for level, icon, name, pressure_name, velocity_name, direction in scale_steps %}
+        <span class="track-thermal-scale-step{% if level == scale.level %} is-current{% endif %}"
+              data-level="{{ level }}"
+              role="listitem"{% if level == scale.level %} aria-current="true"{% endif %}
+              title="{{ ('%+d'|format(level)) if level else '0' }} {{ name }} · {{ pressure_name }}">
+            <span class="track-thermal-scale-step-icon">{{ icon }}</span>
+            <span class="track-thermal-scale-step-level">{{ ('%+d'|format(level)) if level else '0' }}</span>
+            <span class="track-thermal-scale-step-name">{{ name }}</span>
+            {% if scale.from_level is not none %}
+                {% if (movement > 0 and scale.from_level < level <= scale.level) or (movement < 0 and scale.level <= level < scale.from_level) or (not level_change and level == scale.level) %}
+                    <span class="track-thermal-movement" data-direction="{{ 'up' if movement > 0 else 'down' if movement < 0 else 'flat' }}" aria-hidden="true">{{ '↗' if movement > 0 else '↘' if movement < 0 else '→' }}</span>
+                {% elif level == scale.from_level %}
+                    <span class="track-thermal-movement" data-direction="start" aria-hidden="true">●</span>
+                {% endif %}
+            {% endif %}
+        </span>
+        {% endfor %}
+    </div>
+    {% if scale.from_level is not none %}
+    <div class="track-thermal-movement-label">
+        {{ 'Since yesterday' if thermal_status else 'P_current → P_final' }}
+        · {% if level_change %}{{ '%+d' | format(level_change) }} {{ 'level' if level_change | abs == 1 else 'levels' }}
+        {% elif movement %}{{ 'Pressure rose' if movement > 0 else 'Pressure fell' }} within level {{ scale.level }}
+        {% else %}No level change{% endif %}
+    </div>
+    {% endif %}
+</div>

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user_following{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+<h1 data-i18n="user_following.following">{{ _('user_following.following') }}</h1>
+<button id="ix_id_toggle" class="ix-id-toggle" data-i18n="user_following.ix_id_off">{{ _('user_following.ix_id_off') }}</button>
+<br><br>
+
+<table border="2" cellspacing="5" cellpadding="5" class="TrackListenedClass">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;" data-i18n="user_following.ix_id">{{ _('user_following.ix_id') }}</th>
+            <th class="b-c-white" data-i18n="user_following.username">{{ _('user_following.username') }}</th>
+            <th class="b-c-white" data-i18n="user_following.followed_at">{{ _('user_following.followed_at') }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for follow in following %}
+            <tr class="ix-id-row" data-ts="{{ follow.timestamp|timestamp_to_unix if follow.timestamp else 0 }}">
+                <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                <td class="td-c-fuel">
+                    <a href="{{ url_for('user', username=follow.username) }}" class="fuel-c">
+                        {{ follow.username }}
+                    </a>
+                </td>
+                <td class="td-c-green">{{ follow.timestamp if follow.timestamp else '—' }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,476 @@
+/* 🌑 SCOREBOARD CONTAINER (Darkened + Wider) */
+.scoreboard-container {
+  color: #fff7c0;
+  text-align: center;
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 1750px; /* ⬅️ expanded width */
+  margin: 50px auto;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  box-shadow: 0 0 35px rgba(255, 174, 0, 0.4);
+}
+/* 🔆 Title */
+.scoreboard-container h1 {
+  font-size: 2.5em;
+  color: #ffb300;
+}
+
+/* 🌅 Daily Summary Box (darker frame, glowing edges) */
+.daily-summary {
+  border: 8px ridge #ffb300;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 30px;
+  background: rgba(25, 25, 25, 0.8);
+  box-shadow: 0 0 25px rgba(255, 174, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 🌞 Grid for daily metrics */
+.scoreboard-grid {
+  font-size: 26px;
+  border-radius: 13px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px 20px;
+  font-weight: bold;
+  background: rgba(10, 10, 10, 0.7);
+}
+
+/* 🌟 Individual stat box */
+h5#in-depth-score-board {
+  border: 2.5px solid #ffb300;
+  border-radius: 10px;
+  padding: 10px 5px;
+  margin: 5px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffeb99;
+  box-shadow: 0 0 15px rgba(255, 174, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+h5#in-depth-score-board:hover {
+  transform: scale(1.04);
+  background: rgba(30, 30, 30, 0.8);
+  box-shadow: 0 0 25px #ffb300, 0 0 35px rgba(255, 200, 0, 0.7);
+}
+
+/* 💜 ITC block with glowing frame */
+.scoreboard-itc {
+  font-size: 26px;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 15, 15, 0.8);
+  color: #ffe082;
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.5);
+}
+
+/* 📊 Chart box stays bright */
+.chart-box {
+  width: 90%;
+  max-width: 850px;
+  margin: 40px auto;
+  background: rgba(255, 248, 225, 0.2);
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 0 25px rgba(255, 200, 0, 0.4);
+}
+
+/* 🧮 Table section (centered, black, clean) */
+#scoreboardTable {
+  margin: 40px auto;
+  width: 90%;
+  border-collapse: collapse;
+  background: #000;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255, 174, 0, 0.3);
+}
+
+#scoreboardTable th, #scoreboardTable td {
+  padding: 8px 10px;
+  text-align: center;
+  color: #ffe082;
+  border: 2px solid rgba(255, 174, 0, 0.3);
+}
+
+#scoreboardTable th {
+  background-color: #111;
+  color: #ffcc33;
+  text-shadow: 0 0 6px #ff9100;
+  font-size: 1.1rem;
+}
+
+#scoreboardTable tr:nth-child(even) {
+  background-color: #0f0f0f;
+}
+
+#scoreboardTable tr:hover td {
+  background-color: rgba(255, 160, 0, 0.15);
+  transition: background 0.3s ease;
+}
+
+/* 🌟 Color-coded resource identifiers (unchanged but unified look) */
+#b-wbt-c-mccc {
+  color: cyan !important;
+  border: 3px solid cyan !important;
+}
+#b-wbt-c-fuel {
+  color: #ffa500 !important;
+  border: 3px solid #ffa500 !important;
+}
+#b-wbt-c-gas {
+  color: #ff4800 !important;
+  border: 3px solid #ff4800 !important;
+}
+#b-wbt-c-itc {
+  color: #c300ff !important;
+  border: 3px solid #c300ff !important;
+}
+
+/* 🌅 Animations */
+@keyframes sunnyPulse {
+  0% {
+    box-shadow: 0 0 20px rgba(255, 200, 0, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 50px rgba(255, 140, 0, 0.7);
+  }
+}
+
+/* 🌞 Highlight for today's row */
+#scoreboardTable tr.today-row {
+  background: radial-gradient(circle, rgba(255, 200, 0, 0.15) 0%, rgba(0, 0, 0, 0.9) 70%);
+  animation: pulseTodayRow 2.8s infinite ease-in-out;
+  border-top: 2px solid rgba(255, 190, 0, 0.7);
+  border-bottom: 2px solid rgba(255, 190, 0, 0.7);
+}
+
+/* 🔥 Golden pulse animation */
+@keyframes pulseTodayRow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 200, 0, 0.4), inset 0 0 10px rgba(255, 200, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 230, 50, 0.8), inset 0 0 25px rgba(255, 210, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 200, 0, 0.4), inset 0 0 10px rgba(255, 200, 0, 0.3);
+  }
+}
+
+/* Insights diary layout */
+.insights-diary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.insights-diary .diary-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.insights-diary .diary-card {
+  flex: 1 1 240px;
+  background: rgba(24, 24, 32, 0.92);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(110, 110, 170, 0.35);
+}
+
+.insights-diary .diary-card h3 {
+  margin-bottom: 12px;
+}
+
+.insights-diary .diary-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.diary-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.diary-chart {
+  background: rgba(28, 28, 34, 0.9);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(90, 90, 140, 0.35);
+}
+
+.diary-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.diary-summary.diary-summary-secondary {
+  margin-top: 10px;
+}
+
+.diary-card {
+  flex: 1 1 260px;
+  background: rgba(24, 24, 32, 0.92);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(110, 110, 170, 0.35);
+}
+
+.diary-card h3 {
+  margin-bottom: 10px;
+}
+
+.diary-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.diary-log-list {
+  margin-top: 18px;
+}
+
+.diary-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.diary-log li {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(22, 22, 28, 0.92);
+  border: 1px solid rgba(80, 80, 110, 0.45);
+}
+
+.diary-log li header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.diary-log .log-date {
+  font-weight: 600;
+  color: #a3b5ff;
+}
+
+.diary-log .log-resources {
+  font-size: 0.9rem;
+  color: #cfd5ff;
+}
+
+.diary-log .log-body {
+  font-size: 0.9rem;
+  color: #e4e7ff;
+}
+
+.diary-empty {
+  text-align: center;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(30, 30, 45, 0.85);
+  border: 1px dashed rgba(136, 136, 170, 0.5);
+}
+
+.diary-log .log-body {
+  display: grid;
+  gap: 4px;
+}
+
+.diary-leaderboards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.diary-board {
+  background: rgba(24, 24, 34, 0.9);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(90, 90, 140, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.diary-board h3 {
+  margin-bottom: 12px;
+}
+
+.diary-board ol {
+  list-style: decimal inside;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.board-username {
+  font-weight: 600;
+  color: #a3b5ff;
+}
+
+.board-metrics {
+  display: block;
+  font-size: 0.85rem;
+  color: #d4dbff;
+  margin-left: 4px;
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

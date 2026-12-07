@@ -1,0 +1,151 @@
+{# McCC Analytics dashboard — requires Chart.js + mc-analytics-engine.js #}
+{% if track_id %}
+<div class="mc-analytics-dashboard" data-mc-analytics-dashboard data-track-id="{{ track_id }}" data-field-weight="{{ field_weight|default(1) }}">
+  <h3 class="mc-analytics-dashboard__title"><span data-i18n="mc_analytics_dashboard.track_analytics">{{ _('mc_analytics_dashboard.track_analytics') }}</span></h3>
+  <p class="p-c-white mc-analytics-dashboard__note">
+    Time-series from <a href="/api/track/{{ track_id }}/charts">/charts</a> ·
+    <a href="/api/track/{{ track_id }}/analytics/history">/history</a>
+    · weight <code>?field_weight=3</code>
+  </p>
+
+  <div class="mc-analytics-field-meta" data-mc-field-meta hidden>
+    <span class="mc-analytics-field-class" data-field-class></span>
+    <span class="mc-analytics-field-score" data-field-score></span>
+    <ul class="mc-analytics-anomalies" data-anomalies></ul>
+  </div>
+
+  <div class="mc-analytics-triad-layout">
+    <section class="mc-analytics-col mc-analytics-col--listener" aria-label="Listener analytics">
+      <h4 class="mc-analytics-col__title">🎧 Listener <small><span data-i18n="mc_analytics_dashboard.activist_inflow">{{ _('mc_analytics_dashboard.activist_inflow') }}</span></small></h4>
+      <div class="mc-analytics-grid mc-analytics-grid--col">
+        <div class="mc-analytics-cell"><canvas data-chart="listener_flow" height="120"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="interaction_growth" height="120"></canvas></div>
+        <div class="mc-analytics-cell mc-analytics-cell--radar"><canvas data-chart="triad_structure" height="140"></canvas></div>
+      </div>
+    </section>
+
+    <section class="mc-analytics-col mc-analytics-col--creator" aria-label="Creator analytics">
+      <h4 class="mc-analytics-col__title">🎨 Creator <small><span data-i18n="mc_analytics_dashboard.gas_pressure_burn">{{ _('mc_analytics_dashboard.gas_pressure_burn') }}</span></small></h4>
+      <div class="mc-analytics-grid mc-analytics-grid--col">
+        <div class="mc-analytics-cell"><canvas data-chart="creator_flow" height="120"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="soul_evolution" height="120"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="tfps_field" height="120"></canvas></div>
+      </div>
+    </section>
+
+    <section class="mc-analytics-col mc-analytics-col--chaini3" aria-label="Chaini3 burn analytics">
+      <h4 class="mc-analytics-col__title">⛓️ Burned into MusicChain <span class="mc-analytics-chaini3-tag"><span data-i18n="mc_analytics_dashboard.chaini3">{{ _('mc_analytics_dashboard.chaini3') }}</span></span></h4>
+      <p class="mc-analytics-col__hint"><span data-i18n="mc_analytics_dashboard.redistribution_entropy_smoothing_baseline_regulation">{{ _('mc_analytics_dashboard.redistribution_entropy_smoothing_baseline_regulation') }}</span></p>
+      <div class="mc-analytics-grid mc-analytics-grid--chain">
+        <div class="mc-analytics-cell mc-analytics-cell--burn"><canvas data-chart="chaini3_burn" height="130"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="energy_flow" height="130"></canvas></div>
+        <div class="mc-analytics-cell mc-analytics-cell--index"><canvas data-chart="field_energy_index" height="110"></canvas></div>
+      </div>
+    </section>
+
+    <section class="mc-analytics-col mc-analytics-col--correlation" aria-label="Correlation layer">
+      <h4 class="mc-analytics-col__title"><span data-i18n="mc_analytics_dashboard.correlation_layer">{{ _('mc_analytics_dashboard.correlation_layer') }}</span></h4>
+      <div class="mc-analytics-grid mc-analytics-grid--correlation">
+        <div class="mc-analytics-cell"><canvas data-chart="mccc_gas_correlation" height="140"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="listener_creator_efficiency" height="120"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="boost_volatility" height="120"></canvas></div>
+      </div>
+    </section>
+
+    <section class="mc-analytics-col mc-analytics-col--reward" aria-label="Reward economics">
+      <h4 class="mc-analytics-col__title">⚖️ Activist vs Creator Insight <small><span data-i18n="mc_analytics_dashboard.differential_consumption">{{ _('mc_analytics_dashboard.differential_consumption') }}</span></small></h4>
+      <div class="mc-analytics-reward-insight" data-mc-reward-insight hidden>
+        <div class="mc-triad-equilibrium" data-triad-equilibrium>
+          <div class="mc-triad-equilibrium__header">
+            <span class="mc-triad-equilibrium__title" data-field-layer-title><span data-i18n="mc_analytics_dashboard.triad_balance_field">{{ _('mc_analytics_dashboard.triad_balance_field') }}</span></span>
+            <span class="mc-triad-equilibrium__state" data-equilibrium-state></span>
+          </div>
+          <p class="mc-layer-hint" data-field-layer-hint><span data-i18n="mc_analytics_dashboard.theoretical_economic_flow_what_the_triad_generates">{{ _('mc_analytics_dashboard.theoretical_economic_flow_what_the_triad_generates') }}</span></p>
+          <div class="mc-triad-equilibrium__diagram" aria-hidden="true">
+            <div class="mc-triad-node mc-triad-node--activist">
+              <span class="mc-triad-node__icon">🎧</span>
+              <span class="mc-triad-node__pct" data-eq-activist-pct></span>
+            </div>
+            <div class="mc-triad-node mc-triad-node--creator">
+              <span class="mc-triad-node__icon">🎨</span>
+              <span class="mc-triad-node__pct" data-eq-creator-pct></span>
+            </div>
+            <div class="mc-triad-core">
+              <span class="mc-triad-core__label"><span data-i18n="mc_analytics_dashboard.balance">{{ _('mc_analytics_dashboard.balance') }}</span></span>
+              <span class="mc-triad-core__score" data-equilibrium-score></span>
+            </div>
+            <div class="mc-triad-node mc-triad-node--chain">
+              <span class="mc-triad-node__icon">⛓️</span>
+              <span class="mc-triad-node__pct" data-eq-chain-pct></span>
+            </div>
+            <svg class="mc-triad-equilibrium__lines" viewBox="0 0 200 120" preserveAspectRatio="none">
+              <line x1="30" y1="28" x2="100" y2="58" />
+              <line x1="170" y1="28" x2="100" y2="58" />
+              <line x1="100" y1="58" x2="100" y2="98" />
+            </svg>
+          </div>
+          <p class="mc-triad-equilibrium__delta" data-equilibrium-delta></p>
+          <div class="mc-attention-conversion" data-attention-conversion hidden>
+            <div class="mc-attention-conversion__header">
+              <span class="mc-attention-conversion__label"><span data-i18n="mc_analytics_dashboard.attention_conversion">{{ _('mc_analytics_dashboard.attention_conversion') }}</span></span>
+              <span class="mc-attention-conversion__class" data-conversion-class></span>
+            </div>
+            <div class="mc-attention-conversion__flow">
+              <span data-attention-generated></span>
+              <span data-creator-converted></span>
+              <span data-conversion-efficiency></span>
+            </div>
+            <p class="mc-attention-conversion__headline" data-conversion-headline></p>
+            <div class="mc-attention-conversion__metrics">
+              <span data-ccr-playtime></span>
+              <span data-ccr-actual></span>
+              <span data-creator-lift></span>
+            </div>
+            <p class="mc-attention-conversion__self" data-self-listen-note hidden></p>
+          </div>
+
+          <div class="mc-settlement-balance" data-settlement-balance hidden>
+            <div class="mc-settlement-balance__header">
+              <span class="mc-settlement-balance__title"><span data-i18n="mc_analytics_dashboard.settlement_balance">{{ _('mc_analytics_dashboard.settlement_balance') }}</span></span>
+              <span class="mc-settlement-balance__efficiency" data-payout-efficiency></span>
+            </div>
+            <p class="mc-layer-hint"><span data-i18n="mc_analytics_dashboard.actual_wallet_settlement_anti_farming_applied">{{ _('mc_analytics_dashboard.actual_wallet_settlement_anti_farming_applied') }}</span></p>
+            <div class="mc-settlement-shares">
+              <span class="mc-settlement-share mc-settlement-share--activist" data-settle-activist></span>
+              <span class="mc-settlement-share mc-settlement-share--creator" data-settle-creator></span>
+              <span class="mc-settlement-share mc-settlement-share--chain" data-settle-chain></span>
+            </div>
+            <p class="mc-settlement-payout" data-settlement-payout></p>
+            <p class="mc-settlement-note" data-settlement-note></p>
+          </div>
+
+          <div class="mc-attention-source" data-attention-source hidden>
+            <div class="mc-attention-source__header">
+              <span class="mc-attention-source__title"><span data-i18n="mc_analytics_dashboard.attention_source">{{ _('mc_analytics_dashboard.attention_source') }}</span></span>
+              <span class="mc-attention-source__state" data-attention-source-state></span>
+            </div>
+            <div class="mc-attention-source__bars">
+              <span data-organic-listen-pct></span>
+              <span data-creator-listen-pct></span>
+            </div>
+            <p class="mc-attention-source__headline" data-attention-source-headline></p>
+          </div>
+          <p class="mc-reward-headline" data-reward-headline></p>
+          <p class="mc-triad-equilibrium__story" data-equilibrium-story></p>
+        </div>
+        <div class="mc-reward-shares">
+          <span class="mc-reward-share mc-reward-share--activist" data-share-activist></span>
+          <span class="mc-reward-share mc-reward-share--creator" data-share-creator></span>
+          <span class="mc-reward-share mc-reward-share--chain" data-share-chain></span>
+        </div>
+        <p class="mc-reward-sign-legend" data-sign-legend></p>
+      </div>
+      <div class="mc-analytics-grid mc-analytics-grid--reward">
+        <div class="mc-analytics-cell"><canvas data-chart="reward_bifurcation" height="130"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="reward_imbalance_index" height="120"></canvas></div>
+        <div class="mc-analytics-cell"><canvas data-chart="consumption_split" height="120"></canvas></div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endif %}

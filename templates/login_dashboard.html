@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Dashboard - MusicChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_panel.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_dashboard.css') }}">
+</head>
+<body data-user="{{ 'true' if user else 'false' }}">
+
+    <div class="login-container">
+        <!-- Animated Background -->
+        <div class="data-bg">
+            <div class="music-stream">
+                <div class="stream-particle particle-1"></div>
+                <div class="stream-particle particle-2"></div>
+                <div class="stream-particle particle-3"></div>
+                <div class="stream-particle particle-4"></div>
+                <div class="stream-particle particle-5"></div>
+            </div>
+            <div class="blockchain-grid">
+                <div class="grid-line line-1"></div>
+                <div class="grid-line line-2"></div>
+                <div class="grid-line line-3"></div>
+                <div class="grid-line line-4"></div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Panel -->
+        <div class="login-panel">
+            <!-- User Profile Section -->
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-content">
+                        {% if user %}
+                            <img src="{{ user.avatar_url or url_for('static', filename='img/default-avatar.png') }}" alt="User Avatar" class="avatar-img">
+                            <div class="online-indicator"></div>
+                        {% else %}
+                            <div class="guest-avatar">👤</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="profile-info">
+                    {% if user %}
+                        <h2 class="welcome-back"><span data-i18n="login_dashboard.welcome_back">{{ _('login_dashboard.welcome_back') }}</span></h2>
+                        <h3 class="username">{{ user.username }}</h3>
+                        <p class="last-login">Last seen: {{ user.last_login.strftime('%I:%M %p') if user.last_login else 'Never' }}</p>
+                    {% else %}
+                        <h2 class="welcome-back"><span data-i18n="login_dashboard.welcome_to_musicchain">{{ _('login_dashboard.welcome_to_musicchain') }}</span></h2>
+                        <h3 class="username"><span data-i18n="login_dashboard.guest_user">{{ _('login_dashboard.guest_user') }}</span></h3>
+                        <p class="last-login"><span data-i18n="login_dashboard.join_to_unlock_all_features">{{ _('login_dashboard.join_to_unlock_all_features') }}</span></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card new-tracks">
+                    <div class="stat-icon">🎵</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number">{{ stats.new_tracks if stats else 0 }}</h4>
+                        <p class="stat-label"><span data-i18n="login_dashboard.new_tracks">{{ _('login_dashboard.new_tracks') }}</span></p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" data-progress="{{ (stats.new_tracks * 5) if stats else 0 }}"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card blockchain-entries">
+                    <div class="stat-icon">⛓️</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number">{{ stats.blockchain_entries if stats else 0 }}</h4>
+                        <p class="stat-label"><span data-i18n="login_dashboard.blockchain_entries">{{ _('login_dashboard.blockchain_entries') }}</span></p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" data-progress="{{ (stats.blockchain_entries * 2) if stats else 0 }}"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card notifications">
+                    <div class="stat-icon">🔔</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number">{{ stats.notifications if stats else 0 }}</h4>
+                        <p class="stat-label"><span data-i18n="login_dashboard.notifications">{{ _('login_dashboard.notifications') }}</span></p>
+                    </div>
+                    {% if stats.notifications > 0 %}
+                    <div class="notification-bell">🔔</div>
+                    {% endif %}
+                </div>
+
+                <div class="stat-card earnings">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h4 class="stat-number">€{{ "%.2f"|format(stats.earnings if stats else 0) }}</h4>
+                        <p class="stat-label"><span data-i18n="login_dashboard.balance">{{ _('login_dashboard.balance') }}</span></p>
+                    </div>
+                    {% if stats.earnings > 0 %}
+                    <div class="earnings-sparkle">✨</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="quick-actions-section">
+                <h3 class="section-title"><span data-i18n="login_dashboard.quick_actions">{{ _('login_dashboard.quick_actions') }}</span></h3>
+                <div class="quick-actions-grid">
+                    <a href="{{ url_for('display_upload_tracks') }}" class="action-card">
+                        <div class="action-icon">🎵</div>
+                        <h4><span data-i18n="login_dashboard.new_tracks">{{ _('login_dashboard.new_tracks') }}</span></h4>
+                        <p><span data-i18n="login_dashboard.discover_latest_uploads">{{ _('login_dashboard.discover_latest_uploads') }}</span></p>
+                        <div class="action-arrow">→</div>
+                    </a>
+
+                    <a href="{{ url_for('I3lockchain_view') }}" class="action-card">
+                        <div class="action-icon">⛓️</div>
+                        <h4><span data-i18n="login_dashboard.i3lockchain">{{ _('login_dashboard.i3lockchain') }}</span></h4>
+                        <p><span data-i18n="login_dashboard.view_blockchain_activity">{{ _('login_dashboard.view_blockchain_activity') }}</span></p>
+                        <div class="action-arrow">→</div>
+                    </a>
+
+                    <a href="{{ url_for('notifications') }}" class="action-card">
+                        <div class="action-icon">🔔</div>
+                        <h4><span data-i18n="login_dashboard.notifications">{{ _('login_dashboard.notifications') }}</span></h4>
+                        <p><span data-i18n="login_dashboard.check_your_updates">{{ _('login_dashboard.check_your_updates') }}</span></p>
+                        <div class="action-arrow">→</div>
+                    </a>
+
+                    <a href="{{ url_for('cash') }}" class="action-card">
+                        <div class="action-icon">💰</div>
+                        <h4><span data-i18n="login_dashboard.cash">{{ _('login_dashboard.cash') }}</span></h4>
+                        <p><span data-i18n="login_dashboard.manage_your_balance">{{ _('login_dashboard.manage_your_balance') }}</span></p>
+                        <div class="action-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Auto-Redirect Timer -->
+            <div class="timer-section">
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <svg class="progress-ring" width="60" height="60">
+                            <circle class="progress-ring__circle" stroke="#4CAF50" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                        </svg>
+                        <div class="timer-text" id="timer">13</div>
+                    </div>
+                    <p class="timer-message"><span data-i18n="login_dashboard.auto_redirecting_to_main_app">{{ _('login_dashboard.auto_redirecting_to_main_app') }}</span></p>
+                </div>
+            </div>
+
+            <!-- Continue to Main App -->
+            <div class="continue-section">
+                {% if user %}
+                    <a href="{{ url_for('index') }}" class="continue-btn" id="continue-btn">
+                        <span class="btn-text"><span data-i18n="login_dashboard.continue_to_musicchain">{{ _('login_dashboard.continue_to_musicchain') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="continue-btn" id="continue-btn">
+                        <span class="btn-text"><span data-i18n="login_dashboard.sign_up_login">{{ _('login_dashboard.sign_up_login') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="floating-elements">
+                <div class="music-note note-1">♪</div>
+                <div class="music-note note-2">♫</div>
+                <div class="music-note note-3">♬</div>
+                <div class="blockchain-node node-1"></div>
+                <div class="blockchain-node node-2"></div>
+                <div class="blockchain-node node-3"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// Auto-redirect timer functionality
+let countdown = 13;
+let timerInterval;
+let redirectTimeout;
+
+function startTimer() {
+    const timerElement = document.getElementById('timer');
+    const progressCircle = document.querySelector('.progress-ring__circle');
+    const circumference = 2 * Math.PI * 26; // radius = 26
+    
+    // Check user type and set timer duration
+    const isLoggedIn = document.body.dataset.user === 'true';
+    const hasCookies = !isLoggedIn && document.cookie.length > 0;
+    
+    // Set countdown based on user type
+    if (hasCookies) {
+        countdown = 10; // 10 seconds for users with cookies
+        timerElement.textContent = '10';
+    } else {
+        countdown = 13; // 13 seconds for guests and logged in users
+        timerElement.textContent = '13';
+    }
+    
+    // Set up the progress circle
+    progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+    progressCircle.style.strokeDashoffset = circumference;
+    
+    function updateTimer() {
+        countdown--;
+        timerElement.textContent = countdown;
+        
+        // Update progress circle with smooth animation
+        const maxCountdown = hasCookies ? 10 : 13;
+        const offset = circumference - (countdown / maxCountdown) * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+        
+        // Add pulsing effect when timer is low
+        if (countdown <= 3) {
+            timerElement.style.color = '#ff4444';
+            progressCircle.style.stroke = '#ff4444';
+            timerElement.style.transform = 'translate(-50%, -50%) scale(1.2)';
+        } else if (countdown <= 5) {
+            timerElement.style.color = '#ff8800';
+            progressCircle.style.stroke = '#ff8800';
+        }
+        
+        if (countdown <= 0) {
+            clearInterval(timerInterval);
+            clearTimeout(redirectTimeout);
+            
+            // Final animation before redirect
+            timerElement.textContent = '0';
+            timerElement.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            timerElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                performRedirect();
+            }, 300);
+        }
+    }
+    
+    timerInterval = setInterval(updateTimer, 1000);
+    const timeoutDuration = hasCookies ? 10000 : 13000;
+    redirectTimeout = setTimeout(() => {
+        performRedirect();
+    }, timeoutDuration);
+}
+
+function performRedirect() {
+    const isLoggedIn = document.body.dataset.user === 'true';
+    
+    if (isLoggedIn) {
+        // Logged in user - redirect to index (normal dashboard)
+        window.location.href = "{{ url_for('index') }}";
+    } else {
+        // Guest user - check for cookies
+        const hasCookies = document.cookie.length > 0;
+        if (hasCookies) {
+            // User with cookies - redirect to login after 10 seconds
+            window.location.href = "{{ url_for('login') }}";
+        } else {
+            // Pure guest - redirect to disclaimer
+            window.location.href = "{{ url_for('disclaimer') }}";
+        }
+    }
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    clearTimeout(redirectTimeout);
+}
+
+// Animate stats on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const progressBars = document.querySelectorAll('.progress-bar');
+    
+    // Start the auto-redirect timer
+    startTimer();
+    
+    // Stop timer when user clicks any action
+    const actionCards = document.querySelectorAll('.action-card, .continue-btn');
+    actionCards.forEach(card => {
+        card.addEventListener('click', stopTimer);
+    });
+    
+    // Set dynamic progress bar widths
+    progressBars.forEach(bar => {
+        const progress = parseInt(bar.getAttribute('data-progress')) || 0;
+        const maxProgress = bar.closest('.stat-card').classList.contains('new-tracks') ? 75 : 60;
+        const finalWidth = Math.min(progress, maxProgress);
+        bar.style.width = finalWidth + '%';
+    });
+    
+    // Add some interactive effects
+    actionCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+    });
+    
+    // Animate stat counters
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            stat.textContent = Math.floor(current);
+        }, 30);
+    });
+});
+</script>
+</body>
+</html>

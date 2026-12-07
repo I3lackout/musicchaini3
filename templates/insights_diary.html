@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}insights_diary{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% include 'partials/insights_subnav.html' %}
+<br>
+<!-- 3rd Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation3">
+    <div id="ProfileSettings-Buttonsi3">
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+  </nav>
+<br>
+<section class="insights-diary">
+  <h1>{{ title }}</h1>
+  <p class="diary-subtitle">
+    {% if days == 1 %}
+    <span data-i18n="insights_diary.diary_subtitle_one">{{ _('insights_diary.diary_subtitle_one') }}</span>
+    {% else %}
+    <span data-i18n="insights_diary.diary_subtitle" data-i18n-vars='{"days": {{ days }}}'>{{ _('insights_diary.diary_subtitle', days=days) }}</span>
+    {% endif %}
+  </p>
+
+  <div class="diary-chart-grid">
+    <div class="diary-chart">
+      <h3>Last {{ days }} Day{{ '' if days == 1 else 's' }} – Resource Totals</h3>
+      <ul class="diary-window-totals">
+        <li>💎 McCC: <strong class="mccc-c">{{ '%.6f'|format(resource_window_totals.mccc) }}</strong></li>
+        <li>⛽ FUEL: <strong class="fuel-c">{{ '%.6f'|format(resource_window_totals.fuel) }}</strong></li>
+        <li>🛢️ GAS: <strong class="gas-c">{{ '%.6f'|format(resource_window_totals.gas) }}</strong></li>
+        <li>✨ ITC: <strong class="itc-c">{{ '%.6f'|format(resource_window_totals.itc) }}</strong></li>
+        <li>Σ Net: <strong>{{ '%.6f'|format(resource_window_totals.net) }}</strong></li>
+      </ul>
+      <canvas id="diaryTotalsChart" height="280"></canvas>
+    </div>
+    <div class="diary-chart">
+      <h3>Last {{ days }} Day{{ '' if days == 1 else 's' }} – Interaction Totals</h3>
+      <ul class="diary-window-totals">
+        <li>PIAs Sent: <strong>{{ interaction_window_totals.pia_sent|int }}</strong></li>
+        <li>PIAs Received: <strong>{{ interaction_window_totals.pia_received|int }}</strong></li>
+        <li>TIAs Sent: <strong>{{ interaction_window_totals.tia_sent|int }}</strong></li>
+        <li>TIAs Received: <strong>{{ interaction_window_totals.tia_received|int }}</strong></li>
+      </ul>
+      <canvas id="diaryInteractionTotalsChart" height="280"></canvas>
+    </div>
+    <div class="diary-chart">
+      <h3>Last {{ days }} Day{{ '' if days == 1 else 's' }} – Playtime Totals</h3>
+      <ul class="diary-window-totals">
+        <li>Tracks: <strong>{{ playtime_window_totals.tracks|format_time }}</strong></li>
+        <li>Ads: <strong>{{ playtime_window_totals.ads|format_time }}</strong></li>
+        <li>Live Sessions: <strong>{{ playtime_window_totals.live|format_time }}</strong></li>
+        <li>Session Playtime: <strong>{{ playtime_window_totals.sessions|format_time }}</strong></li>
+      </ul>
+      <canvas id="diaryPlaytimeChart" height="280"></canvas>
+    </div>
+  </div>
+<div class="diary-summary">
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.resources_today">{{ _('insights_diary.resources_today') }}</span></h3>
+    <ul>
+      <li>💎 McCC: <span class="mccc-c">{{ '%.6f'|format(resource_totals.mccc) }}</span></li>
+      <li>⛽ FUEL: <span class="fuel-c">{{ '%.6f'|format(resource_totals.fuel) }}</span></li>
+      <li>🛢️ GAS: <span class="gas-c">{{ '%.6f'|format(resource_totals.gas) }}</span></li>
+      <li>✨ ITC: <span class="itc-c">{{ '%.6f'|format(resource_totals.itc) }}</span></li>
+      <li>Σ Net: <span>{{ '%.6f'|format(activity_sums.net) }}</span></li>
+    </ul>
+  </div>
+
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.interactions_today">{{ _('insights_diary.interactions_today') }}</span></h3>
+    <ul>
+      <li>PIAs Sent: <span>{{ interaction_totals.pia_sent|int }}</span></li>
+      <li>PIAs Received: <span>{{ interaction_totals.pia_received|int }}</span></li>
+      <li>TIAs Sent: <span>{{ interaction_totals.tia_sent|int }}</span></li>
+      <li>TIAs Received: <span>{{ interaction_totals.tia_received|int }}</span></li>
+      <li>SIA Points: <span>{{ '%.2f'|format(interaction_totals.sia_points) }}</span></li>
+      <li>AIA Points: <span>{{ '%.2f'|format(interaction_totals.aia_points) }}</span></li>
+    </ul>
+  </div>
+
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.playtime_today">{{ _('insights_diary.playtime_today') }}</span></h3>
+    <ul>
+      <li>Tracks: <span>{{ playtime_totals.tracks|format_time }}</span></li>
+      <li>Ads: <span>{{ playtime_totals.ads|format_time }}</span></li>
+      <li>Live Sessions: <span>{{ playtime_totals.live|format_time }}</span></li>
+      <li>Session Playtime: <span>{{ playtime_totals.sessions|format_time }}</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="diary-summary diary-summary-secondary">
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.activist_activity_today">{{ _('insights_diary.activist_activity_today') }}</span></h3>
+    <p><span data-i18n="insights_diary.you_spent_resources_while_acting_on_others">{{ _('insights_diary.you_spent_resources_while_acting_on_others') }}</span></p>
+    <ul>
+      <li>💎 McCC — Gain: <span class="mccc-c">{{ '%.6f'|format(activist_today_gains.mccc|default(0.0)) }}</span>,
+        Loss: <span class="mccc-c">{{ '%.6f'|format((activist_today_losses.mccc|default(0.0))|abs) }}</span>,
+        Net: <span class="mccc-c">{{ '%.6f'|format(activist_today.mccc) }}</span></li>
+      <li>⛽ FUEL — Gain: <span class="fuel-c">{{ '%.6f'|format(activist_today_gains.fuel|default(0.0)) }}</span>,
+        Loss: <span class="fuel-c">{{ '%.6f'|format((activist_today_losses.fuel|default(0.0))|abs) }}</span>,
+        Net: <span class="fuel-c">{{ '%.6f'|format(activist_today.fuel) }}</span></li>
+      <li>🛢️ GAS — Gain: <span class="gas-c">{{ '%.6f'|format(activist_today_gains.gas|default(0.0)) }}</span>,
+        Loss: <span class="gas-c">{{ '%.6f'|format((activist_today_losses.gas|default(0.0))|abs) }}</span>,
+        Net: <span class="gas-c">{{ '%.6f'|format(activist_today.gas) }}</span></li>
+      <li>✨ ITC — Gain: <span class="itc-c">{{ '%.6f'|format(activist_today_gains.itc|default(0.0)) }}</span>,
+        Loss: <span class="itc-c">{{ '%.6f'|format((activist_today_losses.itc|default(0.0))|abs) }}</span>,
+        Net: <span class="itc-c">{{ '%.6f'|format(activist_today.itc) }}</span></li>
+      <li>Σ Gain: <span>{{ '%.6f'|format(activity_sums.activist_gain) }}</span>,
+        Σ Loss: <span>{{ '%.6f'|format(activity_sums.activist_loss|abs) }}</span>,
+        Σ Net: <span>{{ '%.6f'|format(activity_sums.activist) }}</span></li>
+    </ul>
+  </div>
+
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.passivist_activity_today">{{ _('insights_diary.passivist_activity_today') }}</span></h3>
+    <p><span data-i18n="insights_diary.you_received_resources_from_the_community">{{ _('insights_diary.you_received_resources_from_the_community') }}</span></p>
+    <ul>
+      <li>💎 McCC — Gain: <span class="mccc-c">{{ '%.6f'|format(passivist_today_gains.mccc|default(0.0)) }}</span>,
+        Loss: <span class="mccc-c">{{ '%.6f'|format((passivist_today_losses.mccc|default(0.0))|abs) }}</span>,
+        Net: <span class="mccc-c">{{ '%.6f'|format(passivist_today.mccc) }}</span></li>
+      <li>⛽ Fuel — Gain: <span class="fuel-c">{{ '%.6f'|format(passivist_today_gains.fuel|default(0.0)) }}</span>,
+        Loss: <span class="fuel-c">{{ '%.6f'|format((passivist_today_losses.fuel|default(0.0))|abs) }}</span>,
+        Net: <span class="fuel-c">{{ '%.6f'|format(passivist_today.fuel) }}</span></li>
+      <li>🛢️ Gas — Gain: <span class="gas-c">{{ '%.6f'|format(passivist_today_gains.gas|default(0.0)) }}</span>,
+        Loss: <span class="gas-c">{{ '%.6f'|format((passivist_today_losses.gas|default(0.0))|abs) }}</span>,
+        Net: <span class="gas-c">{{ '%.6f'|format(passivist_today.gas) }}</span></li>
+      <li>✨ ITC — Gain: <span class="itc-c">{{ '%.6f'|format(passivist_today_gains.itc|default(0.0)) }}</span>,
+        Loss: <span class="itc-c">{{ '%.6f'|format((passivist_today_losses.itc|default(0.0))|abs) }}</span>,
+        Net: <span class="itc-c">{{ '%.6f'|format(passivist_today.itc) }}</span></li>
+      <li>Σ Gain: <span>{{ '%.6f'|format(activity_sums.passivist_gain) }}</span>,
+        Σ Loss: <span>{{ '%.6f'|format(activity_sums.passivist_loss|abs) }}</span>,
+        Σ Net: <span>{{ '%.6f'|format(activity_sums.passivist) }}</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="diary-summary diary-summary-secondary">
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.activist_totals_window">{{ _('insights_diary.activist_totals_window') }}</span></h3>
+    <ul>
+      <li>💎 McCC: <span class="mccc-c">{{ '%.6f'|format(leaderboards.resources.activist.mccc) }}</span></li>
+      <li>⛽ FUEL: <span class="fuel-c">{{ '%.6f'|format(leaderboards.resources.activist.fuel) }}</span></li>
+      <li>🛢️ GAS: <span class="gas-c">{{ '%.6f'|format(leaderboards.resources.activist.gas) }}</span></li>
+      <li>✨ ITC: <span class="itc-c">{{ '%.6f'|format(leaderboards.resources.activist.itc) }}</span></li>
+    </ul>
+  </div>
+
+  <div class="diary-card">
+    <h3><span data-i18n="insights_diary.passivist_totals_window">{{ _('insights_diary.passivist_totals_window') }}</span></h3>
+    <ul>
+      <li>💎 McCC: <span class="mccc-c">{{ '%.6f'|format(leaderboards.resources.passivist.mccc) }}</span></li>
+      <li>⛽ FUEL: <span class="fuel-c">{{ '%.6f'|format(leaderboards.resources.passivist.fuel) }}</span></li>
+      <li>🛢️ GAS: <span class="gas-c">{{ '%.6f'|format(leaderboards.resources.passivist.gas) }}</span></li>
+      <li>✨ ITC: <span class="itc-c">{{ '%.6f'|format(leaderboards.resources.passivist.itc) }}</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="diary-log-list">
+  <h3><span data-i18n="insights_diary.daily_entries">{{ _('insights_diary.daily_entries') }}</span></h3>
+  {% if diary_rows %}
+    <ol class="diary-log">
+      {% for row in diary_rows|reverse %}
+      <li>
+        <header><span class="log-date">{{ row.date }}</span></header>
+        <div class="log-body">
+          <div>
+            Resources →
+            💎 <span class="mccc-c">{{ '%.6f'|format(row.resources.mccc) }}</span>,
+            ⛽ <span class="fuel-c">{{ '%.6f'|format(row.resources.fuel) }}</span>,
+            🛢️ <span class="gas-c">{{ '%.6f'|format(row.resources.gas) }}</span>
+            ✨ <span class="itc-c">{{ '%.6f'|format(row.resources.itc) }}</span>
+          </div>
+          <div>
+            Playtime →
+            Tracks {{ row.playtime.tracks|format_time }},
+            Ads {{ row.playtime.ads|format_time }},
+            Live {{ row.playtime.live|format_time }},
+            Sessions {{ row.playtime.sessions|format_time }}
+          </div>
+          <div>
+            Interactions →
+            PIAs Sent {{ row.interactions.pia_sent }},
+            PIAs Received {{ row.interactions.pia_received }},
+            TIAs Sent {{ row.interactions.tia_sent }},
+            TIAs Received {{ row.interactions.tia_received }},
+            SIA Points {{ '%.2f'|format(row.interactions.sia_points) }},
+            AIA Points {{ '%.2f'|format(row.interactions.aia_points) }}
+          </div>
+          {% if row.ix3_events %}
+          <div class="diary-ix3-events">
+            IX3 ITC →
+            {% for event in row.ix3_events %}
+            <span class="itc-c diary-ix3-event" title="{{ event.timestamp or '' }}">{{ event.label }}</span>{% if not loop.last %}; {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </li>
+      <hr>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="diary-empty"><span data-i18n="insights_diary.diary_empty">{{ _('insights_diary.diary_empty') }}</span></p>
+  {% endif %}
+</div>
+
+
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+
+{# ✅ Safely serialize your data for JS (avoid escaping issues) #}
+<script id="insights-diary-data" type="application/json">
+  {{ chart_data | tojson }}
+</script>
+<script src="{{ url_for('static', filename='js/insights_diary.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/insights_diary.css') }}?v=20260706diarysub">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261115ki3">
+
+{% endblock %}

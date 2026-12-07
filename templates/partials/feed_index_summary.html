@@ -1,0 +1,112 @@
+{# First-viewpoint Feed index — sibling pages (main feed stays as-is) #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/viewpoint_index.css') }}?v=20260716vi2">
+
+<div class="mc-viewpoint-index mc-viewpoint-index--feed">
+  <header class="mc-viewpoint-index-header">
+    <h2>📰 <span data-i18n="feed_index.title">{{ _('feed_index.title') }}</span></h2>
+    <p class="mc-viewpoint-index-lead" data-i18n="{{ feed_index_lead_key | default('feed_index.lead') }}">
+      {{ _(feed_index_lead_key | default('feed_index.lead')) }}
+    </p>
+  </header>
+
+  <nav class="mc-viewpoint-index-links" aria-label="{{ _('feed_index.title') }}">
+    <a
+      href="{{ mc_mobile_url(url_for('feed')) if mc_mobile_url is defined else url_for('feed') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'feed' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🔥</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_feed">{{ _('feed_index.link_feed') }}</strong>
+        <small data-i18n="feed_index.link_feed_desc">{{ _('feed_index.link_feed_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('feed_all')) if mc_mobile_url is defined else url_for('feed_all') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'feed_all' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🎵</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>All Tracks Feed</strong>
+        <small>All tracks in 1x3 hero + 3x3 grids (103/page)</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('recommendation')) if mc_mobile_url is defined else url_for('recommendation') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'recommendation' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">💡</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_recommendation">{{ _('feed_index.link_recommendation') }}</strong>
+        <small data-i18n="feed_index.link_recommendation_desc">{{ _('feed_index.link_recommendation_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('highest_valuable_tracks')) if mc_mobile_url is defined else url_for('highest_valuable_tracks') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'highest_valuable' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">💎</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_highest_valuable">{{ _('feed_index.link_highest_valuable') }}</strong>
+        <small data-i18n="feed_index.link_highest_valuable_desc">{{ _('feed_index.link_highest_valuable_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('top_tinteractions')) if mc_mobile_url is defined else url_for('top_tinteractions') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'top_tinteractions' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">⚡</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong>Top TInteractions</strong>
+        <small>Most liked, boosted, followed, downloaded, commented and favourited — 24 tracks each</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('most_wanted')) if mc_mobile_url is defined else url_for('most_wanted') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'most_wanted' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🎯</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_most_wanted">{{ _('feed_index.link_most_wanted') }}</strong>
+        <small data-i18n="feed_index.link_most_wanted_desc">{{ _('feed_index.link_most_wanted_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('top_chainers')) if mc_mobile_url is defined else url_for('top_chainers') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'top_chainers' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">⛓️</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_top_chainers">{{ _('feed_index.link_top_chainers') }}</strong>
+        <small data-i18n="feed_index.link_top_chainers_desc">{{ _('feed_index.link_top_chainers_desc') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('stalk_bp.following_hub')) if mc_mobile_url is defined else url_for('stalk_bp.following_hub') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'following_hub' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🔁</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="following_hub.following_hub">{{ _('following_hub.following_hub') }}</strong>
+        <small data-i18n="following_hub.keep_tabs_on_who_follows_or_stalks_you_and_who_shares_yo">{{ _('following_hub.keep_tabs_on_who_follows_or_stalks_you_and_who_shares_yo') }}</small>
+      </span>
+    </a>
+    <a
+      href="{{ mc_mobile_url(url_for('personalized')) if mc_mobile_url is defined else url_for('personalized') }}"
+      class="mc-viewpoint-index-link{% if feed_index_active == 'personalized' %} is-active{% endif %}"
+    >
+      <span class="mc-viewpoint-index-link-icon" aria-hidden="true">🪄</span>
+      <span class="mc-viewpoint-index-link-text">
+        <strong data-i18n="feed_index.link_personalized">{{ _('feed_index.link_personalized') }}</strong>
+        <small data-i18n="feed_index.link_personalized_desc">{{ _('feed_index.link_personalized_desc') }}</small>
+      </span>
+    </a>
+  </nav>
+
+  {% if feed_index_jump_anchor %}
+  <p class="mc-viewpoint-index-jump">
+    <a href="#{{ feed_index_jump_anchor }}" class="mc-viewpoint-index-jump-link" data-i18n="feed_index.jump_to_content">
+      {{ _('feed_index.jump_to_content') }}
+    </a>
+  </p>
+  {% endif %}
+</div>

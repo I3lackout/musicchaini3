@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6d00">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MusicChain">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="MusicChain i3 — stream, listen, earn. Install on your home screen.">
+  <title>{{ title }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=8" type="image/x-icon">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/DApp-musicchaini3-20261104.png') }}">
+  <link rel="manifest" href="{{ pwa_manifest_url }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile_app_landing.css') }}?v=20261207tvtab">
+</head>
+<body class="mc-app-landing"
+  data-deep-link="{{ deep_link }}"
+  data-ios-store="{{ ios_store_url or '' }}"
+  data-ios-eas-install="{{ ios_eas_install_url or '' }}"
+  data-ios-install-pending="{{ '1' if ios_install_pending else '0' }}"
+  data-android-store="{{ android_store_url or '' }}"
+  data-android-package="{{ android_package }}"
+  data-apk-ready="{{ '1' if apk_available else '0' }}"
+  data-apk-url="{{ apk_download_url }}"
+  data-eas-install="{{ eas_install_url or '' }}"
+  data-pwa-home="{{ pwa_home_url }}"
+  data-site-url="{{ web_shell_url }}"
+  data-landing-url="/app"
+  data-active-category="{{ active_category or 'mobile' }}">
+  <main class="mc-app-shell">
+    <header class="mc-app-hero">
+      <img src="{{ url_for('static', filename='img/DApp-musicchaini3-20261104.png') }}" alt="" class="mc-app-icon" width="72" height="72">
+      <h1>{{ app_name }}</h1>
+      {% if android_store_url %}
+      <p class="mc-app-beta-badge"><span data-i18n="landing.google_play_beta_early_access">{{ _('landing.google_play_beta_early_access') }}</span></p>
+      {% endif %}
+      <p class="mc-app-tagline"><span data-i18n="landing.stream_listen_and_earn_on_the_musicchain_built_for_your">{{ _('landing.stream_listen_and_earn_on_the_musicchain_built_for_your') }}</span></p>
+    </header>
+
+    <nav class="mc-app-subnav" role="tablist" aria-label="App platform subcategories">
+      <a href="/app"
+         role="tab"
+         id="mc-tab-mobile"
+         data-app-category="mobile"
+         class="mc-app-subnav-tab{% if active_category != 'tv' %} is-active{% endif %}"
+         aria-selected="{{ 'false' if active_category == 'tv' else 'true' }}"
+         aria-controls="mc-panel-mobile">Mobile</a>
+      <a href="/app?category=tv"
+         role="tab"
+         id="mc-tab-tv"
+         data-app-category="tv"
+         class="mc-app-subnav-tab mc-app-subnav-tab-tv{% if active_category == 'tv' %} is-active{% endif %}"
+         aria-selected="{{ 'true' if active_category == 'tv' else 'false' }}"
+         aria-controls="mc-panel-tv">TV · Samsung Smart TV</a>
+    </nav>
+
+    <p class="mc-app-status" id="mc-app-status" hidden aria-live="polite"></p>
+
+    <div id="mc-panel-mobile" role="tabpanel" aria-labelledby="mc-tab-mobile"{% if active_category == 'tv' %} hidden{% endif %}>
+    <section class="mc-app-actions" aria-label="Install or open app">
+      {% if android_store_url %}
+      <a href="{{ android_store_url }}" class="mc-app-btn mc-app-btn-primary" id="mc-app-play-store" rel="noopener" target="_blank"><span data-i18n="landing.get_on_google_play_beta_early_access">{{ _('landing.get_on_google_play_beta_early_access') }}</span></a>
+      {% endif %}
+      <button type="button" class="mc-app-btn{% if not android_store_url %} mc-app-btn-primary{% endif %}" id="mc-app-install">
+        {% if android_store_url %}<span data-i18n="landing.other_install_options">{{ _('landing.other_install_options') }}</span>{% else %}<span data-i18n="landing.install_musicchain">{{ _('landing.install_musicchain') }}</span>{% endif %}
+      </button>
+      <button type="button" class="mc-app-btn mc-app-btn-primary" id="mc-app-pwa-ios" hidden>
+        <span data-i18n="landing.add_to_home_screen_iphone">{{ _('landing.add_to_home_screen_iphone') }}</span>
+      </button>
+      <button type="button" class="mc-app-btn" id="mc-app-open"><span data-i18n="landing.open_musicchain">{{ _('landing.open_musicchain') }}</span></button>
+      <a href="{{ pwa_home_url }}" class="mc-app-btn mc-app-btn-outline" id="mc-app-pwa-open" hidden>
+        <span data-i18n="landing.open_installed_web_app">{{ _('landing.open_installed_web_app') }}</span>
+      </a>
+      <a href="{{ apk_download_url }}" class="mc-app-btn mc-app-btn-outline{% if not apk_available %} mc-app-btn-disabled{% endif %}" id="mc-app-apk"{% if apk_available %} download{% endif %}{% if not apk_available %} aria-disabled="true" tabindex="-1"{% endif %}>
+        {% if apk_available %}
+        <span data-i18n="landing.download_android_apk">{{ _('landing.download_android_apk') }}</span>{% if apk_size_mb %} ({{ apk_size_mb }} MB){% endif %}
+        {% else %}
+        <span data-i18n="landing.android_apk_not_published_yet">{{ _('landing.android_apk_not_published_yet') }}</span>
+        {% endif %}
+      </a>
+      {% if ios_eas_install_url %}
+      <a href="{{ ios_eas_install_url }}" class="mc-app-btn mc-app-btn-outline" id="mc-app-ios-eas" rel="noopener" target="_blank">
+        <span data-i18n="landing.install_native_iphone_build_expo">{{ _('landing.install_native_iphone_build_expo') }}</span>
+      </a>
+      {% endif %}
+      {% if eas_install_url %}
+      <a href="{{ eas_install_url }}" class="mc-app-btn mc-app-btn-outline" id="mc-app-eas" rel="noopener" target="_blank">
+        <span data-i18n="landing.install_on_android_expo">{{ _('landing.install_on_android_expo') }}</span>
+      </a>
+      {% endif %}
+      {% if ios_store_url %}
+      <a href="{{ ios_store_url }}" class="mc-app-btn mc-app-btn-outline" rel="noopener" target="_blank">
+        <span data-i18n="landing.app_store_iphone_ipad">{{ _('landing.app_store_iphone_ipad') }}</span>
+      </a>
+      {% endif %}
+    </section>
+
+    <section class="mc-app-install-help mc-app-pwa-ios-guide" id="mc-app-pwa-ios-guide">
+      <h2><span data-i18n="landing.iphone_add_to_home_screen_free">{{ _('landing.iphone_add_to_home_screen_free') }}</span></h2>
+      <p class="mc-app-install-note">
+        <span data-i18n="landing.no_app_store_fee_needed_this_installs_musicchain_like_an_app_icon">{{ _('landing.no_app_store_fee_needed_this_installs_musicchain_like_an_app_icon') }}</span>
+      </p>
+      <ol>
+        <li>Open this page in <strong><span data-i18n="landing.safari">{{ _('landing.safari') }}</span></strong><span data-i18n="landing.not_chrome">{{ _('landing.not_chrome') }}</span></li>
+        <li>Tap the <strong><span data-i18n="landing.share">{{ _('landing.share') }}</span></strong> button <span class="mc-pwa-share-icon" aria-hidden="true">⎋</span><span data-i18n="landing.at_the_bottom">{{ _('landing.at_the_bottom') }}</span></li>
+        <li>Scroll and tap <strong><span data-i18n="landing.add_to_home_screen">{{ _('landing.add_to_home_screen') }}</span></strong>.</li>
+        <li>Tap <strong><span data-i18n="landing.add">{{ _('landing.add') }}</span></strong>, then open <strong><span data-i18n="landing.musicchain">{{ _('landing.musicchain') }}</span></strong><span data-i18n="landing.from_your_home_screen">{{ _('landing.from_your_home_screen') }}</span></li>
+      </ol>
+      <p class="mc-app-install-note"><span data-i18n="landing.share_menu_missing_update_ios_or_use_safari_this_does_no">{{ _('landing.share_menu_missing_update_ios_or_use_safari_this_does_no') }}</span></p>
+    </section>
+
+    <section class="mc-app-permissions" id="mc-app-permissions" hidden>
+      <h2><span data-i18n="landing.permissions">{{ _('landing.permissions') }}</span></h2>
+      <p><span data-i18n="landing.after_installing_the_app_may_ask_for">{{ _('landing.after_installing_the_app_may_ask_for') }}</span></p>
+      <ul>
+        <li><strong><span data-i18n="landing.audio_playback">{{ _('landing.audio_playback') }}</span></strong><span data-i18n="landing.stream_tracks_and_commit_listening_rewards">{{ _('landing.stream_tracks_and_commit_listening_rewards') }}</span></li>
+        <li><strong><span data-i18n="landing.notifications">{{ _('landing.notifications') }}</span></strong><span data-i18n="landing.playtime_rewards_and_creator_alerts_optional">{{ _('landing.playtime_rewards_and_creator_alerts_optional') }}</span></li>
+      </ul>
+      <button type="button" class="mc-app-btn mc-app-btn-small" id="mc-app-enable-notify">
+        <span data-i18n="landing.enable_notifications_on_this_device">{{ _('landing.enable_notifications_on_this_device') }}</span>
+      </button>
+      <p class="mc-app-perm-status" id="mc-app-perm-status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc-app-install-help" id="mc-app-install-help">
+      <h2><span data-i18n="landing.android">{{ _('landing.android') }}</span></h2>
+      {% if android_store_url %}
+      <ol>
+        <li>Tap <strong><span data-i18n="landing.get_on_google_play_beta_early_access">{{ _('landing.get_on_google_play_beta_early_access') }}</span></strong>.</li>
+        <li><span data-i18n="landing.join_the_beta_install_from_play_store">{{ _('landing.join_the_beta_install_from_play_store') }}</span></li>
+        <li>Return here and tap <strong><span data-i18n="landing.open_musicchain">{{ _('landing.open_musicchain') }}</span></strong>.</li>
+      </ol>
+      <p class="mc-app-install-note"><span data-i18n="landing.apk_and_expo_installs_remain_available_below_for_testers">{{ _('landing.apk_and_expo_installs_remain_available_below_for_testers') }}</span></p>
+      {% else %}
+      <ol>
+        <li>Tap <strong><span data-i18n="landing.install_via_expo">{{ _('landing.install_via_expo') }}</span></strong> or <strong><span data-i18n="landing.download_android_apk">{{ _('landing.download_android_apk') }}</span></strong>.</li>
+        <li><span data-i18n="landing.allow_installs_from_this_browser_if_prompted">{{ _('landing.allow_installs_from_this_browser_if_prompted') }}</span></li>
+        <li>Return here and tap <strong><span data-i18n="landing.open_musicchain">{{ _('landing.open_musicchain') }}</span></strong>.</li>
+      </ol>
+      {% if not apk_available %}
+      <p class="mc-app-install-note"><span data-i18n="landing.apk_not_on_server_yet_use_install_via_expo">{{ _('landing.apk_not_on_server_yet_use_install_via_expo') }}</span></p>
+      {% endif %}
+      {% endif %}
+    </section>
+
+    <p class="mc-app-hint" id="mc-app-hint" hidden>
+      If nothing opened, use <strong><span data-i18n="landing.add_to_home_screen">{{ _('landing.add_to_home_screen') }}</span></strong> (iPhone) or download the APK (Android).
+    </p>
+    </div>
+
+    <div id="mc-panel-tv" role="tabpanel" aria-labelledby="mc-tab-tv"{% if active_category != 'tv' %} hidden{% endif %}>
+      <section class="mc-app-actions" aria-label="Samsung Smart TV App">
+        {% if tv_web_available %}
+        <a href="{{ tv_web_url }}" class="mc-app-btn mc-app-btn-tv" id="mc-app-tv-launch">
+          Launch MusicChain TV{% if tv_version_label %} v{{ tv_version_label }}{% endif %}
+        </a>
+        {% endif %}
+        <a href="{{ tv_activate_url }}" class="mc-app-btn mc-app-btn-outline" id="mc-app-tv-activate">
+          Enter TV Sign-In Code (/tv/activate)
+        </a>
+        <a href="{{ tv_download_url }}"
+           class="mc-app-btn mc-app-btn-outline{% if not tv_available %} mc-app-btn-disabled{% endif %}"
+           id="mc-app-tv-download"
+           {% if tv_available %}download{% else %}aria-disabled="true" tabindex="-1"{% endif %}>
+          {% if tv_available %}
+          Download TV Package (.wgt){% if tv_version_label %} v{{ tv_version_label }}{% endif %}{% if tv_size_label %} ({{ tv_size_label }}){% endif %}
+          {% else %}
+          Samsung TV package (.wgt) not published yet
+          {% endif %}
+        </a>
+        <a href="{{ tv_page_url }}" class="mc-app-btn mc-app-btn-outline" id="mc-app-tv-page">
+          Full TV Setup Page (/app/tv)
+        </a>
+      </section>
+
+      <section class="mc-app-install-help mc-app-tv-guide" id="mc-app-tv-guide">
+        <h2>Samsung Smart TV &amp; Smart Monitor</h2>
+        <p class="mc-app-install-note">
+          Use <strong>Launch MusicChain TV</strong> directly in any Smart TV browser (no download required), or download the developer <code>.wgt</code> on a computer for Tizen Studio.
+        </p>
+        <ol>
+          <li>On a Samsung TV / M7 browser, tap <strong>Launch MusicChain TV</strong> above and bookmark <code>musicchaini3.com/app/tv/live/</code> to your Home Screen.</li>
+          <li>Use your TV remote D-pad, OK, and Back buttons, or pair the <strong>MusicChain Mobile App</strong> remote.</li>
+          <li>For native sideloading, download the <code>.wgt</code> on PC/Mac and install via Tizen Studio (Developer Mode).</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="mc-app-footer">
+      <a href="{{ desktop_escape_url }}" class="mc-app-desktop-link">
+        <span data-i18n="landing.continue_in_browser_no_install">{{ _('landing.continue_in_browser_no_install') }}</span>
+      </a>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/mc-pwa.js') }}?v=20260624c"></script>
+  <script src="{{ url_for('static', filename='js/mobile_app_landing.js') }}?v=20261207tvweb1" defer></script>
+</body>
+</html>

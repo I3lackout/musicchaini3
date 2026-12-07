@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}copyright{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="copyright">🛡️🔒©️ <span data-i18n="copyright.copyright">{{ _('copyright.copyright') }}</span> ©️🔒🛡️</h1>
+    </br>
+    {% include 'partials/legal_effective_date.html' %}
+    <p><span data-i18n="copyright.welcome_to_the_musicchain_copyright_page_this_page_provi">{{ _('copyright.welcome_to_the_musicchain_copyright_page_this_page_provi') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_ownership">{{ _('copyright.heading_ownership') }}</span></h3>
+    <p><span data-i18n="copyright.body_ownership">{{ _('copyright.body_ownership') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_protection">{{ _('copyright.heading_protection') }}</span></h3>
+    <p><span data-i18n="copyright.body_protection">{{ _('copyright.body_protection') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_dmca">{{ _('copyright.heading_dmca') }}</span></h3>
+    <p><span data-i18n="copyright.if_you_are_a_copyright_owner_or_an_agent_authorized_to_a">{{ _('copyright.if_you_are_a_copyright_owner_or_an_agent_authorized_to_a') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="copyright.identification_of_the_copyrighted_work">{{ _('copyright.identification_of_the_copyrighted_work') }}</span></strong><span data-i18n="copyright.provide_a_description_of_the_copyrighted_work_that_you_b">{{ _('copyright.provide_a_description_of_the_copyrighted_work_that_you_b') }}</span></li>
+        <li><strong><span data-i18n="copyright.identification_of_the_infringing_material">{{ _('copyright.identification_of_the_infringing_material') }}</span></strong><span data-i18n="copyright.include_enough_information_to_locate_the_material_on_mus">{{ _('copyright.include_enough_information_to_locate_the_material_on_mus') }}</span></li>
+        <li><strong><span data-i18n="copyright.contact_information">{{ _('copyright.contact_information') }}</span></strong><span data-i18n="copyright.provide_your_full_name_email_address_and_mailing_address">{{ _('copyright.provide_your_full_name_email_address_and_mailing_address') }}</span></li>
+        <li><strong><span data-i18n="copyright.statement_of_authority">{{ _('copyright.statement_of_authority') }}</span></strong><span data-i18n="copyright.a_statement_that_you_are_the_copyright_owner_or_authoriz">{{ _('copyright.a_statement_that_you_are_the_copyright_owner_or_authoriz') }}</span></li>
+        <li><strong><span data-i18n="copyright.signature">{{ _('copyright.signature') }}</span></strong><span data-i18n="copyright.a_physical_or_electronic_signature_of_the_copyright_owne">{{ _('copyright.a_physical_or_electronic_signature_of_the_copyright_owne') }}</span></li>
+    </ul>
+    <p><span data-i18n="copyright.once_a_valid_dmca_takedown_notice_is_received_we_will_re">{{ _('copyright.once_a_valid_dmca_takedown_notice_is_received_we_will_re') }}</span> <a href="mailto:support@musicchaini3.com"><span data-i18n="copyright.support_musicchaini3_com">{{ _('copyright.support_musicchaini3_com') }}</span></a>.</p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_fair_use">{{ _('copyright.heading_fair_use') }}</span></h3>
+    <p><span data-i18n="copyright.body_fair_use">{{ _('copyright.body_fair_use') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_responsibilities">{{ _('copyright.heading_responsibilities') }}</span></h3>
+    <p><span data-i18n="copyright.body_responsibilities">{{ _('copyright.body_responsibilities') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_license">{{ _('copyright.heading_license') }}</span></h3>
+    <p><span data-i18n="copyright.body_license">{{ _('copyright.body_license') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_counter_notice">{{ _('copyright.heading_counter_notice') }}</span></h3>
+    <p><span data-i18n="copyright.if_you_believe_that_your_content_was_removed_due_to_a_mi">{{ _('copyright.if_you_believe_that_your_content_was_removed_due_to_a_mi') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="copyright.your_contact_information">{{ _('copyright.your_contact_information') }}</span></strong><span data-i18n="copyright.full_name_email_address_and_mailing_address">{{ _('copyright.full_name_email_address_and_mailing_address') }}</span></li>
+        <li><strong><span data-i18n="copyright.identification_of_the_removed_content">{{ _('copyright.identification_of_the_removed_content') }}</span></strong><span data-i18n="copyright.provide_details_of_the_content_that_was_removed_and_wher">{{ _('copyright.provide_details_of_the_content_that_was_removed_and_wher') }}</span></li>
+        <li><strong><span data-i18n="copyright.statement_of_good_faith">{{ _('copyright.statement_of_good_faith') }}</span></strong><span data-i18n="copyright.a_statement_that_you_believe_the_content_was_removed_due">{{ _('copyright.a_statement_that_you_believe_the_content_was_removed_due') }}</span></li>
+        <li><strong><span data-i18n="copyright.signature">{{ _('copyright.signature') }}</span></strong><span data-i18n="copyright.your_physical_or_electronic_signature">{{ _('copyright.your_physical_or_electronic_signature') }}</span></li>
+    </ul>
+    <p><span data-i18n="copyright.once_a_counter_notice_is_received_musicchain_will_review">{{ _('copyright.once_a_counter_notice_is_received_musicchain_will_review') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="copyright.heading_conclusion">{{ _('copyright.heading_conclusion') }}</span></h3>
+    <p><span data-i18n="copyright.at_musicchain_we_take_copyright_seriously_and_aim_to_pro">{{ _('copyright.at_musicchain_we_take_copyright_seriously_and_aim_to_pro') }}</span> <a href="mailto:support@musicchaini3.com"><span data-i18n="copyright.support_musicchaini3_com">{{ _('copyright.support_musicchaini3_com') }}</span></a>.</p>
+    </br>
+
+</div>
+{% endblock %}

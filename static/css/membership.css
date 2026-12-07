@@ -1,0 +1,316 @@
+  #Membership-Link {
+      color: white !important;
+    }
+
+.playtime-progress {
+  margin: 10px 0 20px;
+}
+.progress-label {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+.progress-bar {
+  width: 100%;
+  background-color: #333;
+  border-radius: 10px;
+  height: 12px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #00e676, #1e88e5);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.upgrade-requirements {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.upgrade-path-note {
+  margin: 8px 0 12px;
+  font-size: 0.95rem;
+}
+.upgrade-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.upgrade-path {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid #555;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.upgrade-path-ready {
+  border-left-color: #00e676;
+  background: rgba(0, 230, 118, 0.06);
+}
+.upgrade-path-recommended {
+  border-left-color: #1e88e5;
+  background: rgba(30, 136, 229, 0.08);
+}
+.req-adjusted-note {
+  color: #90caf9;
+  font-size: 0.85rem;
+}
+.req-remaining {
+  color: #ffb74d;
+  font-size: 0.85rem;
+}
+.requirement-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.requirement-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.95rem;
+}
+.requirement-met .req-value {
+  color: #00e676;
+}
+.requirement-unmet .req-value {
+  color: #ff5252;
+}
+.req-label {
+  min-width: 140px;
+  color: #ccc;
+}
+.req-status {
+  margin-left: auto;
+}
+
+/* Metric span colors */
+.p-c-red-span {
+  color: red !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+.mccc-c-span {
+  color: cyan !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+.fuel-c-span {
+  color: #ffa500 !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+.gas-c-span {
+  color: rgb(255, 72, 0) !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+.interactions-c-span,
+.interaction-c-span {
+  color: #00ff88 !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+.playtime-c-span {
+  color: #f9f871 !important;
+  text-decoration: underline !important;
+  font-weight: bolder !important;
+}
+
+/* All tiers & requirements */
+.all-tiers {
+  margin-top: 28px;
+}
+
+.all-tiers-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.all-tiers-head h2 {
+  margin: 0;
+}
+
+.all-tiers-sub {
+  margin: 6px 0 0;
+  color: #8fb3c0;
+  font-size: 0.9rem;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.tier-box {
+  padding: 16px;
+  border: 1px solid rgba(0, 255, 255, 0.18);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(8, 16, 28, 0.96) 0%, rgba(12, 24, 38, 0.9) 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tier-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 255, 255, 0.42);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), 0 0 22px rgba(0, 255, 255, 0.08);
+}
+
+.tier-box.current-tier {
+  border-color: rgba(255, 165, 0, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 165, 0, 0.18), 0 0 28px rgba(255, 165, 0, 0.12);
+}
+
+.tier-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tier-box-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tier-current-badge {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166, #ffa500);
+  color: #081018;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tier-paths {
+  display: grid;
+  gap: 10px;
+}
+
+.tier-path {
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tier-path-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #8fb3c0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tier-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 6px;
+}
+
+.tier-metric {
+  --metric-color: #e8f4ff;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--metric-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tier-metric-label {
+  display: block;
+  overflow: hidden;
+  color: rgba(232, 244, 255, 0.62);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tier-metric-value {
+  display: block;
+  color: var(--metric-color);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tier-metric-sub {
+  display: block;
+  margin-top: 2px;
+  color: rgba(232, 244, 255, 0.52);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.tier-metric-uploads {
+  --metric-color: #ff4d4d;
+}
+
+.tier-metric-interactions {
+  --metric-color: #00ff88;
+}
+
+.tier-metric-playtime {
+  --metric-color: #f9f871;
+}
+
+.tier-metric-mccc {
+  --metric-color: #00ffff;
+}
+
+.tier-metric-fuel {
+  --metric-color: #ffa500;
+}
+
+.tier-metric-gas {
+  --metric-color: rgb(255, 72, 0);
+}
+
+.tier-metric-money {
+  --metric-color: #ff4d4d;
+}
+
+@media (max-width: 640px) {
+  .all-tiers-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tier-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

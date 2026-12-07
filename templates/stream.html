@@ -1,0 +1,898 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}stream{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/stream_search.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+
+{% set token_order = ['mccc', 'fuel', 'gas'] %}
+{% set role_labels = {'listener': 'Member', 'creator': 'Creator', 'musicchain': 'MusicChain'} %}
+{% set token_emojis = {'mccc': '💎', 'fuel': '⛽', 'gas': '🛢️'} %}
+{% set token_labels = {'mccc': 'McCC', 'fuel': 'Fuel', 'gas': 'Gas'} %}
+{% macro render_resource_breakdown(tier_fmt, base_fmt, diff_fmt) %}
+    {% set tier_dict = tier_fmt or {} %}
+    {% set base_dict = base_fmt or {} %}
+    {% set diff_dict = diff_fmt or {} %}
+    {% for token in token_order %}
+        {% set tier_val = tier_dict.get(token, '+0.0000000000') %}
+        {% set base_val = base_dict.get(token, '+0.0000000000') %}
+        {% set diff_val = diff_dict.get(token, '+0.0000000000') %}
+        <div class="resource-row {{ token }}-c">
+            <span class="{{ token }}-c-span">
+                {{ token_emojis[token] }} Tiered {{ tier_val }} {{ token|upper }}
+            </span><br>
+            <small class="base-note {{ token }}-c">🛠️ Iron {{ base_val }} {{ token|upper }}</small><br>
+            <small class="delta-note {{ token }}-c">Δ {{ diff_val }} {{ token|upper }}</small>
+        </div>
+    {% endfor %}
+{% endmacro %}
+
+{% macro render_token_stack(data, show_token_label=True) -%}
+    {% set source = data or {} %}
+    {% for token in token_order %}
+        {% set value = source.get(token, '+0.0000000000') %}
+        <div class="{{ token }}-c">
+            {{ token_emojis[token] }}
+            <span class="{{ token }}-c-span">
+                {{ value }}{% if show_token_label %} {{ token|upper }}{% endif %}
+            </span>
+        </div>
+    {% endfor %}
+{%- endmacro %}
+
+<div class="mc-economy-app-page mc-mobile-stream-page">
+    <h1 id="Headline-Stream">🌊🌀 {{ title | default('MusicChain - Stream', true) }} 🌀🌊</h1>
+    <br>
+    <br>
+    <center>
+        <div class="interaction-mode-switcher">
+            <a href="{{ url_for('stream', mode='track') }}"
+                class="{% if mode != 'profile' and mode != 'ads' and mode != 'sia' %}active{% endif %}">💥📼 Track-Interactions 📼💥
+            </a>
+            <a href="{{ url_for('stream', mode='profile') }}"
+                class="{% if mode == 'profile' %}active{% endif %}">💥⚡ Profile-Interactions ⚡💥
+            </a>
+            <a href="{{ url_for('stream', mode='sia') }}"
+                class="{% if mode == 'sia' %}active{% endif %}">💥🎤 Session-Interactions 🎤💥
+            </a>
+            <a href="{{ url_for('stream', mode='ads') }}"
+                class="{% if mode == 'ads' %}active{% endif %}">💥📺 Ad-Interactions 📺💥
+            </a>
+        </div>
+    </center>
+    <br>
+    <br>
+{% set burned_resources_obj = burned_resources_obj|default(burned_resources|default({})) %}
+{% if burned_resources_obj is mapping %}
+    {% set burned_mccc_val = (burned_resources_obj.get('mccc', 0) or 0)|float %}
+    {% set burned_fuel_val = ((burned_resources_obj.get('fuel', 0) or 0)|float)|abs %}
+    {% set burned_gas_val = ((burned_resources_obj.get('gas', 0) or 0)|float)|abs %}
+{% else %}
+    {% set burned_mccc_val = 0.0 %}
+    {% set burned_fuel_val = 0.0 %}
+    {% set burned_gas_val = 0.0 %}
+{% endif %}
+{% if mode == "track" %}
+<div class="stat-item5 stat-musicchain-balance">
+    <li class="li-c-itc">
+        <h2 class="h2Resources"><span data-i18n="stream.musicchain_tinteractioning_resources">{{ _('stream.musicchain_tinteractioning_resources') }}</span></h2>
+        <br>
+        <p class="mccc-c">Passive MusicChain McCC's (Burned Into MusicChain):
+            <span class="mccc-c-span">💎 {{ '%.10f' | format(burned_mccc_val) }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">Passive MusicChain FUEL's (Burned Into MusicChain):
+            <span class="fuel-c-span">⛽ {{ '%.9f' | format(burned_fuel_val) }} FUEL ⛽</span>
+        </p>
+        <p  class="gas-c">Passive MusicChain GAS's (Burned Into MusicChain):
+            <span class="gas-c-span">🛢️ {{ '%.9f' | format(burned_gas_val) }} GAS 🛢️</span>
+        </p>
+    </li>
+</div>
+{% set tier_costs = track_interaction_costs or {} %}
+{% set base_costs = track_interaction_costs_base or {} %}
+{% set diff_costs = track_interaction_costs_diff or {} %}
+{% set total_tier = total_rewards_formatted or {} %}
+{% set total_base = total_rewards_base_formatted or {} %}
+{% set total_diff = total_rewards_diff_formatted or {} %}
+
+<div class="stat-item-orange">
+    <center>
+        <h2><span data-i18n="stream.total_tinteraction_resources">{{ _('stream.total_tinteraction_resources') }}</span></h2>
+        <br>
+        <table border="2" cellspacing="5" cellpadding="5">
+            <thead>
+                <tr>
+                    <th class="b-c-white"><span data-i18n="stream.resource">{{ _('stream.resource') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.role">{{ _('stream.role') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.tier_adjusted">{{ _('stream.tier_adjusted') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.iron_base">{{ _('stream.iron_base') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.vs_iron">{{ _('stream.vs_iron') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for token in token_order %}
+                    {% for role_key, role_label in role_labels.items() %}
+                        <tr>
+                            {% if loop.first %}
+                                <td class="b-c-white" rowspan="{{ role_labels|length }}">{{ token_emojis[token] }} {{ token|upper }}</td>
+                            {% endif %}
+                            <td class="b-c-white">{{ role_label }}</td>
+                            <td class="td-c-cyan">{{ total_tier.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+                            <td class="td-c-cyan">{{ total_base.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+                            <td class="td-c-cyan">{{ total_diff.get(token, {}).get(role_key, '+0.0000000000') }}</td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+    <br>
+    <h2 class="heading-c-itc"><span data-i18n="stream.global_tinteraction_totals">{{ _('stream.global_tinteraction_totals') }}</span></h2>
+        <div>
+        <p class="mccc-c">
+            Total 💎 McCC: 
+            <span class="mccc-c-span">{{ (global_totals_formatted or {}).get('mccc', '+0.0000000000') }}</span>
+        </p>
+        <p class="fuel-c">
+            Total ⛽ Fuel: 
+            <span class="fuel-c-span">{{ (global_totals_formatted or {}).get('fuel', '+0.0000000000') }}</span>
+        </p>
+        <p class="gas-c">
+            Total 🛢️ Gas: 
+            <span class="gas-c-span">{{ (global_totals_formatted or {}).get('gas', '+0.0000000000') }}</span>
+        </p>
+        </div>
+        <br>
+    </center>
+    <h3 class="heading-c-itc"><span data-i18n="stream.per_interaction_type">{{ _('stream.per_interaction_type') }}</span></h3>
+    <ul>
+        {% for interaction, tier_data in tier_costs|dictsort %}
+            {% set base_data = base_costs.get(interaction, {}) %}
+            {% set diff_data = diff_costs.get(interaction, {}) %}
+            {% set tier_formatted = tier_data.get('formatted', {}) %}
+            {% set base_formatted = base_data.get('formatted', {}) %}
+            {% set diff_formatted = diff_data.get('formatted', {}) %}
+            <li>
+                <strong><h2>{{ interaction|capitalize }}s</h2></strong>
+                <div class="itc-c">
+                    TInteraction-Count:
+                    <span class="itc-c-span">{{ tier_data.get('count', 0) }}</span>
+                </div>
+                {% for token in token_order %}
+                    {% set tier_token = tier_formatted.get(token, {}) %}
+                    {% set base_token = base_formatted.get(token, {}) %}
+                    {% set diff_token = diff_formatted.get(token, {}) %}
+                    <div class="{{ token }}-c">
+                        <strong>{{ token_emojis[token] }} {{ token|upper }}</strong>
+                        {% for role_key, role_label in role_labels.items() %}
+                            <div>
+                                {{ role_label }}:
+                                <span class="{{ token }}-c-span">Tiered {{ tier_token.get(role_key, '+0.0000000000') }}</span>
+                                <small class="base-note">🛠️ Iron {{ base_token.get(role_key, '+0.0000000000') }}</small>
+                                <small class="delta-note">Δ {{ diff_token.get(role_key, '+0.0000000000') }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </li>
+            <br>
+        {% endfor %}
+    </ul>
+</div>
+<br>
+<br>
+<br>
+<form class="MusicChainSearch" id="streamSearchForm1" onsubmit="return false;">
+    <label for="search_query"><span data-i18n="stream.search">{{ _('stream.search') }}</span></label>
+    <input type="text" id="search_query_stream1" placeholder="Search artist or track..." class="StreamSearch2" />
+</form>
+<br>
+    <h2 class="heading-c-itc"><span data-i18n="stream.tinteractions">{{ _('stream.tinteractions') }}</span></h2>
+    <table border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="stream.ix_id">{{ _('stream.ix_id') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.track_id">{{ _('stream.track_id') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.tia_id">{{ _('stream.tia_id') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.activist">{{ _('stream.activist') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.activist_balance">{{ _('stream.activist_balance') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.tinteraction">{{ _('stream.tinteraction') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.time">{{ _('stream.time') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.creator">{{ _('stream.creator') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.creator_balance">{{ _('stream.creator_balance') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.track_title">{{ _('stream.track_title') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.genre">{{ _('stream.genre') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for interaction in interactions %}
+                <tr>
+                    <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                    <td class="td-c-gas"><span class="gas-c-span">{{ interaction.track_id }}</span></td>
+                    <td class="td-c-fuel"><span class="fuel-c-span">{{ loop.index }}</span></td>
+                    <td class="td-c-fuel">
+                        <a href="{{ url_for('user', username=interaction.listener_username, user_id=interaction.listener_user_id) }}" class="fuel-c">
+                            <span class="fuel-c-span">
+                                {{ interaction.listener_username }}
+                            </span>
+                        </a>{{ render_user_badges(interaction.listener_username) }}
+                    </td>
+                    <td class="td-c-cyan">
+                        <a href="{{ url_for('user_listeneds', username=interaction.listener_username) }}" class="a-c-cyan">
+                            {{ render_resource_breakdown(
+                                interaction.listener_rewards_fmt,
+                                interaction.listener_rewards_base_fmt,
+                                interaction.listener_rewards_delta_fmt
+                            ) }}
+                        </a>
+                    </td>
+                    <td class="td-c-itc">
+                        {% if interaction.type == 'like' %}
+                        <a href="{{ url_for('likedtracks', username=interaction.listener_username) }}" id="b-wbt-c-like">
+                            <span class="p-c-like underlined">
+                                💖&nbsp;{{ interaction.action }}&nbsp;💖
+                            </span>
+                        </a>
+                        {% elif interaction.type == 'boost' %}
+                        <a href="{{ url_for('boosted', username=interaction.listener_username) }}" id="b-wbt-c-boost">
+                            <span class="p-c-boost underlined">
+                                🔋&nbsp;{{ interaction.action }}&nbsp;🔋
+                            </span>
+                        </a>
+                        {% elif interaction.type == 'follow' %}
+                        <a href="{{ url_for('trackfollowed', username=interaction.listener_username) }}" id="b-wbt-c-track-follow">
+                            <span class="p-c-track-follow underlined">
+                                👀&nbsp;{{ interaction.action }}&nbsp;👣
+                            </span>
+                        </a>
+                        {% elif interaction.type == 'download' %}
+                        <a href="{{ url_for('downloaded', username=interaction.listener_username) }}" id="b-wbt-c-download">
+                            <span class="p-c-download underlined">
+                                📥&nbsp;{{ interaction.type }}&nbsp;📥
+                            </span>
+                        </a>
+                        {% elif interaction.type == 'comment' %}
+                        <a href="{{ url_for('commented', username=interaction.listener_username) }}" id="b-wbt-c-comment">
+                            <span class="p-c-comment underlined">
+                                💬&nbsp;{{ interaction.action }}&nbsp;💬
+                            </span>
+                        </a>
+                        {% else %}
+                            {{ interaction.action }}
+                        {% endif %}
+                    </td>
+                    <td class="td-c-green">
+                        {% if interaction.type == 'like' %}
+                        <a href="{{ url_for('likedtracks', username=interaction.listener_username) }}" class="a-c-green">
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        </a>
+                        {% elif interaction.type == 'boost' %}
+                        <a href="{{ url_for('boosted', username=interaction.listener_username) }}" class="a-c-green">
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        </a>
+                        {% elif interaction.type == 'follow' %}
+                        <a href="{{ url_for('trackfollowed', username=interaction.listener_username) }}" class="a-c-green">
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        {% elif interaction.type == 'download' %}
+                        </a>
+                        <a href="{{ url_for('downloaded', username=interaction.listener_username) }}" class="a-c-green">
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        {% elif interaction.type == 'comment' %}
+                        </a>
+                        <a href="{{ url_for('commented', username=interaction.listener_username) }}" class="a-c-green">
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        </a>
+                        {% else %}
+                            📆&nbsp;{{ interaction.interaction_timestamp }}&nbsp;📆
+                        {% endif %}
+                    </td>
+                    <td class="td-c-gas">
+                        <a href="{{ url_for('user', username=interaction.artist_username, user_id=interaction.artist_user_id) }}" class="gas-c">
+                            <span class="gas-c-span">
+                                {{ interaction.artist_username }}
+                            </span>
+                        </a>{{ render_user_badges(interaction.artist_username) }}                        
+                    </td>
+                    <td class="td-c-cyan">
+                        <a href="{{ url_for('user_listenings', username=interaction.artist_username, user_id=interaction.artist_user_id) }}" class="a-c-cyan">
+                            {{ render_resource_breakdown(
+                                interaction.creator_rewards_fmt,
+                                interaction.creator_rewards_base_fmt,
+                                interaction.creator_rewards_delta_fmt
+                            ) }}
+                        </a>
+                    </td>
+                    <td  class="td-c-gas">
+                        <a href="{{ url_for('track', track_id=interaction.track_id, track_title=interaction.trackname|urlencode) }}" class="gas-c">
+                            <span class="gas-c-span">
+                                {{ interaction.trackname }}
+                            </span>
+                        </a>
+                    </td>
+                    <td class="td-c-yellow">
+                        <a href="{{ url_for('tracks_by_genre', track_id=interaction.track_id, track_genre=interaction.genre|replace(' ', '+')) }}" class="a-c-yellow">
+                            {{ interaction.genre }}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% elif mode == "sia" %}
+{% set sia_viewer_totals = sia_totals_formatted.viewer if sia_totals_formatted else {} %}
+{% set sia_host_totals = sia_totals_formatted.host if sia_totals_formatted else {} %}
+{% set sia_chain_totals = sia_totals_formatted.chain if sia_totals_formatted else {} %}
+{% set sia_audience_totals_fmt = sia_totals_formatted.get('audience', {}) if sia_totals_formatted else {} %}
+{% set sia_totals_map = sia_totals|default({}) %}
+{% set sia_chain_totals_raw = sia_totals_map.get('chain', {}) %}
+{% set sia_chain_mccc_val = (sia_chain_totals_raw.get('mccc', 0) or 0)|float %}
+{% set sia_chain_fuel_val = ((sia_chain_totals_raw.get('fuel', 0) or 0)|float)|abs %}
+{% set sia_chain_gas_val = ((sia_chain_totals_raw.get('gas', 0) or 0)|float)|abs %}
+<div class="stat-item5 stat-musicchain-balance">
+    <li class="li-c-itc">
+        <h2 class="h2Resources"><span data-i18n="stream.musicchain_sinteractioning_resources">{{ _('stream.musicchain_sinteractioning_resources') }}</span></h2>
+        <br>
+        <p class="mccc-c">Passive MusicChain McCC's (Burned Into MusicChain):
+            <span class="mccc-c-span">💎 {{ '%.10f' | format(sia_chain_mccc_val) }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">Passive MusicChain FUEL's (Burned Into MusicChain):
+            <span class="fuel-c-span">⛽ {{ '%.9f' | format(sia_chain_fuel_val) }} FUEL ⛽</span>
+        </p>
+        <p class="gas-c">Passive MusicChain GAS's (Burned Into MusicChain):
+            <span class="gas-c-span">🛢️ {{ '%.9f' | format(sia_chain_gas_val) }} GAS 🛢️</span>
+        </p>
+        <p class="itc-c">Total SIA Points Distributed:
+            <span class="itc-c-span">{{ '%.2f'|format(sia_points_total|default(0)) }}</span>
+        </p>
+    </li>
+</div>
+<div class="stat-item-orange">
+    <h2 class="h2Resources"><span data-i18n="stream.live_session_interaction_totals">{{ _('stream.live_session_interaction_totals') }}</span></h2>
+    <div class="sia-totals-grid">
+        <div class="sia-card">
+            <h3><span data-i18n="stream.total">{{ _('stream.total') }}</span></h3>
+            {{ render_token_stack(sia_audience_totals_fmt) }}
+        </div>
+        <div class="sia-card">
+            <h3><span data-i18n="stream.viewer">{{ _('stream.viewer') }}</span></h3>
+            {{ render_token_stack(sia_viewer_totals) }}
+        </div>
+        <div class="sia-card">
+            <h3><span data-i18n="stream.host">{{ _('stream.host') }}</span></h3>
+            {{ render_token_stack(sia_host_totals) }}
+        </div>
+    </div>
+</div>
+
+<div class="stat-item-orange">
+    <center>
+        <h2><span data-i18n="stream.sia_breakdown_per_action">{{ _('stream.sia_breakdown_per_action') }}</span></h2>
+        <br>
+        {% if sia_breakdown_formatted %}
+        <table border="2" cellspacing="5" cellpadding="5">
+            <thead>
+                <tr>
+                    <th class="b-c-white"><span data-i18n="stream.action">{{ _('stream.action') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.count">{{ _('stream.count') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.audience">{{ _('stream.audience') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.viewer">{{ _('stream.viewer') }}</span></th>
+                    <th class="b-c-white"><span data-i18n="stream.host">{{ _('stream.host') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for action, data in sia_breakdown_formatted.items() %}
+                <tr>
+                    <td class="b-c-white">{{ action|capitalize }}</td>
+                    <td class="td-c-cyan">{{ data.count }}</td>
+                    <td class="td-c-cyan">
+                        {{ render_token_stack(data.viewer_host) }}
+                    </td>
+                    <td class="td-c-cyan">
+                        {{ render_token_stack(data.viewer) }}
+                    </td>
+                    <td class="td-c-itc">
+                        {{ render_token_stack(data.host) }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p><span data-i18n="stream.no_session_interactions_recorded_yet">{{ _('stream.no_session_interactions_recorded_yet') }}</span></p>
+        {% endif %}
+    </center>
+</div>
+
+<div class="stat-item-orange">
+    <h3><span data-i18n="stream.base_session_interaction_actions">{{ _('stream.base_session_interaction_actions') }}</span></h3>
+    <table border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th class="b-c-white"><span data-i18n="stream.action">{{ _('stream.action') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.viewer">{{ _('stream.viewer') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.host">{{ _('stream.host') }}</span></th>
+                <th class="b-c-white"><span data-i18n="stream.points">{{ _('stream.points') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for action in sia_actions_catalog %}
+            <tr>
+                <td class="b-c-white">
+                    <strong>{{ action.icon }} {{ action.label }}</strong><br>
+                    <small>{{ action.description }}</small>
+                </td>
+                <td class="td-c-fuel">
+                    {{ render_token_stack(action.viewer) }}
+                </td>
+                <td class="td-c-gas">
+                    {{ render_token_stack(action.host) }}
+                </td>
+                <td class="td-c-cyan">{{ '%.1f'|format(action.points) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<br>
+<form class="MusicChainSearch" id="streamSearchForm2" onsubmit="return false;">
+    <input type="text" id="search_query_stream2" placeholder="Search session, action or user..." class="StreamSearch2" />
+</form>
+<br>
+<h2 class="heading-c-itc"><span data-i18n="stream.recent_live_session_interactions">{{ _('stream.recent_live_session_interactions') }}</span></h2>
+<table border="2" cellspacing="5" cellpadding="5">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="stream.ix_id">{{ _('stream.ix_id') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.session">{{ _('stream.session') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.action">{{ _('stream.action') }}</span></th>
+            <th class="b-c-white">Viewer</th>
+            <th class="b-c-white"><span data-i18n="stream.timestamp">{{ _('stream.timestamp') }}</span></th>
+            <th class="b-c-white">Host</th>
+            <th class="b-c-white"><span data-i18n="stream.viewer">{{ _('stream.viewer') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.host">{{ _('stream.host') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.points">{{ _('stream.points') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if sia_recent_interactions %}
+            {% for item in sia_recent_interactions %}
+            <tr>
+                <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                <td class="td-c-itc">{{ item.session_title }}</td>
+                <td class="td-c-itc">{{ item.icon or '💥' }} {{ item.label }}</td>
+                <td class="td-c-fuel">
+                    {% if item.viewer_username %}
+                    <a href="{{ url_for('user', username=item.viewer_username) }}" class="fuel-c">
+                        {{ item.viewer_username }}
+                    </a>{{ render_user_badges(item.viewer_username) }}
+                    {% else %}
+                    <span class="fuel-c"><span data-i18n="stream.unknown">{{ _('stream.unknown') }}</span></span>
+                    {% endif %}
+                </td>
+                <td class="td-c-green">{{ item.timestamp.strftime('%Y-%m-%d %H:%M:%S') if item.timestamp else 'N/A' }}</td>
+                <td class="td-c-gas"><span class="gas-c">{{ item.host_username }}</span>{{ render_user_badges(item.host_username) }}</td>
+                <td class="td-c-cyan">
+                    {{ render_token_stack(item.viewer_rewards) }}
+                </td>
+                <td class="td-c-itc">
+                    {{ render_token_stack(item.host_rewards) }}
+                </td>
+                <td class="td-c-itc">{{ '%.1f'|format(item.points) }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="9" class="td-c-cyan"><span data-i18n="stream.no_session_interactions_recorded_yet">{{ _('stream.no_session_interactions_recorded_yet') }}</span></td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<br>
+<br>
+<br>
+{% elif mode == "profile" %}
+<div class="stat-item5 stat-musicchain-balance">
+    <li class="">
+        <h2 class="heading"><span data-i18n="stream.musicchain_pinteractioning_resources">{{ _('stream.musicchain_pinteractioning_resources') }}</span></h2>
+        <br>
+        <p class="mccc-c">Passive MusicChain McCC's (Burned Into MusicChain):
+            <span class="mccc-c-span">💎 {{ '%.10f' | format(burned_mccc_val) }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">Passive MusicChain FUEL's (Burned Into MusicChain):
+            <span class="fuel-c-span">⛽ {{ '%.9f' | format(burned_fuel_val) }} FUEL ⛽</span>
+        </p>
+        <p class="gas-c">Passive MusicChain GAS's (Burned Into MusicChain):
+            <span class="gas-c-span">🛢️ {{ '%.9f' | format(burned_gas_val) }} GAS 🛢️</span>
+        </p>
+    </li>
+</div>
+<div class="stat-item-orange">
+    <h2 class="heading"><span data-i18n="stream.total_pinteraction_resources">{{ _('stream.total_pinteraction_resources') }}</span></h2>
+    <br>
+    <ul>
+    <center>
+        <li class="heading-c-itc">
+            <strong><span data-i18n="stream.totals">{{ _('stream.totals') }}</span></strong>
+            
+            <div>
+                <span class="mccc-c"><span data-i18n="stream.total_mccc_transfered_nbsp_nbsp_nbsp">{{ _('stream.total_mccc_transfered_nbsp_nbsp_nbsp') }}</span></span>
+                <span class="mccc-c-span">{{ total_profile_rewards['mccc'] }} 💎</span>
+            </div>
+            
+            <div>
+                <span class="fuel-c"><span data-i18n="stream.total_fuel_transfered_nbsp_nbsp_nbsp">{{ _('stream.total_fuel_transfered_nbsp_nbsp_nbsp') }}</span></span>
+                <span class="fuel-c-span">{{ total_profile_rewards['fuel'] }} ⛽</span>
+            </div>
+            
+            <div>
+                <span class="gas-c"><span data-i18n="stream.total_gas_transfered_nbsp_nbsp_nbsp">{{ _('stream.total_gas_transfered_nbsp_nbsp_nbsp') }}</span></span>
+                <span class="gas-c-span">{{ total_profile_rewards['gas'] }} 🛢️</span>
+            </div>
+        </li>
+    </center>
+    <br>
+    {% for interaction_type, count in interaction_type_counts.items() %}
+        <li>
+            <strong>
+                <h2 class="itc-c">
+                    {{ interaction_type|capitalize }}s:
+                </h2>
+            </strong>
+        </li>
+        <li class="itc-c">
+            PInteraction-Count:
+            <span class="itc-c-span">{{ count }}</span>
+        </li><br><br>
+
+        <!-- 📉 Sender Costs -->
+        <li class="mccc-c">
+            MCCC ~ Member:
+            <span class="mccc-c-span">
+                {{ "%.10f"|format(PINTERACTION_COSTS[interaction_type].mccc) }} 💎
+            </span>
+        </li><br>
+        <li class="fuel-c">
+            Fuel ~ Member:
+            <span class="fuel-c-span">
+                {{ "%.10f"|format(PINTERACTION_COSTS[interaction_type].fuel) }} ⛽
+            </span>
+        </li><br>
+        <li class="gas-c">
+            Gas ~ Member:
+            <span class="gas-c-span">
+                {{ "%.10f"|format(PINTERACTION_COSTS[interaction_type].gas) }} 🛢️
+            </span>
+        </li><br><br>
+
+        <!-- 🎁 Receiver Gains -->
+        <li class="mccc-c">
+            MCCC ~ Creator:
+            <span class="mccc-c-span">
+                {{ "%.10f"|format(PINTERACTION_REWARDS[interaction_type].mccc) }} 💎
+            </span>
+        </li><br>
+        <li class="fuel-c">
+            Fuel ~ Creator:
+            <span class="fuel-c-span">
+                {{ "%.10f"|format(PINTERACTION_REWARDS[interaction_type].fuel) }} ⛽
+            </span>
+        </li><br>
+        <li class="gas-c">
+            Gas ~ Creator:
+            <span class="gas-c-span">
+                {{ "%.10f"|format(PINTERACTION_REWARDS[interaction_type].gas) }} 🛢️
+            </span>
+        </li><br>
+    </ul>
+
+{% endfor %}
+</div>
+<br>
+<br>
+<form class="MusicChainSearch" id="streamSearchForm3" onsubmit="return false;">
+    <input type="text" id="search_query_stream3" placeholder="Search member or user..." class="StreamSearch2" />
+</form>
+<br>
+<br>
+<h2 class="itc-c"><span data-i18n="stream.pinteractions">{{ _('stream.pinteractions') }}</span></h2>
+<table border="2" cellspacing="5" cellpadding="5" >
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="stream.ix_id">{{ _('stream.ix_id') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.pia_id">{{ _('stream.pia_id') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.activist">{{ _('stream.activist') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.activist_balance">{{ _('stream.activist_balance') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.pinteraction">{{ _('stream.pinteraction') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.time">{{ _('stream.time') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.member">{{ _('stream.member') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.member_balance">{{ _('stream.member_balance') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for interaction in interactions_data %}
+            <tr>
+                <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                <td class="td-c-gas"><span class="gas-c-span">{{ loop.index }}</td></span>
+                <td class="td-c-fuel">
+                    <a href="{{ url_for('user', username=interaction.interactor_username) }}" class="fuel-c">
+                        <span class="fuel-c-span">
+                            {{ interaction.interactor_username }}
+                        </span>
+                    </a>{{ render_user_badges(interaction.interactor_username) }}
+                </td>
+                <td class="td-c-cyan">
+                    <a href="{{ url_for('user', username=interaction.interactor_username) }}" class="a-c-cyan">
+                        <span class="mccc-c-span">
+                        💎{{ "-" if interaction.sender_costs.get('mccc', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.sender_costs.get('mccc', 0.0)) }} McCC
+                        </span><br>
+                        <span class="fuel-c-span">
+                        ⛽{{ "-" if interaction.sender_costs.get('fuel', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.sender_costs.get('fuel', 0.0)) }} FUEL
+                        </span><br>
+                        <span class="gas-c-span">
+                        🛢️{{ "-" if interaction.sender_costs.get('gas', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.sender_costs.get('gas', 0.0)) }} GAS🔥
+                        </span>
+                    </a>
+                </td>
+                <td class="td-c-itc">
+                    {% set itype = interaction.type|lower %}
+                    {% if 'favourite' in itype %}
+                        ⭐ Favourite ⭐
+                    {% elif 'stalk' in itype %}
+                        🕵️‍♂️ Stalk 🕵️‍♂️
+                    {% elif 'hugg' in itype %}
+                        🤗 Hugg 🤗
+                    {% elif 'promote' in itype %}
+                        📢 Promote 📢
+                    {% elif 'inspire' in itype %}
+                        💡 Inspire 💡
+                    {% elif 'gift' in itype %}
+                        🎁 Gift 🎁
+                    {% elif 'mentor' in itype %}
+                        🧙‍♂️ Mentor 🧙‍♂️
+                    {% elif 'collab' in itype %}
+                        🤝 Collab Request 🤝
+                    {% elif 'remix' in itype %}
+                        🎛️ Remix Request 🎛️
+                    {% elif 'propose' in itype %}
+                        💱 Propose Trade 💱
+                    {% elif 'peek' in itype %}
+                        🍬 Peek 🍬
+                    {% elif 'mindblown' in itype %}
+                        🧠 Mindblown 🧠
+                    {% else %}
+                        {{ interaction.type|replace('_', ' ')|title }}
+                    {% endif %}
+                </td>
+                <td class="td-c-green">
+                    📆 {{ interaction.time }} 📆
+                </td>
+                <td class="td-c-gas">
+                    <a href="{{ url_for('user', username=interaction.owner_username) }}" class="gas-c">
+                        <span class="gas-c-span">
+                            {{ interaction.owner_username }}
+                        </span>
+                    </a>{{ render_user_badges(interaction.owner_username) }}
+                </td>
+                <td class="td-c-cyan">
+                    <a href="{{ url_for('user', username=interaction.owner_username) }}" class="a-c-cyan">
+                        <span class="mccc-c-span">
+                        💎{{ "+" if interaction.receiver_rewards.get('mccc', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.receiver_rewards.get('mccc', 0.0)) }} McCC
+                        </span><br>
+                        <span class="fuel-c-span">
+                        ⛽{{ "+" if interaction.receiver_rewards.get('fuel', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.receiver_rewards.get('fuel', 0.0)) }} FUEL
+                        </span><br>
+                        <span class="gas-c-span">
+                        🛢️{{ "+" if interaction.receiver_rewards.get('gas', 0.0) >= 0 else "" }}
+                        {{ "%.10f"|format(interaction.receiver_rewards.get('gas', 0.0)) }} GAS🔥
+                        </span>
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif mode == "ads" %}
+{% set viewer_aia = viewer_aia|default(0)|float %}
+{% set creator_aia = creator_aia|default(0)|float %}
+{% set viewer_progress = viewer_progress|default(0)|float %}
+{% set creator_progress = creator_progress|default(0)|float %}
+{% set min_required = min_required|default(1000)|float %}
+{% set all_exchanges = all_exchanges|default([]) %}
+{% set exchange_users = exchange_users|default({}) %}
+{% set ads_burn = ads_burn_totals_formatted|default({}) %}
+<div class="stat-item5 stat-musicchain-balance">
+    <li class="li-c-itc">
+        <h2 class="h2Resources">⛓️ MusicChain AInteractioning Resources 🌾</h2>
+        <br>
+        <p class="mccc-c">Passive MusicChain McCC's (Burned Into MusicChain):
+            <span class="mccc-c-span">💎 {{ ads_burn.get('mccc', '0.0000000000') }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">Passive MusicChain FUEL's (Burned Into MusicChain):
+            <span class="fuel-c-span">⛽ {{ ads_burn.get('fuel', '0.0000000000') }} FUEL ⛽</span>
+        </p>
+        <p class="gas-c">Passive MusicChain GAS's (Burned Into MusicChain):
+            <span class="gas-c-span">🛢️ {{ ads_burn.get('gas', '0.0000000000') }} GAS 🛢️</span>
+        </p>
+        <p class="itc-c">Viewer AIA: <span class="itc-c-span">{{ '%.2f'|format(viewer_aia) }} AIA</span> · Creator AIA: <span class="itc-c-span">{{ '%.2f'|format(creator_aia) }} AIA</span></p>
+    </li>
+</div>
+<!-- AIA Exchange Section -->
+<div class="stat-item-orange">
+    <h2 class="h2Resources"><span data-i18n="stream.aia_exchange_hub">{{ _('stream.aia_exchange_hub') }}</span></h2>
+    <div class="row">
+        <!-- Viewer AIA -->
+        <div class="col-md-6">
+            <div class="card-exchange border-success">
+                <h4><span data-i18n="stream.viewer_aia">{{ _('stream.viewer_aia') }}</span></h4>
+                <p class="aia-value text-success">{{ '%.2f'|format(viewer_aia) }} AIA ready</p>
+
+                <div class="progress-wrapper">
+                    <div class="progress-bar" style="width: {{ viewer_progress }}%;">
+                        {{ "%.0f"|format(viewer_progress) }}%
+                    </div>
+                </div>
+
+                <p class="hint">Need at least {{ min_required|int }} AIA to exchange viewer rewards.</p>
+                <a href="{{ url_for('advertising_exchange') }}" class="btn-exchange green"
+                   {% if viewer_aia < min_required %}style="opacity: 0.5; pointer-events: none;"{% endif %}>
+                  Exchange Viewer AIA (2/5 MCCC, 2/5 Fuel, 1/5 Gas)
+                </a>
+
+                {% if viewer_preview_per_exchange %}
+                <div class="preview-card">
+                    <h5>Per {{ min_required|int }} AIA (Tier vs Iron)</h5>
+                    {% for token in token_order %}
+                        <div class="preview-row">
+                            <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+                            <span class="preview-net">{{ viewer_preview_per_exchange.formatted.net[token] }}</span>
+                            <small class="base-note">🛠️ {{ viewer_preview_per_exchange.formatted.base[token] }}</small>
+                            <small class="delta-note">Δ {{ viewer_preview_per_exchange.formatted.delta[token] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if viewer_preview_total %}
+                <div class="preview-card total">
+                    <h5>Ready To Exchange ({{ viewer_preview_total.count }}×)</h5>
+                    <div class="itc-c">
+                        Uses <span class="itc-c-span">{{ viewer_preview_total.used_aia|int }}</span> AIA
+                    </div>
+                    {% for token in token_order %}
+                        <div class="preview-row">
+                            <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+                            <span class="preview-net">{{ viewer_preview_total.formatted.net[token] }}</span>
+                            <small class="base-note">🛠️ {{ viewer_preview_total.formatted.base[token] }}</small>
+                            <small class="delta-note">Δ {{ viewer_preview_total.formatted.delta[token] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Creator AIA -->
+        <div class="col-md-6">
+            <div class="card-exchange border-warning">
+                <h4><span data-i18n="stream.creator_aia">{{ _('stream.creator_aia') }}</span></h4>
+                <p class="aia-value text-warning">{{ '%.2f'|format(creator_aia) }} AIA ready</p>
+
+                <div class="progress-wrapper">
+                    <div class="progress-bar yellow" style="width: {{ creator_progress }}%;">
+                        {{ "%.0f"|format(creator_progress) }}%
+                    </div>
+                </div>
+
+                <p class="hint">Need at least {{ min_required|int }} AIA to exchange creator rewards.</p>
+                <a href="{{ url_for('advertising_exchange') }}" class="btn-exchange yellow"
+                   {% if creator_aia < min_required %}style="opacity: 0.5; pointer-events: none;"{% endif %}>
+                  Exchange Creator AIA (2/11 MCCC, 3/11 Fuel, 6/11 Gas)
+                </a>
+
+                {% if creator_preview_per_exchange %}
+                <div class="preview-card">
+                    <h5>Per {{ min_required|int }} AIA (Tier vs Iron)</h5>
+                    {% for token in token_order %}
+                        <div class="preview-row">
+                            <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+                            <span class="preview-net">{{ creator_preview_per_exchange.formatted.net[token] }}</span>
+                            <small class="base-note">🛠️ {{ creator_preview_per_exchange.formatted.base[token] }}</small>
+                            <small class="delta-note">Δ {{ creator_preview_per_exchange.formatted.delta[token] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if creator_preview_total %}
+                <div class="preview-card total">
+                    <h5>Ready To Exchange ({{ creator_preview_total.count }}×)</h5>
+                    <div class="itc-c">
+                        Uses <span class="itc-c-span">{{ creator_preview_total.used_aia|int }}</span> AIA
+                    </div>
+                    {% for token in token_order %}
+                        <div class="preview-row">
+                            <span class="preview-token">{{ token_emojis[token] }} {{ token_labels[token] }}</span>
+                            <span class="preview-net">{{ creator_preview_total.formatted.net[token] }}</span>
+                            <small class="base-note">🛠️ {{ creator_preview_total.formatted.base[token] }}</small>
+                            <small class="delta-note">Δ {{ creator_preview_total.formatted.delta[token] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <br>
+</div>
+<br>
+<br>
+<form class="MusicChainSearch" id="streamSearchForm5" onsubmit="return false;">
+    <input type="text" id="search_query_stream5" placeholder="Search AIA exchanges by user, type..." class="StreamSearch2" />
+</form>
+<br>
+<h2 class="heading-c-itc"><span data-i18n="stream.aia_exchange_history">{{ _('stream.aia_exchange_history') }}</span></h2>
+<table border="2" cellspacing="5" cellpadding="5">
+    <thead>
+        <tr>
+            <th class="b-c-white"><span data-i18n="stream.date">{{ _('stream.date') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.user">{{ _('stream.user') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.type">{{ _('stream.type') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.used_aia">{{ _('stream.used_aia') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.mccc">{{ _('stream.mccc') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.fuel">{{ _('stream.fuel') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.gas">{{ _('stream.gas') }}</span></th>
+            <th class="b-c-white"><span data-i18n="stream.burned">{{ _('stream.burned') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in all_exchanges %}
+            {% set exchange_user = exchange_users.get(e.user_id) %}
+            <tr>
+                <td class="p-c-green-span">{{ e.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td class="td-c-fuel">
+                    {% if exchange_user %}
+                    <a href="{{ url_for('user', username=exchange_user.username, user_id=exchange_user.id) }}" class="fuel-c">
+                        <span class="fuel-c-span">{{ exchange_user.username }}</span>
+                    </a>{{ render_user_badges(exchange_user) }}
+                    {% else %}
+                        <span class="fuel-c-span"><span data-i18n="stream.unknown">{{ _('stream.unknown') }}</span></span>
+                    {% endif %}
+                </td>
+                <td class="td-c-itc">
+                    {% if e.aia_type == "ad_viewer" %}
+                        👀 Viewer
+                    {% else %}
+                        📢 Creator
+                    {% endif %}
+                </td>
+                <td class="itc-c-span">{{ "%.0f"|format(e.used_aia) }}</td>
+                <td class="mccc-c-span">{{ "%.8f"|format(e.mccc_gain) }}</td>
+                <td class="fuel-c-span">{{ "%.8f"|format(e.fuel_gain) }}</td>
+                <td class="gas-c-span">{{ "%.8f"|format(e.gas_gain) }}</td>
+                <td class="burned p-c-red-span">{{ "%.8f"|format(e.burned_mccc + e.burned_fuel + e.burned_gas) }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<br>
+
+
+{% endif %}
+<br><br><br>
+<br><br><br>
+</div>
+{% endblock %}

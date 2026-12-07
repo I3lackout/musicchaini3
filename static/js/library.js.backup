@@ -1,0 +1,347 @@
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("🎧 library.js initialized");
+
+    // ===== MusicChain Visualizer: Load appData =====
+    const appDataScript = document.getElementById('appdata-json');
+    if (appDataScript) {
+        try {
+            window.appData = JSON.parse(appDataScript.textContent);
+            console.log("📊 App data loaded:", window.appData);
+        } catch (e) {
+            console.error("❌ Failed to parse appdata:", e);
+            window.appData = { playlist: [] };
+        }
+    } else {
+        console.warn("⚠️ No appdata script found");
+        window.appData = { playlist: [] };
+    }
+
+    // -------------------- CSRF HELPERS --------------------
+    async function fetchCsrfToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        if (meta?.content) return meta.content;
+
+        const res = await fetch('/get-csrf-token');
+        const data = await res.json();
+        return data.csrf_token;
+    }
+
+    async function csrfFetch(url, options = {}) {
+        const token = await fetchCsrfToken();
+        options.headers = {
+            ...options.headers,
+            "Content-Type": "application/json",
+            "X-CSRFToken": token
+        };
+        const res = await fetch(url, options);
+        try {
+            return await res.json();
+        } catch {
+            console.error("Non-JSON response from", url);
+            throw new Error("Expected JSON");
+        }
+    }
+
+    // -------------------- PLAYER STATE --------------------
+    const wavesurfers = {};
+    const videoPlayers = {};
+    const isTrackPlaying = {};
+    const lastPlayStart = {};
+    const listeningIncremented = {};
+    const lastCommittedPlaytime = {};
+    let lastPlayedTrackId = null;
+
+    const MIN_LISTEN_SECONDS = 90;
+
+    // -------------------- UTILS --------------------
+    function formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = Math.floor(seconds % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function stopOtherTracks(excludeTrackId) {
+        Object.entries({ ...wavesurfers, ...videoPlayers }).forEach(([id, player]) => {
+            if (id !== String(excludeTrackId) && isTrackPlaying[id]) {
+                handleTrackPause(id, player);
+            }
+        });
+    }
+
+    // -------------------- CORE PLAY LOGIC --------------------
+    function playTrack(trackId) {
+        const player = wavesurfers[trackId] || videoPlayers[trackId];
+        if (!player) return;
+
+        stopOtherTracks(trackId);
+
+        player.play?.();
+        player.playVideo?.();
+
+        isTrackPlaying[trackId] = true;
+        lastPlayStart[trackId] = Date.now();
+        console.info(`[PLAYER] Playing track ${trackId}`);
+
+        // ===== MusicChain Visualizer Integration =====
+        // Get track metadata from the playlist data
+        const trackData = window.appData?.playlist?.find(track => track.id === trackId);
+        console.log("🎵 playTrack called with trackId:", trackId, "trackData:", trackData);
+        
+        if (trackData && window.MCVisualizer) {
+            console.log("🔗 Found MCVisualizer and trackData, attempting to connect...");
+            // Create media element for visualizer if needed
+            let mediaElement = null;
+            
+            // Try multiple methods to find the media element
+            if (player.getMediaElement?.()) {
+                // WaveSurfer case
+                mediaElement = player.getMediaElement();
+                console.log("🎧 Using WaveSurfer getMediaElement():", mediaElement);
+            } else if (player.mediaElement) {
+                // Direct mediaElement property
+                mediaElement = player.mediaElement;
+                console.log("🎛️ Using player.mediaElement:", mediaElement);
+            } else if (player.backend?.ac?.mediaElement) {
+                // WaveSurfer backend access
+                mediaElement = player.backend.ac.mediaElement;
+                console.log("🎚️ Using WaveSurfer backend.ac.mediaElement:", mediaElement);
+            } else if (player.backend?.mediaElement) {
+                // Alternative backend access
+                mediaElement = player.backend.mediaElement;
+                console.log("🎙️ Using WaveSurfer backend.mediaElement:", mediaElement);
+            } else if (player.container?.querySelector('audio')) {
+                // Look for audio element in container
+                mediaElement = player.container.querySelector('audio');
+                console.log("🔍 Found audio in container:", mediaElement);
+            } else if (player.container?.querySelector('video')) {
+                // Look for video element in container
+                mediaElement = player.container.querySelector('video');
+                console.log("🎬 Found video in container:", mediaElement);
+            } else if (player.tagName === 'VIDEO') {
+                // Video element case
+                mediaElement = player;
+                console.log("🎥 Using video element directly:", mediaElement);
+            } else {
+                console.warn("⚠️ Could not find media element for player:", player);
+                console.log("Available player properties:", Object.keys(player));
+                if (player.backend) {
+                    console.log("Backend properties:", Object.keys(player.backend));
+                }
+                
+                // FINAL FALLBACK: Create new audio element with same source
+                console.log("🔄 Creating fallback audio element...");
+                const audioUrl = trackData.audioSrc;
+                if (audioUrl) {
+                    mediaElement = new Audio();
+                    mediaElement.src = audioUrl;
+                    mediaElement.crossOrigin = "anonymous";
+                    console.log("🎵 Created fallback audio element:", mediaElement);
+                    
+                    // Connect to the same player controls
+                    mediaElement.addEventListener('play', () => {
+                        console.log("🎵 Fallback audio playing");
+                        window.MCVisualizer.setPaused(false);
+                    });
+                    mediaElement.addEventListener('pause', () => {
+                        console.log("⏸️ Fallback audio paused");
+                        window.MCVisualizer.setPaused(true);
+                    });
+                    mediaElement.addEventListener('ended', () => {
+                        console.log("🛑 Fallback audio ended");
+                        window.MCVisualizer.hideNowPlaying();
+                        window.MCVisualizer.stop();
+                    });
+                    
+                    // Play the fallback audio
+                    mediaElement.play().catch(e => console.error("❌ Fallback audio play error:", e));
+                }
+            }
+            
+            if (mediaElement) {
+                console.log("✅ Attaching media element to visualizer:", mediaElement.tagName, mediaElement.src);
+                window.MCVisualizer.attachToMediaElement(mediaElement);
+                window.MCVisualizer.showNowPlaying(
+                    trackData.title || "Unknown Track",
+                    trackData.artist || "Unknown Artist"
+                );
+                window.MCVisualizer.setPaused(false);
+            } else {
+                console.error("❌ No media element found for visualizer");
+            }
+        } else {
+            console.warn("⚠️ MCVisualizer not available or no trackData found");
+            console.log("window.MCVisualizer:", !!window.MCVisualizer);
+            console.log("window.appData:", !!window.appData);
+        }
+    }
+
+    function handleTrackPause(trackId, player) {
+        if (!trackId || !player) return;
+        const currentTime = player.getCurrentTime?.() ?? player.currentTime ?? 0;
+        commitPlaytime(trackId, currentTime);
+        player.pause?.();
+        isTrackPlaying[trackId] = false;
+        listeningIncremented[trackId] = false;
+        lastPlayStart[trackId] = null;
+        
+        // ===== MusicChain Visualizer Integration =====
+        if (window.MCVisualizer) {
+            window.MCVisualizer.setPaused(true);
+        }
+    }
+
+    function handleTrackEnd(trackId) {
+        const player = wavesurfers[trackId] || videoPlayers[trackId];
+        if (!player) return;
+
+        handleTrackPause(trackId, player);
+        const totalTime = player.getCurrentTime?.() ?? player.currentTime ?? player.getDuration?.() ?? player.duration ?? 0;
+        player.stop?.();
+        player.pause?.();
+
+        commitPlaytime(trackId, totalTime, true);
+        
+        // ===== MusicChain Visualizer Integration =====
+        if (window.MCVisualizer) {
+            window.MCVisualizer.hideNowPlaying();
+            window.MCVisualizer.stop();
+        }
+    }
+
+    function switchTrack(trackId, player) {
+        if (!trackId || !player || isTrackPlaying[trackId]) return;
+        if (lastPlayedTrackId && lastPlayedTrackId !== trackId) handleTrackEnd(lastPlayedTrackId);
+        lastPlayedTrackId = trackId;
+        playTrack(trackId);
+
+        if (!listeningIncremented[trackId]) {
+            incrementListenCount(trackId, player);
+            listeningIncremented[trackId] = true;
+        }
+    }
+
+    // -------------------- PLAYTIME + REWARD COMMIT --------------------
+    function commitPlaytime(trackId, currentPlaytime, endTrack = false) {
+        if (!trackId || isNaN(currentPlaytime)) return;
+        if (!lastCommittedPlaytime[trackId]) lastCommittedPlaytime[trackId] = 0;
+
+        const delta = currentPlaytime - lastCommittedPlaytime[trackId];
+        if (delta <= 0) return; // no new playtime
+
+        csrfFetch(`/track/${trackId}/playtime`, {
+            method: "POST",
+            body: JSON.stringify({
+                current_playtime: delta,
+                end_track: endTrack
+            })
+        })
+        .then(data => {
+            if (!data) return;
+            if (data.error) return console.error(`[⛓️ ERROR] ${data.error}`);
+            if (data.committed) {
+                lastCommittedPlaytime[trackId] += delta;
+                console.log(`[⛓️ COMMIT] +${delta.toFixed(2)}s for track ${trackId}`);
+            }
+
+            if (endTrack && data.message?.includes("Playtime and rewards updated")) {
+                console.log("[🎯 Blockchain Commit Complete] Refreshing...");
+                window.location.reload();
+            }
+        })
+        .catch(err => console.error("Playtime commit error:", err));
+    }
+
+    function incrementListenCount(trackId, player) {
+        if (!trackId || !player) return;
+        const currentTime = player.getCurrentTime?.() ?? player.currentTime ?? 0;
+        if (currentTime < MIN_LISTEN_SECONDS) return;
+        csrfFetch(`/track/${trackId}/playtime`, {
+            method: "POST",
+            body: JSON.stringify({ current_playtime: currentTime })
+        }).catch(e => console.error("Error updating listen count:", e));
+    }
+
+    // -------------------- WAVESURFER AUDIO --------------------
+    document.querySelectorAll(".waveform-container").forEach(container => {
+        const trackId = container.dataset.trackId;
+        const audioUrl = container.dataset.audioUrl;
+        if (!trackId || !audioUrl) return;
+
+        const ws = WaveSurfer.create({
+            container: `#waveform-${trackId}`,
+            waveColor: "rgb(0,255,0)",
+            progressColor: "rgb(0,200,0)",
+            cursorColor: "white",
+            barWidth: Math.max(2, Math.floor(container.offsetWidth / 500)),
+            height: 100,
+            responsive: true,
+            backend: "WebAudio",
+            partialRender: true
+        });
+
+        ws.load(audioUrl);
+        wavesurfers[trackId] = ws;
+
+        ws.on("ready", () => {
+            const durationEl = document.getElementById(`duration-${trackId}`);
+            if (durationEl) durationEl.textContent = formatTime(ws.getDuration());
+        });
+
+        ws.on("audioprocess", () => {
+            const timeEl = document.getElementById(`current-time-${trackId}`);
+            if (timeEl) timeEl.textContent = formatTime(ws.getCurrentTime());
+        });
+
+        ws.on("finish", () => handleTrackEnd(trackId));
+
+        document.querySelector(`.play-button[data-track-id="${trackId}"]`)?.addEventListener("click", () => switchTrack(trackId, ws));
+        document.querySelector(`.pause-button[data-track-id="${trackId}"]`)?.addEventListener("click", () => handleTrackPause(trackId, ws));
+        document.querySelector(`#volume-${trackId}`)?.addEventListener("input", e => ws.setVolume(parseFloat(e.target.value)));
+    });
+
+    // -------------------- VIDEO PLAYER --------------------
+    document.querySelectorAll("video[data-track-id]").forEach(video => {
+        const trackId = video.dataset.trackId;
+        if (!trackId) return;
+
+        videoPlayers[trackId] = video;
+
+        video.addEventListener("loadedmetadata", () => {
+            const durationEl = document.getElementById(`duration-${trackId}`);
+            if (durationEl) durationEl.textContent = formatTime(video.duration);
+        });
+
+        video.addEventListener("timeupdate", () => {
+            const currentEl = document.getElementById(`current-time-${trackId}`);
+            if (currentEl) currentEl.textContent = formatTime(video.currentTime);
+        });
+
+        video.addEventListener("play", () => switchTrack(trackId, video));
+        video.addEventListener("pause", () => handleTrackPause(trackId, video));
+        video.addEventListener("ended", () => handleTrackEnd(trackId));
+
+        document.querySelector(`.play-button[data-track-id="${trackId}"]`)
+            ?.addEventListener("click", () => switchTrack(trackId, video));
+
+        document.querySelector(`.pause-button[data-track-id="${trackId}"]`)
+            ?.addEventListener("click", () => handleTrackPause(trackId, video));
+    });
+
+    // -------------------- VISIBILITY / UNLOAD SAFEGUARDS --------------------
+    window.addEventListener("beforeunload", () => {
+        Object.entries({ ...wavesurfers, ...videoPlayers }).forEach(([trackId, player]) => {
+            if (isTrackPlaying[trackId]) {
+                const time = player.getCurrentTime?.() ?? player.currentTime ?? 0;
+                commitPlaytime(trackId, time);
+            }
+        });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            Object.entries({ ...wavesurfers, ...videoPlayers }).forEach(([trackId, player]) => {
+                if (isTrackPlaying[trackId]) handleTrackPause(trackId, player);
+            });
+        }
+    });
+});

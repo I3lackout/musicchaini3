@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user_track_commentings{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+{% include 'partials/profile_track_analytics_nav.html' %}
+<br>
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+
+<br>
+<form method="get" action="{{ url_for('user_track_commentings', username=user.username, track_id=track.id if track else 0) }}" class="MusicChainSearch" id="musicchainSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query" data-i18n="user.search">{{ _('user.search') }}</label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" data-i18n-placeholder="musicchain.search_placeholder" />
+    </div>
+</form>
+
+<br>
+
+<h3 class="mccc-c"><span data-i18n="user_track_commentings.total_rewards_for_entire_track_commentings">{{ _('user_track_commentings.total_rewards_for_entire_track_commentings') }}</span></h3>
+<ul id="b-wbt-c-comment" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activists⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel or 0) }}</span> FUEL</span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activists🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas or 0) }}</span> GAS</span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activists💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc or 0) }}</span> McCC</span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel or 0) }}</span> FUEL</span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas or 0) }}</span> GAS</span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc or 0) }}</span> McCC</span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel or 0) }}</span> FUEL</span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas or 0) }}</span> GAS</span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc or 0) }}</span> McCC</span></li>
+</ul>
+
+<br>
+
+{% if commentings_tracks %}
+<div class="musicchain-table-scroll">
+<table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="user_track_commentings.ix_id">{{ _('user_track_commentings.ix_id') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.comment_id">{{ _('user_track_commentings.comment_id') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.activist">{{ _('user_track_commentings.activist') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.activist_balance">{{ _('user_track_commentings.activist_balance') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.comment_count">{{ _('user_track_commentings.comment_count') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.comment">{{ _('user_track_commentings.comment') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.comment_time">{{ _('user_track_commentings.comment_time') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.creator">{{ _('user_track_commentings.creator') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.creator_balance">{{ _('user_track_commentings.creator_balance') }}</span></th>
+            <th class="td-c-yellow" data-i18n="user.track_title">{{ _('user.track_title') }}</th>
+            <th class="td-c-yellow"><span data-i18n="user_track_commentings.genre">{{ _('user_track_commentings.genre') }}</span></th>
+            <th class="td-c-yellow">Safety</th>
+        </tr>
+    </thead>
+    <tbody class="centered">
+        {% for comment in commentings_tracks %}
+        <tr id="track-row-{{ loop.index }}" class="ix-id-row searchable-row"
+            data-ts="{{ comment.comment_time.timestamp()|int if comment.comment_time and comment.comment_time is not string else 0 }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ comment.ix_id }}</span></td>
+            <td class="td-c-fuel">
+                <a href="{{ url_for('user', username=comment.commenter_username) }}" class="fuel-c underlined">
+                    {{ comment.commenter_username }}
+                </a>{{ render_user_badges(comment.commenter_username) }}
+            </td>
+            <td class="b-c-cyan">
+                <span class="mccc-c underlined">💎+{{ format_unit_template(comment.rewards.listener.mccc, 'mccc', show_symbol=False, precision=10) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ format_unit_template(comment.rewards.listener.gas, 'gas', show_symbol=False, precision=10) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽{{ format_unit_template(comment.rewards.listener.fuel, 'fuel', show_symbol=False, precision=10) }} FUEL 🤑</span>
+            </td>
+            <td class="b-c-green"><span class="p-c-green underlined">💬 {{ comment.comments_count }} 💬</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">{{ comment.comment_text }}</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">📆 {{ comment.comment_time }} 📆</span></td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('user', username=comment.artistname) }}" class="gas-c underlined">
+                    {{ comment.artistname }}
+                </a>{{ render_user_badges(comment.artistname) }}
+            </td>
+            <td class="b-c-cyan">
+                <span class="mccc-c underlined">💎+{{ format_unit_template(comment.rewards.creator.mccc, 'mccc', show_symbol=False, precision=10) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ format_unit_template(comment.rewards.creator.gas, 'gas', show_symbol=False, precision=10) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽+{{ format_unit_template(comment.rewards.creator.fuel, 'fuel', show_symbol=False, precision=10) }} FUEL</span>
+            </td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('track', track_id=comment.track_id, track_title=comment.track_title|urlencode) }}" class="gas-c underlined">
+                    {{ comment.track_title }}
+                </a>
+            </td>
+            <td class="b-c-yellow"><span class="p-c-yellow underlined">{{ comment.track_genre }}</span></td>
+            <td class="b-c-cyan">
+                {% if current_user.is_authenticated and comment.commenter_id != current_user.id %}
+                <button type="button"
+                        class="mc-report-trigger"
+                        data-mc-report="1"
+                        data-target-type="comment"
+                        data-target-id="{{ comment.ix_id }}"
+                        data-target-user-id="{{ comment.commenter_id }}"
+                        data-target-label="Comment by @{{ comment.commenter_username }}">
+                    🚩 Report
+                </button>
+                {% else %}
+                —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p>No track commentings found for {{ user.username }}.</p>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+    // ⬇️ Scroll to bottom
+    if (scrollBottomBtn) {
+        scrollBottomBtn.addEventListener('click', () => {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        });
+    }
+
+    // ⬆️ Scroll to top
+    if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // Show/hide Top button dynamically
+    window.addEventListener('scroll', () => {
+        const visible = window.scrollY > 200;
+        if (scrollTopBtn) {
+            scrollTopBtn.style.opacity = visible ? '1' : '0';
+            scrollTopBtn.style.pointerEvents = visible ? 'auto' : 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

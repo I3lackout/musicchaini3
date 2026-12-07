@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}under_maintenance{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; padding:50px;">
+    <h1>🚧 Oops! Something went wrong. 🚧</h1>
+    <br>
+    <img src="/static/img/maintenance.png" alt="Maintenance" id="Maintenance"/>
+    <br>
+    <p>Our site is temporarily under maintenance. Please check back shortly.</p>
+    <br>
+    <button class="btnbtn-success">
+        <a href="{{ url_for('index') }}" class="page404-index-link">Quick</a>
+    </button>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/under_maintenance.css') }}">
+
+{% endblock %}

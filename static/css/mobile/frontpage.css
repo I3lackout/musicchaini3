@@ -1,0 +1,24 @@
+/**
+ * Mobile overrides — frontpage
+ */
+body.mc-mobile-web .FrontpageBox-8,
+body.mc-mobile-web .FrontpageInstagram {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0;
+}
+
+/* Frontpage headlines — fuel default, gas on hover */
+body.mc-mobile-web .FrontpageTitle,
+body.mc-mobile-web #Zero.FrontpageTitle,
+body.mc-mobile-web .FrontpageBox h2,
+body.mc-mobile-web #ZeroB {
+  color: #ffa500 !important;
+}
+
+body.mc-mobile-web .FrontpageTitle:hover,
+body.mc-mobile-web #Zero.FrontpageTitle:hover,
+body.mc-mobile-web .FrontpageBox h2:hover,
+body.mc-mobile-web #ZeroB:hover {
+  color: rgb(255, 72, 0) !important;
+}

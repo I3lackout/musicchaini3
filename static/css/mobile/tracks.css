@@ -1,0 +1,45 @@
+/**
+ * Mobile overrides for tracks (library-style PMC layout)
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+@import url("pmc_tinteraction_fields.css?v=20261028rows");
+
+body.mc-mobile-web .u-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 8px 0 !important;
+}
+
+body.mc-mobile-web .PMC,
+body.mc-mobile-web #library-container,
+body.mc-mobile-web .track {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip;
+}
+
+body.mc-mobile-web .play-button,
+body.mc-mobile-web .pause-button,
+body.mc-mobile-web .gas-button,
+body.mc-mobile-web .fuel-button,
+body.mc-mobile-web .mccc-button {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  float: none !important;
+  max-width: calc(50% - 6px) !important;
+  margin: 4px !important;
+}
+
+body.mc-mobile-web .MusicChainSearch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.mc-mobile-web .LibrarySearch2 {
+  width: 100% !important;
+}

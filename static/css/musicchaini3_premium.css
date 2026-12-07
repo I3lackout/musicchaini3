@@ -1,0 +1,1751 @@
+/* ==========================================================================
+   MusicChaini3 Premium — Obsidian & Gold
+   Shared premium layer for the Feed family (/feed, /recommendation,
+   /highest_valuable, /most_wanted) and the desktop Playlists studio.
+   Design language follows the Advertising Discovery cards, with gold
+   borders and glows replacing the green/cyan accent borders.
+   ========================================================================== */
+
+:root {
+  --mci3-gold: #ffd700;
+  --mci3-gold-bright: #ffe680;
+  --mci3-gold-soft: #e8c766;
+  --mci3-gold-deep: #b8860b;
+  --mci3-gold-line: rgba(255, 215, 0, 0.42);
+  --mci3-gold-line-strong: rgba(255, 215, 0, 0.72);
+  --mci3-gold-glow: rgba(255, 215, 0, 0.26);
+  --mci3-cyan-bright: #00f5ff;
+  --mci3-cyan-mid: #0891b2;
+  --mci3-cyan-dark: #072834;
+  --mci3-cyan-line: rgba(0, 245, 255, 0.44);
+  --mci3-cyan-line-dark: rgba(8, 145, 178, 0.55);
+  --mci3-cyan-glow: rgba(0, 245, 255, 0.22);
+  --mci3-obsidian: #06070b;
+  --mci3-card-bg: linear-gradient(160deg, rgba(25, 21, 11, 0.96) 0%, rgba(11, 12, 18, 0.97) 58%, rgba(6, 7, 11, 0.98) 100%);
+  --mci3-text: #f4ecd8;
+  --mci3-text-muted: #c9bfa6;
+  --mci3-radius: 18px;
+  --mci3-shadow: 0 18px 44px rgba(0, 0, 0, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   Page canvas — Pure black background higher than and around main nav
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium {
+  color: var(--mci3-text);
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+body.mci3-premium.page-feed,
+body.mci3-premium.page-recommendation,
+body.mci3-premium.page-highest-valuable,
+body.mci3-premium.page-most-wanted {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  min-height: 100vh;
+}
+
+/* Everything higher than and around the main navigation is solid black (except page-settings, which keeps default frontpage/main nav) */
+body.mci3-premium:not(.page-settings) header,
+body.mci3-premium:not(.page-settings) .mc-traffic-app-row,
+body.mci3-premium:not(.page-settings) #Main-Attraction-First,
+body.mci3-premium:not(.page-settings) #Main-Nav,
+body.mci3-premium:not(.page-settings) #media-permission-results,
+body.mci3-premium:not(.page-settings) .flashes,
+body.mci3-premium:not(.page-settings) .mobile-nav,
+body.mci3-premium:not(.page-settings) #i3-domino-sidebar,
+body.mci3-premium:not(.page-settings) .i3-domino-sidebar {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Subtle luxury ambient glows kept strictly inside main content area below navigation */
+body.mci3-premium main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 18px 90px;
+  background:
+    radial-gradient(circle at 12% 40px, rgba(255, 215, 0, 0.07) 0%, transparent 400px),
+    radial-gradient(circle at 88% 70px, rgba(184, 134, 11, 0.08) 0%, transparent 450px),
+    radial-gradient(circle at 50% 96%, rgba(255, 215, 0, 0.04) 0%, transparent 500px),
+    transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Secondary feed navigation — floating gold pill
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium #SecondaryNavigation {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  z-index: 40 !important;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  margin: 14px auto 12px;
+  padding: 0;
+}
+
+body.mci3-premium #Feed-Buttons {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: auto !important;
+  max-width: 100%;
+  z-index: 40 !important;
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  box-sizing: border-box;
+  background: rgba(10, 12, 19, 0.92) !important;
+  border: 1px solid var(--mci3-gold-line);
+  border-radius: 999px;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.6),
+    0 0 22px rgba(255, 215, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+body.mci3-premium #Feed-Icon,
+body.mci3-premium .feed-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border-bottom: 0 !important;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mci3-text, #f5f2e8);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  touch-action: manipulation;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+body.mci3-premium .feed-nav-label {
+  color: inherit;
+  line-height: 1.1;
+}
+
+body.mci3-premium #Feed-Icon:hover,
+body.mci3-premium .feed-nav-icon:hover,
+body.mci3-premium #Feed-Icon:focus-visible,
+body.mci3-premium .feed-nav-icon:focus-visible {
+  background: rgba(255, 215, 0, 0.14);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.35) !important;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+body.mci3-premium #Feed-Icon.is-active,
+body.mci3-premium .feed-nav-icon.is-active {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.24), rgba(184, 134, 11, 0.18));
+  border: 1px solid var(--mci3-gold) !important;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.42);
+  transform: translateY(-1px);
+}
+
+body.mci3-premium #Feed-Icon img {
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.35));
+}
+
+/* --------------------------------------------------------------------------
+   Headlines
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium main > h1,
+body.mci3-premium #Headline-Feed {
+  color: var(--mci3-gold) !important;
+  background: linear-gradient(120deg, rgba(255, 215, 0, 0.12) 0%, rgba(13, 12, 8, 0.92) 40%, rgba(8, 9, 13, 0.96) 100%);
+  border: 1px solid var(--mci3-gold-line-strong) !important;
+  border-radius: 20px;
+  box-shadow:
+    var(--mci3-shadow),
+    0 0 34px rgba(255, 215, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  padding: 20px 26px;
+  margin: 26px auto 22px;
+  max-width: 1240px;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 22px rgba(255, 215, 0, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   Feed index tiles
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .mc-viewpoint-index {
+  max-width: 860px;
+  margin: 0 auto 26px;
+  padding: 20px;
+  background: linear-gradient(155deg, rgba(20, 17, 10, 0.88), rgba(8, 9, 14, 0.94));
+  border: 1px solid var(--mci3-gold-line);
+  border-radius: 20px;
+  box-shadow: var(--mci3-shadow), 0 0 26px rgba(255, 215, 0, 0.08);
+}
+
+body.mci3-premium .mc-viewpoint-index-header h2 {
+  color: var(--mci3-gold);
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.3);
+}
+
+body.mci3-premium .mc-viewpoint-index-lead {
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mc-viewpoint-index-links {
+  gap: 10px;
+}
+
+body.mci3-premium .mc-viewpoint-index-link {
+  background: rgba(12, 13, 19, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 14px;
+  color: var(--mci3-text);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+body.mci3-premium .mc-viewpoint-index-link::after {
+  color: rgba(255, 215, 0, 0.6);
+}
+
+body.mci3-premium .mc-viewpoint-index-link:hover,
+body.mci3-premium .mc-viewpoint-index-link:focus-visible {
+  border-color: var(--mci3-gold-line-strong);
+  background: rgba(24, 21, 12, 0.95);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.18);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+body.mci3-premium .mc-viewpoint-index-link.is-active,
+body.mci3-premium .mc-viewpoint-index--feed .mc-viewpoint-index-link.is-active {
+  border-color: var(--mci3-gold);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(12, 13, 19, 0.92));
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.24);
+}
+
+body.mci3-premium .mc-viewpoint-index-link.is-active::after,
+body.mci3-premium .mc-viewpoint-index--feed .mc-viewpoint-index-link.is-active::after {
+  color: var(--mci3-gold);
+}
+
+body.mci3-premium .mc-viewpoint-index-link-text strong {
+  color: #fff8e1;
+}
+
+body.mci3-premium .mc-viewpoint-index-link-text small {
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mc-viewpoint-index-jump-link {
+  border-color: rgba(255, 215, 0, 0.45);
+  background: rgba(24, 21, 12, 0.75);
+  color: var(--mci3-gold-soft);
+}
+
+body.mci3-premium .mc-viewpoint-index-jump-link:hover,
+body.mci3-premium .mc-viewpoint-index-jump-link:focus-visible {
+  border-color: var(--mci3-gold);
+  background: rgba(38, 32, 16, 0.95);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Category headings
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .mci3-feed-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+body.mci3-premium .mci3-feed-section {
+  margin: 36px auto;
+}
+
+body.mci3-premium .section-title {
+  color: var(--mci3-gold) !important;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.28) !important;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.28);
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   Track grids + cards
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .tracks-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  align-items: stretch;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+body.mci3-premium .mci3-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  max-width: 1280px;
+  margin: 26px auto 0;
+  padding: 0 4px;
+}
+
+body.mci3-premium .tracks-row > a,
+body.mci3-premium .mci3-track-grid > a {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+body.mci3-premium .track-container {
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--mci3-card-bg) !important;
+  border: 1px solid rgba(255, 215, 0, 0.34) !important;
+  border-radius: var(--mci3-radius) !important;
+  padding: 20px 20px 18px !important;
+  margin: 0 !important;
+  box-shadow:
+    var(--mci3-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.mci3-premium .track-container:hover {
+  transform: translateY(-5px);
+  border-color: var(--mci3-gold) !important;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.68),
+    0 0 30px rgba(255, 215, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+body.mci3-premium .track-container .track-title {
+  color: var(--mci3-gold-bright) !important;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.28);
+}
+
+body.mci3-premium .meta,
+body.mci3-premium .meta2 {
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .meta2.feed {
+  color: #f7e7b0 !important;
+}
+
+body.mci3-premium .track-container .p-c-red {
+  color: #f7e7b0 !important;
+}
+
+body.mci3-premium .track-container .p-c-yellow {
+  color: var(--mci3-gold) !important;
+}
+
+body.mci3-premium .track-container .p-c-green {
+  color: #e3d3a0 !important;
+}
+
+body.mci3-premium .track-container .itc-c {
+  color: #ffe9a8 !important;
+}
+
+body.mci3-premium .track-container .gas-c {
+  color: #e8b45a !important;
+}
+
+body.mci3-premium .track-container .mccc {
+  color: var(--mci3-gold) !important;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Premium Obsidian & Gold Track Cards (Next-Gen)
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .mci3-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+body.mci3-premium .mci3-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.mci3-premium .mci3-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background: rgba(20, 24, 34, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium .mci3-rank-badge.rank-1 {
+  background: linear-gradient(135deg, #ffd700, #ffb300);
+  border-color: #ffe680;
+  color: #0b0d13;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+}
+
+body.mci3-premium .mci3-rank-badge.rank-2 {
+  background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+  border-color: #ffffff;
+  color: #0b0d13;
+  box-shadow: 0 0 12px rgba(203, 213, 225, 0.45);
+}
+
+body.mci3-premium .mci3-rank-badge.rank-3 {
+  background: linear-gradient(135deg, #fbbf24, #b45309);
+  border-color: #fde68a;
+  color: #0b0d13;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+body.mci3-premium .mci3-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+body.mci3-premium .mci3-genre-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  color: var(--mci3-gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body.mci3-premium .mci3-date-pill {
+  font-size: 0.72rem;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-card-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.mci3-premium .mci3-card-art-wrap {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  background: #0d0f18;
+}
+
+body.mci3-premium .mci3-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+body.mci3-premium .track-container:hover .mci3-card-art {
+  transform: scale(1.08);
+}
+
+body.mci3-premium .mci3-art-play-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-size: 1.1rem;
+  color: var(--mci3-gold);
+}
+
+body.mci3-premium .track-container:hover .mci3-art-play-hint {
+  opacity: 1;
+}
+
+body.mci3-premium .mci3-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+body.mci3-premium .mci3-card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mci3-gold-bright);
+  margin: 0 0 4px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.28);
+}
+
+body.mci3-premium .mci3-card-artist {
+  font-size: 0.88rem;
+  color: #fff8e1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.mci3-premium .mci3-card-uploader {
+  font-size: 0.78rem;
+  color: var(--mci3-gold-soft);
+  margin-top: 2px;
+}
+
+body.mci3-premium .mci3-card-uploader strong {
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium .mci3-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+body.mci3-premium .mci3-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  border-radius: 8px;
+  background: rgba(14, 18, 28, 0.75);
+  border: 1px solid rgba(255, 215, 0, 0.14);
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-metric-chip strong {
+  color: #fff8e1;
+  font-weight: 700;
+}
+
+body.mci3-premium .mci3-value-banner {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(184, 134, 11, 0.08) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.mci3-premium .mci3-value-mccc {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--mci3-gold);
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body.mci3-premium .mci3-value-mccc span {
+  color: #ffffff;
+}
+
+body.mci3-premium .mci3-value-gas {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e8b45a;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Empty states
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .mci3-empty-state {
+  max-width: 640px;
+  margin: 36px auto;
+  padding: 38px 24px;
+  text-align: center;
+  background: var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line);
+  border-radius: 22px;
+  box-shadow: var(--mci3-shadow), 0 0 24px rgba(255, 215, 0, 0.1);
+}
+
+body.mci3-premium .mci3-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.35));
+}
+
+body.mci3-premium .mci3-empty-title {
+  color: var(--mci3-gold-bright);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+body.mci3-premium .mci3-empty-desc {
+  color: var(--mci3-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 22px;
+}
+
+body.mci3-premium .mci3-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd700 0%, #d49a00 100%);
+  color: #0b0d13 !important;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 215, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.mci3-premium .mci3-gold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 215, 0, 0.5);
+  color: #000 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop Playlists — promote primary borders to gold
+   -------------------------------------------------------------------------- */
+
+body.page-playlists.mci3-premium {
+  --pl-cyan: var(--mci3-gold);
+  --pl-cyan-dim: rgba(255, 215, 0, 0.14);
+  --pl-cyan-glow: rgba(255, 215, 0, 0.38);
+  --pl-border-cyan: rgba(255, 215, 0, 0.32);
+}
+
+body.page-playlists.mci3-premium .playlists-hero-header,
+body.page-playlists.mci3-premium .playlist-ribbon-container,
+body.page-playlists.mci3-premium .active-playlist-banner,
+body.page-playlists.mci3-premium #library-container.PMC .track,
+body.page-playlists.mci3-premium .pl-kpi-card {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow:
+    var(--mci3-shadow),
+    0 0 24px rgba(255, 215, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+body.page-playlists.mci3-premium .pl-kpi-card:hover,
+body.page-playlists.mci3-premium #library-container.PMC .track:hover,
+body.page-playlists.mci3-premium .playlist-ribbon-card:hover {
+  border-color: var(--mci3-gold) !important;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(255, 215, 0, 0.18) !important;
+}
+
+body.page-playlists.mci3-premium .pl-kpi-icon,
+body.page-playlists.mci3-premium .playlist-ribbon-thumb,
+body.page-playlists.mci3-premium .pl-track-artwork-thumb,
+body.page-playlists.mci3-premium .pl-track-index-orb,
+body.page-playlists.mci3-premium .active-playlist-cover {
+  border-color: rgba(255, 215, 0, 0.5) !important;
+}
+
+body.page-playlists.mci3-premium .playlist-ribbon-card.active,
+body.page-playlists.mci3-premium #library-container.PMC .track.is-currently-playing {
+  border-color: var(--mci3-gold) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(255, 215, 0, 0.28),
+    inset 0 0 16px rgba(255, 215, 0, 0.08) !important;
+}
+
+body.page-playlists.mci3-premium .playlist-ribbon-card.active .playlist-ribbon-name,
+body.page-playlists.mci3-premium .active-playlist-eyebrow,
+body.page-playlists.mci3-premium .pl-kpi-value.cyan {
+  color: var(--mci3-gold) !important;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+}
+
+body.page-playlists.mci3-premium .active-playlist-title {
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.28);
+}
+
+body.page-playlists.mci3-premium .pl-badge.cyan,
+body.page-playlists.mci3-premium .pl-badge.mccc {
+  background: rgba(255, 215, 0, 0.12) !important;
+  border-color: rgba(255, 215, 0, 0.55) !important;
+  color: var(--mci3-gold-bright) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  body.mci3-premium .tracks-row,
+  body.mci3-premium .mci3-track-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  body.mci3-premium main {
+    padding: 0 10px 80px;
+  }
+
+  body.mci3-premium .tracks-row,
+  body.mci3-premium .mci3-track-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  body.mci3-premium main > h1,
+  body.mci3-premium #Headline-Feed {
+    padding: 16px 18px;
+    margin: 18px auto 16px;
+  }
+
+  body.mci3-premium #Feed-Buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100% !important;
+    border-radius: 16px;
+    padding: 6px 8px;
+  }
+
+  body.mci3-premium #Feed-Buttons::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MusicChain Guest (/musicchain/ when logged out) — Tight Obsidian & Gold
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium.page-musicchain-guest {
+  min-height: 100vh;
+}
+
+body.mci3-premium.page-musicchain-guest main {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-musicchain {
+  max-width: 880px;
+  margin: 12px auto 0;
+  text-align: center;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-hero {
+  background:
+    radial-gradient(ellipse at top center, rgba(255, 215, 0, 0.14) 0%, transparent 62%),
+    var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line-strong);
+  border-radius: 22px;
+  padding: 34px 28px 28px;
+  box-shadow:
+    var(--mci3-shadow),
+    0 0 36px rgba(255, 215, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.38);
+  background: rgba(255, 215, 0, 0.08);
+  color: var(--mci3-gold-bright);
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-title,
+body.mci3-premium.page-musicchain-guest .mc-guest-title:hover {
+  margin: 0 auto 12px;
+  padding: 0;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--mci3-gold) !important;
+  font-size: clamp(1.75rem, 3.8vw, 2.65rem) !important;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+  text-shadow: 0 0 24px rgba(255, 215, 0, 0.28);
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-lead {
+  max-width: 600px;
+  margin: 0 auto 22px;
+  color: var(--mci3-text) !important;
+  font-size: 1.02rem !important;
+  line-height: 1.55;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-actions a {
+  text-decoration: none !important;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mci3-gold-line);
+  background: rgba(14, 15, 22, 0.88);
+  color: var(--mci3-text) !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-btn:hover,
+body.mci3-premium.page-musicchain-guest .mc-guest-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--mci3-gold);
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 215, 0, 0.2);
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-pillar {
+  background: rgba(10, 12, 18, 0.84);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-pillar h2,
+body.mci3-premium.page-musicchain-guest .mc-guest-pillar h2:hover {
+  margin: 0 0 6px;
+  color: var(--mci3-gold-bright) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-pillar p {
+  margin: 0;
+  color: var(--mci3-text-muted) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.45;
+}
+
+body.mci3-premium.page-musicchain-guest .mc-guest-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.24);
+  background: rgba(255, 215, 0, 0.05);
+  color: var(--mci3-gold-soft) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  body.mci3-premium.page-musicchain-guest .mc-guest-hero {
+    padding: 24px 16px 20px;
+    border-radius: 18px;
+  }
+
+  body.mci3-premium.page-musicchain-guest .mc-guest-pillars {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body.mci3-premium.page-musicchain-guest .mc-guest-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.mci3-premium.page-musicchain-guest .mc-guest-actions a {
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian & Gold Studio Extensions:
+   Legacy Upload → Chain Entry Studio (.page-legacy-chain),
+   Upload Track (.page-upload-track), Trading Market (.page-trading-market)
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium .mci3-studio-shell {
+  max-width: 1240px;
+  margin: 24px auto 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+body.mci3-premium .mci3-studio-hero {
+  background: var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line-strong);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--mci3-shadow), 0 0 32px rgba(255, 215, 0, 0.14);
+}
+
+body.mci3-premium .mci3-studio-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+body.mci3-premium .mci3-studio-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--mci3-gold-soft);
+  text-transform: uppercase;
+}
+
+body.mci3-premium .mci3-guarantee-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(255, 215, 0, 0.11);
+  border: 1px solid rgba(255, 215, 0, 0.38);
+}
+
+body.mci3-premium .mci3-studio-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 900;
+  color: var(--mci3-gold);
+  text-shadow: 0 0 22px rgba(255, 215, 0, 0.3);
+}
+
+body.mci3-premium .mci3-studio-lead {
+  margin: 0 0 18px;
+  color: var(--mci3-text-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  max-width: 880px;
+}
+
+body.mci3-premium .mci3-studio-lead code {
+  color: var(--mci3-gold-bright);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+body.mci3-premium .mci3-studio-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+body.mci3-premium .mci3-scope-switch {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  gap: 4px;
+}
+
+body.mci3-premium .mci3-scope-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mci3-text-muted);
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+body.mci3-premium .mci3-scope-btn.is-active {
+  background: linear-gradient(135deg, #ffd700, #c89614);
+  color: #0b0d13;
+}
+
+body.mci3-premium .mci3-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.mci3-premium .mci3-kpi-card {
+  background: var(--mci3-card-bg);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+}
+
+body.mci3-premium .mci3-kpi-card--ok {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+body.mci3-premium .mci3-kpi-card--warn {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+body.mci3-premium .mci3-kpi-card--missing {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+body.mci3-premium .mci3-kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-kpi-value {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium .mci3-studio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(12, 13, 19, 0.92);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+body.mci3-premium .mci3-studio-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.mci3-premium .mci3-studio-status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--mci3-gold-soft);
+}
+
+body.mci3-premium .mci3-studio-status.is-error {
+  color: #fca5a5;
+}
+
+body.mci3-premium .mci3-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--mci3-gold);
+  background: linear-gradient(135deg, #ffd700 0%, #c89614 100%);
+  color: #0b0d13 !important;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+body.mci3-premium .mci3-gold-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.45);
+}
+
+body.mci3-premium .mci3-gold-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body.mci3-premium .mci3-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.36);
+  background: rgba(15, 17, 25, 0.86);
+  color: var(--mci3-gold-bright) !important;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+body.mci3-premium .mci3-ghost-btn:hover:not(:disabled) {
+  border-color: var(--mci3-gold);
+  background: rgba(34, 28, 14, 0.92);
+}
+
+body.mci3-premium .mci3-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  background: rgba(9, 10, 15, 0.94);
+  box-shadow: var(--mci3-shadow);
+}
+
+body.mci3-premium .mci3-studio-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+body.mci3-premium .mci3-studio-table th {
+  text-align: left;
+  padding: 13px 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mci3-gold);
+  background: rgba(255, 215, 0, 0.07);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+body.mci3-premium .mci3-studio-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+  color: var(--mci3-text);
+  vertical-align: middle;
+}
+
+body.mci3-premium .mci3-track-cell-title {
+  font-weight: 800;
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium .mci3-track-cell-sub {
+  font-size: 0.8rem;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-mono-cell {
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-chain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+body.mci3-premium .mci3-chain-pill--ok {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+}
+
+body.mci3-premium .mci3-chain-pill--partial {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+body.mci3-premium .mci3-chain-pill--missing {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+body.mci3-premium .mci3-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.mci3-premium .mci3-row-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.mci3-premium .mci3-row-btn--ghost {
+  background: rgba(18, 20, 28, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.32);
+  color: var(--mci3-gold-soft);
+}
+
+body.mci3-premium .mci3-row-btn--gold {
+  background: linear-gradient(135deg, #ffd700, #c89614);
+  border: 1px solid #ffd700;
+  color: #0b0d13;
+}
+
+body.mci3-premium .mci3-row-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+body.mci3-premium .mci3-empty-cell {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--mci3-text-muted);
+}
+
+/* Upload Track Obsidian & Gold Legacy Banner + Surface Tightening */
+body.mci3-premium.page-upload-track .mci3-legacy-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  margin: 0 0 24px;
+  border-radius: 18px;
+  background: var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line-strong);
+  box-shadow: var(--mci3-shadow), 0 0 24px rgba(255, 215, 0, 0.14);
+}
+
+body.mci3-premium.page-upload-track .mci3-legacy-banner h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--mci3-gold);
+}
+
+body.mci3-premium.page-upload-track .mci3-legacy-banner p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium.page-upload-track #uploadTrackContainer {
+  background: var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--mci3-shadow);
+}
+
+body.mci3-premium.page-upload-track #uploadTrackContainer .card {
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 18px;
+}
+
+/* Trading Market Obsidian & Gold Surface Tightening */
+body.mci3-premium.page-trading-market .cash-border {
+  background: var(--mci3-card-bg) !important;
+  border: 1px solid var(--mci3-gold-line-strong) !important;
+  border-radius: 20px !important;
+  padding: 22px 24px !important;
+  box-shadow: var(--mci3-shadow), 0 0 26px rgba(255, 215, 0, 0.12) !important;
+}
+
+body.mci3-premium.page-trading-market .mci3-table-scroll .TradingClass {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+body.mci3-premium.page-trading-market .modal-content {
+  background: var(--mci3-card-bg);
+  border: 1px solid var(--mci3-gold-line-strong);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 26px rgba(255, 215, 0, 0.18);
+}
+
+body.mci3-premium.page-trading-market .modal-header {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.22) 0%, rgba(18, 15, 8, 0.96) 100%);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.32);
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium.page-trading-market .modal-header .close {
+  background: transparent;
+  border: 0;
+  color: var(--mci3-gold-bright);
+  padding: 4px 8px;
+}
+
+@media (max-width: 900px) {
+  body.mci3-premium .mci3-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body.mci3-premium .mci3-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.mci3-premium .mci3-studio-hero {
+    padding: 20px 16px;
+  }
+
+  body.mci3-premium .mci3-scope-switch {
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   KI District · KAI Copilot Action Cards · Track Coach · DJ-I3LACKOUT Bar
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium.page-ki-district .theater-banner,
+body.mci3-premium.page-ki-district .kai-container,
+body.mci3-premium.page-ki-district .i3-track-card,
+body.mci3-premium.page-ki-district .ring-info {
+  background: var(--mci3-card-bg) !important;
+  border: 1px solid var(--mci3-gold-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--mci3-shadow), 0 0 22px rgba(255, 215, 0, 0.1) !important;
+}
+
+body.mci3-premium.page-ki-district .theater-banner h2,
+body.mci3-premium.page-ki-district .kai-header h3 {
+  color: var(--mci3-gold) !important;
+}
+
+body.mci3-premium .mci3-kai-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+body.mci3-premium .mci3-kai-card {
+  background: rgba(11, 13, 20, 0.94);
+  border: 1px solid rgba(255, 215, 0, 0.36);
+  border-radius: 13px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.mci3-premium .mci3-kai-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.mci3-premium .mci3-kai-card-head strong {
+  color: var(--mci3-gold-bright);
+  font-size: 0.88rem;
+}
+
+body.mci3-premium .mci3-kai-card-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.14);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  color: #fde68a;
+}
+
+body.mci3-premium .mci3-kai-card-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mci3-text-muted);
+}
+
+body.mci3-premium .mci3-kai-card-cta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffd700, #c89614);
+  color: #0b0d13 !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+body.mci3-premium .mci3-kai-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+body.mci3-premium .mci3-kai-followup-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(16, 18, 28, 0.9);
+  color: var(--mci3-gold-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.mci3-premium .mci3-kai-followup-btn:hover {
+  border-color: var(--mci3-gold);
+  color: #ffffff;
+}
+
+body.mci3-premium .mci3-dj-play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.mci3-premium .mci3-dj-play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+body.mci3-premium .mci3-coach-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(10, 12, 18, 0.92);
+  color: var(--mci3-text);
+  font-size: 0.84rem;
+}
+
+body.mci3-premium .mci3-coach-head strong {
+  color: var(--mci3-gold-bright);
+}
+
+body.mci3-premium .mci3-coach-list {
+  margin: 8px 0 6px;
+  padding-left: 18px;
+}
+
+body.mci3-premium .mci3-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian & Gold × Bright & Dark Cyan Dual-Accent Layer (.mci3-cyan)
+   Notifications, In-Depth Scoreboard, I³ank, Advertising, Trading & KI
+   -------------------------------------------------------------------------- */
+
+body.mci3-premium.mci3-cyan main {
+  background:
+    radial-gradient(circle at 12% 36px, rgba(0, 245, 255, 0.09) 0%, transparent 420px),
+    radial-gradient(circle at 86% 64px, rgba(255, 215, 0, 0.08) 0%, transparent 450px),
+    radial-gradient(circle at 50% 94%, rgba(7, 40, 52, 0.45) 0%, transparent 520px),
+    transparent;
+}
+
+body.mci3-premium .mci3-cyan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--mci3-cyan-bright);
+  background: linear-gradient(135deg, rgba(7, 40, 52, 0.94), rgba(8, 145, 178, 0.28));
+  border: 1px solid var(--mci3-cyan-line);
+  box-shadow: 0 0 12px var(--mci3-cyan-glow);
+  white-space: nowrap;
+}
+
+body.mci3-premium .mci3-cyan-pill--dark {
+  color: #a5f3fc;
+  background: rgba(7, 40, 52, 0.92);
+  border-color: var(--mci3-cyan-line-dark);
+  box-shadow: none;
+}
+
+body.mci3-premium.mci3-cyan .td-c-cyan {
+  color: var(--mci3-cyan-bright);
+}
+
+/* Scoreboard Obsidian × Bright/Dark Cyan + Gold (wide background & table layout) */
+body.mci3-premium.page-scoreboard main {
+  max-width: min(1920px, 98vw) !important;
+  width: 100%;
+  padding: 0 14px 90px;
+  box-sizing: border-box;
+}
+
+body.mci3-premium.page-scoreboard .scoreboard-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 24px auto !important;
+  padding: 28px 24px !important;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, rgba(7, 36, 48, 0.52) 0%, rgba(10, 12, 18, 0.96) 52%, rgba(5, 6, 10, 0.98) 100%) !important;
+  border: 1px solid var(--mci3-cyan-line);
+  box-shadow: var(--mci3-shadow), 0 0 36px rgba(0, 245, 255, 0.14) !important;
+}
+
+body.mci3-premium.page-scoreboard .scoreboard-window-summary,
+body.mci3-premium.page-scoreboard .scoreboard-chart-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+body.mci3-premium.page-scoreboard .scoreboard-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 28px auto;
+  border-radius: 16px;
+  border: 1px solid var(--mci3-cyan-line);
+  background: rgba(7, 14, 20, 0.92);
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.12);
+}
+
+body.mci3-premium.page-scoreboard #scoreboardTable {
+  width: 100% !important;
+  min-width: 1360px;
+  margin: 0 !important;
+  border-collapse: collapse;
+  border-radius: 0;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+body.mci3-premium.page-scoreboard #scoreboardTable th,
+body.mci3-premium.page-scoreboard #scoreboardTable td {
+  padding: 11px 13px !important;
+  white-space: nowrap;
+  font-size: 0.96rem;
+  border-color: rgba(0, 245, 255, 0.2) !important;
+}
+
+body.mci3-premium.page-scoreboard #scoreboardTable th {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, rgba(7, 40, 52, 0.92), rgba(10, 14, 22, 0.98)) !important;
+  color: var(--mci3-gold-bright) !important;
+  border-color: rgba(0, 245, 255, 0.28) !important;
+}
+
+body.mci3-premium.page-scoreboard .daily-summary,
+body.mci3-premium.page-scoreboard .scoreboard-section,
+body.mci3-premium.page-scoreboard .scoreboard-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, rgba(7, 40, 52, 0.45) 0%, rgba(11, 12, 18, 0.96) 52%, rgba(6, 7, 11, 0.98) 100%) !important;
+  border: 1px solid var(--mci3-cyan-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--mci3-shadow), 0 0 24px rgba(0, 245, 255, 0.12) !important;
+}
+
+body.mci3-premium.page-scoreboard .scoreboard-metric {
+  background: rgba(7, 22, 30, 0.85) !important;
+  border: 1px solid rgba(0, 245, 255, 0.24) !important;
+  border-radius: 14px !important;
+  padding: 10px 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.mci3-premium.page-scoreboard .scoreboard-metric:hover {
+  border-color: var(--mci3-gold-line-strong) !important;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.18);
+}
+
+/* Notifications Obsidian × Bright/Dark Cyan + Gold */
+body.mci3-premium.page-notifications .notifications-shell,
+body.mci3-premium.page-notifications .notifications-container,
+body.mci3-premium.page-notifications .notification-item {
+  background: linear-gradient(155deg, rgba(7, 30, 40, 0.62) 0%, rgba(10, 12, 18, 0.96) 65%) !important;
+  border-color: rgba(0, 245, 255, 0.28) !important;
+  border-radius: 16px;
+}
+
+body.mci3-premium.page-notifications .notification-item.unread {
+  border-color: var(--mci3-cyan-bright) !important;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.16);
+}
+
+/* I³ank Obsidian × Bright/Dark Cyan + Gold */
+body.mci3-premium.page-i3ank .i3ank-header,
+body.mci3-premium.page-i3ank .i3ank-card,
+body.mci3-premium.page-i3ank .i3ank-panel {
+  background: linear-gradient(160deg, rgba(7, 36, 48, 0.56) 0%, rgba(11, 12, 18, 0.96) 55%, rgba(18, 15, 8, 0.96) 100%) !important;
+  border: 1px solid var(--mci3-cyan-line) !important;
+  border-radius: 18px;
+  box-shadow: var(--mci3-shadow), 0 0 20px rgba(0, 245, 255, 0.1);
+}
+
+/* Advertising Obsidian × Bright/Dark Cyan + Gold */
+body.mci3-premium.page-advertising .ad-card,
+body.mci3-premium.page-advertising .campaign-card,
+body.mci3-premium.page-advertising .advertising-container {
+  background: linear-gradient(160deg, rgba(7, 34, 46, 0.52) 0%, rgba(10, 12, 18, 0.96) 60%, rgba(20, 16, 8, 0.96) 100%) !important;
+  border: 1px solid var(--mci3-cyan-line) !important;
+  border-radius: 18px;
+}
+
+body.mci3-premium.page-advertising .ad-search-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 18px auto 28px;
+  text-align: center;
+}
+
+body.mci3-premium.page-advertising .ad-search-wrap label.search-container {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  display: block;
+  width: min(100%, 640px) !important;
+  margin: 0 auto !important;
+  padding: 12px 18px !important;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(7, 40, 52, 0.85), rgba(10, 12, 18, 0.95)) !important;
+  border: 1px solid var(--mci3-cyan-line) !important;
+  color: var(--mci3-gold-bright) !important;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.14);
+}
+
+body.mci3-premium.page-advertising #adSearchInput,
+body.mci3-premium.page-advertising #adSearchInput.aia-search-submit {
+  position: static !important;
+  left: 0 !important;
+  top: 0 !important;
+  display: block;
+  width: min(100%, 640px) !important;
+  margin: 0 auto !important;
+  padding: 12px 18px !important;
+  border-radius: 14px !important;
+  background: rgba(6, 10, 16, 0.95) !important;
+  border: 1px solid var(--mci3-gold-line-strong) !important;
+  color: var(--mci3-text) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+}
+
+body.mci3-premium.page-advertising #adSearchInput:focus {
+  outline: none;
+  border-color: var(--mci3-cyan-bright) !important;
+  box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.2), 0 0 22px rgba(0, 245, 255, 0.18) !important;
+}
+
+body.mci3-premium.page-ki-district .mci3-kai-card {
+  border-color: var(--mci3-cyan-line);
+  background: linear-gradient(155deg, rgba(7, 40, 52, 0.72) 0%, rgba(11, 13, 20, 0.96) 65%);
+}
+
+body.mci3-premium.page-ki-district .mci3-kai-card-badge {
+  background: rgba(0, 245, 255, 0.14);
+  border-color: var(--mci3-cyan-line);
+  color: var(--mci3-cyan-bright);
+}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Discover Independent Artists & Newcomers | musicchaini3{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<style>
+  .disc-shell { max-width: 1120px; margin: 24px auto; padding: 0 16px; color: #f1f5f9; }
+  .disc-card {
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px; padding: 18px; margin-bottom: 18px;
+  }
+  .disc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .disc-tab {
+    padding: 8px 14px; border-radius: 999px; text-decoration: none;
+    border: 1px solid #475569; color: #e2e8f0; font-size: 0.9rem;
+  }
+  .disc-tab.active { background: #10b981; color: #04131c; border-color: #10b981; font-weight: 700; }
+  .disc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="disc-shell">
+  <div class="disc-card">
+    <h1 style="margin-top: 0;">Multi-Creator & Newcomer Discovery</h1>
+    <p style="color: #cbd5e1;">
+      New independent creators and fresh tracks appear regardless of follower count.
+      Showing <strong>{{ artist_data.total_creators }}</strong> active creators ({{ artist_data.newcomer_count }} newcomers).
+    </p>
+    <div class="disc-tabs">
+      {% for m, label in [('newcomers', 'Newcomers (0-Follower Fair)'), ('rising', 'Thermal Rising'), ('latest', 'Latest Releases'), ('all', 'All Creators')] %}
+        <a class="disc-tab {% if mode == m %}active{% endif %}" href="{{ url_for('growth.discover', mode=m, genre=genre, q=search) }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <form method="GET" action="{{ url_for('growth.discover') }}" style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <input name="q" value="{{ search }}" placeholder="Search artist, track, or genre..." style="flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc;">
+      <select name="genre" style="padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc;">
+        <option value="">All Genres</option>
+        {% for g in artist_data.genres %}
+          <option value="{{ g }}" {% if genre|lower == g|lower %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" style="padding: 9px 18px; border-radius: 8px; border: 0; background: #38bdf8; color: #04131c; font-weight: 700; cursor: pointer;">Filter</button>
+    </form>
+  </div>
+
+  <div class="disc-card">
+    <h2 style="margin-top: 0;">Discover Creators</h2>
+    {% if artist_data.artists %}
+      <div class="disc-grid">
+        {% for a in artist_data.artists %}
+          <div class="disc-card" style="margin-bottom: 0; background: rgba(30, 41, 59, 0.72);">
+            <div style="display: flex; justify-content: space-between;">
+              <strong>{{ a.artistname }}</strong>
+              {% if a.is_newcomer %}<span style="color: #34d399; font-size: 0.78rem; font-weight: 700;">NEWCOMER</span>{% endif %}
+            </div>
+            <div style="color: #94a3b8; font-size: 0.85rem;">@{{ a.username }} · {{ a.genre }}</div>
+            <div style="margin-top: 6px; font-size: 0.85rem; color: #cbd5e1;">
+              {{ a.track_count }} published track(s) · {{ a.total_listens }} listens · Thermal: {{ a.thermal.label }}
+            </div>
+            {% if a.latest_track %}
+              <div style="margin-top: 10px;">
+                <a href="{{ url_for('track', track_id=a.latest_track.id, track_title=(a.latest_track.title or 'track')|replace(' ', '+')) }}" style="color: #38bdf8; font-weight: 600;">Play "{{ a.latest_track.title }}"</a>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: #94a3b8;">No matching published creators yet. <a href="{{ url_for('growth.creator_landing') }}" style="color: #38bdf8;">Become one of our founding creators!</a></p>
+    {% endif %}
+  </div>
+
+  <div class="disc-card">
+    <h2 style="margin-top: 0;">Playable Discovery Feed</h2>
+    {% if tracks %}
+      <div class="disc-grid">
+        {% for t in tracks %}
+          <div class="disc-card" style="margin-bottom: 0; background: rgba(30, 41, 59, 0.72);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <a href="{{ url_for('track', track_id=t.id, track_title=(t.title or 'track')|replace(' ', '+')) }}" style="color: #f8fafc; font-weight: 700; text-decoration: none;">{{ t.title }}</a>
+              <span style="font-size: 0.78rem; color: #38bdf8;">{{ t.thermal.label }}</span>
+            </div>
+            <div style="color: #94a3b8; font-size: 0.85rem;">by {{ t.artistname }} (@{{ t.creator_username }}) · {{ t.genre }}</div>
+            <div style="margin-top: 8px; font-size: 0.84rem; color: #cbd5e1;">
+              Plays: {{ t.listenings }} · Likes: {{ t.likes_count }} · Follows: {{ t.followers_count }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: #94a3b8;">No tracks match your filter.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <nav class="eh-nav">
+    <a href="{{ url_for('economic_history.birth_certificates_gallery') }}" class="eh-nav-link"><span data-i18n="birth_certificate_detail.gallery">{{ _('birth_certificate_detail.gallery') }}</span></a>
+    <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link"><span data-i18n="birth_certificate_detail.settlements">{{ _('birth_certificate_detail.settlements') }}</span></a>
+    <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link"><span data-i18n="birth_certificate_detail.proof_explorer">{{ _('birth_certificate_detail.proof_explorer') }}</span></a>
+    <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="eh-nav-link"><span data-i18n="birth_certificate_detail.digital_twin">{{ _('birth_certificate_detail.digital_twin') }}</span></a>
+  </nav>
+
+  {% if not_found or not certificate %}
+  <div class="eh-empty">
+    <h1><span data-i18n="birth_certificate_detail.birth_certificate_not_found">{{ _('birth_certificate_detail.birth_certificate_not_found') }}</span></h1>
+    <a href="{{ url_for('economic_history.birth_certificates_gallery') }}"><span data-i18n="birth_certificate_detail.back_to_gallery">{{ _('birth_certificate_detail.back_to_gallery') }}</span></a>
+  </div>
+  {% else %}
+  {% set m = certificate.manifest %}
+  {% set lineage = certificate.lineage or m.lineage or {} %}
+  {% set triad = certificate.triad or m.triad or {} %}
+  {% set network = m.network or {} %}
+  {% set resources = certificate.resources or m.resources or {} %}
+  {% set st = certificate.state_transition or m.state_transition or {} %}
+
+  <article class="bc-detail-card">
+    <header class="bc-detail-header">
+      <div class="bc-detail-seal">🏆</div>
+      <div>
+        <h1>{{ certificate.certificate_serial or ('ITC Birth Certificate #' ~ certificate.certificate_number) }}</h1>
+        <p class="bc-detail-born"><span data-i18n="birth_certificate_detail.bc_detail_born">{{ _('birth_certificate_detail.bc_detail_born') }}</span> {{ certificate.born_at or '—' }}</p>
+        <p class="bc-detail-parent"><span data-i18n="birth_certificate_detail.bc_detail_parent">{{ _('birth_certificate_detail.bc_detail_parent') }}</span> #{{ certificate.main_index }} · #{{ certificate.certificate_number }}</p>
+      </div>
+    </header>
+
+    <div class="bc-detail-grid">
+      <section>
+        <h3><span data-i18n="birth_certificate_detail.parents">{{ _('birth_certificate_detail.parents') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>{{ lineage.i3_blocks or 13 }} I3 Blocks</li>
+          <li>{{ lineage.subblocks or '—' }} SubBlocks</li>
+          <li>{{ lineage.chunks or '—' }} Chunks</li>
+          <li>{{ lineage.interactions or '—' }} Interactions</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3><span data-i18n="birth_certificate_detail.generated">{{ _('birth_certificate_detail.generated') }}</span></h3>
+        <div class="bc-triad-bars">
+          <div class="bar activist" style="width: {{ triad.activist or 0 }}%">🎧 {{ triad.activist or 0 }}%</div>
+          <div class="bar creator" style="width: {{ triad.creator or 0 }}%">🎨 {{ triad.creator or 0 }}%</div>
+          <div class="bar chain" style="width: {{ triad.musicchain or 0 }}%">⛓️ {{ triad.musicchain or 0 }}%</div>
+        </div>
+      </section>
+
+      <section>
+        <h3><span data-i18n="birth_certificate_detail.network_at_birth">{{ _('birth_certificate_detail.network_at_birth') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>{{ network.users or '—' }} users</li>
+          <li>{{ network.tracks or '—' }} tracks</li>
+          <li>{{ network.creators or '—' }} artists</li>
+          <li>{{ network.listening_hours or '—' }} listening hours (epoch)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3><span data-i18n="birth_certificate_detail.resources_minted">{{ _('birth_certificate_detail.resources_minted') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>✨ {{ '%.4f'|format(resources.itc_minted or 0) }} ITC</li>
+          <li>💎 {{ '%.6f'|format(resources.mccc or 0) }} McCC</li>
+          <li>⛽ {{ '%.6f'|format(resources.fuel or 0) }} FUEL</li>
+          <li>🛢️ {{ '%.6f'|format(resources.gas or 0) }} GAS</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="bc-replay">
+      <h3><span data-i18n="birth_certificate_detail.economic_replay">{{ _('birth_certificate_detail.economic_replay') }}</span></h3>
+      <div class="bc-state-grid">
+        <div>
+          <h4><span data-i18n="birth_certificate_detail.before">{{ _('birth_certificate_detail.before') }}</span></h4>
+          <pre>{{ st.state_before | tojson(indent=2) }}</pre>
+        </div>
+        <div>
+          <h4><span data-i18n="birth_certificate_detail.after">{{ _('birth_certificate_detail.after') }}</span></h4>
+          <pre>{{ st.state_after | tojson(indent=2) }}</pre>
+        </div>
+      </div>
+      {% if st.invariant_ok is not none %}
+      <p class="bc-invariant {{ 'ok' if st.invariant_ok else 'fail' }}">
+        Invariant {{ '✓ verified' if st.invariant_ok else '✗ mismatch' }}
+      </p>
+      {% endif %}
+    </section>
+
+    <section class="bc-hashes">
+      <h3><span data-i18n="birth_certificate_detail.cryptographic_identity">{{ _('birth_certificate_detail.cryptographic_identity') }}</span></h3>
+      <dl>
+        <dt><span data-i18n="birth_certificate_detail.snapshot_hash">{{ _('birth_certificate_detail.snapshot_hash') }}</span></dt><dd><code>{{ certificate.snapshot_hash or '—' }}</code></dd>
+        <dt><span data-i18n="birth_certificate_detail.main_block_hash">{{ _('birth_certificate_detail.main_block_hash') }}</span></dt><dd><code>{{ certificate.mainblock_hash or '—' }}</code></dd>
+        <dt><span data-i18n="birth_certificate_detail.settlement_hash_31_day_epoch">{{ _('birth_certificate_detail.settlement_hash_31_day_epoch') }}</span></dt><dd><code>{{ certificate.settlement_hash or 'pending next 31-day settlement' }}</code></dd>
+        {% if certificate.settlement_epoch_id %}
+        <dt><span data-i18n="birth_certificate_detail.settlement_epoch">{{ _('birth_certificate_detail.settlement_epoch') }}</span></dt><dd><a href="{{ url_for('economic_history.settlement_detail', epoch_id=certificate.settlement_epoch_id) }}">#{{ certificate.settlement_epoch_id }}</a></dd>
+        {% endif %}
+        <dt><span data-i18n="birth_certificate_detail.replay_hash">{{ _('birth_certificate_detail.replay_hash') }}</span></dt><dd><code>{{ certificate.replay_hash or '—' }}</code></dd>
+      </dl>
+      <button type="button" class="bc-verify-btn" data-cert-id="{{ certificate.id }}" id="bcVerifyBtn"><span data-i18n="birth_certificate_detail.verify_replay">{{ _('birth_certificate_detail.verify_replay') }}</span></button>
+      <button type="button" class="bc-verify-btn secondary" data-cert-id="{{ certificate.id }}" id="bcInclusionBtn"><span data-i18n="birth_certificate_detail.prove_settlement_inclusion">{{ _('birth_certificate_detail.prove_settlement_inclusion') }}</span></button>
+      {% if certificate.certificate_serial %}
+      <a href="{{ url_for('economic_history.inclusion_proof_explorer_page', q=certificate.certificate_serial) }}" class="bc-verify-btn secondary proof-explorer-link"><span data-i18n="birth_certificate_detail.open_in_proof_explorer">{{ _('birth_certificate_detail.open_in_proof_explorer') }}</span></a>
+      {% endif %}
+      <pre id="bcVerifyResult" class="bc-verify-result" hidden></pre>
+      <pre id="bcInclusionResult" class="bc-verify-result" hidden></pre>
+    </section>
+  </article>
+  {% endif %}
+</section>
+
+<script src="{{ url_for('static', filename='js/birth_certificate_detail.js') }}"></script>
+{% endblock %}

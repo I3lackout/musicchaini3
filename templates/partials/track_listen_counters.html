@@ -1,0 +1,3 @@
+{# Total listenings on track · your listenings #}
+<span class="tbtn-indicator u-counter" id="listensCount_{{ track.id }}" title="Total listenings">{{ track.listenings or 0 }}</span>
+<span class="tbtn-indicator u-counter-solo-listens" id="listensCountSolo_{{ track.id }}" title="Your listenings">{{ current_user_listens.get(track.id, 0) }}</span>

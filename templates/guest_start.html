@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-guest-analytics mci3-premium mci3-cyan{% endblock %}
+
+{% block content %}
+<section class="ga-premium" aria-labelledby="guest-analytics-title">
+  <header class="ga-hero">
+    <p class="ga-kicker">{{ _('guest_analytics.kicker') }}</p>
+    <h1 id="guest-analytics-title">{{ _('guest_analytics.title') }}</h1>
+    <p class="ga-lead">{{ _('guest_analytics.lead') }}</p>
+    <div class="ga-actions">
+      <a class="ga-btn ga-btn-primary" href="{{ url_for('signup') }}">{{ _('guest_analytics.create_account') }}</a>
+      <a class="ga-btn" href="{{ url_for('login') }}">{{ _('guest_analytics.log_in') }}</a>
+      <a class="ga-btn" href="{{ url_for('musicchain') }}">{{ _('guest_analytics.listen') }}</a>
+    </div>
+    {% if current_user.is_authenticated %}
+      <p class="ga-note">
+        {{ _('guest_analytics.signed_in') }}
+        <a href="{{ url_for('start', username=current_user.username) }}">{{ _('guest_analytics.open_yours') }}</a>
+      </p>
+    {% endif %}
+  </header>
+
+  <ol class="ga-path">
+    <li class="ga-step">
+      <span class="ga-index">01</span>
+      <h2>{{ _('guest_analytics.step_account_title') }}</h2>
+      <p>{{ _('guest_analytics.step_account_body') }}</p>
+      <div class="ga-links">
+        <a class="ga-btn" href="{{ url_for('signup') }}">{{ _('guest_analytics.register') }}</a>
+      </div>
+    </li>
+    <li class="ga-step">
+      <span class="ga-index">02</span>
+      <h2>{{ _('guest_analytics.step_listen_title') }}</h2>
+      <p>{{ _('guest_analytics.step_listen_body') }}</p>
+      <div class="ga-links">
+        <a class="ga-btn" href="{{ url_for('musicchain') }}">{{ _('guest_analytics.open_library') }}</a>
+      </div>
+    </li>
+    <li class="ga-step">
+      <span class="ga-index">03</span>
+      <h2>{{ _('guest_analytics.step_cash_title') }}</h2>
+      <p>{{ _('guest_analytics.step_cash_body') }}</p>
+      <div class="ga-links">
+        <a class="ga-btn" href="{{ url_for('cash') }}">{{ _('guest_analytics.open_cash') }}</a>
+      </div>
+    </li>
+    <li class="ga-step">
+      <span class="ga-index">04</span>
+      <h2>{{ _('guest_analytics.step_membership_title') }}</h2>
+      <p>{{ _('guest_analytics.step_membership_body') }}</p>
+      <div class="ga-links">
+        <a class="ga-btn" href="{{ url_for('membership') }}">{{ _('guest_analytics.open_membership') }}</a>
+      </div>
+    </li>
+  </ol>
+
+  <div class="ga-split">
+    <article class="ga-card">
+      <h2>{{ _('guest_analytics.after_title') }}</h2>
+      <p>{{ _('guest_analytics.after_body') }}</p>
+      <ul>
+        <li>{{ _('guest_analytics.metric_tracks') }}</li>
+        <li>{{ _('guest_analytics.metric_interactions') }}</li>
+        <li>{{ _('guest_analytics.metric_playtime') }}</li>
+        <li>{{ _('guest_analytics.metric_resources') }}</li>
+      </ul>
+    </article>
+    <article class="ga-card">
+      <h2>{{ _('guest_analytics.look_title') }}</h2>
+      <p>{{ _('guest_analytics.look_body') }}</p>
+      <div class="ga-links">
+        <a class="ga-btn" href="{{ url_for('index') }}">{{ _('guest_analytics.frontpage') }}</a>
+        <a class="ga-btn" href="{{ url_for('musicchain') }}">{{ _('guest_analytics.library') }}</a>
+        <a class="ga-btn" href="{{ url_for('feed') }}">{{ _('guest_analytics.membership') }}</a>
+      </div>
+    </article>
+  </div>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/guest_analytics_premium.css') }}?v=20261112guest3">
+{% endblock %}

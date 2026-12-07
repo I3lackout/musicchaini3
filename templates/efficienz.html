@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}efficienz{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Profile-Navigation">
+    <a href="{{ url_for('alltracks') }}" class="Profile-Link"><span data-i18n="efficienz.all_tracks">{{ _('efficienz.all_tracks') }}</span></a>
+    <a href="{{ url_for('favouritetracks') }}" class="Profile-Link"><span data-i18n="efficienz.favourite_tracks">{{ _('efficienz.favourite_tracks') }}</span></a>
+    <a href="{{ url_for('tracks') }}" class="Profile-Link"><span data-i18n="efficienz.tracks">{{ _('efficienz.tracks') }}</span></a>
+    <a href="{{ url_for('playlists') }}" class="Profile-Link"><span data-i18n="efficienz.playlists">{{ _('efficienz.playlists') }}</span></a>
+    <a href="{{ url_for('reposts') }}" class="Profile-Link"><span data-i18n="efficienz.reposts">{{ _('efficienz.reposts') }}</span></a>
+    <a href="{{ url_for('effectivity') }}" class="Profile-Link"><span data-i18n="efficienz.effectivity">{{ _('efficienz.effectivity') }}</span></a>
+    <a href="{{ url_for('efficienz') }}" class="Profile-Link2"><span data-i18n="efficienz.efficienz">{{ _('efficienz.efficienz') }}</span></a>
+</div>
+{% endblock %}
+
+{% block sidebar_content %}
+<div id="Profile-Navigation-S">
+    <a href="{{ url_for('profilesettings') }}" class="Profile-Link-S"><span data-i18n="efficienz.profilesettings">{{ _('efficienz.profilesettings') }}</span></a>
+    {% if track %}
+    <a href="{{ url_for('edit_track', track_id=track.id) }}" class="Profile-Link-S"><span data-i18n="efficienz.edit_tracks">{{ _('efficienz.edit_tracks') }}</span></a>
+    {% endif %}
+</div>
+{% endblock %}

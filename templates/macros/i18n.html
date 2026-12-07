@@ -1,0 +1,19 @@
+{# Translated body text — server render + live JS via data-i18n #}
+{% macro tx(key, prefix='') -%}
+<span data-i18n="{{ key }}"{% if prefix %} data-i18n-prefix="{{ prefix }}"{% endif %}>{{ _(key) }}</span>
+{%- endmacro %}
+
+{% macro tblock(key) -%}
+<span data-i18n="{{ key }}">{{ _(key) }}</span>
+{%- endmacro %}
+
+{# Auto-key from English copy: {{ ti('Forgot Password') }} or {{ ti('Save', prefix='auth') }} #}
+{% macro ti(text, prefix='p') -%}
+{% set key = text|i18n_slug(prefix) -%}
+<span data-i18n="{{ key }}">{{ text }}</span>
+{%- endmacro %}
+
+{# Placeholder + aria helpers #}
+{% macro ph(key) -%}
+data-i18n-placeholder="{{ key }}" placeholder="{{ _(key) }}"
+{%- endmacro %}

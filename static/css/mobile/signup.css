@@ -1,0 +1,195 @@
+/**
+ * Mobile signup — readable fields, full width, keyboard-friendly.
+ * Scoped under body.mc-mobile-web.mc-signup-page
+ */
+
+body.mc-mobile-web.mc-signup-page #i3-domino-sidebar,
+body.mc-mobile-web.mc-signup-page footer,
+body.mc-mobile-web.mc-signup-page .footer-player,
+body.mc-mobile-web.mc-signup-page #mc-global-audio,
+body.mc-mobile-web.mc-signup-page #mc-global-video,
+body.mc-mobile-web.mc-signup-page .mc-traffic-app-row {
+  display: none !important;
+}
+
+body.mc-mobile-web.mc-signup-page main,
+body.mc-mobile-web.mc-signup-page #smoothScroll,
+body.mc-mobile-web.mc-signup-page .max-w-6xl {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-shell {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: calc(var(--mc-mobile-topbar-height, 48px) + 12px) var(--mc-mobile-gutter, 14px)
+    calc(var(--mc-mobile-chrome-bottom, 80px) + 16px);
+  box-sizing: border-box;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-header {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+body.mc-mobile-web.mc-signup-page #headingSignUp,
+body.mc-mobile-web.mc-signup-page .mc-signup-header h2 {
+  font-size: clamp(1.35rem, 5vw, 1.75rem) !important;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  word-break: break-word;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-form {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-field {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-field label,
+body.mc-mobile-web.mc-signup-page #username2 label,
+body.mc-mobile-web.mc-signup-page #email2 label,
+body.mc-mobile-web.mc-signup-page #password label {
+  display: block !important;
+  padding: 0 0 0.35rem !important;
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  line-height: 1.3;
+  width: 100% !important;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-input,
+body.mc-mobile-web.mc-signup-page #username2 input,
+body.mc-mobile-web.mc-signup-page #email2 input,
+body.mc-mobile-web.mc-signup-page #password input,
+body.mc-mobile-web.mc-signup-page input.username2 {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  height: auto !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  border-radius: 10px !important;
+  border: 2px solid rgba(255, 120, 0, 0.85) !important;
+  background: #0d0d0d !important;
+  color: #fff !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-input:focus,
+body.mc-mobile-web.mc-signup-page #username2 input:focus,
+body.mc-mobile-web.mc-signup-page #email2 input:focus,
+body.mc-mobile-web.mc-signup-page #password input:focus {
+  outline: 2px solid rgba(255, 140, 0, 0.55) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(255, 120, 0, 0.2) !important;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-actions {
+  margin-top: 0.5rem;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-submit,
+body.mc-mobile-web.mc-signup-page input[type="submit"],
+body.mc-mobile-web.mc-signup-page button[type="submit"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  border: 2px solid #000 !important;
+  background: linear-gradient(180deg, #ff8c1a, #e85d00) !important;
+  color: #000 !important;
+  cursor: pointer;
+  display: block !important;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #ff6b6b;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-flash {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-flash li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-flash-success {
+  background: rgba(37, 211, 43, 0.15);
+  border: 1px solid rgba(37, 211, 43, 0.45);
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-flash-warning,
+body.mc-mobile-web.mc-signup-page .mc-signup-flash-danger {
+  background: rgba(255, 80, 80, 0.12);
+  border: 1px solid rgba(255, 80, 80, 0.4);
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+body.mc-mobile-web.mc-signup-page .mc-signup-footer a {
+  color: var(--mc-mobile-accent, #ff8c1a);
+  font-weight: 600;
+}
+
+/* Native app WebView embed */
+body.mc-mobile-web.mc-app-embed.mc-signup-page .mc-signup-shell {
+  padding-top: max(12px, env(safe-area-inset-top, 12px));
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+}
+
+/* Honeypot — hidden from humans, visible to naive bots */
+.mc-signup-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

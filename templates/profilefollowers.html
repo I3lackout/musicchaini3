@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}profilefollowers{% endblock %}
+{% block page_body_class %}page-user mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.listenings">{{ _('profilefollowers.listenings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.followings">{{ _('profilefollowers.followings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.likenings">{{ _('profilefollowers.likenings') }}</span></a>
+    <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.repostings">{{ _('profilefollowers.repostings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.downloadings">{{ _('profilefollowers.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="profilefollowers.commentings">{{ _('profilefollowers.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="profilefollowers.listeneds">{{ _('profilefollowers.listeneds') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="profilefollowers.followed">{{ _('profilefollowers.followed') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="profilefollowers.liked">{{ _('profilefollowers.liked') }}</span></a>
+    <a href="{{ url_for('reposted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="profilefollowers.reposted">{{ _('profilefollowers.reposted') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="profilefollowers.downloaded">{{ _('profilefollowers.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="profilefollowers.commented">{{ _('profilefollowers.commented') }}</span></a>
+</div>
+    <h1>{{ user.username }}'s {{ title }}</h1>
+    <div class="Profile">
+        {% if followers %}
+    <ul>
+        {% for follower in followers %}
+        <li>
+            <a href="{{ url_for('get_user_followings', user_id=follower.id) }}">
+                <!-- Ensure the profile picture filename is correctly referenced -->
+                <img src="{{ url_for('static', filename='uploads/' + (follower.profile_picture_path if follower.profile_picture_path else 'iThreeLogo.png')) }}" 
+                alt="{{ follower.username }}'s profile picture" class="profile-picture" style="width: 130px; height: 130px; border: 3px solid orange;"></br>
+                {{ follower.username }}{{ render_user_badges(follower.username) }}</br>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p><span data-i18n="profilefollowers.this_user_has_no_followers_yet">{{ _('profilefollowers.this_user_has_no_followers_yet') }}</span></p>
+{% endif %}
+
+{% endblock %}

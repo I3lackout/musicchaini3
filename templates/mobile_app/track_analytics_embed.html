@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}mobile_app_track_analytics{% endblock %}
+
+{% block content %}
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mc-analytics-engine.js') }}?v=20260623f"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mc-analytics-dashboard.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile_app_track_analytics.css') }}"/>
+
+<div class="mc-mobile-analytics-embed">
+  {% set track_id = track_id %}
+  {% include 'partials/mc_analytics_dashboard.html' %}
+</div>
+{% endblock %}

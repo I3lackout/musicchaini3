@@ -1,0 +1,267 @@
+/* CSP-safe CSS classes to replace inline styles */
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* Device indicators */
+.device-indicator {
+    display: none;
+}
+
+/* Video container specific styling */
+.video-container .video-element {
+    width: 100%;
+    min-height: 240px;
+}
+
+/* Screen share specific styling */
+#screenShareContainer,
+#viewerScreenContainer,
+#embeddedSessionContainer,
+#guestStreamContainer,
+#remoteScreenShareContainer {
+    display: none;
+}
+
+/* ✅ IMPORTANT: Show local screen share container for host self-view */
+#localScreenShareContainer.host-sharing {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* ✅ CRITICAL: Ensure host local video element is visible when sharing */
+#localScreenShareContainer.host-sharing #localScreenShareVideo {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 240px !important;
+    object-fit: contain !important;
+    background: #000 !important;
+    border-radius: 0.5rem !important;
+}
+
+/* ✅ Additional override for any hidden states */
+#localScreenShareContainer.host-sharing.hidden,
+#localScreenShareContainer.host-sharing.mc-hidden {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Show certain containers by default */
+#viewerRemoteContainer,
+#viewerScreenContainer {
+    display: block;
+}
+
+/* Automation status */
+.automation-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 1000;
+}
+
+.automation-status .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc3545;
+    margin-right: 6px;
+}
+
+.automation-status.active .status-dot {
+    background: #28a745;
+}
+
+/* Modal styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+/* Emoji grid */
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.emoji-grid button {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 4px;
+}
+
+.emoji-grid button:hover {
+    background: #f0f0f0;
+}
+
+/* Device status styling */
+.device-status {
+    font-size: 12px;
+    color: #666;
+    margin-left: 8px;
+}
+
+/* Form controls */
+.form-select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-control {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+}
+
+/* Button styling */
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid #007bff;
+    color: #007bff;
+}
+
+.btn-outline:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-automation {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.btn-automation:hover {
+    background-color: #5a32a3;
+}
+
+.btn-love {
+    background-color: #e91e63;
+    color: white;
+}
+
+.btn-love:hover {
+    background-color: #c2185b;
+}
+
+.btn-boost {
+    background-color: #ff9800;
+    color: white;
+}
+
+.btn-boost:hover {
+    background-color: #f57c00;
+}
+
+.btn-tip {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-tip:hover {
+    background-color: #388e3c;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title | default('Notice', true) }} — MusicChain iThree</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #0d2b3a 0%, #050d14 68%);
+      color: #effcff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .mc-err-card {
+      width: min(470px, 100%);
+      background: rgba(8, 28, 39, 0.94);
+      border: 1px solid #1b5365;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 255, 255, 0.14);
+      text-align: center;
+    }
+    .mc-err-icon { font-size: 42px; line-height: 1; margin-bottom: 10px; }
+    .mc-err-code {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #1b5365;
+      background: #0c2531;
+      color: #9beeff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 10px; font-size: 22px; color: #00ffff; }
+    p { margin: 0 0 22px; font-size: 14.5px; line-height: 1.55; color: #b9d5dd; }
+    .mc-err-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .mc-err-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid #00ffff;
+      background: rgba(0, 255, 255, 0.18);
+      color: #effcff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mc-err-btn:hover { background: rgba(0, 255, 255, 0.3); }
+    .mc-err-btn-secondary {
+      border-color: #1b5365;
+      background: #0c2531;
+      color: #9fc4cf;
+    }
+    .mc-err-btn-secondary:hover {
+      border-color: #36b5c7;
+      color: #effcff;
+      background: #103242;
+    }
+  </style>
+</head>
+<body>
+  <main class="mc-err-card" role="alert">
+    <div class="mc-err-icon" aria-hidden="true">{{ icon | default('⚠️', true) }}</div>
+    <span class="mc-err-code">HTTP {{ status_code | default(500, true) }}</span>
+    <h1>{{ title | default('Something went wrong', true) }}</h1>
+    <p>{{ message | default('Please refresh the site or return home.', true) }}</p>
+    <div class="mc-err-actions">
+      <button type="button" id="mcErrRefreshBtn" class="mc-err-btn">🔄 Refresh Page</button>
+      <a href="/" class="mc-err-btn mc-err-btn-secondary">🏠 Home</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById('mcErrRefreshBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          if (document.referrer) {
+            var ref = new URL(document.referrer, window.location.origin);
+            if (ref.origin === window.location.origin) {
+              window.location.replace(ref.href);
+              return;
+            }
+          }
+        } catch (_) {}
+        window.location.replace(window.location.pathname || '/');
+      });
+    })();
+  </script>
+</body>
+</html>

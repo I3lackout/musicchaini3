@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="same-origin"><title>Connect MusicChain TV</title>
+<link rel="stylesheet" href="/static/css/tv_activate.css"><script src="/static/js/tv_activate.js" defer></script></head>
+<body><main>
+<p class="brand">MusicChain <strong>TV</strong></p>
+{% if approved %}<h1>Your TV is connected.</h1><p>You can return to your TV. This page can be closed.</p>
+{% else %}<h1>Connect your TV</h1>
+{% if not code %}<form method="get"><label for="code">Enter the code shown on your TV</label><input id="code" name="code" maxlength="9" autocomplete="off" required><button>Continue</button></form>
+{% elif error %}<p role="alert">{{ error }}</p>
+{% elif valid %}<p>Check that this matches the code on your own TV.</p><div class="device-code">{{ code[:4] }}-{{ code[4:] }}</div>
+{% if current_user.is_authenticated %}
+<p>Connect as <strong>{{ current_user.username }}</strong>?</p><p>Only approve if you started this request on your own TV.</p>
+<form method="post"><input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button>Approve this TV</button></form>
+{% else %}
+<p>Sign in using your existing MusicChain account, then approve this TV.</p>
+<div class="methods"><a href="/tv/activate?code={{ code }}&amp;method=email">Email</a><a href="/tv/activate?code={{ code }}&amp;method=phone">Phone</a><a href="/auth/google/start">Continue with Google</a></div>
+<form id="tv-email" {% if method == 'phone' %}hidden{% endif %}>
+<label for="identifier">Email, username or phone</label><input id="identifier" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<label for="otp">Authenticator code (if enabled)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code">
+<label for="email-otp">Email verification code (if requested)</label><input id="email-otp" inputmode="numeric">
+<label for="recovery">Recovery code (if needed)</label><input id="recovery" autocomplete="off">
+<button>Sign in with email</button></form>
+<form id="tv-phone" {% if method != 'phone' %}hidden{% endif %}>
+<label for="phone">Phone number including country code</label><input id="phone" type="tel" placeholder="+49…" autocomplete="tel" required>
+<button id="send-code" type="button">Send verification code</button>
+<label for="phone-code">Verification code</label><input id="phone-code" inputmode="numeric" autocomplete="one-time-code" required>
+<label for="phone-otp">Authenticator code (if enabled)</label><input id="phone-otp" inputmode="numeric">
+<label for="phone-email-otp">Email verification code (if requested)</label><input id="phone-email-otp" inputmode="numeric">
+<label for="phone-recovery">Recovery code (if needed)</label><input id="phone-recovery" autocomplete="off">
+<button>Sign in with phone</button></form>
+<input id="csrf" type="hidden" value="{{ csrf_token_value }}"><p id="auth-message" role="status"></p>
+{% endif %}{% endif %}{% endif %}
+</main></body></html>

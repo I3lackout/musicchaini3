@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="aboutus">🌱 {{ title }}</h1>
+    <br>
+    <p>
+        MusicChain is a decentralized network, and its strength comes from the
+        community members who keep it running. <strong>Seeding a node</strong>
+        means running a lightweight piece of software that helps relay,
+        validate, and store blocks on the MusicChain network &mdash; keeping
+        music ownership records transparent, immutable, and available to
+        everyone.
+    </p>
+    <br>
+
+    <h3 class="Footer-Heading">1. Why Seed a Node?</h3>
+    <p>
+        By seeding a node you directly contribute to the decentralization of
+        the platform. There is no central authority or middleman: every seeder
+        helps carry a copy of the chain, which makes censorship, tampering, and
+        downtime nearly impossible. In return, seeders support the artists and
+        fans who rely on a fair and transparent music ecosystem.
+    </p>
+    <br>
+
+    <h3 class="Footer-Heading">2. What Does a Node Do?</h3>
+    <ul>
+        <li><strong>Relay:</strong> forwards new blocks and transactions across the network.</li>
+        <li><strong>Validate:</strong> checks that every block follows the consensus rules before accepting it.</li>
+        <li><strong>Store:</strong> keeps a copy of the chain so history is preserved even if other nodes go offline.</li>
+        <li><strong>Serve:</strong> lets listeners and creators query ownership, play counts, and reward data trustlessly.</li>
+    </ul>
+    <br>
+
+    <h3 class="Footer-Heading">3. Requirements</h3>
+    <ul>
+        <li>A stable internet connection and a device that stays online for extended periods.</li>
+        <li>Enough free disk space to hold a copy of the chain (starts small and grows over time).</li>
+        <li>A MusicChain account &mdash; you are already signed in as <strong>{{ current_user.username }}</strong>.</li>
+    </ul>
+    <br>
+
+    <h3 class="Footer-Heading">4. Get Started</h3>
+    <p>
+        The node seeder client is being prepared. Once released, you will be
+        able to launch a node straight from this page, monitor its sync status,
+        and track the rewards you earn for keeping the network healthy.
+    </p>
+    <p>
+        In the meantime, explore the rest of MusicChain and keep creating &mdash;
+        every stream, upload, and interaction is what the network exists to protect.
+    </p>
+    <br>
+{% endblock %}

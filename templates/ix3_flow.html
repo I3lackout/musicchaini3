@@ -1,0 +1,159 @@
+{% extends "base3.html" %}
+{% block title %}Flow Monitor | iX3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set preview = exchange_preview or {} %}
+  {% set pool = resource_pool or {} %}
+  {% set valuations = valuations or {'mccc':'102.99', 'fuel':'51.00', 'gas':'51.99', 'min_lot':'7'} %}
+  {% set state = state or {'mccc': "0", 'itc': "0", 'mc': "0", 'fuel': "0", 'gas': "0"} %}
+  {% set logs = logs or [] %}
+  {% set swap_logs = swap_logs or [] %}
+  {% set validators = validators or [] %}
+  {% set main_block_progress = main_block_progress or {'available': 0, 'required': 13, 'percent': 0} %}
+  {% set token_supply = token_supply or {'treasury_itc': '0', 'mc_supply': '0', 'swap_velocity': '0'} %}
+
+  <input type="hidden" id="ix3-current-user-id" value="{{ current_user_id }}">
+
+  <section id="flow-hero" class="ix3-section ix3-section-card">
+    <div class="section-header">
+      <div>
+        <h2><span data-i18n="ix3_flow.bridge_flow_monitor">{{ _('ix3_flow.bridge_flow_monitor') }}</span></h2>
+        <p><span data-i18n="ix3_flow.watch_ascend_return_operations_queue_depth_and_pool_satu">{{ _('ix3_flow.watch_ascend_return_operations_queue_depth_and_pool_satu') }}</span></p>
+        <small class="section-tagline">Forge Ratio → 1 ITC = {{ valuations.mccc }} McCC • {{ valuations.fuel }} Fuel • {{ valuations.gas }} Gas</small>
+      </div>
+      <div class="section-stats">
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.pool_mccc">{{ _('ix3_flow.pool_mccc') }}</span></span>
+          <span class="value" id="flow-onchain-mccc">{{ pool.McCC }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.fuel">{{ _('ix3_flow.fuel') }}</span></span>
+          <span class="value" id="flow-onchain-fuel">{{ pool.FUEL }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.gas">{{ _('ix3_flow.gas') }}</span></span>
+          <span class="value" id="flow-onchain-gas">{{ pool.GAS }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.treasury_itc_on_chain">{{ _('ix3_flow.treasury_itc_on_chain') }}</span></span>
+          <span class="value" id="flow-treasury-itc">{{ token_supply.treasury_itc }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.off_chain_itc_mirror">{{ _('ix3_flow.off_chain_itc_mirror') }}</span></span>
+          <span class="value" id="flow-offchain-itc-mirror">{{ token_supply.offchain_itc }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_flow.mc_supply">{{ _('ix3_flow.mc_supply') }}</span></span>
+          <span class="value" id="flow-mc-supply">{{ token_supply.mc_supply }}</span>
+        </div>
+        <div class="stat small">
+          <span class="label">Queue</span>
+          <span class="value" id="flow-queue">{{ main_block_progress.available }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow-monitor" class="ix3-section ix3-section-card">
+    <div class="section-header">
+      <div>
+        <h2><span data-i18n="ix3_flow.live_flux">{{ _('ix3_flow.live_flux') }}</span></h2>
+        <p><span data-i18n="ix3_flow.off_chain_contributions_on_the_left_on_chain_reserves_on">{{ _('ix3_flow.off_chain_contributions_on_the_left_on_chain_reserves_on') }}</span></p>
+      </div>
+      <div class="section-stats">
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_flow.bridge_rate">{{ _('ix3_flow.bridge_rate') }}</span></span>
+          <span class="value" id="flow-rate-itc">—</span>
+        </div>
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_flow.ascend">{{ _('ix3_flow.ascend') }}</span></span>
+          <span class="value" id="flow-ascend-rate">—</span>
+        </div>
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_flow.return">{{ _('ix3_flow.return') }}</span></span>
+          <span class="value" id="flow-return-rate">—</span>
+        </div>
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_flow.efficiency">{{ _('ix3_flow.efficiency') }}</span></span>
+          <span class="value" id="flow-efficiency">{{ main_block_progress.percent or "0" }}% ready</span>
+        </div>
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_flow.swap_velocity">{{ _('ix3_flow.swap_velocity') }}</span></span>
+          <span class="value" id="flow-swap-velocity">{{ token_supply.swap_velocity }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-column">
+        <h3><span data-i18n="ix3_flow.off_chain">{{ _('ix3_flow.off_chain') }}</span></h3>
+        <p>McCC <span id="flow-offchain-mccc">{{ state.mccc }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-offchain-mccc"></div></div>
+        <p>FUEL <span id="flow-offchain-fuel">{{ state.fuel }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-offchain-fuel"></div></div>
+        <p>GAS <span id="flow-offchain-gas">{{ state.gas }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-offchain-gas"></div></div>
+        <p>ITC Balance <span id="flow-offchain-itc">{{ state.itc }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-offchain-itc"></div></div>
+        <p>MC Balance <span id="flow-offchain-mc">{{ state.mc }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-offchain-mc"></div></div>
+      </div>
+      <div class="flow-animation">
+        <div class="flow-path">
+          <div class="flow-particle"></div>
+          <div class="flow-particle delay"></div>
+        </div>
+        <div class="flow-summary">
+          <p>Forge Ratio: {{ valuations.mccc }} / {{ valuations.fuel }} / {{ valuations.gas }}</p>
+          <p>Queue: <span id="flow-queue">{{ main_block_progress.available }}</span> / {{ main_block_progress.required }}</p>
+          <p>Nodes Online: <span id="flow-nodes-online">{{ validators|length }}</span></p>
+          <p>MC Swaps (24h): {{ token_supply.swap_velocity }}</p>
+        </div>
+        <div class="flow-chart-panel">
+          <canvas id="flow-chart" width="360" height="150">
+            Real-time conversions chart requires canvas support.
+          </canvas>
+          <p class="flow-chart-caption"><span data-i18n="ix3_flow.flow_chart_caption">{{ _('ix3_flow.flow_chart_caption') }}</span></p>
+        </div>
+      </div>
+      <div class="flow-column">
+        <h3><span data-i18n="ix3_flow.on_chain">{{ _('ix3_flow.on_chain') }}</span></h3>
+        <p>McCC Pool <span id="pool-mccc">{{ pool.McCC }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-onchain-mccc"></div></div>
+        <p>FUEL Pool <span id="pool-fuel">{{ pool.FUEL }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-onchain-fuel"></div></div>
+        <p>GAS Pool <span id="pool-gas">{{ pool.GAS }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-onchain-gas"></div></div>
+        <p>ITC Treasury <span id="flow-onchain-itc">{{ token_supply.treasury_itc }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-onchain-itc"></div></div>
+        <p>MC Circulation <span id="flow-onchain-mc">{{ token_supply.mc_supply }}</span></p>
+        <div class="flow-meter"><div id="flow-meter-onchain-mc"></div></div>
+      </div>
+    </div>
+    <div class="flow-events">
+      <h3><span data-i18n="ix3_flow.recent_flow_events">{{ _('ix3_flow.recent_flow_events') }}</span></h3>
+      <ul id="flow-event-list">
+        {% for entry in logs[:5] %}
+          <li>
+            <span>{{ entry.timestamp }}</span>
+            <span>{{ entry.event }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="flow-swaps">
+        <h3><span data-i18n="ix3_flow.swap_desk_ledger">{{ _('ix3_flow.swap_desk_ledger') }}</span></h3>
+        <ul id="swap-feed">
+          {% for swap in swap_logs[:6] %}
+            <li>
+              <span>{{ swap.created_at }}</span>
+              <span>{{ swap.user }}</span>
+              <span>{{ swap.amount_in }} {{ swap.from }} → {{ swap.amount_out }} {{ swap.to }}</span>
+            </li>
+          {% else %}
+            <li><span data-i18n="ix3_flow.no_swaps_recorded">{{ _('ix3_flow.no_swaps_recorded') }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <script defer src="{{ url_for('static', filename='js/ix3.js') }}"></script>
+{% endblock %}

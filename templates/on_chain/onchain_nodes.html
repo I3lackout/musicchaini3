@@ -1,0 +1,89 @@
+{% extends "base2.html" %}
+{% block title %}NodeX Overview | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set nodes = nodes or [] %}
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="onchain_nodes.nodex_network">{{ _('onchain_nodes.nodex_network') }}</span></h2>
+    <p><span data-i18n="onchain_nodes.consensus_operators_keeping_the_ix3_bridge_and_governanc">{{ _('onchain_nodes.consensus_operators_keeping_the_ix3_bridge_and_governanc') }}</span></p>
+    <div class="chunk-status-grid">
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_nodes.total_nodes">{{ _('onchain_nodes.total_nodes') }}</span></strong>
+        <p>{{ nodes|length }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_nodes.pow_nodes">{{ _('onchain_nodes.pow_nodes') }}</span></strong>
+        <p>{{ pow_nodes }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_nodes.pos_nodes">{{ _('onchain_nodes.pos_nodes') }}</span></strong>
+        <p>{{ pos_nodes }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_nodes.unique_operators">{{ _('onchain_nodes.unique_operators') }}</span></strong>
+        <p>{{ unique_node_owners }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_nodes.operator_roles">{{ _('onchain_nodes.operator_roles') }}</span></h3>
+    <ul class="chunk-feed-list">
+      {% for label, count in classification_counts.items() %}
+        <li>{{ label }} • {{ count }}</li>
+      {% else %}
+        <li><span data-i18n="onchain_nodes.no_nodes_registered">{{ _('onchain_nodes.no_nodes_registered') }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_nodes.node_directory">{{ _('onchain_nodes.node_directory') }}</span></h3>
+    {% if nodes %}
+      <div class="scroll-wrap" style="max-height: 520px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="onchain_nodes.id">{{ _('onchain_nodes.id') }}</span></th>
+              <th><span data-i18n="onchain_nodes.mode">{{ _('onchain_nodes.mode') }}</span></th>
+              <th><span data-i18n="onchain_nodes.work_stake">{{ _('onchain_nodes.work_stake') }}</span></th>
+              <th><span data-i18n="onchain_nodes.owner">{{ _('onchain_nodes.owner') }}</span></th>
+              <th><span data-i18n="onchain_nodes.role">{{ _('onchain_nodes.role') }}</span></th>
+              <th><span data-i18n="onchain_nodes.contract">{{ _('onchain_nodes.contract') }}</span></th>
+              <th><span data-i18n="onchain_nodes.chunks">{{ _('onchain_nodes.chunks') }}</span></th>
+              <th><span data-i18n="onchain_nodes.last_heartbeat">{{ _('onchain_nodes.last_heartbeat') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for node in nodes %}
+              <tr>
+                <td>#{{ node.id }}</td>
+                <td>{{ node.mode|upper }}</td>
+                <td>
+                  <small>
+                    Work {{ node.work_submitted }}<br>
+                    Stake {{ node.stake_amount }}
+                  </small>
+                </td>
+                <td>{{ node.owner_username or "—" }}</td>
+                <td>{{ node.classification }}</td>
+                <td>{{ node.contract_type }} (#{{ node.contract_id }})</td>
+                <td>
+                  <small>
+                    Activist {{ node.chunk_stats.activist }}<br>
+                    Creator {{ node.chunk_stats.artist }}
+                  </small>
+                </td>
+                <td>
+                  {{ node.last_heartbeat.strftime('%Y-%m-%d %H:%M') if node.last_heartbeat else "—" }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_nodes.no_consensus_nodes_registered_yet">{{ _('onchain_nodes.no_consensus_nodes_registered_yet') }}</span></p>
+    {% endif %}
+  </div>
+{% endblock %}

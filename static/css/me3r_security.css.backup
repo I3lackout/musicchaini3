@@ -1,0 +1,310 @@
+.me3r-security-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: rgba(12, 16, 25, 0.88);
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.me3r-security-panel__header h2 {
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.me3r-security-panel__header p {
+  margin: 0;
+  color: rgba(235, 236, 255, 0.6);
+}
+
+.me3r-security-panel__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.me3r-security-panel__tile {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: rgba(220, 229, 255, 0.85);
+}
+
+.me3r-security-panel__tile strong {
+  font-size: 1.9rem;
+  color: #fff;
+}
+
+.me3r-security-panel__tile.severity-critical {
+  border-color: rgba(255, 95, 95, 0.6);
+  background: rgba(255, 95, 95, 0.08);
+}
+
+.me3r-security-panel__tile.severity-high {
+  border-color: rgba(255, 185, 105, 0.5);
+  background: rgba(255, 185, 105, 0.08);
+}
+
+.me3r-security-panel__tile.severity-medium {
+  border-color: rgba(255, 236, 141, 0.45);
+  background: rgba(255, 236, 141, 0.08);
+}
+
+.me3r-security-panel__tile.severity-low {
+  border-color: rgba(133, 220, 255, 0.5);
+  background: rgba(133, 220, 255, 0.07);
+}
+
+.me3r-security-events {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.me3r-security-events__header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.me3r-security-events__header p {
+  margin: 4px 0 0;
+  color: rgba(214, 216, 255, 0.65);
+}
+
+.me3r-security-events__list {
+  display: grid;
+  gap: 10px;
+}
+
+.me3r-security-event {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 18, 32, 0.8);
+}
+
+.me3r-security-event__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: rgba(200, 206, 255, 0.8);
+}
+
+.me3r-security-event__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.me3r-security-event__reason {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.me3r-security-event__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: rgba(198, 205, 225, 0.75);
+}
+
+.me3r-security-event__details span {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding-right: 8px;
+}
+
+.me3r-security-event__details span:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.me3r-security-event.severity-critical {
+  border-color: rgba(255, 85, 85, 0.6);
+  box-shadow: 0 10px 30px rgba(255, 85, 85, 0.18);
+}
+
+.me3r-security-event.severity-high {
+  border-color: rgba(255, 160, 85, 0.55);
+}
+
+.me3r-security-event.severity-medium {
+  border-color: rgba(255, 220, 120, 0.5);
+}
+
+.me3r-security-event.severity-low {
+  border-color: rgba(140, 200, 255, 0.6);
+}
+
+.me3r-security-events__empty {
+  margin: 0;
+  color: rgba(210, 216, 255, 0.6);
+}
+
+@media (max-width: 640px) {
+  .me3r-security-panel {
+    padding: 18px;
+  }
+
+  .me3r-security-event__details {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .me3r-security-event__details span {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

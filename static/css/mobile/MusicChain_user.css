@@ -1,0 +1,45 @@
+/**
+ * Mobile overrides for MusicChain_user
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web h1 {
+  font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+  word-break: break-word;
+}
+
+body.mc-mobile-web .container,
+body.mc-mobile-web main .container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web form {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.mc-mobile-web .btn,
+body.mc-mobile-web button[type="submit"] {
+  max-width: 100%;
+}
+
+body.mc-mobile-web .Profile-Background-Picture {
+  position: relative;
+  top: 0;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(140px, 42vw, 240px);
+  margin: 0 auto 14px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.mc-mobile-web .Profile-Background-Picture .BackgroundPicture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

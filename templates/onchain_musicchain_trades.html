@@ -1,0 +1,73 @@
+{% extends "base2.html" %}
+{% block title %}MusicChain Trades | On-Chain{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set trades = trades or [] %}
+  {% set summary = trade_summary or [] %}
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="onchain_musicchain_trade.musicchain_trade_ledger">{{ _('onchain_musicchain_trade.musicchain_trade_ledger') }}</span></h2>
+    <p><span data-i18n="onchain_musicchain_trade.detailed_record_of_ledger_offers_settled_between_users_a">{{ _('onchain_musicchain_trade.detailed_record_of_ledger_offers_settled_between_users_a') }}</span></p>
+    {% if musicchain %}
+      <div class="chunk-status-grid" style="margin-bottom: 16px;">
+        <div class="chunk-status-card">
+          <strong><span data-i18n="onchain_musicchain_trade.mccc">{{ _('onchain_musicchain_trade.mccc') }}</span></strong>
+          <p>{{ "%.4f"|format(musicchain.musicchain_balance_mccc or 0) }}</p>
+        </div>
+        <div class="chunk-status-card">
+          <strong><span data-i18n="onchain_musicchain_trade.fuel">{{ _('onchain_musicchain_trade.fuel') }}</span></strong>
+          <p>{{ "%.4f"|format(musicchain.musicchain_balance_fuel or 0) }}</p>
+        </div>
+        <div class="chunk-status-card">
+          <strong><span data-i18n="onchain_musicchain_trade.gas">{{ _('onchain_musicchain_trade.gas') }}</span></strong>
+          <p>{{ "%.4f"|format(musicchain.musicchain_balance_gas or 0) }}</p>
+        </div>
+        <div class="chunk-status-card">
+          <strong><span data-i18n="onchain_musicchain_trade.itc">{{ _('onchain_musicchain_trade.itc') }}</span></strong>
+          <p>{{ "%.4f"|format(musicchain.musicchain_balance_itc or 0) }}</p>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if summary %}
+      <div class="chunk-status-grid" style="margin-bottom: 12px;">
+        {% for row in summary %}
+          <div class="chunk-status-card">
+            <strong>{{ row.resource }}</strong>
+            <p>{{ row.total }} ({{ row.count }} trades)</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if trades %}
+      <div class="scroll-wrap" style="max-height: 520px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="onchain_musicchain_trade.id">{{ _('onchain_musicchain_trade.id') }}</span></th>
+              <th><span data-i18n="onchain_musicchain_trade.user_from">{{ _('onchain_musicchain_trade.user_from') }}</span></th>
+              <th><span data-i18n="onchain_musicchain_trade.user_to">{{ _('onchain_musicchain_trade.user_to') }}</span></th>
+              <th><span data-i18n="onchain_musicchain_trade.give">{{ _('onchain_musicchain_trade.give') }}</span></th>
+              <th><span data-i18n="onchain_musicchain_trade.receive">{{ _('onchain_musicchain_trade.receive') }}</span></th>
+              <th><span data-i18n="onchain_musicchain_trade.timestamp">{{ _('onchain_musicchain_trade.timestamp') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for trade in trades %}
+              <tr>
+                <td>#{{ trade.id }}</td>
+                <td>{{ trade.from_user }}</td>
+                <td>{{ trade.to_user }}</td>
+                <td>{{ trade.amount_from }} {{ trade.resource_from }}</td>
+                <td>{{ trade.amount_to }} {{ trade.resource_to }}</td>
+                <td>{{ trade.timestamp or "—" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_musicchain_trade.no_musicchain_trades_recorded_yet">{{ _('onchain_musicchain_trade.no_musicchain_trades_recorded_yet') }}</span></p>
+    {% endif %}
+  </div>
+{% endblock %}

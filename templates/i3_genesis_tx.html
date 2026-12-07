@@ -1,0 +1,29 @@
+{% macro genesis_tx_list(transactions) %}
+<ul class="i3-genesis-tx-list">
+  {% for tx in transactions %}
+  <li class="i3-genesis-tx-item">
+    <span class="i3-genesis-tx-field">
+      <strong><span data-i18n="I3lockchain_view.type">Type:</span></strong>
+      {{ tx.tx_type }}
+    </span>
+    <span class="i3-genesis-tx-field">
+      <strong><span data-i18n="I3lockchain_view.amount">Amount:</span></strong>
+      {{ tx.amount }}
+    </span>
+    <span class="i3-genesis-tx-field i3-genesis-tx-note">
+      <strong><span data-i18n="I3lockchain_view.note">Note:</span></strong>
+      {% if tx.data is mapping %}
+        {{ tx.data.get('note', '') }}
+      {% elif tx.data %}
+        {% set data_dict = tx.data | from_json %}
+        {% if data_dict is mapping %}
+          {{ data_dict.get('note', '') }}
+        {% endif %}
+      {% endif %}
+    </span>
+  </li>
+  {% else %}
+  <li><span data-i18n="I3lockchain_view.no_transactions">No transactions</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}

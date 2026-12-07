@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}settings{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/creator_identity.css') }}?v=20261115pvis">
+{% endblock %}
+
+{% block content %}
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+<h1>🪪 <span data-i18n="settings.creator_identity">{{ _('settings.creator_identity') }}</span></h1>
+<p class="cid-settings-lead">
+  <span data-i18n="creator_identity.lead">{{ _('creator_identity.lead') }}</span>
+  (<a href="{{ url_for('biography') }}"><span data-i18n="creator_identity.bio_links">{{ _('creator_identity.bio_links') }}</span></a>).
+</p>
+
+{% set is_identity_owner = true %}
+{% include 'partials/creator_identity_panel.html' %}
+<script src="{{ url_for('static', filename='js/creator_identity.js') }}" defer></script>
+
+{% include 'partials/profile_visibility_settings.html' %}
+
+{% endblock %}

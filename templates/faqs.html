@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}faqs{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="faqs">💡❓ <span data-i18n="faqs.faqs">{{ _('faqs.faqs') }}</span> ❓💡</h1>
+    </br>
+    <p><span data-i18n="faqs.welcome_to_the_musicchain_faq_section_below_are_the_most">{{ _('faqs.welcome_to_the_musicchain_faq_section_below_are_the_most') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_what_is">{{ _('faqs.heading_what_is') }}</span></h3>
+    <p><span data-i18n="faqs.musicchain_is_a_decentralized_platform_built_on_blockcha">{{ _('faqs.musicchain_is_a_decentralized_platform_built_on_blockcha') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_get_started">{{ _('faqs.heading_get_started') }}</span></h3>
+    <p><span data-i18n="faqs.to_get_started_simply_sign_up_for_an_account_on_musiccha">{{ _('faqs.to_get_started_simply_sign_up_for_an_account_on_musiccha') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_free_to_use">{{ _('faqs.heading_free_to_use') }}</span></h3>
+    <p><span data-i18n="faqs.yes_musicchain_is_free_to_use_for_personal_non_commercia">{{ _('faqs.yes_musicchain_is_free_to_use_for_personal_non_commercia') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_upload_music">{{ _('faqs.heading_upload_music') }}</span></h3>
+    <p><span data-i18n="faqs.to_upload_music_to_musicchain_you_must_first_have_a_regi">{{ _('faqs.to_upload_music_to_musicchain_you_must_first_have_a_regi') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_blockchain_transactions">{{ _('faqs.heading_blockchain_transactions') }}</span></h3>
+    <p><span data-i18n="faqs.all_transactions_including_music_uploads_purchases_and_i">{{ _('faqs.all_transactions_including_music_uploads_purchases_and_i') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_content_types">{{ _('faqs.heading_content_types') }}</span></h3>
+    <p><span data-i18n="faqs.you_can_upload_audio_files_such_as_music_tracks_and_soun">{{ _('faqs.you_can_upload_audio_files_such_as_music_tracks_and_soun') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_earn_from_music">{{ _('faqs.heading_earn_from_music') }}</span></h3>
+    <p><span data-i18n="faqs.creators_can_earn_from_their_music_on_musicchain_through">{{ _('faqs.creators_can_earn_from_their_music_on_musicchain_through') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_data_safety">{{ _('faqs.heading_data_safety') }}</span></h3>
+    <p><span data-i18n="faqs.musicchain_values_your_privacy_and_security_while_your_p">{{ _('faqs.musicchain_values_your_privacy_and_security_while_your_p') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_contact_support">{{ _('faqs.heading_contact_support') }}</span></h3>
+    <p>
+        <span data-i18n="faqs.body_contact_email">{{ _('faqs.body_contact_email') }}</span>
+        <a href="mailto:support@musicchaini3.com"><span data-i18n="faqs.support_musicchaini3_com">{{ _('faqs.support_musicchaini3_com') }}</span></a>
+        <span data-i18n="faqs.body_contact_or_visit">{{ _('faqs.body_contact_or_visit') }}</span>
+        <a href="{{ url_for('support.support') }}"><span data-i18n="faqs.support">{{ _('faqs.support') }}</span></a>
+        <span data-i18n="faqs.body_contact_privacy">{{ _('faqs.body_contact_privacy') }}</span>
+        <a href="{{ url_for('dataprivacy.dataprivacy') }}"><span data-i18n="faqs.dataprivacy">{{ _('faqs.dataprivacy') }}</span></a>.
+    </p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_newsletter">{{ _('faqs.heading_newsletter') }}</span></h3>
+    <p>
+        <span data-i18n="faqs.body_newsletter_lead">{{ _('faqs.body_newsletter_lead') }}</span>
+        <a href="mailto:newsletter@musicchaini3.com"><span data-i18n="faqs.newsletter_musicchaini3_com">{{ _('faqs.newsletter_musicchaini3_com') }}</span></a>
+        <span data-i18n="faqs.body_newsletter_opt_in">{{ _('faqs.body_newsletter_opt_in') }}</span>
+        <a href="{{ url_for('notifications.notification_settings') }}"><span data-i18n="faqs.notification_settings">{{ _('faqs.notification_settings') }}</span></a><span data-i18n="faqs.automated_account_mail_verification_resets_comes_from_n">{{ _('faqs.automated_account_mail_verification_resets_comes_from_n') }}</span>
+    </p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="faqs.heading_change_wallet">{{ _('faqs.heading_change_wallet') }}</span></h3>
+    <p><span data-i18n="faqs.you_can_change_your_wallet_address_by_connecting_a_new_w">{{ _('faqs.you_can_change_your_wallet_address_by_connecting_a_new_w') }}</span></p>
+    </br>
+    
+</div>
+{% endblock %}

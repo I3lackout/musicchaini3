@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screen Share Test</title>
+</head>
+<body>
+    <h1>Screen Share Test</h1>
+    <button id="toggleScreenShare" class="btn btn-info">🖥️ Share Screen</button>
+    <div id="screenShareContainer" style="display: none;">
+        <video id="screenShareVideo" autoplay playsinline style="width: 400px; height: 300px; border: 1px solid black;"></video>
+    </div>
+    <div id="status"></div>
+    
+    <script>
+        const toggleScreenShareBtn = document.getElementById('toggleScreenShare');
+        const screenShareVideo = document.getElementById('screenShareVideo');
+        const screenShareContainer = document.getElementById('screenShareContainer');
+        const status = document.getElementById('status');
+        
+        async function toggleScreenShare() {
+            try {
+                if (screenShareVideo.srcObject) {
+                    // Stop screen share
+                    screenShareVideo.srcObject.getTracks().forEach(track => track.stop());
+                    screenShareVideo.srcObject = null;
+                    screenShareContainer.style.display = 'none';
+                    toggleScreenShareBtn.textContent = '🖥️ Share Screen';
+                    toggleScreenShareBtn.className = 'btn btn-info';
+                    status.textContent = 'Screen share stopped';
+                } else {
+                    // Check if screen sharing is supported
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                        throw new Error('Screen sharing is not supported in this browser');
+                    }
+                    
+                    // Start screen share
+                    const screenStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: true,
+                        audio: false
+                    });
+                    
+                    screenShareVideo.srcObject = screenStream;
+                    screenShareContainer.style.display = 'block';
+                    toggleScreenShareBtn.textContent = '🖥️ Stop Sharing';
+                    toggleScreenShareBtn.className = 'btn btn-danger';
+                    status.textContent = 'Screen share started';
+                    
+                    // Handle screen share end
+                    screenStream.getVideoTracks()[0].addEventListener('ended', () => {
+                        toggleScreenShare();
+                    });
+                }
+            } catch (error) {
+                console.error('Error toggling screen share:', error);
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        toggleScreenShareBtn.addEventListener('click', toggleScreenShare);
+    </script>
+</body>
+</html>

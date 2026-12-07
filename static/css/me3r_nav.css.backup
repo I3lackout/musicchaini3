@@ -1,0 +1,335 @@
+nav#SecondaryNavigation.me3r-secondary-nav {
+  position: static !important;
+  bottom: auto !important;
+  margin: 24px auto 16px;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: center;
+}
+
+.me3r-secondary-nav__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 9, 18, 0.85);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.me3r-secondary-nav__btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.me3r-secondary-nav__btn img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.me3r-secondary-nav__btn.is-active {
+  border-color: rgba(255, 158, 196, 0.9);
+  background: radial-gradient(circle at top, rgba(255, 158, 196, 0.25), rgba(9, 9, 18, 0.95));
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45);
+}
+
+.me3r-secondary-nav__btn:hover,
+.me3r-secondary-nav__btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.me3r-header {
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+.me3r-header__subtitle {
+  max-width: 720px;
+  margin: 8px auto 0;
+  color: rgba(223, 226, 255, 0.85);
+  font-size: 1rem;
+}
+
+.me3r-panel-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.me3r-panel-view__header h2 {
+  margin-bottom: 4px;
+  font-size: 1.45rem;
+}
+
+.me3r-panel-view__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.me3r-panel-view__tile {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 25, 0.95);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.me3r-panel-view__tile span {
+  font-size: 0.8rem;
+  color: rgba(190, 205, 255, 0.9);
+  letter-spacing: 0.08em;
+}
+
+.me3r-panel-view__tile strong {
+  font-size: 1.8rem;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.me3r-panel-view__summary {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.me3r-panel-view__summary h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.me3r-panel-view__summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.me3r-panel-view__summary li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+
+.me3r-panel-view__summary span {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.me3r-panel-view__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.me3r-flash {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.me3r-flash--success {
+  color: #6df2b6;
+  border-color: rgba(109, 242, 182, 0.5);
+  background: rgba(109, 242, 182, 0.08);
+}
+
+.me3r-flash--danger,
+.me3r-flash--error {
+  color: #ff9ec4;
+  border-color: rgba(255, 158, 196, 0.5);
+  background: rgba(255, 158, 196, 0.08);
+}
+
+.me3r-flash--warning {
+  color: #ffd884;
+  border-color: rgba(255, 216, 132, 0.5);
+  background: rgba(255, 216, 132, 0.08);
+}
+
+.me3r-flash--info {
+  color: #b1d7ff;
+  border-color: rgba(177, 215, 255, 0.5);
+  background: rgba(177, 215, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+  nav#SecondaryNavigation.me3r-secondary-nav {
+    margin-top: 18px;
+  }
+
+  .me3r-secondary-nav__inner {
+    gap: 6px;
+    padding: 6px 10px;
+    flex-wrap: wrap;
+  }
+
+  .me3r-secondary-nav__btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .me3r-panel-view__grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

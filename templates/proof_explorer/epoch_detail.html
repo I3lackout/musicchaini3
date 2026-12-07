@@ -1,0 +1,57 @@
+{% extends "proof_explorer/layout.html" %}
+
+{% block pe_content %}
+<div class="pe-container" id="epoch-detail-root" data-epoch-id="{{ epoch_id }}">
+  <header class="pe-hero pe-hero-compact">
+    <div class="pe-breadcrumb">
+      <a href="{{ url_for('proof_explorer.index') }}" class="pe-back-link">← All Epochs</a>
+      <span class="pe-breadcrumb-sep">/</span>
+      <span class="pe-mono">Epoch #{{ epoch_id }}</span>
+    </div>
+    <h1>🏛️ Epoch {{ epoch_id }}</h1>
+    <p class="pe-subtitle">Sealed system root verification, CFCM audit verdict, and epoch transition proof range.</p>
+  </header>
+
+  <div id="epoch-audit-banner" class="pe-banner pe-banner-loading">
+    <span class="pe-status-dot" aria-hidden="true"></span>
+    <span class="pe-banner-text">Loading epoch audit…</span>
+  </div>
+
+  <div class="pe-detail-grid">
+    <section class="pe-panel pe-panel-cyan">
+      <div class="pe-panel-head">
+        <h2>🔐 Epoch Seal</h2>
+      </div>
+      <dl class="pe-dl" id="seal-fields">
+        <dt>Status</dt><dd class="pe-muted">Loading…</dd>
+      </dl>
+    </section>
+
+    <section class="pe-panel pe-panel-gold">
+      <div class="pe-panel-head">
+        <h2>🛡️ CFCM Classification</h2>
+      </div>
+      <dl class="pe-dl" id="cfcm-fields">
+        <dt>Status</dt><dd class="pe-muted">Loading…</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section class="pe-panel">
+    <div class="pe-section-header">
+      <div>
+        <h2>🔗 Transition Proofs</h2>
+        <p class="pe-muted" id="epoch-range-caption">Deterministic transitions sealed inside this epoch.</p>
+      </div>
+      <span class="pe-pill pe-mono" id="epoch-proofs-count-pill">0 proofs</span>
+    </div>
+    <div id="proofs-list" class="pe-proof-list">
+      <p class="pe-muted">Loading transition proofs…</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/proof_explorer/epoch_detail.js') }}?v=20261115a" defer></script>
+{% endblock %}

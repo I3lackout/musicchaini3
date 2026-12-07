@@ -1,0 +1,39 @@
+{# Visual proof layer — energy_proof dict from build_energy_visual_proof #}
+{% if energy_proof %}
+<div class="mc-energy-field"
+     data-mc-energy-proof="{{ energy_proof | tojson | forceescape }}"
+     data-damped="{{ 'true' if energy_proof.physics.field_damping < 0.5 else 'false' }}"
+     style="--mc-fuel-width: {{ energy_proof.css_vars['--mc-fuel-width'] }};
+            --mc-gas-width: {{ energy_proof.css_vars['--mc-gas-width'] }};
+            --mc-mccc-glow: {{ energy_proof.css_vars['--mc-mccc-glow'] }};
+            --mc-rotation-deg: {{ energy_proof.css_vars['--mc-rotation-deg'] }};
+            --mc-stability: {{ energy_proof.css_vars['--mc-stability'] }};">
+  <div class="mc-energy-field__title">McCC Field · Visual Proof</div>
+  <div class="mc-energy-field__net">
+    🧱 Net Chain Value: +{{ "%.4f"|format(energy_proof.interpretation.net_chain_value_mccc) }} MCCC eq
+  </div>
+  <div class="mc-field" role="img" aria-label="Triadic energy field">
+    <div class="mc-field__leg mc-fuel">
+      <span>⛽ Fuel</span>
+      <span>{{ "%.4f"|format(energy_proof.bundle.fuel) }}</span>
+      <small>eq +{{ "%.4f"|format(energy_proof.interpretation.fuel_contribution_eq) }}</small>
+    </div>
+    <div class="mc-mccc-core">
+      <div class="mc-mccc-core__diamond"><div class="mc-mccc-core__diamond-inner"></div></div>
+      <div class="mc-mccc-core__label">MCCC {{ "%.4f"|format(energy_proof.bundle.mccc) }}</div>
+    </div>
+    <div class="mc-field__leg mc-gas">
+      <span>🛢️ Gas</span>
+      <span>{{ "%.4f"|format(energy_proof.bundle.gas) }}</span>
+      <small>eq +{{ "%.4f"|format(energy_proof.interpretation.gas_contribution_eq) }}</small>
+    </div>
+  </div>
+  <div class="mc-energy-field__breakdown">
+    <span class="eq-fuel">Fuel → +{{ "%.4f"|format(energy_proof.interpretation.fuel_contribution_eq) }} eq</span> ·
+    <span class="eq-gas">Gas → +{{ "%.4f"|format(energy_proof.interpretation.gas_contribution_eq) }} eq</span> ·
+    <span class="eq-mccc">Base +{{ "%.4f"|format(energy_proof.interpretation.base_mccc) }}</span><br>
+    Stability {{ "%.2f"|format(energy_proof.physics.stability) }} ·
+    rotation {{ "%.1f"|format(energy_proof.physics.rotation_deg_per_sec) }}°/s
+  </div>
+</div>
+{% endif %}

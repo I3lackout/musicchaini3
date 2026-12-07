@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}musicchaingas{% endblock %}
+{% block page_body_class %}page-gas mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium_progression.css', v=1) }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<article class="premium-resource premium-resource--gas">
+    <header class="premium-resource-hero">
+        <h1 class="premium-heading"><span data-i18n="musicchaingas.mccgas">{{ _('musicchaingas.mccgas') }}</span></h1>
+        <img src="{{ url_for('static', filename='img/GAS.png') }}" alt="MusicChainGas (McCGAS)" title="MusicChainGas (McCGAS)">
+
+        <p><strong><span data-i18n="musicchaingas.body_intro">{{ _('musicchaingas.body_intro') }}</span></strong></p>
+
+    </header>
+    <div class="premium-resource-sections">
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchaingas.heading_what_is">{{ _('musicchaingas.heading_what_is') }}</span></h2>
+            <p>
+                <strong><span data-i18n="musicchaingas.mccgas_measures_the">{{ _('musicchaingas.mccgas_measures_the') }}</span> <em><span data-i18n="musicchaingas.passive_flow">{{ _('musicchaingas.passive_flow') }}</span></em><span data-i18n="musicchaingas.of_energy_across_musicchain">{{ _('musicchaingas.of_energy_across_musicchain') }}</span></strong>
+                <span data-i18n="musicchaingas.body_what_is_mid">{{ _('musicchaingas.body_what_is_mid') }}</span>
+                <strong><span data-i18n="musicchaingas.as_users_act_gas_forms_storing_the_system_s_ambient_powe">{{ _('musicchaingas.as_users_act_gas_forms_storing_the_system_s_ambient_powe') }}</span></strong>
+            </p>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchaingas.heading_accumulate">{{ _('musicchaingas.heading_accumulate') }}</span></h2>
+            <p><strong><span data-i18n="musicchaingas.mccgas_builds_up_passively_through_your_sustained_presen">{{ _('musicchaingas.mccgas_builds_up_passively_through_your_sustained_presen') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchaingas.listening_duration">{{ _('musicchaingas.listening_duration') }}</span></strong><span data-i18n="musicchaingas.the_longer_you_listen_or_stay_active_on_musicchain_the_m">{{ _('musicchaingas.the_longer_you_listen_or_stay_active_on_musicchain_the_m') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.session_consistency">{{ _('musicchaingas.session_consistency') }}</span></strong><span data-i18n="musicchaingas.regular_logins_and_steady_platform_activity_strengthen_y">{{ _('musicchaingas.regular_logins_and_steady_platform_activity_strengthen_y') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.passive_actions">{{ _('musicchaingas.passive_actions') }}</span></strong><span data-i18n="musicchaingas.even_while_idle_the_ecosystem_continues_to_generate_gas">{{ _('musicchaingas.even_while_idle_the_ecosystem_continues_to_generate_gas') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.regenerative_loop">{{ _('musicchaingas.regenerative_loop') }}</span></strong><span data-i18n="musicchaingas.as_fuel_burns_through_actions_gas_restores_balance_as_a">{{ _('musicchaingas.as_fuel_burns_through_actions_gas_restores_balance_as_a') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchaingas.heading_using">{{ _('musicchaingas.heading_using') }}</span></h2>
+            <p><strong><span data-i18n="musicchaingas.mccgas_reflects_your_passive_influence_and_unlocks_subtl">{{ _('musicchaingas.mccgas_reflects_your_passive_influence_and_unlocks_subtl') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchaingas.reputation_growth">{{ _('musicchaingas.reputation_growth') }}</span></strong><span data-i18n="musicchaingas.steadily_enhance_your_profile_through_consistent_activit">{{ _('musicchaingas.steadily_enhance_your_profile_through_consistent_activit') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.claim_passive_rewards">{{ _('musicchaingas.claim_passive_rewards') }}</span></strong><span data-i18n="musicchaingas.redeem_accumulated_gas_for_bonuses_hidden_drops_or_time">{{ _('musicchaingas.redeem_accumulated_gas_for_bonuses_hidden_drops_or_time') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.platform_stability">{{ _('musicchaingas.platform_stability') }}</span></strong><span data-i18n="musicchaingas.gas_ensures_smooth_transactions_reducing_fuel_burn_when">{{ _('musicchaingas.gas_ensures_smooth_transactions_reducing_fuel_burn_when') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchaingas.heading_benefits">{{ _('musicchaingas.heading_benefits') }}</span></h2>
+            <ul>
+                <li><strong><span data-i18n="musicchaingas.effortless_gain">{{ _('musicchaingas.effortless_gain') }}</span></strong><span data-i18n="musicchaingas.earn_value_while_you_listen_rest_or_explore_gas_never_st">{{ _('musicchaingas.earn_value_while_you_listen_rest_or_explore_gas_never_st') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.balanced_economy">{{ _('musicchaingas.balanced_economy') }}</span></strong><span data-i18n="musicchaingas.keeps_the_chain_from_overburning_by_regulating_energy_ac">{{ _('musicchaingas.keeps_the_chain_from_overburning_by_regulating_energy_ac') }}</span></li>
+                <li><strong><span data-i18n="musicchaingas.system_harmony">{{ _('musicchaingas.system_harmony') }}</span></strong><span data-i18n="musicchaingas.complements_mccfuel_by_creating_equilibrium_between_acti">{{ _('musicchaingas.complements_mccfuel_by_creating_equilibrium_between_acti') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchaingas.heading_dynamics">{{ _('musicchaingas.heading_dynamics') }}</span></h2>
+            <p><strong><span data-i18n="musicchaingas.body_dynamics">{{ _('musicchaingas.body_dynamics') }}</span></strong></p>
+        </section>
+
+        <footer class="fuel-footer">
+            <p class="fuel-note"><strong><span data-i18n="musicchaingas.powered_by_the_musicchain_blockchain_ecosystem">{{ _('musicchaingas.powered_by_the_musicchain_blockchain_ecosystem') }}</span></strong></p>
+        </footer>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}reservoir_overview{% endblock %}
+
+{% block title %}Reservoir Marketplace | MusicChain-i3{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reservoir.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="reservoir-panel">
+  <header class="reservoir-panel__header">
+    <h1>Reservoir Marketplace Insights</h1>
+    <p>Live liquidity, trades, and bids recorded from Reservoir plus your custom Crypter feeds.</p>
+  </header>
+
+  <div class="reservoir-panel__summary">
+    {% if summary %}
+      {% for row in summary %}
+        <article class="summary-card">
+          <strong>{{ row.event_type }}</strong>
+          <span>{{ row.total }} events</span>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>No Reservoir events recorded yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="reservoir-panel__events">
+    <h2>Recent Reservoir Webhook Events</h2>
+    {% if events %}
+      <ul class="reservoir-event-list">
+        {% for event in events %}
+          <li>
+            <div>
+              <strong>{{ event.event_type }}</strong>
+              <small>{{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+            </div>
+            <pre>{{ event.payload | tojson(indent=2) }}</pre>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No webhook payloads have arrived yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="reservoir-panel__graphql" id="graphql-feed" data-graphql-endpoint="{{ graphql_endpoint }}">
+    <h2>Subgraph Top Tracks</h2>
+    <div class="graphql-results"></div>
+  </div>
+
+  <script>
+    window.MARKETPLACE_GRAPHQL_ENDPOINT = "{{ graphql_endpoint }}";
+  </script>
+  <script src="{{ url_for('static', filename='js/marketplace_graphql.js') }}" defer></script>
+</section>
+{% endblock %}

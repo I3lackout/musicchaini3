@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}tracklikenings<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/tracklikenings.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+
+<br>
+<form method="get" action="{{ url_for('tracklikenings', username=user.username) }}" class="MusicChainSearch" id="trackLikeningsSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="tracklikenings.search">{{ _('tracklikenings.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+</form>
+<br>
+{% if likenings_tracks %}
+<h3 class="mccc-c"><span data-i18n="tracklikenings.total_rewards_across_these_likenings">{{ _('tracklikenings.total_rewards_across_these_likenings') }}</span></h3>
+<ul id="b-wbt-c-like" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activists⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="tracklikenings.fuel">{{ _('tracklikenings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activists🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="tracklikenings.gas">{{ _('tracklikenings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activists💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="tracklikenings.mccc">{{ _('tracklikenings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="tracklikenings.fuel">{{ _('tracklikenings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="tracklikenings.gas">{{ _('tracklikenings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="tracklikenings.mccc">{{ _('tracklikenings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="tracklikenings.fuel">{{ _('tracklikenings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="tracklikenings.gas">{{ _('tracklikenings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="tracklikenings.mccc">{{ _('tracklikenings.mccc') }}</span></span></li>
+</ul>
+
+<br>
+{% endif %}
+{% if likenings_tracks %}
+<div class="musicchain-table-scroll">
+<table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="tracklikenings.ix_id">{{ _('tracklikenings.ix_id') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="tracklikenings.track_id">{{ _('tracklikenings.track_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="tracklikenings.like_id">{{ _('tracklikenings.like_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="tracklikenings.activist">{{ _('tracklikenings.activist') }}</span></th>
+            <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="tracklikenings.activist_balance">{{ _('tracklikenings.activist_balance') }}</span></th>
+            <th class="b-c-white"><span data-i18n="tracklikenings.like_count">{{ _('tracklikenings.like_count') }}</span></th>
+            <th class="b-c-white"><span data-i18n="tracklikenings.like_time">{{ _('tracklikenings.like_time') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="tracklikenings.creator">{{ _('tracklikenings.creator') }}</span></th>
+            <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="tracklikenings.creator_balance">{{ _('tracklikenings.creator_balance') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="tracklikenings.track_title">{{ _('tracklikenings.track_title') }}</span></th>
+        </tr>
+    </thead>
+    <tbody> 
+        {% for likening in likenings_tracks %}
+        <tr class="ix-id-row searchable-row" data-genre="{{ likening.track_genre or '' }}" data-ts="{{ likening.like_timestamp|timestamp_to_unix if likening.like_timestamp else 0 }}"
+            data-listener-fuel="{{ likening.rewards.listener.fuel }}"
+            data-listener-gas="{{ likening.rewards.listener.gas }}"
+            data-listener-mccc="{{ likening.rewards.listener.mccc }}"
+            data-creator-fuel="{{ likening.rewards.creator.fuel }}"
+            data-creator-gas="{{ likening.rewards.creator.gas }}"
+            data-creator-mccc="{{ likening.rewards.creator.mccc }}"
+            data-musicchain-fuel="{{ likening.rewards.musicchain.fuel }}"
+            data-musicchain-gas="{{ likening.rewards.musicchain.gas }}"
+            data-musicchain-mccc="{{ likening.rewards.musicchain.mccc }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-gas track-title"><span class="gas-c">{{ likening.track_id }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c">{{ loop.index }}</span></td>  <!-- Using loop.index for current row index -->
+            <td class="td-c-fuel">
+                <a href="{{ url_for('user', username=likening.likening_by, user_id=user.id) }}" class="fuel-c">
+                    <span class="fuel-c-span">
+                        {{ likening.likening_by }}
+                    </span>
+                </a>{{ render_user_badges(likening.likening_by) }}
+            </td>
+            <td class="b-c-cyan breakdown-element listener-breakdown">
+                <span class="fuel-c">⛽{{ '%.10f' | format(likening.rewards.listener.fuel) }} FUEL</span><br>
+                <span class="gas-c">🛢️{{ '%.10f' | format(likening.rewards.listener.gas) }} GAS</span><br>
+                <span class="mccc-c">💎+{{ '%.10f' | format(likening.rewards.listener.mccc) }} McCC</span>
+            </td>
+            <td class="b-c-green">
+                <a href="{{ url_for('stream') }}" class="p-c-green">
+                    <span class="p-c-green underlined">
+                        💖 {{ likening.listener_like_count }} / {{ likening.like_count }} 💖
+                    </span>
+                </a>
+            </td> <!-- Display like_count -->
+            <td class="b-c-green">
+                <a href="{{ url_for('stream') }}" class="p-c-green">
+                    <span class="p-c-green underlined">
+                        {% if likening.like_timestamp %}
+                        📆 {{ likening.like_timestamp.strftime('%Y-%m-%d %H:%M:%S') }} 📆
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </span>
+                </a>
+            </td>   
+            <td class="td-c-gas">
+                <a href="{{ url_for('user', username=likening.artist_username, user_id=user.id) }}" class="gas-c">
+                    {{ likening.artist }}
+                </a>{{ render_user_badges(likening.artist_username) }}
+            </td>
+            <td class="b-c-cyan breakdown-element artist-breakdown">
+                <span class="fuel-c">⛽{{ '%.10f' | format(likening.rewards.creator.fuel) }} FUEL</span><br>
+                <span class="gas-c">🛢️{{ '%.10f' | format(likening.rewards.creator.gas) }} GAS</span><br>
+                <span class="mccc-c">💎{{ '%.10f' | format(likening.rewards.creator.mccc) }} McCC</span>
+            </td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('track', track_id=likening.track_id, track_title=likening.track_title|urlencode) }}" class="gas-c">
+                    {{ likening.track_title }}
+                </a>
+            
+                {% if likening.track_genre %}
+                    <br><a href="{{ url_for('tracks_by_genre', track_genre=likening.track_genre|urlencode, track_id=likening.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ likening.track_genre }}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+    <p>No track likenings found for {{ user.username }}.</p>
+{% endif %}
+        
+{% endblock %}
+ 

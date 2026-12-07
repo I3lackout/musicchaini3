@@ -1,0 +1,337 @@
+/* LIA (Listener Incentive Algorithm) Button Styles */
+
+/* CSS Variables for LIA Theme */
+:root {
+    --lia-primary: #667eea;
+    --lia-secondary: #764ba2;
+    --lia-accent: #f093fb;
+    --lia-glow: rgba(102, 126, 234, 0.4);
+    --lia-shadow: rgba(118, 75, 162, 0.3);
+}
+
+/* Main LIA Button */
+.lia-btn {
+    background: linear-gradient(135deg, var(--lia-primary) 0%, var(--lia-secondary) 100%);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px var(--lia-shadow);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* LIA Button Hover Effects */
+.lia-btn:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--lia-glow);
+}
+
+.lia-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px var(--lia-shadow);
+}
+
+/* LIA Button Shimmer Effect */
+.lia-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.lia-btn:hover::before {
+    left: 100%;
+}
+
+/* LIA Button Pulse Animation */
+.lia-btn.pulse {
+    animation: liaPulse 2s infinite;
+}
+
+@keyframes liaPulse {
+    0% {
+        box-shadow: 0 4px 15px var(--lia-shadow);
+    }
+    50% {
+        box-shadow: 0 4px 25px var(--lia-glow), 0 0 20px var(--lia-accent);
+    }
+    100% {
+        box-shadow: 0 4px 15px var(--lia-shadow);
+    }
+}
+
+/* LIA Button Success State */
+.lia-btn.success {
+    background: linear-gradient(135deg, #00ff88, #00d68f);
+    animation: liaSuccess 0.6s ease-out;
+}
+
+@keyframes liaSuccess {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* LIA Button Loading State */
+.lia-btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.lia-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: liaSpin 1s linear infinite;
+}
+
+@keyframes liaSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* LIA Button Disabled State */
+.lia-btn:disabled {
+    background: linear-gradient(135deg, #666666, #888888);
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+}
+
+.lia-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* LIA Button Variants */
+.lia-btn.outline {
+    background: transparent;
+    border: 2px solid var(--lia-primary);
+    color: var(--lia-primary);
+    box-shadow: none;
+}
+
+.lia-btn.outline:hover {
+    background: var(--lia-primary);
+    color: white;
+    box-shadow: 0 4px 15px var(--lia-glow);
+}
+
+.lia-btn.glow {
+    box-shadow: 0 0 20px var(--lia-glow), 0 4px 15px var(--lia-shadow);
+}
+
+.lia-btn.glow:hover {
+    box-shadow: 0 0 30px var(--lia-glow), 0 8px 25px var(--lia-shadow);
+}
+
+/* LIA Badge for notification */
+.lia-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--lia-accent);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    animation: liaBadgePop 0.3s ease-out;
+}
+
+@keyframes liaBadgePop {
+    0% {
+        transform: scale(0);
+    }
+    80% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* LIA Status Indicator */
+.lia-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lia-status.available {
+    background: rgba(102, 126, 234, 0.2);
+    color: var(--lia-primary);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.lia-status.claimed {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.lia-status.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* LIA Progress Bar */
+.lia-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(102, 126, 234, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.lia-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lia-primary), var(--lia-accent));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.lia-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: liaProgressShimmer 2s infinite;
+}
+
+@keyframes liaProgressShimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* LIA Tooltip */
+.lia-tooltip {
+    position: relative;
+}
+
+.lia-tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+    margin-bottom: 8px;
+}
+
+.lia-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+    margin-bottom: 2px;
+}
+
+.lia-tooltip:hover::before,
+.lia-tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Responsive LIA Button */
+@media (max-width: 768px) {
+    .lia-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .lia-btn::after {
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+    }
+}
+
+/* LIA Button Group */
+.lia-button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lia-button-group .lia-btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* LIA Card Highlight */
+.lia-highlight {
+    border: 2px solid var(--lia-primary) !important;
+    box-shadow: 0 0 20px var(--lia-glow) !important;
+    animation: liaHighlightPulse 2s infinite;
+}
+
+@keyframes liaHighlightPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--lia-glow);
+    }
+    50% {
+        box-shadow: 0 0 30px var(--lia-glow), 0 0 40px var(--lia-accent);
+    }
+}

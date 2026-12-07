@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}notifications{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notifications_inbox.css') }}?v=20260628c">
+<script src="{{ url_for('static', filename='js/notifications.js') }}?v=20260629a"></script>
+
+<h1>🔔 {{ title }} 🔔</h1>
+
+<div class="notif-inbox-tabs" role="tablist" aria-label="Notification filters">
+  <button type="button" class="notif-tab active" data-channel="all" role="tab" aria-selected="true">All</button>
+  <button type="button" class="notif-tab" data-channel="system" role="tab" aria-selected="false">System alerts</button>
+  <button type="button" class="notif-tab" data-channel="messages" role="tab" aria-selected="false">Messages</button>
+</div>
+<p class="notif-inbox-hint">System: Test Pilot, Seed a Node, testimonials, maintenance. Messages: tracks, live, ads — for creators you profile-follow, favourite (PIA), or stalk (PIA).</p>
+
+<div id="notif-inbox-list">
+{% for n in notifications %}
+<div class="notification {% if not n.is_read %}unread{% endif %} notif-{{ n.channel|default('messages') }}"
+     data-id="{{ n.id }}"
+     data-channel="{{ n.channel|default('messages') }}"
+     onclick="markAsRead(this)">
+  {% if n.title and n.title != 'Notification' %}
+  <p class="notif-type-label">{{ n.title }}</p>
+  {% endif %}
+  <p class="p-c-orange">
+    {{ n.message }}<br><br>
+    {% if n.message2 %}
+    <span class="mccc-c-span">{{ n.message2 }}</span>
+    {% endif %}
+  </p>
+  <span class="a-c-green">{{ n.timestamp.strftime('%Y-%m-%d %H:%M:%S') if n.timestamp else '' }}</span><br>
+</div>
+<hr>
+{% else %}
+<p class="notif-empty">No notifications yet.</p>
+{% endfor %}
+</div>
+
+{% endblock %}

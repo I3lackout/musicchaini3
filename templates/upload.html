@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}upload{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+    <div id="Profile-Navigation">
+        <a href="{{ url_for('specifictracks', username=user.username) }}" class="Profile-Link"><span data-i18n="upload.specific_tracks">{{ _('upload.specific_tracks') }}</span></a>
+        <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="upload.track_followings">{{ _('upload.track_followings') }}</span></a>
+        <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="upload.track_likenings">{{ _('upload.track_likenings') }}</span></a>
+        <a href="{{ url_for('repostings', username=user.username) }}" class="Profile-Link"><span data-i18n="upload.repostings">{{ _('upload.repostings') }}</span></a>
+        <a href="{{ url_for('pusheddownloads', username=user.username) }}" class="Profile-Link"><span data-i18n="upload.pushed_downloads">{{ _('upload.pushed_downloads') }}</span></a>
+        <a href="{{ url_for('outgoingcomments', username=user.username) }}" class="Profile-Link2"><span data-i18n="upload.commentings">{{ _('upload.commentings') }}</span></a>
+    </div>
+    <div id="Profile-Navigation2">
+        <a href="{{ url_for('followers', username=user.username) }}" class="Profile2-Link"><span data-i18n="upload.followers">{{ _('upload.followers') }}</span></a>
+        <a href="{{ url_for('trackfollowers', username=user.username) }}" class="Profile2-Link"><span data-i18n="upload.track_followers">{{ _('upload.track_followers') }}</span></a>
+        <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link"><span data-i18n="upload.liked_tracks">{{ _('upload.liked_tracks') }}</span></a>
+        <a href="{{ url_for('reposts', username=user.username) }}" class="Profile2-Link"><span data-i18n="upload.reposts">{{ _('upload.reposts') }}</span></a>
+        <a href="{{ url_for('pulleddownloads', username=user.username) }}" class="Profile2-Link"><span data-i18n="upload.pulled_downloads">{{ _('upload.pulled_downloads') }}</span></a>
+        <a href="{{ url_for('incomingcomments', username=user.username) }}" class="Profile2-Link2"><span data-i18n="upload.comments">{{ _('upload.comments') }}</span></a>
+    </div>
+    <h1>{{ title }}</h1>
+    <form action="/upload_track" method="post" enctype="multipart/form-data">
+        <label for="audio"></label>
+        <input type="file" id="audio" name="audio" accept="audio/*" required>
+        <br><br>
+        <label for="track_image_style_float_left_margin_left_80px"></label>
+        <input type="file" id="track-image" name="track_image" accept="image/*" required>
+        <br><br>
+        <label for="artist"></label>
+        <input type="text" id="artist" name="artist" required>
+        <br><br>
+        <label for="track_name"></label>
+        <input type="text" id="trackname" name="trackname" required>
+        <br><br>
+        <label for="title"></label>
+        <input type="text" id="title" name="title" required>
+        <br><br>
+        <label for="genre"></label>
+        <input type="text" id="genre" name="genre" required>
+        <br><br>
+        <label for="label"></label>
+        <input type="text" id="label" name="label" required>
+        <br><br>
+        <label for="description"></label>
+        <textarea id="description" name="description" rows="4" cols="50"></textarea>
+        <br><br>
+        <button type="submit"><span data-i18n="upload.upload">{{ _('upload.upload') }}</span></button>
+    </form> 
+{% endblock %}
+
+{% block sidebar_content %}
+    <div id="Profile-Navigation-S">
+        <a href="{{ url_for('profilesettings') }}" class="Profile-Link-S"><span data-i18n="upload.profilesettings">{{ _('upload.profilesettings') }}</span></a>
+    </div>
+{% endblock %}

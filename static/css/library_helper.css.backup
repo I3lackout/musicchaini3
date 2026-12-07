@@ -1,0 +1,208 @@
+.button-indicator { display: none; }
+
+.button-indicator.active {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.u-btn {
+  position: relative;
+  width: 100px;
+  height: 80px;
+  background-color: #d95ddc; /* default magenta */
+  border: none;
+  border-radius: 8px;
+  display: grid;
+  grid-template-areas: 
+    "emoji blink"
+    "text text"
+    "check counter";
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 50px 20px 50px; /* LEFT 50, MID 20, RIGHT 50 */
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* Grid placements */
+.u-emoji { grid-area: emoji; align-self: start; justify-self: start; }
+.u-blink { grid-area: blink; width: 10px; height: 10px; border-radius: 50%; background-color: cyan; align-self: start; justify-self: end; animation: blink 1s infinite; }
+.u-text { grid-area: text; justify-self: center; align-self: center; font-weight: bold; color: white; }
+.u-check { grid-area: check; justify-self: start; align-self: end; }
+.u-counter { grid-area: counter; justify-self: end; align-self: end; }
+
+/* Blink animation */
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* Variant colors for U-Tetris buttons */
+.like-btn { background-color: #d95ddc; }
+.boost-btn { background-color: #39ff14; }
+.follow-btn { background-color: #ff0000; }
+.download-btn { background-color: #800080; }
+.comment-btn { background-color: #ce7dc7; }
+
+/* Blink colors per button */
+.like-btn .u-blink { background-color: #ff69b4; }
+.boost-btn .u-blink { background-color: #00ff00; }
+.follow-btn .u-blink { background-color: #ff4500; }
+.download-btn .u-blink { background-color: #9370db; }
+.comment-btn .u-blink { background-color: #ce7dc7; }
+
+
+.u-btn.like-btn { background-color: #d95ddc; }
+.u-btn.boost-btn { background-color: #39ff14; }
+.u-btn.follow-btn { background-color: #ff0000; }
+.u-btn.download-btn { background-color: #800080; }
+.u-btn.comment-btn { background-color: #ce7dc7; }
+
+/* Blink colors */
+.u-btn.like-btn .u-blink { background-color: #ff69b4; }
+.u-btn.boost-btn .u-blink { background-color: #00ff00; }
+.u-btn.follow-btn .u-blink { background-color: #ff4500; }
+.u-btn.download-btn .u-blink { background-color: #9370db; }
+.u-btn.comment-btn .u-blink { background-color: #ce7dc7; }
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

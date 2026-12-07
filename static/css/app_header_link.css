@@ -1,0 +1,61 @@
+.mc-traffic-app-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  width: 99.5%;
+  margin: 0 auto 0.35rem;
+}
+
+.mc-traffic-app-row #traffic-light.light {
+  position: static;
+  margin-left: -1800px;
+  flex-shrink: 0;
+}
+
+#App-Link,
+#Mobile-App-Link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 109, 0, 0.45);
+  background: rgba(0, 0, 0, 0.35);
+  text-decoration: none !important;
+  line-height: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mc-app-link-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.mc-app-link-icon-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+#App-Link:hover,
+#App-Link:focus,
+#Mobile-App-Link:hover,
+#Mobile-App-Link:focus {
+  border-color: goldenrod;
+  box-shadow: 0 0 10px rgba(255, 180, 60, 0.35);
+  text-decoration: none !important;
+}
+
+body.mc-mobile-web .mc-traffic-app-row {
+  display: none !important;
+}
+
+body.mc-mobile-web .mobile-topbar-app-link {
+  padding: 0.1rem;
+  border-radius: 6px;
+}

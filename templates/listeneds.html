@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}listeneds<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/tracklisteneds.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+
+<br>
+<form method="get" action="{{ url_for('user_listeneds', username=user.username) }}" class="MusicChainSearch" id="userListenedsSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="listeneds.search">{{ _('listeneds.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+</form>
+<br>
+{% if listened_tracks %}
+<h3 class="mccc-c"><span data-i18n="listeneds.total_rewards_across_your_listeneds">{{ _('listeneds.total_rewards_across_your_listeneds') }}</span></h3>
+<ul id="b-wbt-c-listen" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽You⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="listeneds.fuel">{{ _('listeneds.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️You🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="listeneds.gas">{{ _('listeneds.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎You💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="listeneds.mccc">{{ _('listeneds.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="listeneds.fuel">{{ _('listeneds.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="listeneds.gas">{{ _('listeneds.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="listeneds.mccc">{{ _('listeneds.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="listeneds.fuel">{{ _('listeneds.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="listeneds.gas">{{ _('listeneds.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="listeneds.mccc">{{ _('listeneds.mccc') }}</span></span></li>
+</ul>
+<br>
+{% endif %}
+{% if listened_tracks %}
+<div class="musicchain-table-scroll">
+    <table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+        <thead>
+            <tr>
+                <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="listeneds.ix_id">{{ _('listeneds.ix_id') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="listeneds.track_id">{{ _('listeneds.track_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="listeneds.listen_id">{{ _('listeneds.listen_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="listeneds.listened_by">{{ _('listeneds.listened_by') }}</span></th>
+                <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="listeneds.activist_balance">{{ _('listeneds.activist_balance') }}</span></th>
+                <th class="b-c-white"><span data-i18n="listeneds.activist_given_listenings">{{ _('listeneds.activist_given_listenings') }}</span></th>
+                <th class="b-c-white"><span data-i18n="listeneds.activist_given_playtime">{{ _('listeneds.activist_given_playtime') }}</span></th>
+                <th class="b-c-white"><span data-i18n="listeneds.track_total_listenings">{{ _('listeneds.track_total_listenings') }}</span></th>
+                <th class="b-c-white"><span data-i18n="listeneds.track_total_playtime">{{ _('listeneds.track_total_playtime') }}</span></th>
+                <th class="b-c-white"><span data-i18n="listeneds.creator_name">{{ _('listeneds.creator_name') }}</span></th>
+                <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="listeneds.creator_balance">{{ _('listeneds.creator_balance') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="listeneds.track_title">{{ _('listeneds.track_title') }}</span></th>
+            </tr>
+        </thead>
+        <tbody class="centered">
+            {% for track in listened_tracks %}
+                <tr class="ix-id-row searchable-row" data-genre="{{ track.genre or '' }}" data-ts="{{ track.listened_at|timestamp_to_unix if track.listened_at else 0 }}"
+                    data-listener-fuel="{{ track.rewards.listener.fuel }}"
+                    data-listener-gas="{{ track.rewards.listener.gas }}"
+                    data-listener-mccc="{{ track.rewards.listener.mccc }}"
+                    data-creator-fuel="{{ track.rewards.creator.fuel }}"
+                    data-creator-gas="{{ track.rewards.creator.gas }}"
+                    data-creator-mccc="{{ track.rewards.creator.mccc }}"
+                    data-musicchain-fuel="{{ track.rewards.musicchain.fuel }}"
+                    data-musicchain-gas="{{ track.rewards.musicchain.gas }}"
+                    data-musicchain-mccc="{{ track.rewards.musicchain.mccc }}">
+                    <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                    <td class="td-c-gas"><span class="gas-c underlined">{{ track.track_id }}</span></td>
+                    <td class="td-c-fuel"><span class="fuel-c">{{ loop.index }}</span></td>
+                    <td class="td-c-fuel">
+                        <a href="{{ url_for('user', username=track.listener_username, user_id=user.id) }}" class="fuel-c">
+                            {{ track.listener_username }}
+                        </a>{{ render_user_badges(track.listener_username) }}
+                        {% if track.is_own_play %}
+                            <br><span class="badge-own-play" style="font-size:0.75rem; background:rgba(255,165,0,0.2); color:#ffaa00; border:1px solid #ffaa00; border-radius:4px; padding:1px 4px; display:inline-block;" title="Creator/Contributor self-play: playtime is ca. 4x less than average and not double-counted (not both)">🎯 Own Track (4x less • not both)</span>
+                        {% endif %}
+                    </td>
+                    <td class="b-c-cyan breakdown-element listener-breakdown">
+                        <span class="mccc-c underlined">💎+{{ '%.10f' | format(track.rewards.listener.mccc) }} McCC</span><br>
+                        <span class="fuel-c underlined">⛽{{ '%.10f' | format(track.rewards.listener.fuel) }} FUEL</span><br>
+                        <span class="gas-c underlined">🛢️+{{ '%.10f' | format(track.rewards.listener.gas) }} GAS</span>
+                    </td>
+                    <td class="b-c-green">
+                        <span class="p-c-green underlined">
+                            <a href="{{ url_for('creators') }}" class="p-c-green underlined">
+                                {{ track.user_total_given_listenings }}
+                            </a>
+                        </span>
+                    </td>
+                    <td class="b-c-green">
+                        <a href="{{ url_for('creators') }}" class="p-c-green underlined">
+                            <span class="p-c-green underlined">
+                                {{ track.user_total_given_playtime | default(0) | format_time }}
+                            </span>
+                        </a>
+                        {% if track.is_own_play %}
+                            <br><small style="color:#ffaa00; font-size:0.75rem;">(4x reduced)</small>
+                        {% endif %}
+                    </td>
+                    <td class="b-c-green">
+                        <a href="{{ url_for('creators') }}" class="p-c-green underlined">
+                            <span class="p-c-green underlined">
+                                {{ track.track_total_listenings }}
+                            </span>
+                        </a>
+                    </td>
+                    <td class="b-c-green">
+                        <a href="{{ url_for('creators') }}" class="p-c-green underlined">
+                            <span class="p-c-green underlined">
+                                {{ track.track_playtime | format_time }}
+                            </span>
+                        </a>
+                    </td>
+                    <td class="td-c-gas">
+                        <a href="{{ url_for('user', username=track.artistname, user_id=user.id) }}" class="gas-c">
+                            {{ track.artistname }}
+                        </a>{{ render_user_badges(track.artistname) }}
+                        {% if track.is_own_play %}
+                            <br><small style="color:#ffaa00; font-size:0.75rem;">(Self-Play: Listener &amp; Creator {{ track.artistname }})</small>
+                        {% endif %}
+                    </td>
+                    <td class="b-c-cyan breakdown-element artist-breakdown">
+                        {% if track.is_own_play %}
+                            <span class="mccc-c underlined">💎+0.0000000000 McCC</span><br>
+                            <span class="fuel-c underlined">⛽+0.0000000000 FUEL</span><br>
+                            <span class="gas-c underlined">🛢️+0.0000000000 GAS</span><br>
+                            <small style="color:#ffaa00; font-size:0.75rem;">(Own Play • Not Both)</small>
+                        {% else %}
+                            <span class="mccc-c underlined">💎+{{ '%.10f' | format(track.rewards.creator.mccc) }} McCC</span><br>
+                                <span class="fuel-c underlined">⛽+{{ '%.10f' | format(track.rewards.creator.fuel) }} FUEL</span><br>
+                                <span class="gas-c underlined">{{ '%.10f' | format(track.rewards.creator.gas) }}🛢️ GAS</span>
+                        {% endif %}
+                    </td>
+                    <td class="td-c-gas track-title">
+                        <a href="{{ url_for('track', track_id=track.track_id, track_title=track.track_title|urlencode) }}" class="gas-c underlined">
+                            {{ track.track_title }}
+                        </a>
+                        {% if track.genre %}
+                            <br><a href="{{ url_for('tracks_by_genre', track_genre=track.genre|urlencode, track_id=track.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ track.genre }}</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+        <p><span data-i18n="listeneds.no_tracks_listened_to_by_this_user">{{ _('listeneds.no_tracks_listened_to_by_this_user') }}</span></p>
+    {% endif %}
+{% endblock %}

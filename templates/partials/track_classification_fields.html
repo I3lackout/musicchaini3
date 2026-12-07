@@ -1,0 +1,16 @@
+{% set classification = track.classification if track is defined and track else {} %}
+<div class="row g-2 mt-2">
+  <label class="col-md-6">Subgenre
+    <input class="form-control" type="text" name="subgenre" maxlength="100" value="{{ classification.get('subgenre', '') }}">
+  </label>
+  <label class="col-md-6">Third-level subgenre
+    <input class="form-control" type="text" name="third_subgenre" maxlength="100" value="{{ classification.get('third_subgenre', '') }}">
+  </label>
+</div>
+<fieldset class="mt-2">
+  <legend class="fs-6">Track versions</legend>
+  <input type="hidden" name="version_badges" value="">
+  {% for badge in version_badges %}
+    <label class="me-3"><input type="checkbox" name="version_badges" value="{{ badge }}"{% if badge in classification.get('version_badges', []) %} checked{% endif %}> {{ badge }}</label>
+  {% endfor %}
+</fieldset>

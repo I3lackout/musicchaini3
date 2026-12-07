@@ -1,0 +1,312 @@
+{# Network Terminal — Creator / Contributor / Activist triad ecology #}
+{% set nt = network_terminal|default({}, true) %}
+{% set life = nt.lifetime or {} %}
+{% set act = nt.active or {} %}
+{% set res = nt.resources_13d or {} %}
+{% set health = act.health or {} %}
+{% set shares = act.shares or {} %}
+{% set bars = act.bars or {} %}
+{% set triads = nt.triads_formed_13d or {} %}
+{% set resonance = triads.resonance or {} %}
+{% set activity = nt.recent_triad_activity or [] %}
+{% set idc = nt.identity_chain or {} %}
+{% set idc_proofs = idc.proof_counts or {} %}
+{% set ee = nt.economic_efficiency or {} %}
+{% set a2c = ee.activist_to_creator or {} %}
+{% set ehi = ee.ecosystem_health or {} %}
+{% set flow = ee.flow or {} %}
+{% set circular = ee.circular_economy or {} %}
+{% set win = nt.window_days or 13 %}
+
+<section id="network-terminal" class="dashboard-section network-terminal-section" aria-label="{{ _('dashboard.nt.title') }}">
+  <div class="section-header">
+    <h2>🌐 <span data-i18n="dashboard.nt.title">{{ _('dashboard.nt.title') }}</span></h2>
+    <p class="section-subtitle">
+      <span data-i18n="dashboard.nt.subtitle">{{ _('dashboard.nt.subtitle') }}</span>
+      <span class="nt-window">{{ _('dashboard.nt.window_days', days=win) }}</span>
+    </p>
+  </div>
+
+  <div class="nt-grid">
+    <div class="nt-panel nt-panel-primary">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.triad_headcount">{{ _('dashboard.nt.triad_headcount') }}</span> <small data-i18n="dashboard.nt.lifetime">{{ _('dashboard.nt.lifetime') }}</small></h3>
+      <ul class="nt-kv">
+        <li><span class="nt-role nt-role-creator">🎨 <span data-i18n="dashboard.nt.creators">{{ _('dashboard.nt.creators') }}</span></span><strong>{{ life.creators | default(0) }}</strong><small class="nt-def" data-i18n="dashboard.nt.uploaded_tracks">{{ _('dashboard.nt.uploaded_tracks') }}</small></li>
+        <li><span class="nt-role nt-role-contributor">🤝 <span data-i18n="dashboard.nt.contributors">{{ _('dashboard.nt.contributors') }}</span></span><strong>{{ life.contributors | default(0) }}</strong><small class="nt-def" data-i18n="dashboard.nt.contributor_def">{{ _('dashboard.nt.contributor_def') }}</small></li>
+        <li><span class="nt-role nt-role-activist">🎧 <span data-i18n="dashboard.nt.activists">{{ _('dashboard.nt.activists') }}</span></span><strong>{{ life.activists | default(0) }}</strong><small class="nt-def" data-i18n="dashboard.nt.activist_def">{{ _('dashboard.nt.activist_def') }}</small></li>
+        {% if life.creator_only is defined %}
+        <li class="nt-sub"><span data-i18n="dashboard.nt.creator_only">{{ _('dashboard.nt.creator_only') }}</span><strong>{{ life.creator_only | default(0) }}</strong></li>
+        {% endif %}
+        <li class="nt-divider"></li>
+        <li><span>👥 <span data-i18n="dashboard.nt.total_users">{{ _('dashboard.nt.total_users') }}</span></span><strong>{{ life.total_users | default(0) }}</strong></li>
+      </ul>
+      <p class="nt-hint">{{ nt.multi_role_note }}</p>
+    </div>
+
+    <div class="nt-panel">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.active_triad">{{ _('dashboard.nt.active_triad') }}</span> <small>{{ win }}d</small></h3>
+      <ul class="nt-kv">
+        <li><span data-i18n="dashboard.nt.active_creators">{{ _('dashboard.nt.active_creators') }}</span><strong>{{ act.creators | default(0) }}</strong></li>
+        <li><span data-i18n="dashboard.nt.active_contributors">{{ _('dashboard.nt.active_contributors') }}</span><strong>{{ act.contributors | default(0) }}</strong></li>
+        <li><span data-i18n="dashboard.nt.active_activists">{{ _('dashboard.nt.active_activists') }}</span><strong>{{ act.activists | default(0) }}</strong></li>
+      </ul>
+      <div class="nt-health nt-health-{{ health.color | default('stable') }}">
+        <span class="nt-health-badge">{{ health.badge | default('🟢') }}</span>
+        <span class="nt-health-label"><span data-i18n="dashboard.nt.network_health">{{ _('dashboard.nt.network_health') }}</span> {{ health.label | default('STABLE') }}</span>
+        <span class="nt-fsi">FSI {{ act.fsi | default(0) }}</span>
+      </div>
+      <div class="nt-resonance nt-resonance-{{ resonance.color | default('low') }}">
+        <span class="nt-resonance-badge">{{ resonance.badge | default('🌑') }}</span>
+        <span><span data-i18n="dashboard.nt.network_resonance">{{ _('dashboard.nt.network_resonance') }}</span> <strong>{{ resonance.label | default('LOW') }}</strong></span>
+        <span class="nt-triad-count"><span data-i18n="dashboard.nt.triads_label">{{ _('dashboard.nt.triads_label') }}</span> {{ triads.formed | default(0) }}</span>
+      </div>
+    </div>
+
+    <div class="nt-panel nt-panel-wide">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.triad_distribution">{{ _('dashboard.nt.triad_distribution') }}</span> <small>{{ _('dashboard.nt.active_shares', days=win) }}</small></h3>
+      <div class="nt-bars">
+        <div class="nt-bar-row">
+          <span class="nt-bar-label" data-i18n="dashboard.nt.creators">{{ _('dashboard.nt.creators') }}</span>
+          <span class="nt-bar-track" aria-hidden="true">{% set bw = ([0, bars.creator|default(0)|int, 10]|sort)[1] %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span>
+          <span class="nt-bar-pct">{{ shares.creator | default(0) }}%</span>
+        </div>
+        <div class="nt-bar-row">
+          <span class="nt-bar-label" data-i18n="dashboard.nt.contributors">{{ _('dashboard.nt.contributors') }}</span>
+          <span class="nt-bar-track">{% set bw = ([0, bars.contributor|default(0)|int, 10]|sort)[1] %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span>
+          <span class="nt-bar-pct">{{ shares.contributor | default(0) }}%</span>
+        </div>
+        <div class="nt-bar-row">
+          <span class="nt-bar-label" data-i18n="dashboard.nt.activists">{{ _('dashboard.nt.activists') }}</span>
+          <span class="nt-bar-track">{% set bw = ([0, bars.activist|default(0)|int, 10]|sort)[1] %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span>
+          <span class="nt-bar-pct">{{ shares.activist | default(0) }}%</span>
+        </div>
+      </div>
+      <p class="nt-hint" data-i18n="dashboard.nt.shares_hint">{{ _('dashboard.nt.shares_hint') }}</p>
+    </div>
+
+    <div class="nt-panel">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.resource_flow">{{ _('dashboard.nt.resource_flow') }}</span> <small>{{ win }}d</small></h3>
+      <ul class="nt-kv nt-resources">
+        <li><span><span data-i18n="network_terminal_panel.creator_gas">{{ _('network_terminal_panel.creator_gas') }}</span></span><strong class="nt-pos">{{ "%+.6f"|format(res.creator_gas | default(0)) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.contributor_fuel">{{ _('network_terminal_panel.contributor_fuel') }}</span></span><strong class="nt-pos">{{ "%+.6f"|format(res.contributor_fuel | default(0)) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.activist_mccc">{{ _('network_terminal_panel.activist_mccc') }}</span></span><strong class="nt-pos">{{ "%+.6f"|format(res.activist_mccc | default(0)) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.chain_gas">{{ _('network_terminal_panel.chain_gas') }}</span></span><strong class="nt-neg">{{ "%+.6f"|format(res.chain_burn_gas | default(0)) }}</strong></li>
+      </ul>
+      <p class="nt-hint nt-source"><span data-i18n="dashboard.nt.source">{{ _('dashboard.nt.source') }}</span> {{ res.source | default('n/a') | replace('_', ' ') }}</p>
+    </div>
+
+    <div class="nt-panel">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.triads_formed">{{ _('dashboard.nt.triads_formed') }}</span> <small>{{ win }}d</small></h3>
+      <ul class="nt-kv">
+        <li><span>🔗 <span data-i18n="dashboard.nt.triads_formed_count">{{ _('dashboard.nt.triads_formed_count') }}</span></span><strong>{{ triads.formed | default(0) }}</strong></li>
+        <li><span>🎵 <span data-i18n="dashboard.nt.active_tracks">{{ _('dashboard.nt.active_tracks') }}</span></span><strong>{{ triads.tracks_with_activity | default(0) }}</strong></li>
+        <li><span>📐 <span data-i18n="dashboard.nt.triad_density">{{ _('dashboard.nt.triad_density') }}</span></span><strong>{{ triads.density_pct | default(0) }}%</strong></li>
+      </ul>
+      <p class="nt-hint">{{ triads.definition | default('Creator + contributor + activist on the same track.') }}</p>
+    </div>
+
+    <div class="nt-panel nt-panel-wide">
+      <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.top_creators">{{ _('dashboard.nt.top_creators') }}</span> <small>{{ win }}d</small></h3>
+      {% if nt.top_creators_13d %}
+      <ol class="nt-leaderboard">
+        {% for c in nt.top_creators_13d %}
+        <li>
+          <span class="nt-rank">#{{ c.rank }}</span>
+          <a href="/user/{{ c.username }}" class="nt-creator-name">{{ c.username }}</a>
+          <span class="nt-creator-stats">Tracks {{ c.tracks }} · Listens {{ c.listens }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="nt-muted" data-i18n="dashboard.nt.no_creator_activity">{{ _('dashboard.nt.no_creator_activity') }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="nt-panel nt-panel-wide nt-economic-efficiency" id="economic-efficiency-dashboard"
+       data-scatter='{{ (ee.scatter or {})|tojson|forceescape }}'
+       data-flow='{{ (flow.layers or [])|tojson|forceescape }}'
+       data-circular='{{ circular|tojson|forceescape }}'>
+    <h3 class="nt-panel-title">⚡ <span data-i18n="dashboard.nt.economic_efficiency">{{ _('dashboard.nt.economic_efficiency') }}</span> <small>{{ _('dashboard.nt.conversion_window', days=win) }}</small></h3>
+    <p class="nt-hint nt-ee-lead" data-i18n="dashboard.nt.ee_lead">{{ _('dashboard.nt.ee_lead') }}</p>
+
+    <div class="nt-ee-grid">
+      <div class="nt-ee-funnel">
+        <div class="nt-ee-funnel-step">
+          <span class="nt-ee-count">{{ a2c.activists | default(0) }}</span>
+          <span class="nt-role nt-role-activist">🎧 <span data-i18n="dashboard.nt.activists">{{ _('dashboard.nt.activists') }}</span></span>
+        </div>
+        <div class="nt-ee-arrow" aria-hidden="true">▼</div>
+        <div class="nt-ee-funnel-step">
+          <span class="nt-ee-count">{{ a2c.creators_rewarded | default(0) }}</span>
+          <span class="nt-role nt-role-creator">🎼 <span data-i18n="dashboard.nt.creators_rewarded">{{ _('dashboard.nt.creators_rewarded') }}</span></span>
+        </div>
+        <p class="nt-ee-efficiency">
+          <strong>CEI {{ a2c.cei_pct | default(0) }}%</strong>
+          <small>· {{ a2c.activists_per_rewarded_creator | default(0) }} activists per rewarded creator</small>
+        </p>
+        <p class="nt-ee-efficiency nt-ee-efficiency-sub">
+          Contributor efficiency <strong>{{ a2c.contributor_efficiency_pct | default(0) }}%</strong>
+          <small>({{ a2c.contributors_rewarded | default(0) }} <span data-i18n="dashboard.nt.contributors_rewarded">{{ _('dashboard.nt.contributors_rewarded') }}</span>)</small>
+        </p>
+        <div class="nt-ee-per100">
+          <h4 data-i18n="dashboard.nt.per_100_activists">{{ _('dashboard.nt.per_100_activists') }}</h4>
+          <ul class="nt-kv nt-kv-compact">
+            <li><span data-i18n="dashboard.nt.creators_rewarded">{{ _('dashboard.nt.creators_rewarded') }}</span><strong>{{ (a2c.per_100_activists or {}).get('creators_rewarded', 0) }}</strong></li>
+            <li><span data-i18n="dashboard.nt.contributors_rewarded">{{ _('dashboard.nt.contributors_rewarded') }}</span><strong>{{ (a2c.per_100_activists or {}).get('contributors_rewarded', 0) }}</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nt-ee-flow">
+        <h4>🌊 <span data-i18n="dashboard.nt.resource_flow_chart">{{ _('dashboard.nt.resource_flow_chart') }}</span></h4>
+        {% for layer in flow.layers or [] %}
+        <div class="nt-ee-flow-row">
+          <span class="nt-ee-flow-label">{{ layer.label }}</span>
+          <span class="nt-ee-flow-bar" aria-hidden="true">{% for i in range(layer.bar|default(0)|int) %}█{% endfor %}{% for i in range((flow.bar_width|default(22)) - (layer.bar|default(0)|int)) %}░{% endfor %}</span>
+          <span class="nt-ee-flow-val">
+            {% if layer.unit == 'h' %}{{ layer.value }}{{ layer.unit }}
+            {% else %}{{ "%.6f"|format(layer.value) }} {{ layer.unit }}{% endif %}
+          </span>
+        </div>
+        {% if not loop.last %}<div class="nt-ee-flow-arrow">↓</div>{% endif %}
+        {% else %}
+        <p class="nt-muted" data-i18n="dashboard.nt.flow_pending">{{ _('dashboard.nt.flow_pending') }}</p>
+        {% endfor %}
+      </div>
+
+      <div class="nt-ee-health">
+        <h4>🌡️ <span data-i18n="dashboard.nt.ecosystem_health">{{ _('dashboard.nt.ecosystem_health') }}</span></h4>
+        <div class="nt-ee-health-bar" aria-hidden="true">{% set hb = ehi.bar|default(0)|int %}{% for i in range(hb) %}█{% endfor %}{% for i in range(10 - hb) %}░{% endfor %}</div>
+        <p class="nt-ee-health-pct"><strong>{{ ehi.index_pct | default(0) }}%</strong></p>
+        {% if ehi.components %}
+        <ul class="nt-kv nt-kv-compact nt-ee-health-components">
+          <li><span><span data-i18n="network_terminal_panel.activist_participation">{{ _('network_terminal_panel.activist_participation') }}</span></span><strong>{{ ehi.components.activist_participation | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.creator_efficiency">{{ _('network_terminal_panel.creator_efficiency') }}</span></span><strong>{{ ehi.components.creator_efficiency | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.contributor_activity">{{ _('network_terminal_panel.contributor_activity') }}</span></span><strong>{{ ehi.components.contributor_activity | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.social_engagement">{{ _('network_terminal_panel.social_engagement') }}</span></span><strong>{{ ehi.components.social_engagement | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.resource_circulation">{{ _('network_terminal_panel.resource_circulation') }}</span></span><strong>{{ ehi.components.resource_circulation | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.fuel_stability">{{ _('network_terminal_panel.fuel_stability') }}</span></span><strong>{{ ehi.components.fuel_stability | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.gas_balance">{{ _('network_terminal_panel.gas_balance') }}</span></span><strong>{{ ehi.components.gas_balance | default(0) }}</strong></li>
+        </ul>
+        {% endif %}
+      </div>
+
+      <div class="nt-ee-circular">
+        <h4>🔄 <span data-i18n="dashboard.nt.circular_economy">{{ _('dashboard.nt.circular_economy') }}</span></h4>
+        <div class="nt-ee-cycle" aria-hidden="true">
+          <span class="nt-ee-node nt-ee-node-contributors" data-i18n="dashboard.nt.contributors">{{ _('dashboard.nt.contributors') }}</span>
+          <span class="nt-ee-node nt-ee-node-activists" data-i18n="dashboard.nt.activists">{{ _('dashboard.nt.activists') }}</span>
+          <span class="nt-ee-node nt-ee-node-creators" data-i18n="dashboard.nt.creators">{{ _('dashboard.nt.creators') }}</span>
+          <span class="nt-ee-node nt-ee-node-chain"><span data-i18n="network_terminal_panel.musicchain">{{ _('network_terminal_panel.musicchain') }}</span></span>
+        </div>
+        <ul class="nt-kv nt-kv-compact">
+          {% for edge in circular.flows or [] %}
+          <li>
+            <span>{{ edge.from }} → {{ edge.to }}</span>
+            <strong title="{{ edge.metric }}">{{ "%.0f"|format((edge.strength|default(0)) * 100) }}%</strong>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="nt-ee-scatter-wrap">
+        <h4>📈 <span data-i18n="dashboard.nt.creator_scatter">{{ _('dashboard.nt.creator_scatter') }}</span></h4>
+        <p class="nt-hint" data-i18n="dashboard.nt.scatter_axes">{{ _('dashboard.nt.scatter_axes') }}</p>
+        <canvas id="nt-creator-efficiency-scatter" width="480" height="280" role="img" aria-label="Creator efficiency scatter plot"></canvas>
+        <ul class="nt-ee-scatter-legend">
+          <li><span class="nt-ee-dot nt-ee-dot-healthy"></span> <span data-i18n="dashboard.nt.scatter_healthy">{{ _('dashboard.nt.scatter_healthy') }}</span></li>
+          <li><span class="nt-ee-dot nt-ee-dot-niche"></span> <span data-i18n="dashboard.nt.scatter_niche">{{ _('dashboard.nt.scatter_niche') }}</span></li>
+          <li><span class="nt-ee-dot nt-ee-dot-under"></span> <span data-i18n="dashboard.nt.scatter_under">{{ _('dashboard.nt.scatter_under') }}</span></li>
+          <li><span class="nt-ee-dot nt-ee-dot-emerging"></span> <span data-i18n="dashboard.nt.scatter_emerging">{{ _('dashboard.nt.scatter_emerging') }}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="nt-panel nt-panel-wide nt-identity-chain">
+    <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.identity_state">{{ _('dashboard.nt.identity_state') }}</span> <small data-i18n="dashboard.nt.consensus_layer">{{ _('dashboard.nt.consensus_layer') }}</small></h3>
+    <div class="nt-identity-grid">
+      <ul class="nt-kv">
+        <li><span>🎨 <span data-i18n="dashboard.nt.creators">{{ _('dashboard.nt.creators') }}</span></span><strong>{{ idc.creators | default(0) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.verified">{{ _('network_terminal_panel.verified') }}</span></span><strong>{{ idc.verified | default(0) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.emerging">{{ _('network_terminal_panel.emerging') }}</span></span><strong>{{ idc.emerging | default(0) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.unverified">{{ _('network_terminal_panel.unverified') }}</span></span><strong>{{ idc.unverified | default(0) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.disputed">{{ _('network_terminal_panel.disputed') }}</span></span><strong>{{ idc.disputed | default(0) }}</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.authenticity">{{ _('network_terminal_panel.authenticity') }}</span></span><strong>{{ idc.authenticity_pct | default(0) }}%</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.identity_pressure">{{ _('network_terminal_panel.identity_pressure') }}</span></span><strong>{{ idc.identity_pressure_pct | default(0) }}%</strong></li>
+        <li><span><span data-i18n="network_terminal_panel.trust_density">{{ _('network_terminal_panel.trust_density') }}</span></span><strong>{{ idc.trust_density_pct | default(0) }}%</strong></li>
+      </ul>
+      <div class="nt-identity-proofs">
+        <h4 data-i18n="dashboard.nt.identity_proofs">{{ _('dashboard.nt.identity_proofs') }}</h4>
+        <ul class="nt-kv nt-kv-compact">
+          <li><span><span data-i18n="network_terminal_panel.website">{{ _('network_terminal_panel.website') }}</span></span><strong>{{ idc_proofs.website | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.social">{{ _('network_terminal_panel.social') }}</span></span><strong>{{ idc_proofs.social | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.community">{{ _('network_terminal_panel.community') }}</span></span><strong>{{ idc_proofs.community | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.signature">{{ _('network_terminal_panel.signature') }}</span></span><strong>{{ idc_proofs.signature | default(0) }}</strong></li>
+          <li><span><span data-i18n="network_terminal_panel.track_claims">{{ _('network_terminal_panel.track_claims') }}</span></span><strong>{{ idc_proofs.claims | default(0) }}</strong></li>
+        </ul>
+      </div>
+    </div>
+    {% if idc.top_verified_creators %}
+    <div class="nt-identity-top">
+      <h4><span data-i18n="dashboard.nt.top_verified">{{ _('dashboard.nt.top_verified') }}</span> <small data-i18n="dashboard.nt.evidence_score">{{ _('dashboard.nt.evidence_score') }}</small></h4>
+      <ol class="nt-leaderboard nt-identity-bars">
+        {% for c in idc.top_verified_creators %}
+        <li>
+          <span class="nt-rank">{{ c.badge | default('⚪') }} #{{ c.rank }}</span>
+          <a href="/user/{{ c.username }}" class="nt-creator-name">{{ c.username }}</a>
+          <span class="nt-bar-track nt-bar-evidence" aria-hidden="true">{% set bw = ([0, c.bar|default(0)|int, 14]|sort)[1] %}{% for i in range(bw) %}█{% endfor %}{% for i in range(14 - bw) %}░{% endfor %}</span>
+          <span class="nt-bar-pct">{{ "%.1f"|format(c.evidence_score | default(0)) }}%</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% else %}
+    <p class="nt-muted" data-i18n="dashboard.nt.no_identity">{{ _('dashboard.nt.no_identity') }}</p>
+    {% endif %}
+    <p class="nt-hint">{{ idc.philosophy | default('Evidence score — not pay-to-badge.') }}</p>
+    <p class="nt-hint nt-identity-api">API: <code>/api/identity/me</code> · <code>/api/identity/claim</code> · <code>/api/identity/proof/website</code></p>
+  </div>
+
+  <div class="nt-panel nt-panel-heartbeat nt-panel-wide">
+    <h3 class="nt-panel-title"><span data-i18n="dashboard.nt.recent_triad_activity">{{ _('dashboard.nt.recent_triad_activity') }}</span> <small data-i18n="dashboard.nt.network_heartbeat">{{ _('dashboard.nt.network_heartbeat') }}</small></h3>
+    {% if activity %}
+    <ul class="nt-heartbeat">
+      {% for evt in activity %}
+      <li class="nt-heartbeat-item nt-heartbeat-{{ evt.role | default('activist') }}">
+        <span class="nt-heartbeat-time">{% if evt.at %}{{ evt.at[:16]|replace('T', ' ') }}{% endif %}</span>
+        <span class="nt-heartbeat-label">
+          {% if evt.track_id and evt.username %}
+          <a href="/user/{{ evt.username }}" class="nt-creator-name">{{ evt.username }}</a>
+          {{ evt.verb }}
+          {% if evt.track_title %}
+          <a href="/track/{{ evt.track_id }}/{{ evt.track_title|default('track') }}" class="nt-track-link">{{ evt.track_title }}</a>
+          {% else %}
+          Track #{{ evt.track_id }}
+          {% endif %}
+          {% elif evt.target_username and evt.username %}
+          <a href="/user/{{ evt.username }}" class="nt-creator-name">{{ evt.username }}</a>
+          {{ evt.verb }}
+          <a href="/user/{{ evt.target_username }}" class="nt-creator-name">{{ evt.target_username }}</a>
+          {% else %}
+          {{ evt.label }}
+          {% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="nt-muted" data-i18n="dashboard.nt.no_triad_activity">{{ _('dashboard.nt.no_triad_activity') }}</p>
+    {% endif %}
+  </div>
+
+  <div class="nt-links">
+    <a href="{{ mc_mobile_url('/seed-a-node') if mc_mobile_url is defined else '/seed-a-node' }}" data-i18n="dashboard.nt.link_seed">{{ _('dashboard.nt.link_seed') }}</a>
+    · <a href="{{ mc_mobile_url('/trackblockchain') if mc_mobile_url is defined else '/trackblockchain' }}" data-i18n="dashboard.nt.link_track_blockchain">{{ _('dashboard.nt.link_track_blockchain') }}</a>
+    · <a href="{{ mc_mobile_url('/live-313') if mc_mobile_url is defined else '/live-313' }}" data-i18n="dashboard.nt.link_live_313">{{ _('dashboard.nt.link_live_313') }}</a>
+    · <a href="{{ mc_mobile_url('/in-depth-score-board') if mc_mobile_url is defined else '/in-depth-score-board' }}" data-i18n="dashboard.nt.link_i3oard">{{ _('dashboard.nt.link_i3oard') }}</a>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/economic_efficiency.js') }}"></script>

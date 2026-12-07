@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}error{% endblock %}
+
+{% block content %}
+<h1>{{ error_code }} — <span data-i18n="error.generic">{{ _('error.generic') }}</span></h1>
+<img src="/static/img/404.jpeg" alt="{{ error_code }}" title="{{ error_code }}" class="PNF"/>
+<p>
+  <span data-i18n="error.generic">{{ _('error.generic') }}</span>
+  <a href="{{ url_for('index') }}">MusicChain Quick</a>.
+</p>
+{% endblock %}

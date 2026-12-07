@@ -1,0 +1,21 @@
+{# Signup freebie walkthrough — modal while freebies not yet transferred. #}
+<div id="freebie-tutorial-overlay" class="freebie-tutorial-overlay" hidden
+     data-status-url="{{ url_for(freebie_status_endpoint) }}"
+     data-transfer-url="{{ url_for('cash_claim.transfer_freebies_api') }}"
+     data-cash-url="{{ url_for('cash_claim.cash_page') }}"
+     {% if show_freebie_tutorial %}data-show-on-load="true"{% endif %}
+     data-initial-freebies='{{ freebie_tutorial_snapshot | tojson }}'>
+  <div class="freebie-tutorial-card" role="dialog" aria-labelledby="freebie-tutorial-title" aria-modal="true">
+    <div class="freebie-tutorial-progress" id="freebie-tutorial-progress" aria-hidden="true">
+      <span class="freebie-tutorial-dot is-active"></span>
+      <span class="freebie-tutorial-dot"></span>
+      <span class="freebie-tutorial-dot"></span>
+    </div>
+    <h2 id="freebie-tutorial-title"></h2>
+    <p id="freebie-tutorial-body"></p>
+    <ul id="freebie-tutorial-list" class="freebie-tutorial-list" hidden></ul>
+    <div class="freebie-tutorial-actions" id="freebie-tutorial-actions"></div>
+  </div>
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/freebie_tutorial.css') }}?v=20260702a">
+<script src="{{ url_for('static', filename='js/freebie_tutorial.js') }}?v=20260702a" defer></script>

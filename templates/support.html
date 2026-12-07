@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}support{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="support">🙋💬🆘🤝 <span data-i18n="support.support">{{ _('support.support') }}</span> 🤝🆘💬🙋</h1>
+    </br>
+    <p><span data-i18n="support.welcome_to_the_musicchain_support_page_here_you_can_find">{{ _('support.welcome_to_the_musicchain_support_page_here_you_can_find') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_faq">{{ _('support.heading_faq') }}</span></h3>
+    <p><span data-i18n="support.we_have_compiled_answers_to_some_of_the_most_common_ques">{{ _('support.we_have_compiled_answers_to_some_of_the_most_common_ques') }}</span> <a href="{{ url_for('faqs.faqs') }}"><span data-i18n="support.faq_page">{{ _('support.faq_page') }}</span></a> <span data-i18n="support.for_more_details">{{ _('support.for_more_details') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_getting_started">{{ _('support.heading_getting_started') }}</span></h3>
+    <p><span data-i18n="support.new_to_musicchain_follow_these_steps_to_get_started">{{ _('support.new_to_musicchain_follow_these_steps_to_get_started') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.create_a_wallet">{{ _('support.create_a_wallet') }}</span></strong><span data-i18n="support.use_a_supported_wallet_provider_to_create_your_decentral">{{ _('support.use_a_supported_wallet_provider_to_create_your_decentral') }}</span></li>
+        <li><strong><span data-i18n="support.upload_your_music">{{ _('support.upload_your_music') }}</span></strong><span data-i18n="support.start_uploading_your_tracks_and_get_them_ready_for_shari">{{ _('support.start_uploading_your_tracks_and_get_them_ready_for_shari') }}</span></li>
+        <li><strong><span data-i18n="support.explore_the_platform">{{ _('support.explore_the_platform') }}</span></strong><span data-i18n="support.discover_new_music_interact_with_artists_and_engage_with">{{ _('support.discover_new_music_interact_with_artists_and_engage_with') }}</span></li>
+    </ul>
+    <p><span data-i18n="support.for_more_detailed_guidance_please_refer_to_our">{{ _('support.for_more_detailed_guidance_please_refer_to_our') }}</span> <a href="/getting-started"><span data-i18n="support.getting_started_guide">{{ _('support.getting_started_guide') }}</span></a>.</p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_contact">{{ _('support.heading_contact') }}</span></h3>
+    <p><span data-i18n="support.if_you_need_assistance_or_have_any_issues_our_support_te">{{ _('support.if_you_need_assistance_or_have_any_issues_our_support_te') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.email_support">{{ _('support.email_support') }}</span></strong> <a href="mailto:support@musicchaini3.com"><span data-i18n="support.support_musicchaini3_com">{{ _('support.support_musicchaini3_com') }}</span></a><span data-i18n="support.general_inquiries_technical_support_account_issues_and">{{ _('support.general_inquiries_technical_support_account_issues_and') }}</span></li>
+        <li><strong><span data-i18n="support.newsletter">{{ _('support.newsletter') }}</span></strong> <span data-i18n="support.platform_updates_are_sent_from">{{ _('support.platform_updates_are_sent_from') }}</span> <a href="mailto:newsletter@musicchaini3.com"><span data-i18n="support.newsletter_musicchaini3_com">{{ _('support.newsletter_musicchaini3_com') }}</span></a> <span data-i18n="support.when_you_opt_in_blog">{{ _('support.when_you_opt_in_blog') }}</span> <a href="{{ url_for('notifications.notification_settings') }}"><span data-i18n="support.notification_settings">{{ _('support.notification_settings') }}</span></a><span data-i18n="support.unsubscribe_anytime_via_the_link_in_each_newsletter_ema">{{ _('support.unsubscribe_anytime_via_the_link_in_each_newsletter_ema') }}</span></li>
+        <li><strong><span data-i18n="support.live_chat">{{ _('support.live_chat') }}</span></strong><span data-i18n="support.use_the_live_chat_feature_on_our_website_for_instant_sup">{{ _('support.use_the_live_chat_feature_on_our_website_for_instant_sup') }}</span></li>
+        <li><strong><span data-i18n="support.community_forums">{{ _('support.community_forums') }}</span></strong> <span data-i18n="support.join_the_community_discussion_on_our">{{ _('support.join_the_community_discussion_on_our') }}</span> <a href="https://forum.musicchain.com" target="_blank" rel="noopener"><span data-i18n="support.musicchain_forums">{{ _('support.musicchain_forums') }}</span></a> <span data-i18n="support.for_peer_to_peer_support_and_help_from_other_users">{{ _('support.for_peer_to_peer_support_and_help_from_other_users') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_troubleshooting">{{ _('support.heading_troubleshooting') }}</span></h3>
+    <p><span data-i18n="support.if_you_re_facing_any_issues_with_musicchain_here_are_a_f">{{ _('support.if_you_re_facing_any_issues_with_musicchain_here_are_a_f') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.can_t_upload_my_music">{{ _('support.can_t_upload_my_music') }}</span></strong> <span data-i18n="support.make_sure_your_file_format_is_supported_e_g_mp3_wav_and">{{ _('support.make_sure_your_file_format_is_supported_e_g_mp3_wav_and') }}</span> <a href="{{ url_for('upload_track', username=user.username) }}" class="btnbtn-primary Nav-1-Link"><span data-i18n="support.upload">{{ _('support.upload') }}</span></a>.</li>
+        <li><strong><span data-i18n="support.wallet_connection_issues">{{ _('support.wallet_connection_issues') }}</span></strong><span data-i18n="support.ensure_your_wallet_is_correctly_connected_and_try_refres">{{ _('support.ensure_your_wallet_is_correctly_connected_and_try_refres') }}</span></li>
+        <li><strong><span data-i18n="support.blockchain_transaction_delays">{{ _('support.blockchain_transaction_delays') }}</span></strong><span data-i18n="support.blockchain_transactions_can_sometimes_experience_delays">{{ _('support.blockchain_transactions_can_sometimes_experience_delays') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_bug_report">{{ _('support.heading_bug_report') }}</span></h3>
+    <p><span data-i18n="support.if_you_encounter_any_bugs_or_technical_issues_please_rep">{{ _('support.if_you_encounter_any_bugs_or_technical_issues_please_rep') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.github_issues">{{ _('support.github_issues') }}</span></strong>: <span data-i18n="support.visit_our">{{ _('support.visit_our') }}</span> <a href="https://github.com/I3lackout/MusicChainIThree/issues" target="_blank" rel="noopener"><span data-i18n="support.github_issues">{{ _('support.github_issues') }}</span></a><span data-i18n="support.page_to_report_bugs_or_suggest_improvements">{{ _('support.page_to_report_bugs_or_suggest_improvements') }}</span></li>
+        <li><strong><span data-i18n="support.email_support">{{ _('support.email_support') }}</span></strong> <span data-i18n="support.you_can_also_email">{{ _('support.you_can_also_email') }}</span> <a href="mailto:support@musicchaini3.com"><span data-i18n="support.support_musicchaini3_com">{{ _('support.support_musicchaini3_com') }}</span></a><span data-i18n="support.with_a_description_of_the_issue_and_we_will_investigate">{{ _('support.with_a_description_of_the_issue_and_we_will_investigate') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_community">{{ _('support.heading_community') }}</span></h3>
+    <p><span data-i18n="support.if_you_prefer_to_get_help_from_the_musicchain_community">{{ _('support.if_you_prefer_to_get_help_from_the_musicchain_community') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.discord">{{ _('support.discord') }}</span></strong> <span data-i18n="support.join_our_official">{{ _('support.join_our_official') }}</span> <a href="https://discord.gg/Eqpu63UK9D" target="_blank" rel="noopener"><span data-i18n="support.discord_server">{{ _('support.discord_server') }}</span></a><span data-i18n="support.to_chat_with_other_users_and_get_support">{{ _('support.to_chat_with_other_users_and_get_support') }}</span></li>
+        <li><strong><span data-i18n="support.reddit">{{ _('support.reddit') }}</span></strong> <span data-i18n="support.ask_questions_and_find_answers_in_our">{{ _('support.ask_questions_and_find_answers_in_our') }}</span> <a href="https://reddit.com/r/musicchain" target="_blank" rel="noopener"><span data-i18n="support.reddit_community">{{ _('support.reddit_community') }}</span></a>.</li>
+        <li><strong><span data-i18n="support.x">{{ _('support.x') }}</span></strong> <span data-i18n="support.follow_us_on">{{ _('support.follow_us_on') }}</span> <a href="https://X.com/musicchain" target="_blank" rel="noopener">X</a> <span data-i18n="support.for_updates_and_support_announcements">{{ _('support.for_updates_and_support_announcements') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_status">{{ _('support.heading_status') }}</span></h3>
+    <p><span data-i18n="support.for_updates_on_any_ongoing_issues_with_the_platform_such">{{ _('support.for_updates_on_any_ongoing_issues_with_the_platform_such') }}</span> <a href="/status"><span data-i18n="support.musicchain_system_status">{{ _('support.musicchain_system_status') }}</span></a> <span data-i18n="support.page">{{ _('support.page') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="support.heading_feedback">{{ _('support.heading_feedback') }}</span></h3>
+    <p><span data-i18n="support.your_feedback_is_invaluable_to_us_if_you_have_any_sugges">{{ _('support.your_feedback_is_invaluable_to_us_if_you_have_any_sugges') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="support.submit_a_feature_request">{{ _('support.submit_a_feature_request') }}</span></strong> <span data-i18n="support.visit_our">{{ _('support.visit_our') }}</span><a href="{{ url_for('feature_request') }}" target="_blank"><span data-i18n="support.feature_requests_page">{{ _('support.feature_requests_page') }}</span></a> <span data-i18n="support.to_submit_your_ideas">{{ _('support.to_submit_your_ideas') }}</span></li>
+        <li><strong><span data-i18n="support.join_the_discussion">{{ _('support.join_the_discussion') }}</span></strong> <span data-i18n="support.share_your_thoughts_with_the_community_on_our">{{ _('support.share_your_thoughts_with_the_community_on_our') }}</span> <a href="https://forum.musicchain.com" target="_blank" rel="noopener"><span data-i18n="support.community_forum">{{ _('support.community_forum') }}</span></a>.</li>
+    </ul>
+
+</div>
+{% endblock %}

@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_analytics{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_discovery_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Create" title="Live-Session-Create" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_active_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Live-Session-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_create_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2 class="mb-3"><span data-i18n="live_session_analytics.musicchain_live_session_analytics">{{ _('live_session_analytics.musicchain_live_session_analytics') }}</span></h2>
+  <br>
+  
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title text-primary">24</h5>
+          <p class="card-text"><span data-i18n="live_session_analytics.total_sessions">{{ _('live_session_analytics.total_sessions') }}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title text-success">1,234</h5>
+          <p class="card-text"><span data-i18n="live_session_analytics.total_viewers">{{ _('live_session_analytics.total_viewers') }}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title text-info">456</h5>
+          <p class="card-text"><span data-i18n="live_session_analytics.chat_messages">{{ _('live_session_analytics.chat_messages') }}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title text-warning">89 McCC</h5>
+          <p class="card-text"><span data-i18n="live_session_analytics.total_tips">{{ _('live_session_analytics.total_tips') }}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.viewer_engagement_over_time">{{ _('live_session_analytics.viewer_engagement_over_time') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <canvas id="viewerChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.revenue_breakdown">{{ _('live_session_analytics.revenue_breakdown') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <canvas id="revenueChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.popular_genres">{{ _('live_session_analytics.popular_genres') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <canvas id="genreChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.top_sessions">{{ _('live_session_analytics.top_sessions') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <div class="session-ranking">
+            <div class="rank-item">
+              <span class="rank">1</span>
+              <span class="title"><span data-i18n="live_session_analytics.acoustic_evening">{{ _('live_session_analytics.acoustic_evening') }}</span></span>
+              <span class="views"><span data-i18n="live_session_analytics.234_viewers">{{ _('live_session_analytics.234_viewers') }}</span></span>
+            </div>
+            <div class="rank-item">
+              <span class="rank">2</span>
+              <span class="title"><span data-i18n="live_session_analytics.dj_mix_friday">{{ _('live_session_analytics.dj_mix_friday') }}</span></span>
+              <span class="views"><span data-i18n="live_session_analytics.189_viewers">{{ _('live_session_analytics.189_viewers') }}</span></span>
+            </div>
+            <div class="rank-item">
+              <span class="rank">3</span>
+              <span class="title"><span data-i18n="live_session_analytics.rock_session">{{ _('live_session_analytics.rock_session') }}</span></span>
+              <span class="views"><span data-i18n="live_session_analytics.156_viewers">{{ _('live_session_analytics.156_viewers') }}</span></span>
+            </div>
+            <div class="rank-item">
+              <span class="rank">4</span>
+              <span class="title"><span data-i18n="live_session_analytics.jazz_night">{{ _('live_session_analytics.jazz_night') }}</span></span>
+              <span class="views"><span data-i18n="live_session_analytics.134_viewers">{{ _('live_session_analytics.134_viewers') }}</span></span>
+            </div>
+            <div class="rank-item">
+              <span class="rank">5</span>
+              <span class="title"><span data-i18n="live_session_analytics.tutorial_tuesday">{{ _('live_session_analytics.tutorial_tuesday') }}</span></span>
+              <span class="views"><span data-i18n="live_session_analytics.98_viewers">{{ _('live_session_analytics.98_viewers') }}</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.session_stats">{{ _('live_session_analytics.session_stats') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <div class="stat-item">
+            <strong><span data-i18n="live_session_analytics.avg_duration">{{ _('live_session_analytics.avg_duration') }}</span></strong> 2h 15m
+          </div>
+          <div class="stat-item">
+            <strong><span data-i18n="live_session_analytics.avg_viewers">{{ _('live_session_analytics.avg_viewers') }}</span></strong> 51
+          </div>
+          <div class="stat-item">
+            <strong><span data-i18n="live_session_analytics.peak_viewers">{{ _('live_session_analytics.peak_viewers') }}</span></strong> 234
+          </div>
+          <div class="stat-item">
+            <strong><span data-i18n="live_session_analytics.engagement_rate">{{ _('live_session_analytics.engagement_rate') }}</span></strong> 78%
+          </div>
+          <div class="stat-item">
+            <strong><span data-i18n="live_session_analytics.return_rate">{{ _('live_session_analytics.return_rate') }}</span></strong> 65%
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.goals_progress">{{ _('live_session_analytics.goals_progress') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <div class="goal-item">
+            <div class="d-flex justify-content-between">
+              <span><span data-i18n="live_session_analytics.monthly_viewers">{{ _('live_session_analytics.monthly_viewers') }}</span></span>
+              <span>1,234 / 2,000</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 62%"></div>
+            </div>
+          </div>
+          <div class="goal-item mt-3">
+            <div class="d-flex justify-content-between">
+              <span><span data-i18n="live_session_analytics.monthly_tips">{{ _('live_session_analytics.monthly_tips') }}</span></span>
+              <span><span data-i18n="live_session_analytics.89_150_mccc">{{ _('live_session_analytics.89_150_mccc') }}</span></span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-warning" style="width: 59%"></div>
+            </div>
+          </div>
+          <div class="goal-item mt-3">
+            <div class="d-flex justify-content-between">
+              <span><span data-i18n="live_session_analytics.session_count">{{ _('live_session_analytics.session_count') }}</span></span>
+              <span>24 / 30</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-success" style="width: 80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_analytics.recent_sessions">{{ _('live_session_analytics.recent_sessions') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th><span data-i18n="live_session_analytics.date">{{ _('live_session_analytics.date') }}</span></th>
+                  <th><span data-i18n="live_session_analytics.title">{{ _('live_session_analytics.title') }}</span></th>
+                  <th><span data-i18n="live_session_analytics.duration">{{ _('live_session_analytics.duration') }}</span></th>
+                  <th><span data-i18n="live_session_analytics.viewers">{{ _('live_session_analytics.viewers') }}</span></th>
+                  <th><span data-i18n="live_session_analytics.tips">{{ _('live_session_analytics.tips') }}</span></th>
+                  <th><span data-i18n="live_session_analytics.engagement">{{ _('live_session_analytics.engagement') }}</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2026-01-30</td>
+                  <td><span data-i18n="live_session_analytics.acoustic_evening">{{ _('live_session_analytics.acoustic_evening') }}</span></td>
+                  <td><span data-i18n="live_session_analytics.2h_30m">{{ _('live_session_analytics.2h_30m') }}</span></td>
+                  <td>234</td>
+                  <td><span data-i18n="live_session_analytics.15_mccc">{{ _('live_session_analytics.15_mccc') }}</span></td>
+                  <td>85%</td>
+                </tr>
+                <tr>
+                  <td>2026-01-29</td>
+                  <td><span data-i18n="live_session_analytics.dj_mix_friday">{{ _('live_session_analytics.dj_mix_friday') }}</span></td>
+                  <td><span data-i18n="live_session_analytics.3h_15m">{{ _('live_session_analytics.3h_15m') }}</span></td>
+                  <td>189</td>
+                  <td><span data-i18n="live_session_analytics.22_mccc">{{ _('live_session_analytics.22_mccc') }}</span></td>
+                  <td>78%</td>
+                </tr>
+                <tr>
+                  <td>2026-01-28</td>
+                  <td><span data-i18n="live_session_analytics.rock_session">{{ _('live_session_analytics.rock_session') }}</span></td>
+                  <td><span data-i18n="live_session_analytics.1h_45m">{{ _('live_session_analytics.1h_45m') }}</span></td>
+                  <td>156</td>
+                  <td><span data-i18n="live_session_analytics.12_mccc">{{ _('live_session_analytics.12_mccc') }}</span></td>
+                  <td>72%</td>
+                </tr>
+                <tr>
+                  <td>2026-01-27</td>
+                  <td><span data-i18n="live_session_analytics.jazz_night">{{ _('live_session_analytics.jazz_night') }}</span></td>
+                  <td><span data-i18n="live_session_analytics.2h_00m">{{ _('live_session_analytics.2h_00m') }}</span></td>
+                  <td>134</td>
+                  <td><span data-i18n="live_session_analytics.18_mccc">{{ _('live_session_analytics.18_mccc') }}</span></td>
+                  <td>68%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script>
+// Viewer Engagement Chart
+const viewerCtx = document.getElementById('viewerChart').getContext('2d');
+new Chart(viewerCtx, {
+    type: 'line',
+    data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+            label: 'Viewers',
+            data: [45, 52, 48, 65, 78, 90, 85],
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+
+// Revenue Breakdown Chart
+const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+new Chart(revenueCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Tips', 'Super Likes', 'Virtual Gifts', 'Track Sales'],
+        datasets: [{
+            data: [45, 25, 20, 10],
+            backgroundColor: ['#28a745', '#ffc107', '#17a2b8', '#6f42c1']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+// Popular Genres Chart
+const genreCtx = document.getElementById('genreChart').getContext('2d');
+new Chart(genreCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Rock', 'Pop', 'Electronic', 'Jazz', 'Acoustic'],
+        datasets: [{
+            label: 'Sessions',
+            data: [8, 6, 5, 3, 2],
+            backgroundColor: '#007bff'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+
+<style>
+.session-ranking .rank-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.session-ranking .rank {
+    background-color: #007bff;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.session-ranking .title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.session-ranking .views {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.stat-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.goal-item .progress {
+    height: 8px;
+    margin-top: 5px;
+}
+
+.card {
+    border: 1px solid #007bff;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: #007bff;
+    color: white;
+    border-bottom: none;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% set fp = (tfps_by_track | default({})).get(track.id) %}
+{% if fp %}
+<details class="track-thermo-field">
+    <summary>🌌 TFPS (Field Pressure)</summary>
+    <ul>
+        {% include 'partials/tfps_metrics.html' %}
+    </ul>
+</details>
+{% endif %}

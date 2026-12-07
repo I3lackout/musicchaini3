@@ -1,0 +1,25 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="onchain-card">
+    <h2><span data-i18n="governance.governance">{{ _('governance.governance') }}</span></h2>
+    <p><span data-i18n="governance.blockchain_governance_and_proposal_information">{{ _('governance.blockchain_governance_and_proposal_information') }}</span></p>
+    
+    <div class="governance-stats">
+        <h3><span data-i18n="governance.governance_statistics">{{ _('governance.governance_statistics') }}</span></h3>
+        <p><span data-i18n="governance.active_proposals_3">{{ _('governance.active_proposals_3') }}</span></p>
+        <p><span data-i18n="governance.total_proposals_45">{{ _('governance.total_proposals_45') }}</span></p>
+        <p><span data-i18n="governance.participation_rate_67">{{ _('governance.participation_rate_67') }}</span></p>
+    </div>
+    
+    <div class="active-proposals">
+        <h3><span data-i18n="governance.active_proposals">{{ _('governance.active_proposals') }}</span></h3>
+        <ul>
+            <li><span data-i18n="governance.proposal_45_increase_block_rewards">{{ _('governance.proposal_45_increase_block_rewards') }}</span></li>
+            <li><span data-i18n="governance.proposal_44_add_new_token_type">{{ _('governance.proposal_44_add_new_token_type') }}</span></li>
+            <li><span data-i18n="governance.proposal_43_update_governance_rules">{{ _('governance.proposal_43_update_governance_rules') }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

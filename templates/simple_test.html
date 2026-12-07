@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple KI Test</title>
+    <link rel="stylesheet" href="/static/css/ki_search.css">
+</head>
+<body>
+    <h1>Simple KI Search Test</h1>
+    <p>Open browser console to see debug info</p>
+    <p>Press Ctrl+Space to test search</p>
+    
+    <script>
+        console.log('Page loaded, about to load KI search...');
+        
+        // Test API endpoints first
+        fetch('/api/ki-index/blockchain')
+            .then(r => r.json())
+            .then(data => {
+                console.log('Blockchain API test:', data.items.length, 'items');
+                console.log('Sample item:', data.items[0]);
+            })
+            .catch(err => console.error('Blockchain API error:', err));
+            
+        fetch('/api/ki-index/live')
+            .then(r => r.json())
+            .then(data => {
+                console.log('Live API test:', data.items.length, 'items');
+            })
+            .catch(err => console.error('Live API error:', err));
+    </script>
+    
+    <script src="/static/js/ki_search_v2.js"></script>
+    <script>
+        setTimeout(() => {
+            console.log('Checking if KI search loaded...');
+            console.log('window.kiSearch:', typeof window.kiSearch);
+            
+            if (window.kiSearch) {
+                console.log('KI Search found!');
+                console.log('Total items:', window.kiSearch.list.length);
+                console.log('Blockchain items:', window.kiSearch.list.filter(item => item.source === 'blockchain').length);
+                console.log('Live items:', window.kiSearch.list.filter(item => item.source === 'live').length);
+                
+                // Test search with blockchain filter
+                console.log('Testing blockchain search...');
+                window.kiSearch.performSearch('*', 'blockchain');
+            } else {
+                console.error('KI Search not found!');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

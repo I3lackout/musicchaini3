@@ -1,0 +1,139 @@
+{# Profile & Membership Visibility Settings — placed after MC-I3 Verification Code in Settings #}
+{% set _vp = visibility_prefs if (visibility_prefs is defined and visibility_prefs) else {} %}
+{% set _mode = _vp.get('general_mode', 'public_all') %}
+{% set _audiences = _vp.get('audiences', {}) %}
+{% set _roles = _vp.get('audience_roles', ['activist', 'contributor', 'creator']) %}
+{% set _keys = _vp.get('visibility_keys', ['next_tier', 'stage_xp', 'public_economics']) %}
+{% set _audience_meta = _vp.get('audience_meta', {
+  'activist': {'icon': '🎧', 'label': 'Activists', 'description': 'Community listeners & supporters who fuel tracks and interactions.'},
+  'contributor': {'icon': '🤝', 'label': 'Contributors', 'description': 'Creators who also actively listen, promote and reward other artists.'},
+  'creator': {'icon': '🎨', 'label': 'Creators', 'description': 'Track uploaders & artists building their catalog on MusicChain.'}
+}) %}
+{% set _level_meta = _vp.get('level_meta', {
+  'next_tier': {'level': 1, 'label': 'Next Tier & Upgrade Progress', 'description': 'Target next tier, progress bar %, and upgrade readiness checks.'},
+  'stage_xp': {'level': 2, 'label': 'Stage XP & Library Thermal XP', 'description': 'Stage XP numbers, Test Pilot XP bonus, and Library Blocks XP by field state.'},
+  'public_economics': {'level': 3, 'label': 'Non-Private Economics Snapshot', 'description': '13-day triad split, stage listening hours, XP mix, tier multipliers, and evolution count.'}
+}) %}
+{% set _preset_meta = _vp.get('preset_meta', {
+  'public_all': {'icon': '🌐', 'label': 'Public (All 3 Levels)', 'description': 'Show Next Tier, Stage XP & Non-Private Economics to all audiences.'},
+  'progress_xp': {'icon': '📊', 'label': 'Balanced (2 Levels)', 'description': 'Show Next Tier & Stage XP without the economics snapshot.'},
+  'next_tier_only': {'icon': '🎯', 'label': 'Next Tier Only (1 Level)', 'description': 'Show only your next membership tier goal and progress bar.'},
+  'tier_only': {'icon': '🔒', 'label': 'Tier Badge Only (Private)', 'description': 'Show only your current membership tier emblem and name.'},
+  'custom': {'icon': '🎛️', 'label': 'Custom per Audience', 'description': 'Mark or demark individually what Activists, Contributors, and Creators see.'}
+}) %}
+{% set _presets_map = _vp.get('presets', {
+  'public_all': {'next_tier': true, 'stage_xp': true, 'public_economics': true},
+  'progress_xp': {'next_tier': true, 'stage_xp': true, 'public_economics': false},
+  'next_tier_only': {'next_tier': true, 'stage_xp': false, 'public_economics': false},
+  'tier_only': {'next_tier': false, 'stage_xp': false, 'public_economics': false}
+}) %}
+
+<section
+  id="profile-visibility-settings"
+  class="creator-identity-panel pvis-panel"
+  data-api-url="/api/settings/profile-visibility"
+  aria-label="Profile and membership visibility settings"
+>
+  <div class="cid-header">
+    <span class="cid-badge" aria-hidden="true">👁️</span>
+    <div>
+      <h2 class="cid-title">Profile &amp; Membership Visibility</h2>
+      <p class="cid-sub">
+        How much do you want to show to other users? Switch a general option below or mark / demark each audience query individually.
+      </p>
+    </div>
+  </div>
+
+  <form
+    id="pvis-form"
+    method="POST"
+    action="{{ safe_url_for('profile_visibility_settings') if safe_url_for is defined else '/settings/profile-visibility' }}"
+    data-presets='{{ _presets_map | tojson }}'
+  >
+    {% if csrf_token is defined %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <input type="hidden" name="next_url" value="{{ request.path if request is defined else '/settings/creator_identity' }}#profile-visibility-settings">
+
+    <div class="pvis-section">
+      <div class="cid-token-label">1. General Visibility Option</div>
+      <div class="pvis-preset-grid" role="radiogroup" aria-label="General visibility preset">
+        {% for mode_key in ['public_all', 'progress_xp', 'next_tier_only', 'tier_only', 'custom'] %}
+        {% set pm = _preset_meta.get(mode_key, {}) %}
+        <label class="pvis-preset-card{% if _mode == mode_key %} is-selected{% endif %}" data-preset-card="{{ mode_key }}">
+          <input
+            type="radio"
+            name="general_mode"
+            value="{{ mode_key }}"
+            {% if _mode == mode_key %}checked{% endif %}
+          >
+          <span class="pvis-preset-top">
+            <span class="pvis-preset-icon" aria-hidden="true">{{ pm.get('icon', '⚙️') }}</span>
+            <strong>{{ pm.get('label', mode_key) }}</strong>
+          </span>
+          <small>{{ pm.get('description', '') }}</small>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pvis-section">
+      <div class="cid-token-label">2. Per-Audience Controls (Mark or Demark per Query)</div>
+      <p class="pvis-hint">
+        Decide separately what <strong>Activists</strong>, <strong>Contributors</strong>, and <strong>Creators</strong> see when visiting your profile. Private wallet &amp; cash balances are never included here.
+      </p>
+
+      <div class="pvis-audience-grid">
+        {% for role in _roles %}
+        {% set am = _audience_meta.get(role, {}) %}
+        {% set role_cfg = _audiences.get(role, {'next_tier': true, 'stage_xp': true, 'public_economics': true}) %}
+        <article class="pvis-audience-card" data-audience-role="{{ role }}">
+          <header class="pvis-audience-head">
+            <div>
+              <h3><span aria-hidden="true">{{ am.get('icon', '👤') }}</span> {{ am.get('label', role|title) }}</h3>
+              <p>{{ am.get('description', '') }}</p>
+            </div>
+            <div class="pvis-quick-btns">
+              <button type="button" class="cid-btn cid-btn--sm cid-btn--ghost" data-pvis-mark-all="{{ role }}">Mark all</button>
+              <button type="button" class="cid-btn cid-btn--sm cid-btn--ghost" data-pvis-demark-all="{{ role }}">Demark all</button>
+            </div>
+          </header>
+
+          <div class="pvis-checks">
+            {% for key in _keys %}
+            {% set lm = _level_meta.get(key, {}) %}
+            {% set checked = role_cfg.get(key, true) %}
+            <label class="pvis-check-item">
+              <input
+                type="checkbox"
+                name="audiences.{{ role }}.{{ key }}"
+                value="1"
+                data-pvis-role="{{ role }}"
+                data-pvis-key="{{ key }}"
+                {% if checked %}checked{% endif %}
+              >
+              <span class="pvis-check-copy">
+                <strong>
+                  <span class="pvis-level-pill">Level {{ lm.get('level', loop.index) }}</span>
+                  {{ lm.get('label', key) }}
+                </strong>
+                <small>{{ lm.get('description', '') }}</small>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pvis-actions">
+      <button type="submit" class="cid-btn cid-btn--gold pvis-save-btn">Save Visibility Settings</button>
+      {% if current_user is defined and current_user.is_authenticated %}
+      <a class="cid-btn cid-btn--ghost" href="{{ url_for('user', username=current_user.username) }}">Preview on Your Profile →</a>
+      {% endif %}
+      <span class="pvis-status" id="pvis-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='js/profile_visibility_settings.js') }}?v=1" defer></script>

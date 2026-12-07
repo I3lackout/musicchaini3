@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}membership{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/membership.css') }}">
+
+{% include 'membership/_core.html' %}
+</div>
+
+<p class="EquivaNote membership-mobile-note">
+  Full tier requirement tables are on desktop. Use <strong>Try to Upgrade Tier</strong> for your next path here.
+</p>
+{% endblock %}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KI Search Direct Test</title>
+    <link rel="stylesheet" href="/static/css/ki_search.css">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .test-button { margin: 5px; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .test-button:hover { background: #0056b3; }
+        .debug-output { background: #f8f9fa; padding: 10px; margin: 10px 0; font-family: monospace; white-space: pre-wrap; }
+        .search-demo { border: 2px solid #007bff; padding: 20px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1><span data-i18n="test_search_direct.ki_search_direct_test_page">{{ _('test_search_direct.ki_search_direct_test_page') }}</span></h1>
+    
+    <div class="test-section">
+        <h2><span data-i18n="test_search_direct.api_test">{{ _('test_search_direct.api_test') }}</span></h2>
+        <button class="test-button" onclick="testAPIs()"><span data-i18n="test_search_direct.test_api_endpoints">{{ _('test_search_direct.test_api_endpoints') }}</span></button>
+        <div id="api-results" class="debug-output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2><span data-i18n="test_search_direct.search_loading_test">{{ _('test_search_direct.search_loading_test') }}</span></h2>
+        <button class="test-button" onclick="testSearchLoading()"><span data-i18n="test_search_direct.test_search_loading">{{ _('test_search_direct.test_search_loading') }}</span></button>
+        <div id="search-loading-results" class="debug-output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2><span data-i18n="test_search_direct.direct_search_test">{{ _('test_search_direct.direct_search_test') }}</span></h2>
+        <button class="test-button" onclick="testDirectSearch()"><span data-i18n="test_search_direct.test_direct_search">{{ _('test_search_direct.test_direct_search') }}</span></button>
+        <div id="direct-search-results" class="debug-output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2><span data-i18n="test_search_direct.filter_test">{{ _('test_search_direct.filter_test') }}</span></h2>
+        <button class="test-button" onclick="testBlockchainFilter()"><span data-i18n="test_search_direct.test_blockchain_filter">{{ _('test_search_direct.test_blockchain_filter') }}</span></button>
+        <button class="test-button" onclick="testLiveFilter()"><span data-i18n="test_search_direct.test_live_filter">{{ _('test_search_direct.test_live_filter') }}</span></button>
+        <button class="test-button" onclick="testAllFilter()"><span data-i18n="test_search_direct.test_all_filter">{{ _('test_search_direct.test_all_filter') }}</span></button>
+        <button class="test-button" onclick="fixBlockchainSearch()" style="background: #28a745;"><span data-i18n="test_search_direct.fix_blockchain_search">{{ _('test_search_direct.fix_blockchain_search') }}</span></button>
+        <div id="filter-results" class="debug-output"></div>
+    </div>
+    
+    <div class="search-demo">
+        <h2><span data-i18n="test_search_direct.live_search_demo">{{ _('test_search_direct.live_search_demo') }}</span></h2>
+        <p><span data-i18n="test_search_direct.press_ctrl_space_to_open_search_or_use_the_buttons_below">{{ _('test_search_direct.press_ctrl_space_to_open_search_or_use_the_buttons_below') }}</span></p>
+        <button class="test-button" onclick="simulateSearch('*', '')"><span data-i18n="test_search_direct.search_all_empty_query">{{ _('test_search_direct.search_all_empty_query') }}</span></button>
+        <button class="test-button" onclick="simulateSearch('*', 'blockchain')"><span data-i18n="test_search_direct.search_blockchain">{{ _('test_search_direct.search_blockchain') }}</span></button>
+        <button class="test-button" onclick="simulateSearch('*', 'live')"><span data-i18n="test_search_direct.search_live">{{ _('test_search_direct.search_live') }}</span></button>
+        <button class="test-button" onclick="simulateSearch('block', 'blockchain')"><span data-i18n="test_search_direct.search_block_in_blockchain">{{ _('test_search_direct.search_block_in_blockchain') }}</span></button>
+        <div id="live-results" class="debug-output"></div>
+    </div>
+    
+    <script src="/static/js/ki_search_v2.js"></script>
+    <script>
+        let debugOutput = {};
+        
+        function updateOutput(elementId, message) {
+            const element = document.getElementById(elementId);
+            debugOutput[elementId] = (debugOutput[elementId] || '') + message + '\n';
+            element.textContent = debugOutput[elementId];
+        }
+        
+        async function testAPIs() {
+            updateOutput('api-results', 'Testing API endpoints...');
+            
+            try {
+                const [liveRes, blockchainRes] = await Promise.all([
+                    fetch('/api/ki-index/live').then(r => r.json()),
+                    fetch('/api/ki-index/blockchain').then(r => r.json())
+                ]);
+                
+                updateOutput('api-results', `Live API: ${liveRes.items.length} items`);
+                updateOutput('api-results', `Blockchain API: ${blockchainRes.items.length} items`);
+                
+                if (blockchainRes.items.length > 0) {
+                    updateOutput('api-results', 'Sample blockchain item:');
+                    updateOutput('api-results', JSON.stringify(blockchainRes.items[0], null, 2));
+                }
+                
+                if (liveRes.items.length > 0) {
+                    updateOutput('api-results', 'Sample live item:');
+                    updateOutput('api-results', JSON.stringify(liveRes.items[0], null, 2));
+                }
+                
+            } catch (error) {
+                updateOutput('api-results', `ERROR: ${error.message}`);
+            }
+        }
+        
+        async function testSearchLoading() {
+            updateOutput('search-loading-results', 'Testing search loading...');
+            
+            if (!window.kiSearch) {
+                updateOutput('search-loading-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            updateOutput('search-loading-results', `KI Search loaded successfully`);
+            updateOutput('search-loading-results', `Total items: ${window.kiSearch.list.length}`);
+            updateOutput('search-loading-results', `Index size: ${window.kiSearch.index.size}`);
+            
+            const blockchainItems = window.kiSearch.list.filter(item => item.source === 'blockchain');
+            const liveItems = window.kiSearch.list.filter(item => item.source === 'live');
+            
+            updateOutput('search-loading-results', `Blockchain items in search: ${blockchainItems.length}`);
+            updateOutput('search-loading-results', `Live items in search: ${liveItems.length}`);
+            
+            if (blockchainItems.length > 0) {
+                updateOutput('search-loading-results', 'Sample blockchain item in search:');
+                updateOutput('search-loading-results', JSON.stringify(blockchainItems[0], null, 2));
+            }
+            
+            if (liveItems.length > 0) {
+                updateOutput('search-loading-results', 'Sample live item in search:');
+                updateOutput('search-loading-results', JSON.stringify(liveItems[0], null, 2));
+            }
+        }
+        
+        async function testDirectSearch() {
+            updateOutput('direct-search-results', 'Testing direct search...');
+            
+            if (!window.kiSearch) {
+                updateOutput('direct-search-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            try {
+                // Test with empty query
+                updateOutput('direct-search-results', 'Testing search with empty query...');
+                const results1 = await window.kiSearch.performSearch('*');
+                updateOutput('direct-search-results', `Empty query results: ${JSON.stringify(results1)}`);
+                
+            } catch (error) {
+                updateOutput('direct-search-results', `ERROR: ${error.message}`);
+                updateOutput('direct-search-results', `Stack: ${error.stack}`);
+            }
+        }
+        
+        async function testBlockchainFilter() {
+            updateOutput('filter-results', 'Testing blockchain filter...');
+            
+            if (!window.kiSearch) {
+                updateOutput('filter-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            try {
+                const results = await window.kiSearch.performSearch('*', 'blockchain');
+                updateOutput('filter-results', `Blockchain filter results: ${JSON.stringify(results)}`);
+                
+                // Also test direct filtering
+                const blockchainItems = window.kiSearch.list.filter(item => item.source === 'blockchain');
+                updateOutput('filter-results', `Direct blockchain filter: ${blockchainItems.length} items`);
+                
+            } catch (error) {
+                updateOutput('filter-results', `ERROR: ${error.message}`);
+                updateOutput('filter-results', `Stack: ${error.stack}`);
+            }
+        }
+        
+        async function testLiveFilter() {
+            updateOutput('filter-results', 'Testing live filter...');
+            
+            if (!window.kiSearch) {
+                updateOutput('filter-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            try {
+                const results = await window.kiSearch.performSearch('*', 'live');
+                updateOutput('filter-results', `Live filter results: ${JSON.stringify(results)}`);
+                
+                // Also test direct filtering
+                const liveItems = window.kiSearch.list.filter(item => item.source === 'live');
+                updateOutput('filter-results', `Direct live filter: ${liveItems.length} items`);
+                
+            } catch (error) {
+                updateOutput('filter-results', `ERROR: ${error.message}`);
+                updateOutput('filter-results', `Stack: ${error.stack}`);
+            }
+        }
+        
+        async function testAllFilter() {
+            updateOutput('filter-results', 'Testing all filter...');
+            
+            if (!window.kiSearch) {
+                updateOutput('filter-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            try {
+                const results = await window.kiSearch.performSearch('*', '');
+                updateOutput('filter-results', `All filter results: ${JSON.stringify(results)}`);
+                
+            } catch (error) {
+                updateOutput('filter-results', `ERROR: ${error.message}`);
+                updateOutput('filter-results', `Stack: ${error.stack}`);
+            }
+        }
+        
+        async function simulateSearch(query, sourceFilter) {
+            updateOutput('live-results', `Simulating search: query="${query}", source="${sourceFilter}"`);
+            
+            if (!window.kiSearch) {
+                updateOutput('live-results', 'ERROR: KI Search not loaded');
+                return;
+            }
+            
+            try {
+                const results = await window.kiSearch.performSearch(query, sourceFilter);
+                updateOutput('live-results', `Search completed`);
+                updateOutput('live-results', `Results: ${JSON.stringify(results, null, 2)}`);
+                
+            } catch (error) {
+                updateOutput('live-results', `ERROR: ${error.message}`);
+                updateOutput('live-results', `Stack: ${error.stack}`);
+            }
+        }
+        
+        // Auto-run some tests when page loads
+        setTimeout(async () => {
+            updateOutput('api-results', 'Page loaded, waiting for KI search to initialize...');
+            
+            // Wait for KI search to initialize
+            setTimeout(() => {
+                if (window.kiSearch) {
+                    updateOutput('search-loading-results', 'KI Search detected, running auto-tests...');
+                    testSearchLoading();
+                } else {
+                    updateOutput('search-loading-results', 'KI Search not detected after timeout');
+                }
+            }, 3000);
+            
+        }, 1000);
+        
+        // Blockchain fix function
+        function fixBlockchainSearch() {
+            updateOutput('filter-results', 'Running blockchain search fix...');
+            
+            if (!window.kiSearch) {
+                updateOutput('filter-results', 'ERROR: KI Search not found');
+                return;
+            }
+            
+            let fixedCount = 0;
+            window.kiSearch.list.forEach((item, index) => {
+                // Check if this is a blockchain item without proper source field
+                if (!item.source && (item.type === 'blockchain' || item.id?.startsWith('trackblock_') || item.id?.startsWith('i3block_'))) {
+                    item.source = 'blockchain';
+                    item.uid = item.id || item.uid || `blockchain_${index}`;
+                    item.meta = item.meta || item.metadata || {};
+                    fixedCount++;
+                    updateOutput('filter-results', `Fixed blockchain item: ${item.title || item.id}`);
+                }
+                
+                // Check if this is a live item without proper source field
+                if (!item.source && (item.kind === 'live_session' || item.uid?.startsWith('live_'))) {
+                    item.source = 'live';
+                    item.meta = item.meta || item.metadata || {};
+                    fixedCount++;
+                    updateOutput('filter-results', `Fixed live item: ${item.title || item.uid}`);
+                }
+            });
+            
+            updateOutput('filter-results', `Fixed ${fixedCount} items`);
+            
+            // Rebuild the index
+            window.kiSearch.index.clear();
+            for (const doc of window.kiSearch.list) {
+                window.kiSearch.preprocessDoc(doc);
+                window.kiSearch.index.set(doc.uid, doc);
+            }
+            
+            // Rebuild inverted index
+            window.kiSearch.buildInvertedIndex();
+            
+            // Test the fix
+            const blockchainItems = window.kiSearch.list.filter(item => item.source === 'blockchain');
+            const liveItems = window.kiSearch.list.filter(item => item.source === 'live');
+            
+            updateOutput('filter-results', `After fix - Blockchain items: ${blockchainItems.length}, Live items: ${liveItems.length}`);
+            
+            // Test search
+            updateOutput('filter-results', 'Testing blockchain search...');
+            try {
+                const results = window.kiSearch.performSearch('*', 'blockchain');
+                updateOutput('filter-results', `Blockchain search test completed`);
+                updateOutput('filter-results', `Results type: ${typeof results}`);
+                updateOutput('filter-results', `Results value: ${JSON.stringify(results)}`);
+            } catch (error) {
+                updateOutput('filter-results', `Search test error: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

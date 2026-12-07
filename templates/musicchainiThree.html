@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}musicchainiThree{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<h1>⛓️ {{ title }} 🌾</h1>
+<br>
+    <div class="stat-item4 stat-musicchain-balance">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.musicchain_balance">{{ _('musicchainiThree.musicchain_balance') }}</span></h2>
+        <br>
+        <p class="itc-c">MusicChain ITC's:
+            <span class="itc-c-span">🏆 {{ '%.13f' | format(musicchain_balance_itc|default(0.0)) }} ITC 🏆</span>
+        </p>
+        <p class="mccc-c">MusicChain McCC's:
+            <span class="mccc-c-span" id="treasury-mccc">💎 {{ '%.9f' | format(musicchain_balance_mccc|default(0.0)) }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">MusicChain FUEL's:
+            <span class="fuel-c-span" id="treasury-fuel">⛽ {{ '%.9f' | format(musicchain_balance_fuel|default(0.0)) }} FUEL ⛽</span>
+        </p>
+        <p class="gas-c">MusicChain GAS's:
+            <span class="gas-c-span" id="treasury-gas">🛢️ {{ '%.9f' | format(musicchain_balance_gas|default(0.0)) }} GAS 🛢️</span>
+        </p>
+    </div>
+
+    <div class="stat-item4 stat-musicchain-balance">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.total_in_system">{{ _('musicchainiThree.total_in_system') }}</span></h2>
+        <br>
+        <p class="itc-c">Total ITC:
+            <span class="itc-c-span">🏆 {{ '%.13f' | format((system_totals or {}).get('total', {}).get('itc', 0)|default(0.0)) }} ITC 🏆</span>
+            <small class="musicchain-updated">(treasury {{ '%.13f' | format((system_totals or {}).get('treasury', {}).get('itc', 0)) }} + users {{ '%.13f' | format((system_totals or {}).get('circulation', {}).get('itc', 0)) }})</small>
+        </p>
+        <p class="mccc-c">Total McCC:
+            <span class="mccc-c-span">💎 {{ '%.9f' | format((system_totals or {}).get('total', {}).get('mccc', 0)|default(0.0)) }} McCC 💎</span>
+            <small class="musicchain-updated">(treasury {{ '%.9f' | format((system_totals or {}).get('treasury', {}).get('mccc', 0)) }} + users {{ '%.9f' | format((system_totals or {}).get('circulation', {}).get('mccc', 0)) }})</small>
+        </p>
+        <p class="fuel-c">Total FUEL:
+            <span class="fuel-c-span">⛽ {{ '%.9f' | format((system_totals or {}).get('total', {}).get('fuel', 0)|default(0.0)) }} FUEL ⛽</span>
+            <small class="musicchain-updated">(treasury {{ '%.9f' | format((system_totals or {}).get('treasury', {}).get('fuel', 0)) }} + users {{ '%.9f' | format((system_totals or {}).get('circulation', {}).get('fuel', 0)) }})</small>
+        </p>
+        <p class="gas-c">Total GAS:
+            <span class="gas-c-span">🛢️ {{ '%.9f' | format((system_totals or {}).get('total', {}).get('gas', 0)|default(0.0)) }} GAS 🛢️</span>
+            <small class="musicchain-updated">(treasury {{ '%.9f' | format((system_totals or {}).get('treasury', {}).get('gas', 0)) }} + users {{ '%.9f' | format((system_totals or {}).get('circulation', {}).get('gas', 0)) }})</small>
+        </p>
+        {% if musicchain_last_update %}
+        <p class="musicchain-updated">Last sync: {{ musicchain_last_update.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+        {% endif %}
+    </div>
+
+    <div class="stat-item4 stat-musicchain-balance">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.seed_a_node_amp_community_isystem3">{{ _('musicchainiThree.seed_a_node_amp_community_isystem3') }}</span></h2>
+        <br>
+        {% set cr = community_rewards or {} %}
+        {% set crt = cr.get('totals', {}) %}
+        <p class="passive-gen">
+            Distributed from Isystem3:
+            <span class="passive-span">🏆 {{ '%.9f' | format(crt.get('itc', 0)) }} ITC</span>,
+            <span class="passive-span">💎 {{ '%.9f' | format(crt.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(crt.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(crt.get('gas', 0)) }} GAS</span>
+        </p>
+        {% if cr.get('as_of') %}
+        <p class="musicchain-updated">Community rewards as of: {{ cr.as_of }}</p>
+        {% endif %}
+        {% if cr.get('by_reason') %}
+        <details class="community-reward-breakdown">
+            <summary>Breakdown by event</summary>
+            <ul class="ul-block4">
+            {% for reason, row in (cr.get('by_reason') or {}).items() %}
+                <li>
+                    <code>{{ reason }}</code> ({{ row.events }}×):
+                    {% if row.itc %}🏆 {{ '%.9f' | format(row.itc) }} ITC{% endif %}
+                    {% if row.mccc %} · 💎 {{ '%.9f' | format(row.mccc) }} McCC{% endif %}
+                    {% if row.fuel %} · ⛽ {{ '%.9f' | format(row.fuel) }} FUEL{% endif %}
+                    {% if row.gas %} · 🛢️ {{ '%.9f' | format(row.gas) }} GAS{% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+    </div>
+
+    <div class="stat-item4 stat-musicchain-balance">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.subblock_chain_seed_a_node_amp_test_pilot">{{ _('musicchainiThree.subblock_chain_seed_a_node_amp_test_pilot') }}</span></h2>
+        <br>
+        {% set sc = (community_rewards or {}).get('subblock_chain', {}) %}
+        {% set hidden = sc.get('hidden', {}) %}
+        {% set itc = sc.get('itc_subblocks', {}) %}
+        <p class="passive-gen">
+            Hidden I3 subblocks (pooling toward ITC):
+            <span class="passive-span">💎 {{ '%.9f'|format(hidden.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f'|format(hidden.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f'|format(hidden.get('gas', 0)) }} GAS</span>
+            <small class="musicchain-updated">({{ hidden.get('count', 0) }} chunk(s))</small>
+        </p>
+        <p class="passive-net">
+            Consolidated ITC subblocks from community mints:
+            <span class="passive-span">💎 {{ '%.9f'|format(itc.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f'|format(itc.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f'|format(itc.get('gas', 0)) }} GAS</span>
+            <small class="musicchain-updated">({{ itc.get('count', 0) }} ITC subblock(s))</small>
+        </p>
+    </div>
+
+    {% if highest_balance_ever and lowest_balance_ever %}
+    <div class="stat-item4 stat-musicchain-balance">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.musicchain_balance_records">{{ _('musicchainiThree.musicchain_balance_records') }}</span></h2>
+        <br>
+        <p class="itc-c">Highest ITC ever:
+            <span class="itc-c-span">🏆 {{ '%.13f' | format(highest_balance_ever.itc|default(0.0)) }} ITC 🏆</span>
+        </p>
+        <p class="itc-c">Lowest ITC ever:
+            <span class="itc-c-span">🏆 {{ '%.13f' | format(lowest_balance_ever.itc|default(0.0)) }} ITC 🏆</span>
+        </p>
+        <p class="mccc-c">Highest McCC ever:
+            <span class="mccc-c-span">💎 {{ '%.13f' | format(highest_balance_ever.mccc|default(0.0)) }} McCC 💎</span>
+        </p>
+        <p class="mccc-c">Lowest McCC ever:
+            <span class="mccc-c-span">💎 {{ '%.13f' | format(lowest_balance_ever.mccc|default(0.0)) }} McCC 💎</span>
+        </p>
+        <p class="fuel-c">Highest Fuel ever:
+            <span class="fuel-c-span">⛽ {{ '%.13f' | format(highest_balance_ever.fuel|default(0.0)) }} FUEL ⛽</span>
+        </p>
+        <p class="fuel-c">Lowest Fuel ever:
+            <span class="fuel-c-span">⛽ {{ '%.13f' | format(lowest_balance_ever.fuel|default(0.0)) }} FUEL ⛽</span>
+        </p>
+        <p class="gas-c">Highest Gas ever:
+            <span class="gas-c-span">🛢️ {{ '%.13f' | format(highest_balance_ever.gas|default(0.0)) }} GAS 🛢️</span>
+        </p>
+        <p class="gas-c">Lowest Gas ever:
+            <span class="gas-c-span">🛢️ {{ '%.13f' | format(lowest_balance_ever.gas|default(0.0)) }} GAS 🛢️</span>
+        </p>
+    </div>
+    {% endif %}
+    <div class="stat-item5-chunks">
+        <h2 class="h2Resources"><span data-i18n="musicchainiThree.passive_chunk_totals">{{ _('musicchainiThree.passive_chunk_totals') }}</span></h2>
+        <p class="passive-gen">
+            Generated:
+            <span class="passive-span">🏆 {{ '%.9f' | format(passive_generated.itc) }} ITC</span>,
+            <span class="passive-span">💎 {{ '%.9f' | format(passive_generated.mccc) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(passive_generated.fuel) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(passive_generated.gas) }} GAS</span>
+        </p>
+        {% set flow = passive_flow or {} %}
+        {% set inflow = (flow.get('in') or {}) %}
+        {% set outflow = (flow.get('out') or {}) %}
+        {% set pending = (flow.get('pending_net') or {}) %}
+        <p class="passive-gen">
+            Inflow (finalized):
+            <span class="passive-span">💎 {{ '%.9f' | format(inflow.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(inflow.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(inflow.get('gas', 0)) }} GAS</span>
+        </p>
+        <p class="passive-burn">
+            Outflow (finalized):
+            <span class="passive-span">💎 {{ '%.9f' | format(outflow.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(outflow.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(outflow.get('gas', 0)) }} GAS</span>
+        </p>
+        {% if pending.get('mccc') or pending.get('fuel') or pending.get('gas') %}
+        <p class="passive-net">
+            Pending net (unfinalized):
+            <span class="passive-span">💎 {{ '%.9f' | format(pending.get('mccc', 0)) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(pending.get('fuel', 0)) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(pending.get('gas', 0)) }} GAS</span>
+        </p>
+        {% endif %}
+        <p class="passive-burn">
+            Burned:
+            <span class="passive-span">💥 {{ '%.9f' | format(passive_burned.total) }} (total)</span>,
+            <span class="passive-span">💎 {{ '%.9f' | format(passive_burned.mccc) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(passive_burned.fuel) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(passive_burned.gas) }} GAS</span>
+        </p>
+        <p class="passive-net">
+            Net Passive:
+            <span class="passive-span">💎 {{ '%.9f' | format(passive_net.mccc) }} McCC</span>,
+            <span class="passive-span">⛽ {{ '%.9f' | format(passive_net.fuel) }} FUEL</span>,
+            <span class="passive-span">🛢️ {{ '%.9f' | format(passive_net.gas) }} GAS</span>
+        </p>
+        {% if musicchain_notes %}
+        <p class="musicchain-notes">Note: {{ musicchain_notes }}</p>
+        {% endif %}
+        {% if musicchain_last_update %}
+        <p class="musicchain-updated">Last sync: {{ musicchain_last_update.strftime('%Y-%m-%d %H:%M UTC') if musicchain_last_update else '-' }}</p>
+        {% endif %}
+    </div>
+
+    {% include 'partials/i3ank_balance_embed.html' %}
+
+<script>
+(function () {
+  const fmt = (v) => Number(v || 0).toFixed(9);
+  const poll = async () => {
+    try {
+      const res = await fetch('/api/musicchain/treasury-balances', { credentials: 'same-origin' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.ok) return;
+      const m = document.getElementById('treasury-mccc');
+      const f = document.getElementById('treasury-fuel');
+      const g = document.getElementById('treasury-gas');
+      if (m) m.textContent = '💎 ' + fmt(data.mccc) + ' McCC 💎';
+      if (f) f.textContent = '⛽ ' + fmt(data.fuel) + ' FUEL ⛽';
+      if (g) g.textContent = '🛢️ ' + fmt(data.gas) + ' GAS 🛢️';
+    } catch (_) {}
+  };
+  setInterval(poll, 30000);
+})();
+</script>
+
+{% endblock %}

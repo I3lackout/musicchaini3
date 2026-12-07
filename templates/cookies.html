@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}cookies{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cookies.css') }}?v=20261116">
+
+<div class="cookie-page">
+    <header class="cookie-hero">
+        <h1>🍪 <span data-i18n="cookies.cookies">{{ _('cookies.cookies') }}</span> 🍪</h1>
+        {% include 'partials/legal_effective_date.html' %}
+    </header>
+
+    <section class="cookie-card">
+        <p><span data-i18n="cookies.body_intro">{{ _('cookies.body_intro') }}</span></p>
+        <p>
+            <span data-i18n="cookies.body_privacy_intro_lead">{{ _('cookies.body_privacy_intro_lead') }}</span>
+            <a href="{{ url_for('dataprivacy.dataprivacy') }}" class="dataprivacy"><span data-i18n="cookies.dataprivacy">{{ _('cookies.dataprivacy') }}</span></a>
+            <span data-i18n="cookies.body_privacy_intro_tail">{{ _('cookies.body_privacy_intro_tail') }}</span>
+        </p>
+    </section>
+
+    <section class="cookie-card">
+        <h2><span data-i18n="cookies.cookie_categories">{{ _('cookies.cookie_categories') }}</span></h2>
+        <div class="cookie-category-grid">
+            <div class="cookie-category">
+                <h3><span data-i18n="cookies.strictly_necessary">{{ _('cookies.strictly_necessary') }}</span><span class="badge">Always on</span></h3>
+                <p><span data-i18n="cookies.required_for_login_security_csrf_protection_and_core_pl">{{ _('cookies.required_for_login_security_csrf_protection_and_core_pl') }}</span></p>
+            </div>
+            <div class="cookie-category">
+                <h3><span data-i18n="cookies.functional_preferences">{{ _('cookies.functional_preferences') }}</span></h3>
+                <p><span data-i18n="cookies.theme_language_volume_and_other_settings_you_choose">{{ _('cookies.theme_language_volume_and_other_settings_you_choose') }}</span></p>
+            </div>
+            <div class="cookie-category">
+                <h3><span data-i18n="cookies.performance_analytics">{{ _('cookies.performance_analytics') }}</span></h3>
+                <p><span data-i18n="cookies.anonymous_statistics_that_help_us_improve_musicchain">{{ _('cookies.anonymous_statistics_that_help_us_improve_musicchain') }}</span></p>
+            </div>
+            <div class="cookie-category">
+                <h3><span data-i18n="cookies.social_community">{{ _('cookies.social_community') }}</span></h3>
+                <p><span data-i18n="cookies.embedded_social_widgets_and_share_features">{{ _('cookies.embedded_social_widgets_and_share_features') }}</span></p>
+            </div>
+        </div>
+        <a href="{{ url_for('cookies.cookies', manage=1) }}" class="cookie-settings-btn"><span data-i18n="cookies.open_settings">{{ _('cookies.open_settings') }}</span></a>
+    </section>
+
+    <section class="cookie-card">
+        <h2><span data-i18n="cookies.contact_amp_privacy_requests">{{ _('cookies.contact_amp_privacy_requests') }}</span></h2>
+        <p><span data-i18n="cookies.body_contact_intro">{{ _('cookies.body_contact_intro') }}</span></p>
+        {% include 'partials/legal_email_addresses.html' %}
+    </section>
+</div>
+{% endblock %}

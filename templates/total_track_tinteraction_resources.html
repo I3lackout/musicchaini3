@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}total_track_tinteraction_resources{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track.id if track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=track.id if track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+<br>
+
+<h1>{{ title }}</h1>
+<br>
+<center>
+<h3 class="mccc-c"><span data-i18n="total_track_tinteraction.total_resource_summary">{{ _('total_track_tinteraction.total_resource_summary') }}</span></h3>
+<ul id="Desktop" class="style-d">
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="total_track_tinteraction.total_mccc">{{ _('total_track_tinteraction.total_mccc') }}</span></span> {{ '%.13f' | format(reward_summary.overall.mccc) }} McCC</li><br>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined"><span data-i18n="total_track_tinteraction.total_fuel">{{ _('total_track_tinteraction.total_fuel') }}</span></span> {{ '%.13f' | format(reward_summary.overall.fuel) }} FUEL</li><br>
+    <li class="b-r-c-gas"><span class="gas-c underlined"><span data-i18n="total_track_tinteraction.total_gas">{{ _('total_track_tinteraction.total_gas') }}</span></span> {{ '%.13f' | format(reward_summary.overall.gas) }} GAS</li><br>
+</ul>
+
+<ul id="Mobile" class="style-m">
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="total_track_tinteraction.total_mccc">{{ _('total_track_tinteraction.total_mccc') }}</span></span> {{ '%.13f' | format(reward_summary.overall.mccc) }} McCC</li><br>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined"><span data-i18n="total_track_tinteraction.total_fuel">{{ _('total_track_tinteraction.total_fuel') }}</span></span> {{ '%.13f' | format(reward_summary.overall.fuel) }} FUEL</li><br>
+    <li class="b-r-c-gas"><span class="gas-c underlined"><span data-i18n="total_track_tinteraction.total_gas">{{ _('total_track_tinteraction.total_gas') }}</span></span> {{ '%.13f' | format(reward_summary.overall.gas) }} GAS</li><br>
+</ul>
+</center>
+<br>
+
+<h3 class="mccc-c"><span data-i18n="total_track_tinteraction.rewards_by_role">{{ _('total_track_tinteraction.rewards_by_role') }}</span></h3>
+<ul id="Desktop" class="style-d">
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activist McCC💎</span> {{ '%.13f' | format(reward_summary.totals.listener.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activist FUEL⛽</span> {{ '%.13f' | format(reward_summary.totals.listener.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activist GAS🛢️</span> {{ '%.13f' | format(reward_summary.totals.listener.gas) }} GAS</li>
+
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator McCC💎</span> {{ '%.13f' | format(reward_summary.totals.creator.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator FUEL⛽</span> {{ '%.13f' | format(reward_summary.totals.creator.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator GAS🛢️</span> {{ '%.13f' | format(reward_summary.totals.creator.gas) }} GAS</li>
+
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="total_track_tinteraction.musicchain_mccc">{{ _('total_track_tinteraction.musicchain_mccc') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined"><span data-i18n="total_track_tinteraction.musicchain_fuel">{{ _('total_track_tinteraction.musicchain_fuel') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined"><span data-i18n="total_track_tinteraction.musicchain_gas">{{ _('total_track_tinteraction.musicchain_gas') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.gas) }} GAS</li>
+</ul>
+
+<ul id="Mobile" class="style-m">
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activist McCC💎</span> {{ '%.13f' | format(reward_summary.totals.listener.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activist FUEL⛽</span> {{ '%.13f' | format(reward_summary.totals.listener.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activist GAS🛢️</span> {{ '%.13f' | format(reward_summary.totals.listener.gas) }} GAS</li>
+
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator McCC💎</span> {{ '%.13f' | format(reward_summary.totals.creator.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator FUEL⛽</span> {{ '%.13f' | format(reward_summary.totals.creator.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator GAS🛢️</span> {{ '%.13f' | format(reward_summary.totals.creator.gas) }} GAS</li>
+
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="total_track_tinteraction.musicchain_mccc">{{ _('total_track_tinteraction.musicchain_mccc') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.mccc) }} McCC</li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined"><span data-i18n="total_track_tinteraction.musicchain_fuel">{{ _('total_track_tinteraction.musicchain_fuel') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined"><span data-i18n="total_track_tinteraction.musicchain_gas">{{ _('total_track_tinteraction.musicchain_gas') }}</span></span> {{ '%.13f' | format(reward_summary.totals.chain.gas) }} GAS</li>
+</ul>
+
+<br>
+
+<h3 class="mccc-c"><span data-i18n="total_track_tinteraction.per_interaction_breakdown">{{ _('total_track_tinteraction.per_interaction_breakdown') }}</span></h3>
+{% if reward_summary.breakdown %}
+<table border="2" cellspacing="5" cellpadding="5" class="table-container">
+    <thead>
+        <tr>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.interaction_type">{{ _('total_track_tinteraction.interaction_type') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.activist_mccc">{{ _('total_track_tinteraction.activist_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.activist_fuel">{{ _('total_track_tinteraction.activist_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.activist_gas">{{ _('total_track_tinteraction.activist_gas') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.creator_mccc">{{ _('total_track_tinteraction.creator_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.creator_fuel">{{ _('total_track_tinteraction.creator_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.creator_gas">{{ _('total_track_tinteraction.creator_gas') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.chain_mccc">{{ _('total_track_tinteraction.chain_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.chain_fuel">{{ _('total_track_tinteraction.chain_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="total_track_tinteraction.chain_gas">{{ _('total_track_tinteraction.chain_gas') }}</span></th>
+        </tr>
+    </thead>
+    <tbody class="centered">
+        {% for interaction_type, breakdown in reward_summary.breakdown.items() %}
+        <tr>
+            <td class="td-c-yellow"><span class="p-c-yellow underlined">{{ interaction_type|capitalize }}</span></td>
+            <td class="td-c-mccc"><span class="mccc-c underlined">{{ '%.10f' | format(breakdown.listener.mccc) }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ '%.10f' | format(breakdown.listener.fuel) }}</span></td>
+            <td class="td-c-gas"><span class="gas-c underlined">{{ '%.10f' | format(breakdown.listener.gas) }}</span></td>
+            <td class="td-c-mccc"><span class="mccc-c underlined">{{ '%.10f' | format(breakdown.creator.mccc) }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ '%.10f' | format(breakdown.creator.fuel) }}</span></td>
+            <td class="td-c-gas"><span class="gas-c underlined">{{ '%.10f' | format(breakdown.creator.gas) }}</span></td>
+            <td class="td-c-mccc"><span class="mccc-c underlined">{{ '%.10f' | format(breakdown.chain.mccc) }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ '%.10f' | format(breakdown.chain.fuel) }}</span></td>
+            <td class="td-c-gas"><span class="gas-c underlined">{{ '%.10f' | format(breakdown.chain.gas) }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><span data-i18n="total_track_tinteraction.no_breakdown_data_available_for_this_track">{{ _('total_track_tinteraction.no_breakdown_data_available_for_this_track') }}</span></p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}top_chainers{% endblock %}
+{% block page_body_class %}page-top-chainers mci3-premium{% endblock %}
+
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260701tc985">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+<script defer src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/top_chainers.js') }}?v=20261107a"></script>
+
+{% set feed_nav_active = 'top_chainers' %}
+{% include 'partials/feed_secondary_nav.html' %}
+
+{% set chain_nav_active = 'userchain' %}
+{% include 'partials/chain_explorer_nav.html' %}
+<h1>🌟 Top-Chainers 🌟</h1>
+<br>
+<br><br>
+<div class="container my-5">
+  <h2 class="p-c-orange"><span data-i18n="top_chainers.top_chainers">{{ _('top_chainers.top_chainers') }}</span></h2>
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm chart-wrapper">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="top_chainers.resource_balances_overview">{{ _('top_chainers.resource_balances_overview') }}</span></h6>
+            <div id="Chart-Size">
+              <canvas id="topChainerResources"></canvas>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm chart-wrapper">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="top_chainers.activity_overview">{{ _('top_chainers.activity_overview') }}</span></h6>
+            <div id="Chart-Size">
+              <canvas id="topChainerActivity"></canvas>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<div class="top-chainers-table-scroll">
+<table border="1" cellpadding="5" cellspacing="0" id="ArtistTableBody" class="td-c-yellow top-chainers-table">
+  <thead>
+    <tr>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.username">{{ _('top_chainers.username') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.rank">{{ _('top_chainers.rank') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.tracks_uploaded">{{ _('top_chainers.tracks_uploaded') }}</span></th>
+      <th class="td-c-yellow"><span data-i18n="top_chainers.membership_tier">{{ _('top_chainers.membership_tier') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.fuel_balance">{{ _('top_chainers.fuel_balance') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.gas_balance">{{ _('top_chainers.gas_balance') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.mccc_balance">{{ _('top_chainers.mccc_balance') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.itc_balance">{{ _('top_chainers.itc_balance') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.chain_score">{{ _('top_chainers.chain_score') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.total_listening_time">{{ _('top_chainers.total_listening_time') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.received_play_time">{{ _('top_chainers.received_play_time') }}</span></th>
+      <th class="tc-c-yellow"><span data-i18n="top_chainers.total_interactions">{{ _('top_chainers.total_interactions') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+      <tr>
+        <td class="gas-c">
+          <a href="{{ url_for('user', username=user.username, user_id=user.id) }}" class="p-c-orange-span font-size1p3rem" id="underlined">
+            {{ user.username }}
+          </a>{{ render_user_badges(user.user_obj) }}
+        </td>
+        <td class="p-c-red font-size1p3rem" id="underlined">🌟 {{ loop.index }} 🌟</td>
+        <td class="p-c-yellow font-size1p3rem" id="underlined">📼 {{ user.tracks_uploaded }} 📼</td>
+        <td class="p-c-yellow font-size1p3rem" id="underlined">{{ TIER_ICONS.get(user.membership_tier, '') }} {{ user.membership_tier }}</td>
+        <td class="fuel-c font-size1p3rem" id="underlined">⛽ {{ user.fuel_balance }} ⛽</td>
+        <td class="gas-c font-size1p3rem" id="underlined">🛢️ {{ user.gas_balance }} 🛢️</td>
+        <td class="mccc-c font-size1p3rem" id="underlined">🤑💎 {{ user.mccc_balance }} 💎🤑</td>
+        <td class="itc-c font-size1p3rem" id="underlined">🏆 {{ user.itc_balance if user.itc_balance is not none else 0 }} ITC 🏆</td>
+        <td class="p-c-orange font-size1p3rem" id="underlined">⚡ {{ user.score }} ⚡</td>
+        <td class="p-c-green font-size1p3rem" id="underlined">🎶 {{ user.total_listening_time | format_time }} 🎶</td>
+        <td class="p-c-green font-size1p3rem" id="underlined">🎶 {{ user.total_received_playtime | format_time }} 🎶</td>
+        <td class="p-c-cyan font-size1p3rem" id="underlined">💥 {{ user.total_sent_interactions }} 💥</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="12"><span data-i18n="top_chainers.no_users_found">{{ _('top_chainers.no_users_found') }}</span></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% set chainer_summary = [] %}
+{% for user in users %}
+  {% set _ = chainer_summary.append({
+    "username": user.username,
+    "fuel": user.fuel_balance or 0,
+    "gas": user.gas_balance or 0,
+    "mccc": user.mccc_balance or 0,
+    "itc": user.itc_balance or 0,
+    "score": user.score or 0,
+    "tracks": user.tracks_uploaded or 0,
+    "listen_time": user.total_listening_time or 0,
+    "received_time": user.total_received_playtime or 0,
+    "interactions": user.total_sent_interactions or 0
+  }) %}
+{% endfor %}
+
+<div id="chainer-data"
+     data-summary="{{ chainer_summary|tojson|forceescape }}">
+</div>
+{% endblock %}

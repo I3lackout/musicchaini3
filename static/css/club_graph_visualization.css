@@ -1,0 +1,362 @@
+/**
+ * High-Society Graph Visualization Styles
+ * 
+ * Transforms CLUB scoring into living, dynamic prestige network
+ * with glowing elite nodes, flowing influence, and social dynamics
+ */
+
+/* Main container */
+#club-graph-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0a0a0f 0%, #1a1a2e 50%, #0f0f23 100%);
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* WebGL canvas */
+#club-graph-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#club-graph-canvas:active {
+    cursor: grabbing;
+}
+
+/* SVG overlay for edges */
+#club-svg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* User panel */
+#user-panel {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    width: 320px;
+    max-height: 80vh;
+    background: rgba(10, 10, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    color: #ffffff;
+    font-size: 14px;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    display: none;
+}
+
+.user-panel-content {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.user-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #ffffff;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.user-rank {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.user-info h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tier-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tier-specific colors */
+.tier-iron { background: #808080; color: #ffffff; }
+.tier-bronze { background: #CD7F32; color: #ffffff; }
+.tier-silver { background: #C0C0C0; color: #000000; }
+.tier-gold { background: #FFD700; color: #000000; }
+.tier-platinum { background: #00CED1; color: #000000; }
+.tier-emerald { background: #50C878; color: #ffffff; }
+.tier-diamond { background: #B9F2FF; color: #000000; }
+.tier-saphir { background: #4169E1; color: #ffffff; }
+.tier-pearl { 
+    background: linear-gradient(45deg, #FFFAF0 0%, #FFE4B5 100%);
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 250, 245, 0.5);
+}
+
+/* Prestige breakdown */
+.prestige-breakdown {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prestige-breakdown h4 {
+    color: #ffffff;
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.score-components {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.component {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.component .label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.component .bar {
+    width: 120px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.component .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00aa44);
+    transition: width 0.3s ease;
+}
+
+.component .value {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Influence attribution */
+.influence-attribution {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.influence-attribution h4 {
+    color: #ffffff;
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.influence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.influence-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.influence-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(2px);
+}
+
+.influence-user {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.influence-bar {
+    width: 100px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.influence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    transition: width 0.3s ease;
+}
+
+.influence-value {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Node tooltip */
+#node-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 2000;
+    max-width: 200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip-content strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #user-panel {
+        width: 280px;
+        right: 10px;
+        top: 10px;
+    }
+    
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
+    }
+    
+    .component .bar {
+        width: 80px;
+    }
+    
+    .influence-bar {
+        width: 70px;
+    }
+}
+
+/* Animation classes */
+@keyframes pulse-glow {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes edge-flow {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: -20;
+    }
+}
+
+/* Loading state */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Performance optimizations */
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.smooth-transition {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

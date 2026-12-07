@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dataprivacy{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+    <h1 class="dataprivacy">🔒📄 <span data-i18n="dataprivacy.dataprivacy">{{ _('dataprivacy.dataprivacy') }}</span> 📄🔒</h1>
+    </br>
+    {% include 'partials/legal_effective_date.html' %}
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_introduction">{{ _('dataprivacy.heading_introduction') }}</span></h3>
+        <p><span data-i18n="dataprivacy.musicchain_operates_as_a_decentralized_platform_as_a_dap">{{ _('dataprivacy.musicchain_operates_as_a_decentralized_platform_as_a_dap') }}</span></p>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_information">{{ _('dataprivacy.heading_information') }}</span></h3>
+        <p><span data-i18n="dataprivacy.we_collect_and_process_minimal_data_to_deliver_the_music">{{ _('dataprivacy.we_collect_and_process_minimal_data_to_deliver_the_music') }}</span></p>
+        <ul>
+            <li><strong><span data-i18n="dataprivacy.account_amp_contact_data">{{ _('dataprivacy.account_amp_contact_data') }}</span></strong><span data-i18n="dataprivacy.email_address_when_you_sign_up_verify_your_account_or_co">{{ _('dataprivacy.email_address_when_you_sign_up_verify_your_account_or_co') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.blockchain_data">{{ _('dataprivacy.blockchain_data') }}</span></strong><span data-i18n="dataprivacy.your_public_wallet_address_and_transactions_recorded_on">{{ _('dataprivacy.your_public_wallet_address_and_transactions_recorded_on') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.usage_data">{{ _('dataprivacy.usage_data') }}</span></strong><span data-i18n="dataprivacy.non_identifiable_information_such_as_interactions_with_s">{{ _('dataprivacy.non_identifiable_information_such_as_interactions_with_s') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.optional_profile_data">{{ _('dataprivacy.optional_profile_data') }}</span></strong><span data-i18n="dataprivacy.if_you_choose_to_create_a_profile_e_g_username_music_pre">{{ _('dataprivacy.if_you_choose_to_create_a_profile_e_g_username_music_pre') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.cookies_and_local_storage">{{ _('dataprivacy.cookies_and_local_storage') }}</span></strong><span data-i18n="dataprivacy.minimal_information_stored_locally_on_your_device_for_se">{{ _('dataprivacy.minimal_information_stored_locally_on_your_device_for_se') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.notification_preferences">{{ _('dataprivacy.notification_preferences') }}</span></strong><span data-i18n="dataprivacy.in_app_push_and_email_channel_choices_including_whether">{{ _('dataprivacy.in_app_push_and_email_channel_choices_including_whether') }}</span></li>
+        </ul>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_how_we_use">{{ _('dataprivacy.heading_how_we_use') }}</span></h3>
+        <p><span data-i18n="dataprivacy.we_use_your_information_to">{{ _('dataprivacy.we_use_your_information_to') }}</span></p>
+        <ul>
+            <li><span data-i18n="dataprivacy.facilitate_and_improve_the_functionality_of_musicchain">{{ _('dataprivacy.facilitate_and_improve_the_functionality_of_musicchain') }}</span></li>
+            <li><span data-i18n="dataprivacy.enable_personalized_experiences_such_as_music_recommenda">{{ _('dataprivacy.enable_personalized_experiences_such_as_music_recommenda') }}</span></li>
+            <li><span data-i18n="dataprivacy.maintain_the_security_and_integrity_of_the_platform">{{ _('dataprivacy.maintain_the_security_and_integrity_of_the_platform') }}</span></li>
+            <li><span data-i18n="dataprivacy.send_transactional_email_verification_password_reset_sec">{{ _('dataprivacy.send_transactional_email_verification_password_reset_sec') }}</span> <strong><span data-i18n="dataprivacy.noreply_musicchaini3_com">{{ _('dataprivacy.noreply_musicchaini3_com') }}</span></strong>.</li>
+            <li><span data-i18n="dataprivacy.send_optional_newsletter_and_platform_news_via">{{ _('dataprivacy.send_optional_newsletter_and_platform_news_via') }}</span> <strong><span data-i18n="dataprivacy.newsletter_musicchaini3_com">{{ _('dataprivacy.newsletter_musicchaini3_com') }}</span></strong><span data-i18n="dataprivacy.only_when_you_have_opted_in">{{ _('dataprivacy.only_when_you_have_opted_in') }}</span></li>
+            <li><span data-i18n="dataprivacy.send_test_pilot_program_mail_via">{{ _('dataprivacy.send_test_pilot_program_mail_via') }}</span> <strong><span data-i18n="dataprivacy.testpilot_musicchaini3_com">{{ _('dataprivacy.testpilot_musicchaini3_com') }}</span></strong><span data-i18n="dataprivacy.when_you_join_or_participate_in_beta_campaigns">{{ _('dataprivacy.when_you_join_or_participate_in_beta_campaigns') }}</span></li>
+            <li><span data-i18n="dataprivacy.send_seed_a_node_program_mail_via">{{ _('dataprivacy.send_seed_a_node_program_mail_via') }}</span> <strong><span data-i18n="dataprivacy.node_seed_musicchaini3_com">{{ _('dataprivacy.node_seed_musicchaini3_com') }}</span></strong><span data-i18n="dataprivacy.seed_node_activation_suffix">{{ _('dataprivacy.seed_node_activation_suffix') }}</span></li>
+            <li><span data-i18n="dataprivacy.send_platform_specific_notices_via">{{ _('dataprivacy.send_platform_specific_notices_via') }}</span> <strong><span data-i18n="dataprivacy.mobile_musicchaini3_com">{{ _('dataprivacy.mobile_musicchaini3_com') }}</span></strong> <span data-i18n="dataprivacy.or">{{ _('dataprivacy.or') }}</span> <strong><span data-i18n="dataprivacy.desktop_musicchaini3_com">{{ _('dataprivacy.desktop_musicchaini3_com') }}</span></strong><span data-i18n="dataprivacy.depending_on_how_you_use_musicchain">{{ _('dataprivacy.depending_on_how_you_use_musicchain') }}</span></li>
+            <li><span data-i18n="dataprivacy.send_translation_and_locale_program_mail_via">{{ _('dataprivacy.send_translation_and_locale_program_mail_via') }}</span> <strong><span data-i18n="dataprivacy.language_musicchaini3_com">{{ _('dataprivacy.language_musicchaini3_com') }}</span></strong><span data-i18n="dataprivacy.when_you_use_in_app_language_preferences_or_contact_us_a">{{ _('dataprivacy.when_you_use_in_app_language_preferences_or_contact_us_a') }}</span></li>
+            <li><span data-i18n="dataprivacy.respond_to_support_requests_sent_to">{{ _('dataprivacy.respond_to_support_requests_sent_to') }}</span> <strong><span data-i18n="dataprivacy.support_musicchaini3_com">{{ _('dataprivacy.support_musicchaini3_com') }}</span></strong>.</li>
+        </ul>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_email_addresses">{{ _('dataprivacy.heading_email_addresses') }}</span></h3>
+        <p><span data-i18n="dataprivacy.body_email_addresses_intro">{{ _('dataprivacy.body_email_addresses_intro') }}</span> <strong><span data-i18n="dataprivacy.musicchaini3_com">{{ _('dataprivacy.musicchaini3_com') }}</span></strong>:</p>
+        {% include 'partials/legal_email_addresses.html' %}
+        <p>
+            <span data-i18n="dataprivacy.body_newsletter_no_sell">{{ _('dataprivacy.body_newsletter_no_sell') }}</span>
+            <a href="{{ url_for('blog.blog') }}"><span data-i18n="dataprivacy.blog">{{ _('dataprivacy.blog') }}</span></a>
+            <span data-i18n="dataprivacy.or">{{ _('dataprivacy.or') }}</span>
+            <a href="{{ url_for('notifications.notification_settings') }}"><span data-i18n="dataprivacy.notification_settings">{{ _('dataprivacy.notification_settings') }}</span></a>.
+        </p>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_data_storage">{{ _('dataprivacy.heading_data_storage') }}</span></h3>
+        <p>
+            <strong><span data-i18n="dataprivacy.blockchain_data">{{ _('dataprivacy.blockchain_data') }}</span></strong> <span data-i18n="dataprivacy.body_storage_blockchain">{{ _('dataprivacy.body_storage_blockchain') }}</span><br>
+            <strong><span data-i18n="dataprivacy.off_chain_data">{{ _('dataprivacy.off_chain_data') }}</span></strong> <span data-i18n="dataprivacy.body_storage_offchain">{{ _('dataprivacy.body_storage_offchain') }}</span><br>
+            <strong><span data-i18n="dataprivacy.email_amp_support_mail">{{ _('dataprivacy.email_amp_support_mail') }}</span></strong> <span data-i18n="dataprivacy.body_storage_email">{{ _('dataprivacy.body_storage_email') }}</span><br>
+            <strong><span data-i18n="dataprivacy.cookies_and_local_storage">{{ _('dataprivacy.cookies_and_local_storage') }}</span></strong> <span data-i18n="dataprivacy.body_storage_cookies">{{ _('dataprivacy.body_storage_cookies') }}</span>
+        </p>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_sharing">{{ _('dataprivacy.heading_sharing') }}</span></h3>
+        <p><span data-i18n="dataprivacy.musicchain_does_not_sell_or_share_your_personal_informat">{{ _('dataprivacy.musicchain_does_not_sell_or_share_your_personal_informat') }}</span></p>
+        <ul>
+            <li><span data-i18n="dataprivacy.blockchain_transactions_are_visible_to_all_network_parti">{{ _('dataprivacy.blockchain_transactions_are_visible_to_all_network_parti') }}</span></li>
+            <li><span data-i18n="dataprivacy.we_may_share_aggregated_anonymized_usage_data_with_partn">{{ _('dataprivacy.we_may_share_aggregated_anonymized_usage_data_with_partn') }}</span></li>
+            <li><span data-i18n="dataprivacy.email_delivery_may_use_providers_e_g_smtp_or_resend_who">{{ _('dataprivacy.email_delivery_may_use_providers_e_g_smtp_or_resend_who') }}</span></li>
+        </ul>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_rights">{{ _('dataprivacy.heading_rights') }}</span></h3>
+        <p><span data-i18n="dataprivacy.as_a_user_of_musicchain_you_have_the_following_rights">{{ _('dataprivacy.as_a_user_of_musicchain_you_have_the_following_rights') }}</span></p>
+        <ul>
+            <li><strong><span data-i18n="dataprivacy.transparency">{{ _('dataprivacy.transparency') }}</span></strong><span data-i18n="dataprivacy.view_your_data_stored_off_chain">{{ _('dataprivacy.view_your_data_stored_off_chain') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.control">{{ _('dataprivacy.control') }}</span></strong><span data-i18n="dataprivacy.manage_your_preferences_for_optional_data_collection_suc">{{ _('dataprivacy.manage_your_preferences_for_optional_data_collection_suc') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.newsletter_opt_out">{{ _('dataprivacy.newsletter_opt_out') }}</span></strong><span data-i18n="dataprivacy.disable_email_newsletter_in_settings_or_use_the_unsubscr">{{ _('dataprivacy.disable_email_newsletter_in_settings_or_use_the_unsubscr') }}</span></li>
+            <li><strong><span data-i18n="dataprivacy.opt_out">{{ _('dataprivacy.opt_out') }}</span></strong><span data-i18n="dataprivacy.stop_using_the_platform_and_delete_optional_off_chain_pr">{{ _('dataprivacy.stop_using_the_platform_and_delete_optional_off_chain_pr') }}</span></li>
+        </ul>
+        <p><em><span data-i18n="dataprivacy.note_label">{{ _('dataprivacy.note_label') }}</span></em> <span data-i18n="dataprivacy.blockchain_data_cannot_be_deleted_or_modified_due_to_its">{{ _('dataprivacy.blockchain_data_cannot_be_deleted_or_modified_due_to_its') }}</span></p>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_cookies">{{ _('dataprivacy.heading_cookies') }}</span></h3>
+        <p><span data-i18n="dataprivacy.body_cookies_consent_lead">{{ _('dataprivacy.body_cookies_consent_lead') }}</span> <a href="{{ url_for('cookies.cookies') }}"><span data-i18n="dataprivacy.cookie_policy">{{ _('dataprivacy.cookie_policy') }}</span></a><span data-i18n="dataprivacy.you_can_manage_cookies_through_your_browser_settings_or">{{ _('dataprivacy.you_can_manage_cookies_through_your_browser_settings_or') }}</span></p>
+    </section>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_third_party">{{ _('dataprivacy.heading_third_party') }}</span></h3>
+        <p><span data-i18n="dataprivacy.musicchain_may_interact_with_third_party_services_such_a">{{ _('dataprivacy.musicchain_may_interact_with_third_party_services_such_a') }}</span></p>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_retention">{{ _('dataprivacy.heading_retention') }}</span></h3>
+        <p><span data-i18n="dataprivacy.off_chain_data_is_retained_only_as_long_as_necessary_to">{{ _('dataprivacy.off_chain_data_is_retained_only_as_long_as_necessary_to') }}</span></p>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_updates">{{ _('dataprivacy.heading_updates') }}</span></h3>
+        <p><span data-i18n="dataprivacy.we_may_update_this_policy_from_time_to_time_changes_will">{{ _('dataprivacy.we_may_update_this_policy_from_time_to_time_changes_will') }}</span></p>
+    </br>
+    <section>
+        <h3 class="Footer-Heading"><span data-i18n="dataprivacy.heading_contact">{{ _('dataprivacy.heading_contact') }}</span></h3>
+        <p><span data-i18n="dataprivacy.if_you_have_questions_about_this_data_privacy_policy_dat">{{ _('dataprivacy.if_you_have_questions_about_this_data_privacy_policy_dat') }}</span></p>
+        {% include 'partials/legal_email_addresses.html' %}
+        <p class="underlined"><span data-i18n="dataprivacy.website_label">{{ _('dataprivacy.website_label') }}</span> <a href="https://musicchaini3.com"><span data-i18n="dataprivacy.musicchaini3_com">{{ _('dataprivacy.musicchaini3_com') }}</span></a></p>
+    </section>
+</div>
+{% endblock %}

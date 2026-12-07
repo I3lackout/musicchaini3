@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}dashboard{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<h1>💰 {{ title }} 💰</h1>
+<br>
+<div class="dashboard-stats">
+    <div class="stat-item1">
+        <h2>Earnings Overview</h2>
+        <br>
+        <p>McCC Balance: <span class="p-c-green">{{ mccc_balance }}</span></p>
+        <p>ITC Balance: <span class="p-c-green">{{ itc }}</span></p>
+        <p>Total Listenings: <span class="p-c-green">{{ listenings }}</span></p>
+    </div>
+</div>
+{% endblock %}

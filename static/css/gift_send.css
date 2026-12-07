@@ -1,0 +1,289 @@
+/* Send a Gift Styles (MusicChain Dark Theme) */
+
+body {
+    background-color: #000000 !important;
+    background: #000000 !important;
+    color: #eee !important;
+}
+
+/* Main container with dark background */
+.gift-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #111111 !important;
+    border: 1px solid rgba(255, 175, 0, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    color: #f0f0f0;
+}
+
+/* Header & Titles */
+.gifts-header h2,
+.gift-container h2 {
+    font-size: 2.5rem;
+    color: #ff9f1c;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(255, 159, 28, 0.25);
+}
+
+.gifts-header p {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 1.05rem;
+    text-align: center;
+    margin: 0;
+}
+
+.gift-container h4 {
+    color: #ff9f1c;
+    font-size: 1.6rem;
+    text-align: center;
+    margin: 25px 0 20px 0;
+    font-weight: 600;
+}
+
+/* Sibling Navigation Tabs */
+.gift-nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.gift-nav-tab {
+    padding: 10px 22px;
+    border-radius: 25px;
+    background: #222222 !important;
+    border: 1px solid rgba(255, 175, 0, 0.35);
+    color: #ffd166 !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gift-nav-tab:hover {
+    background: rgba(255, 159, 28, 0.25) !important;
+    border-color: #ff9f1c;
+    color: #ffffff !important;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.gift-nav-tab.active {
+    background: linear-gradient(135deg, #ff9f1c 0%, #f77f00 100%) !important;
+    color: #0a0a0a !important;
+    border-color: #ff9f1c;
+    box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+    font-weight: 700;
+}
+
+/* Gift Type Cards Grid */
+.gift-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 20px 0 30px 0;
+}
+
+.gift-type-card {
+    background: #161616 !important;
+    border: 2px solid rgba(255, 175, 0, 0.35);
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color: #f0f0f0;
+}
+
+.gift-type-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff9f1c;
+    box-shadow: 0 12px 30px rgba(255, 159, 28, 0.2);
+    background: #1c1c1c !important;
+}
+
+.gift-type-card.selected {
+    border-color: #00ffcc !important;
+    background: linear-gradient(135deg, rgba(0, 255, 204, 0.15) 0%, rgba(102, 126, 234, 0.2) 100%) !important;
+    box-shadow: 0 0 16px rgba(0, 255, 204, 0.35) !important;
+    transform: translateY(-4px);
+}
+
+.gift-icon {
+    font-size: 2.6rem;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.gift-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffd166;
+}
+
+.gift-description {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+/* Gift Form Panels */
+.gift-form {
+    background: #181818 !important;
+    border: 1px solid rgba(255, 175, 0, 0.35);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.gift-form h5 {
+    color: #ffd166;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.gift-options {
+    display: none;
+    margin-top: 20px;
+}
+
+.gift-options.active {
+    display: block;
+}
+
+/* Form Controls - DARK BACKGROUND & HIGH CONTRAST */
+.form-group {
+    background-color: transparent !important;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #00ff88 !important;
+    font-weight: 600;
+}
+
+.form-control,
+input.form-control,
+textarea.form-control {
+    background-color: #1a1a1a !important;
+    background: #1a1a1a !important;
+    color: #00ff88 !important;
+    border: 1.5px solid rgba(255, 175, 0, 0.4) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    font-size: 1rem !important;
+    box-shadow: none !important;
+}
+
+textarea.form-control {
+    color: #ffffff !important;
+}
+
+.form-control:focus,
+input.form-control:focus,
+textarea.form-control:focus {
+    background-color: #222222 !important;
+    background: #222222 !important;
+    border-color: #ff9f1c !important;
+    box-shadow: 0 0 12px rgba(255, 159, 28, 0.35) !important;
+    color: #ffffff !important;
+    outline: none !important;
+}
+
+.form-control::placeholder,
+textarea.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.form-select {
+    background-color: #1a1a1a !important;
+    background: #1a1a1a !important;
+    color: #00ff88 !important;
+    border: 1.5px solid rgba(255, 175, 0, 0.4) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    font-size: 1rem !important;
+}
+
+.form-select:focus {
+    background-color: #222222 !important;
+    background: #222222 !important;
+    border-color: #ff9f1c !important;
+    box-shadow: 0 0 12px rgba(255, 159, 28, 0.35) !important;
+    color: #ffffff !important;
+    outline: none !important;
+}
+
+.form-select option {
+    background-color: #161616 !important;
+    color: #00ff88 !important;
+}
+
+.alert-info {
+    background-color: rgba(13, 71, 161, 0.25) !important;
+    border: 1px solid rgba(33, 150, 243, 0.45) !important;
+    color: #90caf9 !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    margin-top: 15px !important;
+}
+
+.alert-info strong {
+    color: #64b5f6 !important;
+}
+
+/* Submit Button */
+.btnbtn-success,
+button[type="submit"].btnbtn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 14px 40px !important;
+    border-radius: 30px !important;
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 18px rgba(40, 167, 69, 0.4) !important;
+    transition: all 0.25s ease !important;
+    display: inline-block !important;
+}
+
+.btnbtn-success:hover,
+button[type="submit"].btnbtn-success:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 22px rgba(40, 167, 69, 0.6) !important;
+}
+
+.text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gift-container {
+        padding: 18px;
+        margin: 20px 10px;
+    }
+    
+    .gift-container h2 {
+        font-size: 1.8rem;
+    }
+
+    .gift-types {
+        grid-template-columns: 1fr 1fr;
+    }
+}

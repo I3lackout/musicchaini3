@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KI Search Test</title>
+    <link rel="stylesheet" href="/static/css/ki_search.css">
+</head>
+<body>
+    <h1><span data-i18n="test_ki_search.ki_search_test_page">{{ _('test_ki_search.ki_search_test_page') }}</span></h1>
+    <p><span data-i18n="test_ki_search.press_ctrl_space_to_open_search">{{ _('test_ki_search.press_ctrl_space_to_open_search') }}</span></p>
+    <p><span data-i18n="test_ki_search.check_browser_console_for_debug_info">{{ _('test_ki_search.check_browser_console_for_debug_info') }}</span></p>
+    
+    <div id="test-results">
+        <h2><span data-i18n="test_ki_search.test_results">{{ _('test_ki_search.test_results') }}</span></h2>
+        <div id="results">Loading...</div>
+    </div>
+    
+    <script src="/static/js/ki_search_v2.js"></script>
+    <script>
+        // Debug script to test search functionality
+        setTimeout(async () => {
+            const results = document.getElementById('results');
+            
+            if (!window.kiSearch) {
+                results.innerHTML = '<p style="color: red;"><span data-i18n="test_ki_search.error_ki_search_not_loaded">{{ _('test_ki_search.error_ki_search_not_loaded') }}</span></p>';
+                return;
+            }
+            
+            console.log('KI Search engine found:', window.kiSearch);
+            console.log('Total items in search:', window.kiSearch.list.length);
+            
+            // Test API endpoints directly
+            try {
+                const [liveRes, blockchainRes] = await Promise.all([
+                    fetch('/api/ki-index/live').then(r => r.json()),
+                    fetch('/api/ki-index/blockchain').then(r => r.json())
+                ]);
+                
+                console.log('Live API response:', liveRes);
+                console.log('Blockchain API response:', blockchainRes);
+                
+                // Check what's actually in the search index
+                const blockchainItems = window.kiSearch.list.filter(item => item.source === 'blockchain');
+                const liveItems = window.kiSearch.list.filter(item => item.source === 'live');
+                
+                console.log('Blockchain items in search:', blockchainItems);
+                console.log('Live items in search:', liveItems);
+                
+                results.innerHTML = `
+                    <p><strong><span data-i18n="test_ki_search.ki_search_status">{{ _('test_ki_search.ki_search_status') }}</span></strong><span data-i18n="test_ki_search.loaded">{{ _('test_ki_search.loaded') }}</span></p>
+                    <p><strong><span data-i18n="test_ki_search.total_items">{{ _('test_ki_search.total_items') }}</span></strong> ${window.kiSearch.list.length}</p>
+                    <p><strong><span data-i18n="test_ki_search.blockchain_items">{{ _('test_ki_search.blockchain_items') }}</span></strong> ${blockchainItems.length}</p>
+                    <p><strong><span data-i18n="test_ki_search.live_items">{{ _('test_ki_search.live_items') }}</span></strong> ${liveItems.length}</p>
+                    <p><strong><span data-i18n="test_ki_search.api_live_items">{{ _('test_ki_search.api_live_items') }}</span></strong> ${liveRes.items.length}</p>
+                    <p><strong><span data-i18n="test_ki_search.api_blockchain_items">{{ _('test_ki_search.api_blockchain_items') }}</span></strong> ${blockchainRes.items.length}</p>
+                    <details>
+                        <summary>Blockchain Sample Data</summary>
+                        <pre>${JSON.stringify(blockchainItems[0], null, 2)}</pre>
+                    </details>
+                `;
+                
+                // Test filtering directly
+                console.log('Testing blockchain filter...');
+                const blockchainTest = window.kiSearch.performSearch('*', 'blockchain');
+                
+            } catch (error) {
+                console.error('Test error:', error);
+                results.innerHTML = `<p style="color: red;">ERROR: ${error.message}</p>`;
+            }
+        }, 5000); // Wait 5 seconds for KI to initialize
+    </script>
+</body>
+</html>

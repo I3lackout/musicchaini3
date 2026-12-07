@@ -1,0 +1,188 @@
+{# I³ank homepage hero — two sides of one ledger #}
+{% if i3ank.balance_equivalence is defined and i3ank.balance_equivalence %}
+{% set eq = i3ank.balance_equivalence %}
+{% set integrity = eq.economy_integrity %}
+{% set reserve = eq.reserve %}
+
+<section class="i3ank-ledger-hero" id="i3ank-ledger-hero">
+  <div class="i3ank-ledger-frame">
+    <h2 class="i3ank-ledger-title"><span data-i18n="i3ank_ledger_hero.i_ank_ledger">{{ _('i3ank_ledger_hero.i_ank_ledger') }}</span></h2>
+    <p class="i3ank-ledger-sub"><span data-i18n="i3ank_ledger_hero.two_sides_of_one_economy_global_treasury_vs_all_users_me">{{ _('i3ank_ledger_hero.two_sides_of_one_economy_global_treasury_vs_all_users_me') }}</span></p>
+
+    <div class="i3ank-ledger-grid">
+      <div class="i3ank-ledger-col i3ank-ledger-head"></div>
+      <div class="i3ank-ledger-col i3ank-ledger-head">Global</div>
+      <div class="i3ank-ledger-col i3ank-ledger-head">All Users</div>
+      {% for row in eq.ledger.rows %}
+      <div class="i3ank-ledger-col i3ank-ledger-label">{{ row.emoji }} {{ row.label }}</div>
+      <div class="i3ank-ledger-col i3ank-ledger-val" data-ledger-global="{{ row.resource }}">{{ row.global_fmt }}</div>
+      <div class="i3ank-ledger-col i3ank-ledger-val" data-ledger-users="{{ row.resource }}">{{ row.all_users_fmt }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="i3ank-ledger-diff">
+      <h3>Difference <small><span data-i18n="i3ank_ledger_hero.global_all_users">{{ _('i3ank_ledger_hero.global_all_users') }}</span></small></h3>
+      <div class="i3ank-ledger-diff-grid">
+        {% for row in eq.ledger.rows %}
+        <div class="i3ank-ledger-diff-item i3ank-diff-{{ row.treasury_sign }}">
+          <span>{{ row.label }}</span>
+          <strong data-ledger-diff="{{ row.resource }}">{{ row.difference_fmt }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="i3ank-integrity-card i3ank-integrity-{{ integrity.level }}">
+    <h3><span data-i18n="i3ank_ledger_hero.economy_integrity">{{ _('i3ank_ledger_hero.economy_integrity') }}</span></h3>
+    <div class="i3ank-integrity-body">
+      <div>
+        <span class="i3ank-integrity-k"><span data-i18n="i3ank_ledger_hero.chain">{{ _('i3ank_ledger_hero.chain') }}</span></span>
+        <strong>{{ '%.2f'|format(integrity.highlight.global) }} {{ integrity.highlight.label }}</strong>
+      </div>
+      <div>
+        <span class="i3ank-integrity-k"><span data-i18n="i3ank_ledger_hero.users">{{ _('i3ank_ledger_hero.users') }}</span></span>
+        <strong>{{ '%.2f'|format(integrity.highlight.all_users) }} {{ integrity.highlight.label }}</strong>
+      </div>
+      <div>
+        <span class="i3ank-integrity-k"><span data-i18n="i3ank_ledger_hero.difference">{{ _('i3ank_ledger_hero.difference') }}</span></span>
+        <strong id="i3ank-integrity-diff">{{ integrity.highlight.difference_fmt }} {{ integrity.highlight.label }}</strong>
+      </div>
+      <div>
+        <span class="i3ank-integrity-k"><span data-i18n="i3ank_ledger_hero.status">{{ _('i3ank_ledger_hero.status') }}</span></span>
+        <strong class="i3ank-integrity-status" id="i3ank-integrity-status">{{ integrity.emoji }} {{ integrity.label }}</strong>
+      </div>
+    </div>
+    {% if integrity.alert and integrity.suggested_actions %}
+    <div class="i3ank-integrity-alert">
+      <p><span data-i18n="i3ank_ledger_hero.ledger_mismatch_detected">{{ _('i3ank_ledger_hero.ledger_mismatch_detected') }}</span></p>
+      <ul>
+        {% for action in integrity.suggested_actions %}
+        <li>{{ action }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if eq.user_distribution %}
+  {% set dist = eq.user_distribution %}
+  {% set mid = dist.middlepoint %}
+  <div class="i3ank-user-dist-card">
+    <h3>👥 Member wallet distribution <small>{{ dist.total_users }} users</small></h3>
+    <p class="i3ank-dist-lead">{{ mid.description }}</p>
+
+    <div class="i3ank-dist-middlepoint">
+      <h4>{{ mid.label }}</h4>
+      <ul class="i3ank-dist-avg-list">
+        <li>🏆 ITC <strong>{{ '%.4f'|format(mid.median_per_user.itc) }}</strong> <small>median</small></li>
+        <li>💎 McCC <strong>{{ '%.4f'|format(mid.median_per_user.mccc) }}</strong> <small>median</small></li>
+        <li>⛽ Fuel <strong>{{ '%.4f'|format(mid.median_per_user.fuel) }}</strong></li>
+        <li>🛢️ Gas <strong>{{ '%.4f'|format(mid.median_per_user.gas) }}</strong></li>
+        <li>Σ Net <strong>{{ '%.4f'|format(mid.median_per_user.net) }}</strong></li>
+      </ul>
+      <p class="i3ank-muted">Middle-third avg McCC <strong>{{ '%.4f'|format(mid.middle_tertile_avg.mccc) }}</strong> · {{ mid.middle_tertile_users }} users in middle band</p>
+    </div>
+
+    <ul class="i3ank-dist-tier-list">
+      {% for tier in dist.tiers %}
+      <li class="i3ank-dist-tier i3ank-dist-tier-{{ tier.id }}">
+        <div class="i3ank-dist-tier-head">
+          <span>{{ tier.emoji }} {{ tier.label }}</span>
+          <strong>{{ tier.user_count }} users</strong>
+          <em>{{ tier.share_pct }}%</em>
+        </div>
+        <div class="i3ank-dist-tier-avg">
+          <span>🏆 {{ tier.avg_per_user.itc|round(4) }}</span>
+          <span>💎 {{ tier.avg_per_user.mccc|round(4) }}</span>
+          <span>⛽ {{ tier.avg_per_user.fuel|round(4) }}</span>
+          <span>🛢️ {{ tier.avg_per_user.gas|round(4) }}</span>
+          <span>Σ {{ tier.avg_per_user.net|round(4) }}</span>
+        </div>
+        {% if tier.id != 'middle' and tier.vs_middle %}
+        <div class="i3ank-dist-vs">
+          vs middle McCC <strong>{{ tier.vs_middle.mccc.pct|round(1) }}%</strong>
+          · Net <strong>{{ tier.vs_middle.net.pct|round(1) }}%</strong>
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    {% if dist.negative_wallets %}
+    {% set neg = dist.negative_wallets %}
+    <div class="i3ank-dist-negative">
+      <h4>{{ neg.emoji }} {{ neg.label }} — {{ neg.user_count }} users ({{ neg.share_pct }}%)</h4>
+      <p class="i3ank-dist-tier-avg">
+        Avg net <strong>{{ neg.avg_per_user.net|round(4) }}</strong>
+        · McCC {{ neg.avg_per_user.mccc|round(4) }}
+        · Fuel {{ neg.avg_per_user.fuel|round(4) }}
+      </p>
+      <p class="i3ank-dist-vs">
+        vs middle: McCC <strong>{{ neg.vs_middle.mccc.pct|round(1) }}%</strong>
+        · Net <strong>{{ neg.vs_middle.net.pct|round(1) }}%</strong>
+        &nbsp;|&nbsp; vs top: McCC <strong>{{ neg.vs_top.mccc.pct|round(1) }}%</strong>
+        · Net <strong>{{ neg.vs_top.net.pct|round(1) }}%</strong>
+      </p>
+      <p class="i3ank-muted">{{ neg.note }}</p>
+    </div>
+    {% endif %}
+
+    {% if dist.trust_feed %}
+    <div class="i3ank-dist-trust">
+      <h4><span data-i18n="i3ank_ledger_hero.trust_amp_verification_feed">{{ _('i3ank_ledger_hero.trust_amp_verification_feed') }}</span></h4>
+      <p>Ledger coherence <strong>{{ (dist.trust_feed.ledger_coherence_index * 100)|round(1) }}%</strong>
+        · Negative wallets <strong>{{ (dist.trust_feed.negative_wallet_ratio * 100)|round(1) }}%</strong></p>
+      <p class="i3ank-muted">{{ dist.trust_feed.trust_note }}</p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="i3ank-reserve-card">
+    <h3><span data-i18n="i3ank_ledger_hero.reserve_accounting">{{ _('i3ank_ledger_hero.reserve_accounting') }}</span></h3>
+    <p class="i3ank-reserve-narrative">{{ reserve.headline }}</p>
+    <div class="i3ank-reserve-cols">
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.assets">{{ _('i3ank_ledger_hero.assets') }}</span></h4>
+        <ul>
+          {% for a in reserve.assets %}
+          <li>{{ a.emoji }} {{ a.label }} <strong>{{ '%.4f'|format(a.amount) }}</strong></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.invested_capital">{{ _('i3ank_ledger_hero.invested_capital') }}</span></h4>
+        <ul>
+          {% for inv in reserve.investments %}
+          <li>{{ inv.emoji }} {{ inv.label }} <strong>{{ '%.4f'|format(inv.amount) }}</strong>
+            <small>{{ inv.framing }}</small></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="i3ank-balance-sheet">
+    <h3><span data-i18n="i3ank_ledger_hero.live_balance_sheet">{{ _('i3ank_ledger_hero.live_balance_sheet') }}</span></h3>
+    <div class="i3ank-bs-grid">
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.assets">{{ _('i3ank_ledger_hero.assets') }}</span></h4>
+        <ul>{% for x in eq.balance_sheet.assets %}<li>{{ x.emoji }} {{ x.label }} {{ '%.4f'|format(x.amount) }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.investments">{{ _('i3ank_ledger_hero.investments') }}</span></h4>
+        <ul>{% for x in eq.balance_sheet.investments %}<li>{{ x.emoji }} {{ x.label }} {{ x.count }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.resources">{{ _('i3ank_ledger_hero.resources') }}</span></h4>
+        <ul>{% for x in eq.balance_sheet.resources %}<li>{{ x.emoji }} {{ x.label }} {{ '%.4f'|format(x.amount) }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4><span data-i18n="i3ank_ledger_hero.economy">{{ _('i3ank_ledger_hero.economy') }}</span></h4>
+        <ul>{% for x in eq.balance_sheet.economy %}<li>{{ x.emoji }} {{ x.label }} {{ x.count }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

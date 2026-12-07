@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_313_matrix{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_313_matrix.css') }}?v=20260622-hour"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_313_membership.css') }}?v=2"/>
+
+<div class="matrix313-page" id="matrix313Root"
+     data-refresh-sec="{{ refresh_sec }}"
+     data-track-id="{{ track_id or '' }}">
+  <pre class="matrix313-banner">╔══════════════════════════════════════════════════════════════╗
+║ MUSICCHAIN LIVE-313 MATRIX TERMINAL v2.0                    ║
+║ Micro-events · Resource flow · Live rankings               ║
+╚══════════════════════════════════════════════════════════════╝</pre>
+
+  <div id="matrix313StatusBar" class="matrix313-status-bar">Loading network…</div>
+
+  <section class="matrix313-membership-lens" id="membershipEvolutionLens"
+           data-snapshots-url="{{ url_for('membership_evolution.membership_evolution_interactions') }}">
+    <div class="matrix313-membership-lens-head">
+      <div>
+        <span class="matrix313-membership-kicker">PRIVATE · EVENT-TIME SNAPSHOTS</span>
+        <h2>Membership Evolution · This Track</h2>
+      </div>
+      <span class="matrix313-membership-icon">Δ</span>
+    </div>
+    <p class="matrix313-membership-note">Your actual resource flows compared with Iron for this track. Only you can see your member-specific snapshot data.</p>
+    <div id="membershipEvolutionContent" class="matrix313-membership-content">Sign in to load your track snapshots…</div>
+  </section>
+
+  <div class="matrix313-toolbar">
+    <label for="matrix313trackselect"></label>
+    <select id="matrix313TrackSelect" aria-label="Select track"></select>
+    <a class="matrix313-link" href="{{ url_for('live_313.live_313_terminal') }}"><span data-i18n="live_313_matrix.live_313_rankings">{{ _('live_313_matrix.live_313_rankings') }}</span></a>
+    <a class="matrix313-link" href="{{ url_for('live_313.live_313_chronicle') }}"><span data-i18n="live_313_matrix.chronicle">{{ _('live_313_matrix.chronicle') }}</span></a>
+  </div>
+
+  <div class="matrix313-layout">
+    <section class="matrix313-rankings-panel" aria-label="Top 313 tracks live">
+      <div class="matrix313-rankings-head">
+        <h2 class="matrix313-stream-title"><span data-i18n="live_313_matrix.matrix313_stream_title">{{ _('live_313_matrix.matrix313_stream_title') }}</span></h2>
+        <span id="matrix313RankMeta" class="matrix313-rank-meta"></span>
+      </div>
+      <div class="matrix313-rankings-scroll">
+        <div class="matrix313-rankings-table">
+          <div class="matrix313-rankings-table-head">
+            <span class="matrix313-col-rank">#</span>
+            <span class="matrix313-col-thermo"><span data-i18n="live_313_matrix.thermo">{{ _('live_313_matrix.thermo') }}</span></span>
+            <span class="matrix313-col-track"><span data-i18n="live_313_matrix.track">{{ _('live_313_matrix.track') }}</span></span>
+            <span class="matrix313-col-glow"><span data-i18n="live_313_matrix.glow">{{ _('live_313_matrix.glow') }}</span></span>
+            <span class="matrix313-col-state"><span data-i18n="live_313_matrix.state">{{ _('live_313_matrix.state') }}</span></span>
+            <span class="matrix313-col-rate matrix313-hour-head" title="MCCC per hour">MCCC<span class="matrix313-rate-unit">/hr</span></span>
+            <span class="matrix313-col-rate matrix313-hour-head" title="FUEL per hour">FUEL<span class="matrix313-rate-unit">/hr</span></span>
+            <span class="matrix313-col-rate matrix313-hour-head" title="GAS per hour">GAS<span class="matrix313-rate-unit">/hr</span></span>
+            <span class="matrix313-col-lstn" title="Total listenings"><span data-i18n="live_313_matrix.lstn">{{ _('live_313_matrix.lstn') }}</span></span>
+            <span class="matrix313-col-lnr" title="Unique listeners"><span data-i18n="live_313_matrix.lnrs">{{ _('live_313_matrix.lnrs') }}</span></span>
+          </div>
+          <div id="matrix313Rankings" class="matrix313-rankings-list"></div>
+        </div>
+      </div>
+    </section>
+
+  <div class="matrix313-grid">
+    <section class="matrix313-flow-panel" aria-label="Track resource flow">
+      <div id="matrix313TrackHeader" class="matrix313-track-header">Loading…</div>
+      <div id="matrix313Bars" class="matrix313-bars"></div>
+      <pre id="matrix313Diagram" class="matrix313-diagram">RESOURCE FLOW
+
+LISTENERS ──► TRACK ──► CREATOR
+                 │
+                 ▼
+              CHAIN</pre>
+      <div id="matrix313FlowRates" class="matrix313-flow-rates"></div>
+    </section>
+
+    <section class="matrix313-stream-panel" aria-label="Micro-event stream">
+      <h2 class="matrix313-stream-title"><span data-i18n="live_313_matrix.matrix313_stream_title">{{ _('live_313_matrix.matrix313_stream_title') }}</span></h2>
+      <p class="matrix313-stream-hint"><span data-i18n="live_313_matrix.matrix313_stream_hint">{{ _('live_313_matrix.matrix313_stream_hint') }}</span></p>
+      <div class="matrix313-stream-frame">
+        <div id="matrix313Stream" class="matrix313-stream"></div>
+      </div>
+    </section>
+
+    <section class="matrix313-stream-panel matrix313-neural-panel" aria-label="Neural economy">
+      <h2 class="matrix313-stream-title"><span data-i18n="live_313_matrix.matrix313_stream_title">{{ _('live_313_matrix.matrix313_stream_title') }}</span></h2>
+      <div id="matrix313Neural" class="matrix313-neural-body">
+        <p class="matrix313-stream-hint"><span data-i18n="live_313_matrix.matrix313_stream_hint">{{ _('live_313_matrix.matrix313_stream_hint') }}</span></p>
+      </div>
+      <p class="matrix313-stream-hint"><a href="{{ url_for('neural_economy.neural_economy_page') }}"><span data-i18n="live_313_matrix.full_nel_dashboard">{{ _('live_313_matrix.full_nel_dashboard') }}</span></a></p>
+    </section>
+  </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/live_313_membership.js', v=3) }}" defer></script>
+<script src="{{ url_for('static', filename='js/live_313_matrix.js', v='20261113b') }}" defer></script>
+{% endblock %}

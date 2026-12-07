@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub eh-twin">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <header class="eh-header">
+    <h1>{{ title }}</h1>
+    <p class="eh-subtitle"><span data-i18n="protocol_twin.eh_subtitle">{{ _('protocol_twin.eh_subtitle') }}</span></p>
+    <nav class="eh-nav">
+      <a href="{{ url_for('economic_history.birth_certificates_gallery') }}" class="eh-nav-link">🏆 Birth Certificates</a>
+      <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="eh-nav-link is-active"><span data-i18n="protocol_twin.digital_twin">{{ _('protocol_twin.digital_twin') }}</span></a>
+      <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link"><span data-i18n="protocol_twin.31_day_settlements">{{ _('protocol_twin.31_day_settlements') }}</span></a>
+      <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link"><span data-i18n="protocol_twin.proof_explorer">{{ _('protocol_twin.proof_explorer') }}</span></a>
+    </nav>
+  </header>
+
+  <div class="twin-baseline">
+    <h3><span data-i18n="protocol_twin.live_baseline_last_30_days">{{ _('protocol_twin.live_baseline_last_30_days') }}</span></h3>
+    <p class="eh-muted twin-events-source">
+      Signal: {{ baseline.events_source or 'live' }}
+      {% if baseline.daily_events_per_user is defined %}
+      · ~{{ baseline.daily_events_per_user }} events/user/day
+      {% endif %}
+      {% if baseline.empirical_daily_itc is defined and baseline.empirical_daily_itc > 0 %}
+      · ~{{ baseline.empirical_daily_itc | round(4) }} ITC/day (observed main blocks)
+      {% endif %}
+      {% if not baseline.events_source_trusted %}
+      <span class="twin-baseline-warn"><span data-i18n="protocol_twin.estimate_uses_conservative_caps_tracker_noise_filtered">{{ _('protocol_twin.estimate_uses_conservative_caps_tracker_noise_filtered') }}</span></span>
+      {% endif %}
+    </p>
+    <div class="twin-baseline-grid">
+      <div><span>{{ baseline.users }}</span> users</div>
+      <div><span>{{ baseline.tracks }}</span> tracks</div>
+      <div><span>{{ baseline.daily_events }}</span> events/day</div>
+      <div><span>{{ baseline.treasury.itc }}</span> treasury ITC</div>
+      <div><span>{{ baseline.main_blocks_total }}</span> main blocks</div>
+      <div><span>{{ baseline.birth_certificates }}</span> birth certificates</div>
+    </div>
+  </div>
+
+  <div class="settlement-projection" id="nextSettlementEpoch">
+    <h3><span data-i18n="protocol_twin.next_31_day_settlement_epoch">{{ _('protocol_twin.next_31_day_settlement_epoch') }}</span></h3>
+    <p class="eh-muted"><span data-i18n="protocol_twin.eh_muted">{{ _('protocol_twin.eh_muted') }}</span></p>
+  </div>
+
+  <div class="twin-controls">
+    <h3><span data-i18n="protocol_twin.custom_scenario">{{ _('protocol_twin.custom_scenario') }}</span></h3>
+    <div class="twin-sliders">
+      <label>Users <output id="outUsers">{{ baseline.users }}</output>
+        <input type="range" id="slUsers" min="100" max="2000000" step="100" value="{{ baseline.users }}">
+      </label>
+      <label>Avg listening / day (min) <output id="outListen">{{ baseline.avg_listening_minutes_per_day }}</output>
+        <input type="range" id="slListen" min="5" max="240" step="5" value="{{ baseline.avg_listening_minutes_per_day }}">
+      </label>
+      <label>Interactions / user / day <output id="outInteract">{{ baseline.interactions_per_user_per_day }}</output>
+        <input type="range" id="slInteract" min="0.1" max="20" step="0.1" value="{{ baseline.interactions_per_user_per_day }}">
+      </label>
+      <label>Horizon (days) <output id="outHorizon">31</output>
+        <input type="range" id="slHorizon" min="7" max="365" step="1" value="31">
+      </label>
+      <label>Your ITC holdings <output id="outHolder">0</output>
+        <input type="range" id="slHolder" min="0" max="100" step="0.5" value="0">
+      </label>
+    </div>
+    <button type="button" id="btnSimulate" class="twin-run-btn">Run simulation</button>
+  </div>
+
+  <div class="twin-presets">
+    <h3><span data-i18n="protocol_twin.preset_comparison">{{ _('protocol_twin.preset_comparison') }}</span></h3>
+    <div class="twin-preset-cards" id="presetCards">
+      {% for row in presets.scenarios %}
+      <div class="twin-preset-card" data-preset-index="{{ loop.index0 }}">
+        <h4>{{ row.preset_label or row.label }}</h4>
+        <ul>
+          <li>{{ row.horizon.itc_minted | round(2) }} ITC / {{ row.horizon.days }}d</li>
+          <li>{{ row.horizon.main_blocks | round(3) }} main blocks</li>
+          <li>{{ row.daily.events | round(0) }} events/day</li>
+          <li>Energy index {{ row.network_energy_index }}</li>
+          {% if row.governance.holder_itc > 0 %}
+          <li>Dilution {{ row.governance.dilution_points }} pp</li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="twin-results" id="twinResults">
+    <h3><span data-i18n="protocol_twin.simulation_output">{{ _('protocol_twin.simulation_output') }}</span></h3>
+    <div class="twin-metrics" id="twinMetrics"></div>
+    <p id="twinChartStatus" class="eh-muted" hidden></p>
+    <canvas id="twinChart" height="140"></canvas>
+    <canvas id="twinLineChart" height="160"></canvas>
+  </div>
+</section>
+
+<script>
+  window.PROTOCOL_TWIN_BASELINE = {{ baseline | tojson }};
+  window.PROTOCOL_TWIN_PRESETS = {{ presets | tojson }};
+</script>
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/protocol_twin.js') }}?v=20260707charts"></script>
+{% endblock %}

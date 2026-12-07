@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_active{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/live_session_active.css') }}">
+  <script src="{{ url_for('static', filename='js/live_session_notifications.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session_discovery_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Create" title="Live-Session-Create" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_active_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Live-Session-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<div class="live-active-container">
+    <!-- Page Header -->
+    <div class="active-header">
+        <h1><span data-i18n="live_session_active.active_live_sessions">{{ _('live_session_active.active_live_sessions') }}</span></h1>
+        <p><span data-i18n="live_session_active.join_live_music_sessions_happening_right_now">{{ _('live_session_active.join_live_music_sessions_happening_right_now') }}</span></p>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+        <h4><span data-i18n="live_session_active.currently_live_sessions">{{ _('live_session_active.currently_live_sessions') }}</span></h4>
+        <p><span data-i18n="live_session_active.join_live_sessions_happening_right_now">{{ _('live_session_active.join_live_sessions_happening_right_now') }}</span></p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="filter-controls">
+            <div class="filter-group">
+                <label class="filter-label"><span data-i18n="live_session_active.filter_label">{{ _('live_session_active.filter_label') }}</span></label>
+                <select class="filter-select">
+                    <option value=""><span data-i18n="live_session_active.all_genres">{{ _('live_session_active.all_genres') }}</span></option>
+                    <option value="rock"><span data-i18n="live_session_active.rock">{{ _('live_session_active.rock') }}</span></option>
+                    <option value="electronic"><span data-i18n="live_session_active.electronic">{{ _('live_session_active.electronic') }}</span></option>
+                    <option value="jazz"><span data-i18n="live_session_active.jazz">{{ _('live_session_active.jazz') }}</span></option>
+                    <option value="classical"><span data-i18n="live_session_active.classical">{{ _('live_session_active.classical') }}</span></option>
+                    <option value="hiphop"><span data-i18n="live_session_active.hip_hop">{{ _('live_session_active.hip_hop') }}</span></option>
+                    <option value="pop"><span data-i18n="live_session_active.pop">{{ _('live_session_active.pop') }}</span></option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label"><span data-i18n="live_session_active.filter_label">{{ _('live_session_active.filter_label') }}</span></label>
+                <select class="filter-select">
+                    <option value="viewers"><span data-i18n="live_session_active.most_viewers">{{ _('live_session_active.most_viewers') }}</span></option>
+                    <option value="recent"><span data-i18n="live_session_active.recently_started">{{ _('live_session_active.recently_started') }}</span></option>
+                    <option value="duration"><span data-i18n="live_session_active.longest_running">{{ _('live_session_active.longest_running') }}</span></option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Sessions Grid -->
+    <div class="active-sessions-grid">
+        {% if sessions %}
+            {% for session in sessions %}
+            <article class="active-session-card">
+                <div class="live-preview">
+                    <img src="{{ url_for('static', filename='img/live_session_thumb.jpg') }}" alt="{{ session.title }}">
+                    <div class="live-badge">🔴 LIVE</div>
+                    <div class="viewer-overlay">
+                        👥 {{ session.viewers_count or 0 }} viewers
+                    </div>
+                </div>
+                <div class="active-session-content">
+                    <div class="session-title-row">
+                        <h3 class="active-session-title"><span data-i18n="live_session_active.active_session_title">{{ _('live_session_active.active_session_title') }}</span></h3>
+                    </div>
+                    <div class="session-host-row">
+                        <div class="host-avatar">{{ session.host_username|first|upper }}</div>
+                        <div class="host-info">
+                            <div class="host-name">{{ session.host_username }}</div>
+                            <div class="host-status">🟢 Now Live</div>
+                        </div>
+                    </div>
+                    <div class="session-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">{{ session.viewers_count or 0 }}</div>
+                            <div class="stat-label">Viewers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">{{ session.duration or '0m' }}</div>
+                            <div class="stat-label">Duration</div>
+                        </div>
+                    </div>
+                    <div class="session-tags">
+                        <span class="session-tag">{{ session.session_type or 'Live Session' }}</span>
+                        <span class="session-tag">{{ session.genre or 'Music' }}</span>
+                    </div>
+                    <div class="active-session-actions">
+                        <a href="/live_session/{{ session.id }}/view" class="btn-join-live-primary">
+                            🎥 Join Live
+                        </a>
+                        <button class="btn-notify-secondary" data-session-id="{{ session.id }}" onclick="notifyMe('{{ session.id }}')">
+                            🔔 Notify
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty-active-state">
+                <h3><span data-i18n="live_session_active.no_active_live_sessions">{{ _('live_session_active.no_active_live_sessions') }}</span></h3>
+                <p><span data-i18n="live_session_active.there_are_no_live_sessions_happening_right_now_check_bac">{{ _('live_session_active.there_are_no_live_sessions_happening_right_now_check_bac') }}</span></p>
+                <a href="{{ url_for('live_session_create_new') }}" class="btn-join-live-primary">
+                    🎥 Start Your Own Session
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

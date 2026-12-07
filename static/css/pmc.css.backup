@@ -1,0 +1,613 @@
+/* === PMC Orange Glow Theme === */
+.PMC {
+  margin: 20px auto;
+  max-width: 1225px;
+  border: 1px solid rgba(255, 140, 0, 0.6);
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, rgba(255, 140, 0, 0.08), rgba(0, 0, 0, 0.95));
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.4),
+              0 0 80px rgba(255, 80, 0, 0.15);
+  border-top: 3px solid rgba(255, 120, 0, 0.9);
+  border-bottom: 3px solid rgba(255, 120, 0, 0.9);
+  transition: all 0.4s ease;
+}
+
+.PMC:hover {
+  box-shadow: 0 0 40px rgba(255, 160, 0, 0.6),
+              0 0 90px rgba(255, 120, 0, 0.3);
+}
+
+/* === Header === */
+.PMC-Header {
+  padding: 35px 40px;
+  background: linear-gradient(90deg, rgba(255, 100, 0, 0.1), rgba(0, 0, 0, 0.9));
+  color: #ffae42;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.8rem;
+  text-shadow: 0 0 12px rgba(255, 160, 0, 0.6);
+  border-bottom: 1px solid rgba(255, 120, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+  p.Description {
+    float: center;
+    color: rgba(255, 120, 0, 0.9);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    border-bottom: 5px solid rgba(255, 120, 0, 0.9);
+    padding: 1px;
+    padding-bottom: 2%;
+    margin-left: 0%;
+    width: 99%;
+    padding-top: 30px;
+    padding-bottom: 13.333px;
+    margin-top: 30px;
+  }
+
+  p.Description:hover {
+    float: center;
+    color: rgba(255, 120, 0, 0.9);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    padding: 1px;
+    text-decoration: overline;
+    border-bottom: 5px solid rgba(255, 120, 0, 0.9);
+    padding-bottom: 2%;
+    margin-left: 0%;
+    width: 99%;
+    padding-top: 30px;
+    padding-bottom: 13.333px;
+    margin-top: 30px;
+  }
+
+  p.Description:focus {
+    float: center;
+    color: rgba(255, 120, 0, 0.9);
+    background-color: rgb(0, 0, 0);
+    font-weight: bold;
+    padding: 1px;
+    text-decoration: overline underline;
+    border-bottom: 5px solid rgba(255, 120, 0, 0.9);
+    padding-bottom: 2%;
+    margin-left: -5%;
+    width: 108%;
+    padding-top: 30px;
+    padding-bottom: 13.333px;
+    margin-top: 30px;
+  }
+  
+  
+/* === Body === */
+.PMC-Body {
+  background-color: #0a0a0a;
+  color: #ffcc80;
+  padding: 25px 40px;
+  line-height: 1.5;
+  box-shadow: inset 0 0 15px rgba(255, 120, 0, 0.1);
+  border-top: 1px solid rgba(255, 120, 0, 0.15);
+}
+  
+  .player-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .seek-bar {
+    width: 100%;
+  }
+  
+/* === Footer === */
+.PMC-Footer {
+  background: linear-gradient(90deg, rgba(255, 120, 0, 0.25), rgba(0, 0, 0, 0.9));
+  color: #ffb74d;
+  padding: 15px;
+  border-top: 1px solid rgba(255, 140, 0, 0.4);
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.95rem;
+  box-shadow: 0 -2px 20px rgba(255, 120, 0, 0.2);
+}
+
+.PMC-Footer span {
+  display: inline-block;
+  margin: 10px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  background: rgba(255, 120, 0, 0.08);
+  color: #ffcc80;
+  font-weight: bold;
+  text-decoration: underline;
+  text-shadow: 0 0 6px rgba(255, 160, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.PMC-Footer span:hover {
+  background: rgba(255, 120, 0, 0.2);
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.4);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.Footer-Button2 {
+  text-decoration: underline !important;
+}
+
+.Description {
+  color: rgba(255, 120, 0, 0.9);
+}
+
+.NextTrackButton {
+  color:  yellow;
+  background-color: black;
+  border: 5px solid  rgb(0, 255, 0);
+  border-radius: 15px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+  
+.NextTrackButton:hover {
+  color:  rgb(0, 255, 0);
+  background-color: rgb(0, 0, 0);
+  border: 5px solid  yellow;
+  border-radius: 31px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.NextTrackButton:focus {
+  color: rgb(255, 0, 0);
+  background-color: rgb(0, 0, 0);
+  border: 5px solid  red;
+  border-radius: 31px;
+  max-width: 100%;
+  width: 1050px;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* CSS for smooth transition */
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Footer Button Styling */
+.Footer-Button {
+  background-color: rgb(255, 0, 0);
+  color: #ffffff;
+  border-radius: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Hover and Focus Effects for Footer Button */
+.Footer-Button:hover,
+.Footer-Button:focus {
+  background-color: rgb(255, 0, 0);
+  color: rgb(255, 255, 255); /* Change text color on hover/focus */
+  outline: none; /* Remove focus outline */
+  border: 2.5px solid rgb(255, 0, 0);
+}
+
+/* Hover and Focus Effects */
+.next-track-button  {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border-color: rgb(255, 0, 0); /* Keep border width same */
+    outline: none; /* Remove focus outline */
+}
+
+.next-track-button {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+  border-color: rgb(0, 255, 0);
+  padding: 10px;
+}
+
+.next-track-button:hover {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+}
+
+.next-track-button:focus {
+  float: right;
+  font-size: 20px;
+  margin: 10px;
+  color: rgb(0, 255, 0);
+}
+
+span.button-text {
+  height: 15px;
+}
+
+/* Ensure the green border remains on hover for active states */
+.liked:hover,
+.reposted:hover,
+.downloaded:hover,
+.followed:hover,
+.commented:hover,
+.liked:focus,
+.reposted:focus,
+.downloaded:focus,
+.followed:focus,
+.commented:focus {
+    border-color: rgb(0, 255, 0);
+}
+
+/* For play/pause specific buttons */
+.play-button:hover,
+.play-button:focus
+{
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border-color: rgb(0, 255, 0); /* Ensure border width doesn't change */
+}
+.pause-button:focus 
+.pause-button:hover {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border-color: rgb(255, 0, 0); /* Ensure border width doesn't change */
+}
+div.playtime-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0; 
+  padding: 0; 
+  width: 100%;
+  height: 5%;
+  font-size: 22px; 
+}
+
+.playtime1, .playtime2 {
+  font-size: 22px; /* Adjust as needed */
+  line-height: 1; /* Ensure no extra height is added by line-height */
+  font-family: Roboto;
+}
+
+div.playtime-container span {
+  margin: 0; /* Remove any default margin */
+  padding: 0; /* Remove any default padding */
+  height: 5%;
+}
+
+.playtime {
+  color: rgb(0, 255, 0); /* Adjust text color as needed */
+}
+
+.playtime1 {
+  color: rgb(0, 255, 0); /* Adjust text color as needed */
+}
+
+.playtime2 {
+  color: rgb(255, 0, 0); /* Adjust text color as needed */
+}
+
+
+/* Seek bar */
+.seek-bar {
+    flex: 1;
+}
+
+#commentPopup {
+  height: 160px;
+  color: rgb(255, 89, 0);
+  background-color: rgb(255, 0, 0);
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+
+}
+
+    /* Basic styling for the popup */
+    dialog {
+      color: rgb(255, 89, 0);
+      background-color: black;
+      padding: 20px;
+      height: 20px;
+      width: 863px;
+      border: 5px solid black;
+      border-radius: 5px;
+      box-shadow: 0px 0px 5px rgb(0, 255, 0);
+      opacity: 0.75;
+  }
+  
+  textarea {
+      width: 100%;
+      height: 100px;
+      margin-bottom: 10px;
+      color: rgb(255, 89, 0);
+      background-color: rgb(0, 0, 0);
+      border: 2px solid rgb(0, 255, 0);
+  }
+
+  textarea::placeholder {
+    color: rgb(0, 255, 0); /* Change placeholder text color to green */
+    opacity: 1; /* Optional: ensure placeholder text is fully opaque */
+  }
+  
+  #commentText {
+    color:rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+  }
+
+  #submitButtonComment {
+    background-color: rgb(0, 255, 0);
+    color: rgb(0, 0, 0);
+    border: 3.5px solid rgb(0, 0, 0);
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* Style for Cancel Button */
+  button#cancelButton {
+      background-color: rgb(0, 0, 0);
+      color: rgb(0, 255, 0);
+      border: 3.5px solid rgb(0, 255, 0);
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+  }
+
+  .waveform-container{
+    width: 100%;
+    height: 69px; /* Match this with the height in WaveSurfer options */
+    overflow: hidden;
+}
+
+.no-pointer {
+  pointer-events: none; /* Disable pointer events */
+  opacity: 0.5; /* Optional: Make the element look inactive */
+}
+
+/* WebKit browsers (Chrome, Safari) */
+#volume-{{ track.id }}::-webkit-slider-runnable-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-{{ track.id }}::-webkit-slider-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px; /* Centers the thumb on the track */
+}
+
+#volume-{{ track.id }}::-moz-range-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-{{ track.id }}::-moz-range-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+#volume-{{ track.id }}::-ms-track {
+  background: rgb(0, 255, 0);
+  height: 5px; /* Adjust height if needed */
+  border-color: transparent; /* Removes the default border */
+  color: transparent; /* Removes the default track color */
+}
+
+#volume-{{ track.id }}::-ms-thumb {
+  background: rgb(0, 255, 0);
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+/* slider */
+#volume-1::-webkit-slider-runnable-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-1::-webkit-slider-thumb {
+  background: #ff0000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px; /* Centers the thumb on the track */
+}
+
+#volume-1::-moz-range-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+}
+
+#volume-1::-moz-range-thumb {
+  background: #e40000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+#volume-1::-ms-track {
+  background: #00ff00; /* Dark green color */
+  height: 5px; /* Adjust height if needed */
+  border-color: transparent; /* Removes the default border */
+  color: transparent; /* Removes the default track color */
+}
+
+#volume-1::-ms-thumb {
+  background: #ff0000; /* Darker shade for the thumb */
+  border: 1px solid #000; /* Optional: Adds a border around the thumb */
+  height: 15px; /* Height of the thumb */
+  width: 15px; /* Width of the thumb */
+  cursor: pointer;
+}
+
+textarea#commentText {
+  text-align: center;
+}
+
+input[id^="volume-"] {
+  background-color: black;
+}
+
+.track-background-image {
+  width: 100%;
+  height: 130px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

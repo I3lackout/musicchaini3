@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <header class="eh-header">
+    <h1>{{ title }}</h1>
+    <p class="eh-subtitle"><span data-i18n="settlements.eh_subtitle">{{ _('settlements.eh_subtitle') }}</span></p>
+    <nav class="eh-nav">
+      <a href="{{ url_for('economic_history.birth_certificates_gallery') }}" class="eh-nav-link"><span data-i18n="settlements.birth_certificates">{{ _('settlements.birth_certificates') }}</span></a>
+      <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="eh-nav-link"><span data-i18n="settlements.digital_twin">{{ _('settlements.digital_twin') }}</span></a>
+      <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link"><span data-i18n="settlements.proof_explorer">{{ _('settlements.proof_explorer') }}</span></a>
+      <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link is-active"><span data-i18n="settlements.settlements">{{ _('settlements.settlements') }}</span></a>
+    </nav>
+  </header>
+
+  <div class="settlement-status">
+    <p>Current epoch <strong>#{{ current_epoch }}</strong></p>
+    <p>Protocol: <strong>{{ current_epoch_start }}</strong> → <strong>{{ current_epoch_end_inclusive }}</strong> · Duration: <strong>{{ epoch_days }}</strong> days</p>
+    <p class="eh-muted">Next automatic settlement in <strong>{{ next_settlement_in_days }}</strong> day{{ '' if next_settlement_in_days == 1 else 's' }} (when epoch closes).</p>
+  </div>
+
+  {% if next_epoch %}
+  <div class="settlement-projection">
+    <h2>Next {{ epoch_days }}-day epoch projection</h2>
+    <p>Settlement Epoch #{{ next_epoch.epoch_index }} closes in {{ next_epoch.closes_in_days }} day{{ '' if next_epoch.closes_in_days == 1 else 's' }}</p>
+    <ul>
+      <li>Birth Certificates: ~{{ next_epoch.expected.birth_certificates }}</li>
+      <li>Main Blocks: ~{{ next_epoch.expected.main_blocks }}</li>
+      <li>Merkle leaves: ~{{ next_epoch.expected.merkle_leaves }}</li>
+      <li>ITC minting: ~{{ '%.2f'|format(next_epoch.expected.itc_minting or 0) }}</li>
+      <li>Ethereum gas estimate: {{ next_epoch.expected.ethereum_gas_estimate }}</li>
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if not settlements %}
+  <div class="eh-empty">
+    <p><span data-i18n="settlements.no_completed_31_day_settlements_yet">{{ _('settlements.no_completed_31_day_settlements_yet') }}</span></p>
+    <p class="eh-muted">Settlements run automatically when an epoch ends. Admins can trigger: <code>POST /api/economic-history/settlements/run</code></p>
+  </div>
+  {% else %}
+  <div class="settlement-list">
+    {% for row in settlements %}
+    <a href="{{ url_for('economic_history.settlement_detail', epoch_id=row.id) }}" class="settlement-card status-{{ row.lifecycle_state or row.anchor_status }}">
+      <div class="settlement-card-head">
+        <span class="settlement-epoch">Settlement Epoch #{{ row.epoch_index }}</span>
+        <span class="settlement-badge">{{ row.lifecycle_label or row.anchor_status }}</span>
+      </div>
+      <div class="settlement-dates">Protocol: {{ row.epoch_start }} → {{ row.epoch_end_inclusive or row.epoch_end }} · {{ row.duration_days or epoch_days }} days</div>
+      <ul>
+        <li>Birth Certificates: {{ row.certificate_count }}</li>
+        <li>ITC {{ '%.2f'|format(row.totals.itc_minted or 0) }} minted in epoch</li>
+        <li>{{ row.totals.interactions or 0 }} interactions recorded</li>
+      </ul>
+      <code class="settlement-root">Merkle Root: {{ (row.settlement_root_hash or '')[:14] }}…</code>
+      {% if row.ethereum_tx_hash %}
+      <div class="settlement-tx">tx {{ row.ethereum_tx_hash[:18] }}…</div>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

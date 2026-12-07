@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}mccc{% endblock %}
+{% block page_body_class %}page-mccc mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium_progression.css', v=1) }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<article class="premium-resource premium-resource--mccc">
+    <header class="premium-resource-hero">
+        <h1 class="premium-heading"><span data-i18n="mccc.mccc">{{ _('mccc.mccc') }}</span></h1>
+        <img src="{{ url_for('static', filename='img/MusicChainCoin(McCC).jpeg') }}" alt="MusicChainCoin (McCC)" title="MusicChainCoin (McCC)">
+        <p><span data-i18n="mccc.welcome_to_the_musicchaincoin_mccc_information_page_here">{{ _('mccc.welcome_to_the_musicchaincoin_mccc_information_page_here') }}</span></p>
+
+    </header>
+    <div class="premium-resource-sections">
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_what_is">{{ _('mccc.heading_what_is') }}</span></h2>
+            <p><span data-i18n="mccc.musicchaincoin_mccc_is_the_native_cryptocurrency_of_the">{{ _('mccc.musicchaincoin_mccc_is_the_native_cryptocurrency_of_the') }}</span></p>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_why_use">{{ _('mccc.heading_why_use') }}</span></h2>
+            <p><span data-i18n="mccc.mccc_simplifies_interactions_on_musicchain_by_eliminatin">{{ _('mccc.mccc_simplifies_interactions_on_musicchain_by_eliminatin') }}</span></p>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_earning">{{ _('mccc.heading_earning') }}</span></h2>
+            <p><span data-i18n="mccc.there_are_multiple_ways_to_earn_mccc_on_the_musicchain_p">{{ _('mccc.there_are_multiple_ways_to_earn_mccc_on_the_musicchain_p') }}</span></p>
+            <ul>
+                <li><strong><span data-i18n="mccc.royalties">{{ _('mccc.royalties') }}</span></strong><span data-i18n="mccc.creators_earn_mccc_for_every_play_like_or_interaction_th">{{ _('mccc.creators_earn_mccc_for_every_play_like_or_interaction_th') }}</span></li>
+                <li><strong><span data-i18n="mccc.uploads">{{ _('mccc.uploads') }}</span></strong><span data-i18n="mccc.listeners_can_support_their_favorite_creators_by_tipping">{{ _('mccc.listeners_can_support_their_favorite_creators_by_tipping') }}</span></li>
+                <li><strong><span data-i18n="mccc.engagement">{{ _('mccc.engagement') }}</span></strong><span data-i18n="mccc.active_participation_such_as_liking_sharing_or_commentin">{{ _('mccc.active_participation_such_as_liking_sharing_or_commentin') }}</span></li>
+            </ul>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_spending">{{ _('mccc.heading_spending') }}</span></h2>
+            <p><span data-i18n="mccc.mccc_can_be_used_for_a_variety_of_purposes_on_musicchain">{{ _('mccc.mccc_can_be_used_for_a_variety_of_purposes_on_musicchain') }}</span></p>
+            <ul>
+                <li><strong><span data-i18n="mccc.access_premium_content">{{ _('mccc.access_premium_content') }}</span></strong><span data-i18n="mccc.purchase_exclusive_tracks_albums_or_live_streams_directl">{{ _('mccc.purchase_exclusive_tracks_albums_or_live_streams_directl') }}</span></li>
+                <li><strong><span data-i18n="mccc.support_creators">{{ _('mccc.support_creators') }}</span></strong><span data-i18n="mccc.tip_your_favorite_creators_to_show_appreciation_for_thei">{{ _('mccc.tip_your_favorite_creators_to_show_appreciation_for_thei') }}</span></li>
+                <li><strong><span data-i18n="mccc.platform_features">{{ _('mccc.platform_features') }}</span></strong><span data-i18n="mccc.unlock_advanced_features_analytics_or_promotional_tools">{{ _('mccc.unlock_advanced_features_analytics_or_promotional_tools') }}</span></li>
+            </ul>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_how_works">{{ _('mccc.heading_how_works') }}</span></h2>
+            <p><span data-i18n="mccc.mccc_leverages_blockchain_technology_to_provide_a_secure">{{ _('mccc.mccc_leverages_blockchain_technology_to_provide_a_secure') }}</span></p>
+            <ul>
+                <li><strong><span data-i18n="mccc.wallet_integration">{{ _('mccc.wallet_integration') }}</span></strong><span data-i18n="mccc.users_store_their_mccc_in_blockchain_wallets_ensuring_fu">{{ _('mccc.users_store_their_mccc_in_blockchain_wallets_ensuring_fu') }}</span></li>
+                <li><strong><span data-i18n="mccc.smart_contracts">{{ _('mccc.smart_contracts') }}</span></strong><span data-i18n="mccc.smart_contracts_automatically_distribute_royalties_and_f">{{ _('mccc.smart_contracts_automatically_distribute_royalties_and_f') }}</span></li>
+                <li><strong><span data-i18n="mccc.transparency">{{ _('mccc.transparency') }}</span></strong><span data-i18n="mccc.all_mccc_transactions_are_recorded_on_the_blockchain_ens">{{ _('mccc.all_mccc_transactions_are_recorded_on_the_blockchain_ens') }}</span></li>
+            </ul>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_benefits">{{ _('mccc.heading_benefits') }}</span></h2>
+            <p><span data-i18n="mccc.mccc_provides_several_benefits_to_musicchain_users">{{ _('mccc.mccc_provides_several_benefits_to_musicchain_users') }}</span></p>
+            <ul>
+                <li><strong><span data-i18n="mccc.low_fees">{{ _('mccc.low_fees') }}</span></strong><span data-i18n="mccc.compared_to_traditional_payment_methods_mccc_offers_lowe">{{ _('mccc.compared_to_traditional_payment_methods_mccc_offers_lowe') }}</span></li>
+                <li><strong><span data-i18n="mccc.fast_transactions">{{ _('mccc.fast_transactions') }}</span></strong><span data-i18n="mccc.mccc_transactions_are_processed_quickly_ensuring_smooth">{{ _('mccc.mccc_transactions_are_processed_quickly_ensuring_smooth') }}</span></li>
+                <li><strong><span data-i18n="mccc.decentralized_control">{{ _('mccc.decentralized_control') }}</span></strong><span data-i18n="mccc.users_have_full_control_over_their_mccc_without_relying">{{ _('mccc.users_have_full_control_over_their_mccc_without_relying') }}</span></li>
+            </ul>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_getting_started">{{ _('mccc.heading_getting_started') }}</span></h2>
+            <p><span data-i18n="mccc.using_mccc_is_easy_here_s_how_you_can_get_started">{{ _('mccc.using_mccc_is_easy_here_s_how_you_can_get_started') }}</span></p>
+            <ul>
+                <li><strong><span data-i18n="mccc.create_a_wallet">{{ _('mccc.create_a_wallet') }}</span></strong><span data-i18n="mccc.sign_up_for_a_blockchain_wallet_that_supports_mccc">{{ _('mccc.sign_up_for_a_blockchain_wallet_that_supports_mccc') }}</span></li>
+                <li><strong><span data-i18n="mccc.buy_mccc">{{ _('mccc.buy_mccc') }}</span></strong><span data-i18n="mccc.purchase_mccc_from_supported_exchanges_or_directly_on_mu">{{ _('mccc.purchase_mccc_from_supported_exchanges_or_directly_on_mu') }}</span></li>
+                <li><strong><span data-i18n="mccc.start_transacting">{{ _('mccc.start_transacting') }}</span></strong><span data-i18n="mccc.use_mccc_to_interact_with_musicchain_features_support_ar">{{ _('mccc.use_mccc_to_interact_with_musicchain_features_support_ar') }}</span></li>
+            </ul>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_gas_fees">{{ _('mccc.heading_gas_fees') }}</span></h2>
+            <p><span data-i18n="mccc.like_other_cryptocurrencies_mccc_transactions_require_ga">{{ _('mccc.like_other_cryptocurrencies_mccc_transactions_require_ga') }}</span></p>
+        </section>
+        <section class="premium-resource-card">
+            <h2><span data-i18n="mccc.heading_future">{{ _('mccc.heading_future') }}</span></h2>
+            <p><span data-i18n="mccc.mccc_is_an_integral_part_of_musicchain_s_vision_for_the">{{ _('mccc.mccc_is_an_integral_part_of_musicchain_s_vision_for_the') }}</span></p>
+        </section>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base2.html" %}
+{% block title %}On-Chain Upgrades | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set stacking = stacking_dashboard or {} %}
+  {% set tiers = stacking.tiers or [] %}
+  {% set leaderboard = stacking.leaderboard or [] %}
+  {% set user_stack = stacking.user or {} %}
+  {% set upgrades = upgrade_catalog or [] %}
+  {% set wallet = upgrade_wallet or {} %}
+  {% set deficits = upgrade_wallet_deficits or {} %}
+
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="upgrades.upgrade_console">{{ _('upgrades.upgrade_console') }}</span></h2>
+    <p><span data-i18n="upgrades.channel_mccc_itc_and_mc_swaps_into_permanent_bridge_boos">{{ _('upgrades.channel_mccc_itc_and_mc_swaps_into_permanent_bridge_boos') }}</span></p>
+    <p>
+      MC Supply: <strong>{{ stacking.mc_supply or "0" }}</strong> •
+      Bridge Treasury ITC: <strong>{{ token_supply.treasury_itc if token_supply else "0" }}</strong>
+      {% if token_supply and token_supply.protocol_reserve_itc and token_supply.protocol_reserve_itc != "0" %}
+        • Protocol Reserve ITC: <strong>{{ token_supply.protocol_reserve_itc }}</strong>
+      {% endif %}
+    </p>
+    <p>
+      Your Balances →
+      MC {{ wallet.mc or "0" }} •
+      ITC {{ wallet.itc or "0" }} •
+      Fuel {% if deficits.fuel %}0 <small style="opacity: 0.75;">(overdraft {{ deficits.fuel }})</small>{% else %}{{ wallet.fuel or "0" }}{% endif %} •
+      Gas {% if deficits.gas %}0 <small style="opacity: 0.75;">(overdraft {{ deficits.gas }})</small>{% else %}{{ wallet.gas or "0" }}{% endif %}
+    </p>
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="upgrades.your_stack_tier">{{ _('upgrades.your_stack_tier') }}</span></h3>
+    {% if user_stack %}
+      <p><strong>{{ user_stack.username }}</strong></p>
+      <p>Tier: <span class="status-pill {{ user_stack.tier|lower }}">{{ user_stack.tier }}</span></p>
+      <p>MC Holding: {{ user_stack.mc }} • ITC: {{ user_stack.itc }}</p>
+      <p>
+        {% if user_stack.next_threshold %}
+          {{ user_stack.next_threshold }} MC to reach the next tier.
+        {% else %}
+          You are at the apex tier — council perks unlocked soon.
+        {% endif %}
+      </p>
+      <ul class="block-timeline">
+        {% for tier in tiers %}
+          <li>
+            <strong>{{ tier.label }}</strong> — Needs {{ tier.threshold }} MC
+            <br>
+            <small>{{ tier.bonus }}</small>
+            {% if tier.thermo_max_bonus %}
+              <br>
+              <small style="opacity: 0.78;">🌡️ Thermo: {{ tier.thermo_effective_bonus }} (Continuum max {{ tier.thermo_max_bonus }})</small>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p><span data-i18n="upgrades.no_stack_data_yet_swap_itc_mc_to_begin_generating_tiers">{{ _('upgrades.no_stack_data_yet_swap_itc_mc_to_begin_generating_tiers') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card">
+    <h3><span data-i18n="upgrades.top_stackers">{{ _('upgrades.top_stackers') }}</span></h3>
+    {% if leaderboard %}
+      <div class="scroll-wrap" style="max-height: 320px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="upgrades.user">{{ _('upgrades.user') }}</span></th>
+              <th><span data-i18n="upgrades.mc">{{ _('upgrades.mc') }}</span></th>
+              <th><span data-i18n="upgrades.itc">{{ _('upgrades.itc') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in leaderboard %}
+              <tr>
+                <td>{{ entry.username }}</td>
+                <td>{{ entry.mc }}</td>
+                <td>{{ entry.itc }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="upgrades.no_mc_holders_ranked_yet">{{ _('upgrades.no_mc_holders_ranked_yet') }}</span></p>
+    {% endif %}
+  </div>
+
+  {% include "partials/macro_thermo_upgrade_panel.html" ignore missing %}
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="upgrades.upgrade_catalog">{{ _('upgrades.upgrade_catalog') }}</span></h3>
+    {% if upgrades %}
+      <div class="chunk-ledger-list">
+        {% for upgrade in upgrades %}
+          <article class="chunk-ledger-item">
+            <div class="chunk-ledger-header">
+              <div>
+                <strong>{{ upgrade.title }}</strong>
+                <small>{{ upgrade.bonus }}</small>
+                {% if upgrade.thermo_continuum_max_bonus %}
+                  <br>
+                  <small style="opacity: 0.82;">
+                    🌡️ Macro-Thermo effective: <strong>{{ upgrade.thermo_effective_bonus }}</strong>
+                    · Continuum (1,132d) max: <strong>{{ upgrade.thermo_continuum_max_bonus }}</strong>
+                  </small>
+                {% endif %}
+              </div>
+              <div class="chunk-ledger-meta">
+                {% if upgrade.affordable %}
+                  <span class="status-pill pending"><span data-i18n="upgrades.affordable">{{ _('upgrades.affordable') }}</span></span>
+                {% else %}
+                  <span class="status-pill cancelled"><span data-i18n="upgrades.needs_resources">{{ _('upgrades.needs_resources') }}</span></span>
+                {% endif %}
+              </div>
+            </div>
+            <p>{{ upgrade.description }}</p>
+            <div class="chunk-ledger-stats">
+              {% for token, cost in upgrade.cost.items() %}
+                <span>{{ token|upper }} {{ cost }}</span>
+              {% endfor %}
+            </div>
+            <button class="contract-cancel" disabled title="Bridge contract locked until ITC ↔ MC swaps activate">
+              <span data-i18n="upgrades.bridge_contract_locked_coming_soon">Bridge Contract Locked • Coming Soon</span>
+            </button>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p><span data-i18n="upgrades.no_upgrades_configured_yet">{{ _('upgrades.no_upgrades_configured_yet') }}</span></p>
+    {% endif %}
+  </div>
+{% endblock %}

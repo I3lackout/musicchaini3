@@ -1,0 +1,6 @@
+{% if prev_track is defined and prev_track %}
+<a href="{{ url_for('track', track_id=prev_track.id, track_title=prev_track.title) }}?play_next={{ prev_playback_mode | default('audio') }}" class="library-previous-track" data-track-id="{{ prev_track.id }}" aria-label="Previous track" title="Previous track">⏮</a>
+{% else %}
+<button type="button" class="library-previous-track" data-track-id="{{ track.id }}"
+        aria-label="Previous track" title="Previous track">⏮</button>
+{% endif %}

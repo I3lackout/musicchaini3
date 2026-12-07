@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}404{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/404.css') }}">
+
+<body>
+    <h1>🚫 <span data-i18n="error.404_title">{{ _('error.404_title') }}</span> 🚫</h1>
+    <img src="/static/img/404.jpeg" alt="404" title="404" class="PNF"/>
+    <p data-i18n="error.404_lead">{{ _('error.404_lead') }}</p>
+    <p class="page404-warning" data-i18n="error.404_hint">{{ _('error.404_hint') }}</p>
+    <br>
+    <button class="btnbtn-success">
+        <a href="{{ url_for('index') }}" class="page404-index-link" data-i18n="error.404_index">{{ _('error.404_index') }}</a>
+    </button>
+</body>
+{% endblock %}

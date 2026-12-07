@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧱📎 I3lockchain 📎🧱</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/I3lockchain_view.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1><span data-i18n="I3lockchain_view_correct.i3lockchain">{{ _('I3lockchain_view_correct.i3lockchain') }}</span></h1>
+        
+        {% for block in blocks %}
+        <div class="block {{ block.block_type }}">
+            <div class="block-header">
+                <h3>
+                    {% if block.block_type == 'genesis' %}
+                        🌐 Genesis Block #{{ block.index }}
+                    {% elif block.block_type == 'pentablock-genesis' %}
+                        🌐 Genesis PentaBlock #{{ block.index }}
+                    {% elif block.block_type == 'itc-genesis' %}
+                        🌐 Genesis ITCBlock #{{ block.index }}
+                    {% elif block.block_type == 'action-block' %}
+                        🔵 Action Block #{{ block.block_number }}
+                    {% elif block.block_type == 'upload-block' %}
+                        🟨 Upload Block #{{ block.block_number }}
+                    {% elif block.block_type == 'governance-block' %}
+                        🟣 Governance Block #{{ block.block_number }}
+                    {% elif block.block_type == 'trackblock' %}
+                        🎵 Track Block #{{ block.index }}
+                    {% elif block.block_type == 'i3-block' %}
+                        🔷 I3 Block #{{ block.index }}
+                    {% elif block.block_type == 'i3-main-block' %}
+                        🔷 I3 Main Block #{{ block.index }}
+                    {% else %}
+                        📦 Block #{{ block.index }}
+                    {% endif %}
+                </h3>
+                
+                <div class="block-details">
+                    <p><strong><span data-i18n="I3lockchain_view_correct.type">{{ _('I3lockchain_view_correct.type') }}</span></strong> {{ block.block_type|replace('-', ' ')|title }}</p>
+                    <p><strong><span data-i18n="I3lockchain_view_correct.hash">{{ _('I3lockchain_view_correct.hash') }}</span></strong> {{ block.hash }}</p>
+                    <p><strong><span data-i18n="I3lockchain_view_correct.timestamp">{{ _('I3lockchain_view_correct.timestamp') }}</span></strong> {{ block.timestamp }}</p>
+                    
+                    {% if block.block_type in ['action-block', 'upload-block', 'governance-block'] %}
+                        <p><strong><span data-i18n="I3lockchain_view_correct.action_type">{{ _('I3lockchain_view_correct.action_type') }}</span></strong> {{ block.action_type }}</p>
+                        <p><strong><span data-i18n="I3lockchain_view_correct.actor_user_id">{{ _('I3lockchain_view_correct.actor_user_id') }}</span></strong> {{ block.actor_user_id }}</p>
+                        <p><strong><span data-i18n="I3lockchain_view_correct.block_number">{{ _('I3lockchain_view_correct.block_number') }}</span></strong> {{ block.block_number }}</p>
+                        <p><strong><span data-i18n="I3lockchain_view_correct.previous_hash">{{ _('I3lockchain_view_correct.previous_hash') }}</span></strong> {{ block.prev_hash }}</p>
+                        <p><strong><span data-i18n="I3lockchain_view_correct.confirmation_hash">{{ _('I3lockchain_view_correct.confirmation_hash') }}</span></strong> {{ block.confirmation_hash }}</p>
+                    {% endif %}
+                    
+                    {% if block.block_type in ['i3-block', 'main-itc-block'] and block.transactions_json %}
+                        {% set txs = block.transactions_json | fromjson %}
+                        <p><strong><span data-i18n="I3lockchain_view_correct.transactions">{{ _('I3lockchain_view_correct.transactions') }}</span></strong> {{ txs | length }} transaction(s)</p>
+                    {% elif block.block_type == 'sia_interaction' and block.data %}
+                        {% set transactions = block.data | from_json %}
+                        <p><strong><span data-i18n="I3lockchain_view_correct.transactions">{{ _('I3lockchain_view_correct.transactions') }}</span></strong> {{ transactions | length }} SIA transaction(s)</p>
+                    {% elif block.block_type not in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+                        <p><strong><span data-i18n="I3lockchain_view_correct.transactions">{{ _('I3lockchain_view_correct.transactions') }}</span></strong>
+                            {% if block.block_type in ['action-block', 'upload-block', 'governance-block'] %}
+                                {% set tx_count = block.transaction_count | default(0) %}
+                                {% set ce_count = block.chain_effects_count | default(0) %}
+                                {% if tx_count > 0 %}{{ tx_count }} transaction(s){% endif %}
+                                {% if tx_count > 0 and ce_count > 0 %} • {% endif %}
+                                {% if ce_count > 0 %}{{ ce_count }} chain effect(s){% endif %}
+                                {% if tx_count == 0 and ce_count == 0 %}0 transaction(s) • 0 chain effects{% endif %}
+                            {% elif block.block_type in ['i3-block', 'main-itc-block'] and block.transactions_json %}
+                                {% set txs = block.transactions_json | fromjson %}
+                                {{ txs | length }} transaction(s)
+                            {% elif block.block_type == 'sia_interaction' and block.data %}
+                                {% set transactions = block.data | from_json %}
+                                {{ transactions | length }} SIA transaction(s)
+                            {% else %}
+                                {{ block.transactions_rel | length }} transaction(s)
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                    
+                    {% if block.block_type in ['action-block', 'upload-block', 'governance-block'] %}
+                        {% if block.payload_json %}
+                        <details>
+                            <summary>
+                                {% if block.block_type == 'upload-block' %}🟨 Upload Details
+                                {% elif block.block_type == 'governance-block' %}🟣 Governance Details
+                                {% else %}🔵 Action Details
+                                {% endif %}
+                            </summary>
+                            <ul class="ul-block4">
+                                {% if block.payload_json.track_id %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.track_id">{{ _('I3lockchain_view_correct.track_id') }}</span></strong> {{ block.payload_json.track_id }}</li>
+                                {% endif %}
+                                {% if block.payload_json.track_title %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.track_title">{{ _('I3lockchain_view_correct.track_title') }}</span></strong> {{ block.payload_json.track_title }}</li>
+                                {% endif %}
+                                {% if block.payload_json.artistname %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.creator">{{ _('I3lockchain_view_correct.creator') }}</span></strong> {{ block.payload_json.artistname }}</li>
+                                {% endif %}
+                                {% if block.payload_json.genre %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.genre">{{ _('I3lockchain_view_correct.genre') }}</span></strong> {{ block.payload_json.genre }}</li>
+                                {% endif %}
+                                {% if block.payload_json.user_id %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.user_id">{{ _('I3lockchain_view_correct.user_id') }}</span></strong> {{ block.payload_json.user_id }}</li>
+                                {% endif %}
+                                {% if block.payload_json.ip_address %}
+                                    <li><strong><span data-i18n="I3lockchain_view_correct.ip_address">{{ _('I3lockchain_view_correct.ip_address') }}</span></strong> {{ block.payload_json.ip_address }}</li>
+                                {% endif %}
+                            </ul>
+                        </details>
+                        {% endif %}
+                        
+                        {% if block.chain_effects_json %}
+                        {% set effects = block.chain_effects_json.effects if block.chain_effects_json.effects is defined else (block.chain_effects_json if block.chain_effects_json is iterable else []) %}
+                        {% if effects %}
+                        <details>
+                            <summary>⛓️ Chain Effects</summary>
+                            <ul class="ul-block4">
+                                {% for effect in effects %}
+                                <li>
+                                    <strong>{{ effect.type }}:</strong>
+                                    {% if effect.details.transaction_id %}
+                                        Transaction #{{ effect.details.transaction_id }}
+                                    {% endif %}
+                                    {% if effect.details.amount %}
+                                        - Amount: {{ effect.details.amount }}
+                                    {% endif %}
+                                    {% if effect.details.track_count %}
+                                        - {{ effect.details.track_count }} tracks
+                                    {% endif %}
+                                    {% if effect.details.track_id %}
+                                        - Track ID: {{ effect.details.track_id }}
+                                    {% endif %}
+                                    {% if effect.message %}
+                                        - {{ effect.message }}
+                                    {% endif %}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </details>
+                        {% endif %}
+                        
+                        {% if block.transactions_rel and block.block_type not in ['action-block', 'upload-block', 'governance-block'] %}
+                        <details>
+                            <summary>💳 Blockchain Transactions</summary>
+                            <ul class="ul-block4">
+                                {% for tx in block.transactions_rel %}
+                                {% if tx.tx_type not in ['genesis_reward', 'genesis_cost'] or block.block_type in ['genesis', 'pentablock-genesis', 'itc-genesis'] %}
+                                <li>
+                                    <strong>{{ tx.tx_type }}:</strong>
+                                    {% if tx.from_user %}{{ tx.from_user }}{% else %}Isystem3{% endif %} → {% if tx.to_user %}{{ tx.to_user }}{% else %}Isystem3{% endif %}
+                                    {% if tx.amount %}({{ tx.amount }}){% endif %}
+                                    {% if tx.data and tx.data.resource %}
+                                        - {{ tx.data.resource }}
+                                    {% endif %}
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </details>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <script>
+        console.log('I3lockchain template loaded with chain effects fixes');
+    </script>
+</body>
+</html>

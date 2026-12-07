@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}general{% endblock %}
+
+{% block title %}General Analytics{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('analytics.analytics_dashboard') }}"><span data-i18n="general.analytics">{{ _('general.analytics') }}</span></a></li>
+                    <li class="breadcrumb-item active"><span data-i18n="general.general">{{ _('general.general') }}</span></li>
+                </ol>
+            </nav>
+            <h1><i class="fas fa-globe"></i><span data-i18n="general.general_analytics">{{ _('general.general_analytics') }}</span></h1>
+            <p class="text-muted"><span data-i18n="general.text_muted">{{ _('general.text_muted') }}</span></p>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger">
+        <i class="fas fa-exclamation-triangle"></i> {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Key Metrics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="general.card_title">{{ _('general.card_title') }}</span></h5>
+                    <h2>{{ total_users|number_format }}</h2>
+                    <small>+{{ new_users_30d|number_format }} in last 30 days</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="general.card_title">{{ _('general.card_title') }}</span></h5>
+                    <h2>{{ total_tracks|number_format }}</h2>
+                    <small>+{{ new_tracks_30d|number_format }} in last 30 days</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="general.card_title">{{ _('general.card_title') }}</span></h5>
+                    <h2>{{ total_interactions|number_format }}</h2>
+                    <small><span data-i18n="general.all_track_interactions">{{ _('general.all_track_interactions') }}</span></small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="general.card_title">{{ _('general.card_title') }}</span></h5>
+                    <h2>{{ (total_interactions / total_tracks)|round(1) if total_tracks > 0 else 0 }}</h2>
+                    <small><span data-i18n="general.per_track_average">{{ _('general.per_track_average') }}</span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Top Tracks -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-music"></i><span data-i18n="general.top_tracks_by_interactions">{{ _('general.top_tracks_by_interactions') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    {% if top_tracks %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><span data-i18n="general.track">{{ _('general.track') }}</span></th>
+                                    <th><span data-i18n="general.creator">{{ _('general.creator') }}</span></th>
+                                    <th class="text-right"><span data-i18n="general.interactions">{{ _('general.interactions') }}</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for track in top_tracks %}
+                                <tr>
+                                    <td>{{ track.title }}</td>
+                                    <td>{{ track.artist_name }}{{ render_user_badges(track.artist_name) }}</td>
+                                    <td class="text-right">
+                                        <span class="badge bg-primary">{{ track.interactions|number_format }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted"><span data-i18n="general.text_muted">{{ _('general.text_muted') }}</span></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Users -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-users"></i><span data-i18n="general.top_users_by_interactions">{{ _('general.top_users_by_interactions') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    {% if top_users %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><span data-i18n="general.username">{{ _('general.username') }}</span></th>
+                                    <th class="text-right"><span data-i18n="general.interactions">{{ _('general.interactions') }}</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in top_users %}
+                                <tr>
+                                    <td>
+                                        <i class="fas fa-user"></i> {{ user.username }}{{ render_user_badges(user.username) }}
+                                    </td>
+                                    <td class="text-right">
+                                        <span class="badge bg-success">{{ user.interactions|number_format }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted"><span data-i18n="general.text_muted">{{ _('general.text_muted') }}</span></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Growth Metrics -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i><span data-i18n="general.growth_metrics_last_30_days">{{ _('general.growth_metrics_last_30_days') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="growth-metric">
+                                <h4 class="text-primary"><span data-i18n="general.text_primary">{{ _('general.text_primary') }}</span></h4>
+                                <p class="mb-0"><span data-i18n="general.mb_0">{{ _('general.mb_0') }}</span></p>
+                                <small class="text-success">
+                                    {% if total_users > 30 %}
+                                    <i class="fas fa-arrow-up"></i> {{ ((new_users_30d / (total_users - new_users_30d)) * 100)|round(1) }}%
+                                    {% else %}
+                                    <i class="fas fa-minus"></i> N/A
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="growth-metric">
+                                <h4 class="text-success"><span data-i18n="general.text_success">{{ _('general.text_success') }}</span></h4>
+                                <p class="mb-0"><span data-i18n="general.mb_0">{{ _('general.mb_0') }}</span></p>
+                                <small class="text-success">
+                                    {% if total_tracks > 30 %}
+                                    <i class="fas fa-arrow-up"></i> {{ ((new_tracks_30d / (total_tracks - new_tracks_30d)) * 100)|round(1) }}%
+                                    {% else %}
+                                    <i class="fas fa-minus"></i> N/A
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="growth-metric">
+                                <h4 class="text-info"><span data-i18n="general.text_info">{{ _('general.text_info') }}</span></h4>
+                                <p class="mb-0"><span data-i18n="general.mb_0">{{ _('general.mb_0') }}</span></p>
+                                <small class="text-muted"><span data-i18n="general.all_time">{{ _('general.all_time') }}</span></small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="growth-metric">
+                                <h4 class="text-warning"><span data-i18n="general.text_warning">{{ _('general.text_warning') }}</span></h4>
+                                <p class="mb-0"><span data-i18n="general.mb_0">{{ _('general.mb_0') }}</span></p>
+                                <small class="text-muted"><span data-i18n="general.all_time">{{ _('general.all_time') }}</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.growth-metric {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #f8f9fa;
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}

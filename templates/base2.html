@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  {% include 'partials/musicchain_proof_meta.html' %}
+  <title>{% block title %}On-Chain Mode – MusicChain-i3{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon2.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/onchain.css') }}">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/onchain.css') }}">
+    {% include 'partials/global_media_css.html' %}
+    <script src="{{ url_for('static', filename='js/onchain.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/js_challenge.js') }}" defer></script>
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon2.ico') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon2.ico') }}" type="image/x-icon">
+</head>
+
+<body data-username="{{ current_user.username if current_user is defined and current_user.is_authenticated else '' }}" class="{% if session.get('onchain_mode') %}onchain-active{% endif %}">
+  <nav class="onchain-nav">
+    <h1>⚛️ On-Chain MusicChain-iThree ⛓️</h1>
+    <div class="onchain-links">
+      <a href="{{ safe_url_for('on_chain_bp.on_chain') }}">Blocks</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_chunks') }}">Chunks</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_contracts') }}">Contracts</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_exchanges') }}">Exchanges</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_musicchain_trades') }}">MusicChain Trades</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_nodes') }}">Nodes</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_itc_impact') }}">ITC Impact</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_upgrades') }}">Upgrades</a>
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_governance') }}">Governance</a>
+      <a href="{{ url_for('index') }}" id="On-Chain-Switcher-Link">Off-Chain</a>
+      <a href="{{ url_for('ix3_bp.ix3') }}" id="iX3-Switcher-Link">ix3</a>
+    </div>
+  </nav>
+
+  <main class="onchain-content">
+    {% block content %}
+    <!-- Individual views (blocks, forecast, etc.) extend this base2.html -->
+    <div class="onchain-card">
+      <h2>Welcome to the On-Chain Mode</h2>
+      <p>Monitor the blockchain in real-time, check value flow, and forecast next chunks.</p>
+    </div>
+    {% endblock %}
+  </main>
+
+  <footer>
+    MusicChain-i3 | On-Chain System Interface v1.0 © {{ 2025 }}
+  </footer>
+
+  {% include 'partials/global_media_stack.html' %}
+  {% include 'partials/global_media_js.html' %}
+</body>
+</html>

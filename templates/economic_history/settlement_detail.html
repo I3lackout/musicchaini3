@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <nav class="eh-nav">
+    <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link"><span data-i18n="settlement_detail.settlements">{{ _('settlement_detail.settlements') }}</span></a>
+    <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link"><span data-i18n="settlement_detail.proof_explorer">{{ _('settlement_detail.proof_explorer') }}</span></a>
+  </nav>
+
+  {% if not_found or not settlement %}
+  <div class="eh-empty"><h1><span data-i18n="settlement_detail.settlement_not_found">{{ _('settlement_detail.settlement_not_found') }}</span></h1></div>
+  {% else %}
+  {% set m = settlement.manifest or {} %}
+  <article class="bc-detail-card settlement-detail">
+    <header class="bc-detail-header">
+      <div class="bc-detail-seal">🌐</div>
+      <div>
+        <h1>Settlement Epoch #{{ settlement.epoch_index }}</h1>
+        <p class="bc-detail-born"><span data-i18n="settlement_detail.bc_detail_born">{{ _('settlement_detail.bc_detail_born') }}</span> {{ settlement.epoch_start }} → {{ settlement.epoch_end_inclusive or settlement.epoch_end }} · {{ settlement.duration_days or 31 }}d</p>
+        <p class="settlement-badge-lg status-{{ settlement.lifecycle_state or settlement.anchor_status }}">{{ settlement.lifecycle_label or settlement.anchor_status }}</p>
+      </div>
+    </header>
+
+    <div class="bc-detail-grid">
+      <section>
+        <h3><span data-i18n="settlement_detail.contents">{{ _('settlement_detail.contents') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>{{ settlement.certificate_count }} ITC Birth Certificates</li>
+          <li>{{ m.totals.main_blocks or settlement.certificate_count }} Main Blocks</li>
+          <li>{{ m.totals.interactions or 0 }} interactions</li>
+          <li>{{ m.totals.chunks or 0 }} chunks</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span data-i18n="settlement_detail.resources_epoch">{{ _('settlement_detail.resources_epoch') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>✨ {{ '%.4f'|format(m.totals.itc_minted or 0) }} ITC</li>
+          <li>💎 {{ '%.6f'|format(m.totals.mccc or 0) }} McCC</li>
+          <li>⛽ {{ '%.6f'|format(m.totals.fuel or 0) }} FUEL</li>
+          <li>🛢️ {{ '%.6f'|format(m.totals.gas or 0) }} GAS</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span data-i18n="settlement_detail.triad_average">{{ _('settlement_detail.triad_average') }}</span></h3>
+        <ul class="bc-stat-list">
+          <li>🎧 {{ m.triad_avg.activist or 0 }}% Activist</li>
+          <li>🎨 {{ m.triad_avg.creator or 0 }}% Creator</li>
+          <li>⛓️ {{ m.triad_avg.musicchain or 0 }}% Chain</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="bc-hashes">
+      <h3><span data-i18n="settlement_detail.ethereum_anchor">{{ _('settlement_detail.ethereum_anchor') }}</span></h3>
+      <dl>
+        <dt><span data-i18n="settlement_detail.settlement_root">{{ _('settlement_detail.settlement_root') }}</span></dt><dd><code>{{ settlement.settlement_root_hash or '—' }}</code></dd>
+        <dt><span data-i18n="settlement_detail.replay_hash">{{ _('settlement_detail.replay_hash') }}</span></dt><dd><code>{{ m.replay_hash or '—' }}</code></dd>
+        <dt><span data-i18n="settlement_detail.transaction">{{ _('settlement_detail.transaction') }}</span></dt><dd><code>{{ settlement.ethereum_tx_hash or 'not anchored yet' }}</code></dd>
+        <dt><span data-i18n="settlement_detail.block">{{ _('settlement_detail.block') }}</span></dt><dd><code>{{ settlement.ethereum_block_number or '—' }}</code></dd>
+        <dt><span data-i18n="settlement_detail.anchored_at">{{ _('settlement_detail.anchored_at') }}</span></dt><dd>{{ settlement.anchored_at or '—' }}</dd>
+      </dl>
+      {% if settlement.lifecycle_state != 'anchored' and settlement.anchor_status != 'anchored' %}
+      <button type="button" class="bc-verify-btn" id="btnAnchorSettlement" data-epoch-id="{{ settlement.id }}"><span data-i18n="settlement_detail.retry_ethereum_anchor">{{ _('settlement_detail.retry_ethereum_anchor') }}</span></button>
+      <pre id="anchorResult" class="bc-verify-result" hidden></pre>
+      {% endif %}
+      {% if settlement.anchor_error %}
+      <p class="eh-muted"><span data-i18n="settlement_detail.eh_muted">{{ _('settlement_detail.eh_muted') }}</span> <code>{{ settlement.anchor_error }}</code></p>
+      {% endif %}
+    </section>
+  </article>
+  {% endif %}
+</section>
+
+<script>
+(function () {
+  const btn = document.getElementById('btnAnchorSettlement');
+  const out = document.getElementById('anchorResult');
+  if (!btn) return;
+  btn.addEventListener('click', async function () {
+    btn.disabled = true;
+    const id = btn.getAttribute('data-epoch-id');
+    try {
+      const res = await fetch(`/api/economic-history/settlements/${id}/anchor`, { method: 'POST' });
+      const data = await res.json();
+      out.hidden = false;
+      out.textContent = JSON.stringify(data, null, 2);
+      if (data.lifecycle_state === 'anchored' || data.anchor_status === 'anchored') location.reload();
+    } catch (e) {
+      out.hidden = false;
+      out.textContent = String(e);
+    }
+    btn.disabled = false;
+  });
+})();
+</script>
+{% endblock %}

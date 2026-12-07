@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}promotion{% endblock %}
+{% block title %}MusicChain Launchpad{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/promotion.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  <div class="promotion-page">
+    <div class="container mt-5 mb-5">
+      <div class="text-center mb-4">
+      <h1 class="display-5"><span data-i18n="promotion.display_5">{{ _('promotion.display_5') }}</span></h1>
+      <p class="lead text-muted"><span data-i18n="promotion.lead_text_muted">{{ _('promotion.lead_text_muted') }}</span></p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      {% for card in promo_cards %}
+        <div class="col-md-6 col-lg-3">
+          <div class="card promotion-card h-100">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ card.title }}</h5>
+              <p class="card-text mb-2">{{ card.description }}</p>
+              {% if card.perk %}
+                <p class="fw-semibold text-success mb-2 promotion-perk"><span data-i18n="promotion.fw_semibold_text_success_mb_2_promotion_perk">{{ _('promotion.fw_semibold_text_success_mb_2_promotion_perk') }}</span></p>
+              {% endif %}
+              {% if card.remaining is not none %}
+                <small class="text-muted mb-1">
+                  Slots left: <strong>{{ card.remaining }}</strong> / {{ card.goal }}
+                  <br>
+                  Joined so far: {{ card.filled }}
+                </small>
+              {% else %}
+                <small class="text-muted mb-1"><span data-i18n="promotion.open_to_every_contributor_joining_the_movement">{{ _('promotion.open_to_every_contributor_joining_the_movement') }}</span></small>
+              {% endif %}
+              {% if card.promo %}
+                <p class="mt-auto text-muted small"><span data-i18n="promotion.mt_auto_text_muted_small">{{ _('promotion.mt_auto_text_muted_small') }}</span></p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card border-success">
+            <div class="card-body promotion-invite-card">
+              <h3 class="card-title"><span data-i18n="promotion.your_invite_link">{{ _('promotion.your_invite_link') }}</span></h3>
+              <p class="card-text">
+                Shareable link (once saved, it stays yours): <br>
+                <a href="{{ share_url }}" class="text-decoration-underline">{{ share_url }}</a>
+              </p>
+              <p class="text-muted promo-caption mb-0"><span data-i18n="promotion.text_muted_promo_caption_mb_0">{{ _('promotion.text_muted_promo_caption_mb_0') }}</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h2 class="card-title"><span data-i18n="promotion.profile_your_mission">{{ _('promotion.profile_your_mission') }}</span></h2>
+          <form method="post" class="promotion-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="mb-3">
+            <label class="form-label"><span data-i18n="promotion.form_label">{{ _('promotion.form_label') }}</span></label>
+            <input
+              type="text"
+              name="invite_link"
+              value="{{ invite_link }}"
+              class="form-control form-control-lg"
+              placeholder="my-musicchain-crew"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"><span data-i18n="promotion.form_label">{{ _('promotion.form_label') }}</span></label>
+            <div class="d-flex flex-column gap-2">
+              {% for option in role_options %}
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="role-{{ option.id }}"
+                    name="roles"
+                    value="{{ option.id }}"
+                    {% if option.id in selected_roles %}checked{% endif %}
+                  >
+                  <label class="form-check-label" for="role-{{ option.id }}">
+                    <strong>{{ option.label }}</strong> — {{ option.description }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"><span data-i18n="promotion.form_label">{{ _('promotion.form_label') }}</span></label>
+            <textarea
+              name="survey"
+              class="form-control"
+              rows="4"
+              placeholder="Share what excites you about MusicChain…">{{ survey_text }}</textarea>
+          </div>
+
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <button type="submit" class="btn promotion-submit"><span data-i18n="promotion.save_my_launchpad_profile">{{ _('promotion.save_my_launchpad_profile') }}</span></button>
+            <span class="text-muted align-self-center"><span data-i18n="promotion.updates_refresh_your_user_relation_immediately">{{ _('promotion.updates_refresh_your_user_relation_immediately') }}</span></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

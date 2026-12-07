@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block page_body_class %}mci3-premium mci3-cyan page-scoreboard{% endblock %}
+{% block mobile_page_css %}in_depth_score_board{% endblock %}
+{% block additional_head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/in_depth_score_board.css') }}?v=20260706seed">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124sbwide">
+{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="scoreboard-container">
+  <h1 id="Headline-Scoreboard">🌞 {{ title | default('MusicChain - In-Depth Scoreboard', true) }} 🌞</h1>
+
+<div class="daily-summary">
+  <h2><span data-i18n="in_depth_score_board.today_s_scoreboard">{{ _('in_depth_score_board.today_s_scoreboard') }}</span></h2>
+
+  <div class="scoreboard-grid">
+    <h5 class="scoreboard-metric" id="scoreboard-tracks"><span data-i18n="in_depth_score_board.today_uploaded_tracks">{{ _('in_depth_score_board.today_uploaded_tracks') }}</span> {{ today_data['tracks']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-logins"><span data-i18n="in_depth_score_board.today_logins">{{ _('in_depth_score_board.today_logins') }}</span> {{ today_data['logins']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-interactions"><span data-i18n="in_depth_score_board.today_interactions">{{ _('in_depth_score_board.today_interactions') }}</span> {{ today_data.get('interaction_total', today_data.get('interactions', 0))|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-claims"><span data-i18n="in_depth_score_board.today_claims">{{ _('in_depth_score_board.today_claims') }}</span> {{ today_data['claims']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-listens"><span data-i18n="in_depth_score_board.today_listens">{{ _('in_depth_score_board.today_listens') }}</span> {{ today_data['listens']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-session-listens"><span data-i18n="in_depth_score_board.today_session_listens">{{ _('in_depth_score_board.today_session_listens') }}</span> {{ today_data.get('session_listens', today_data.get('listens_sessions', 0))|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-trades"><span data-i18n="in_depth_score_board.today_trades">{{ _('in_depth_score_board.today_trades') }}</span> {{ today_data['trades']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-trade-deltas">Trade Δ 💎 {{ "%+.9f"|format(today_data.get('trade_delta_mccc', 0)|float) }} McCC · ⛽ {{ "%+.9f"|format(today_data.get('trade_delta_fuel', 0)|float) }} FUEL · 🛢️ {{ "%+.9f"|format(today_data.get('trade_delta_gas', 0)|float) }} GAS · 💥⚡ {{ "%+.4f"|format(today_data.get('trade_delta_pinteraction', 0)|float) }} PIA · 💥📼 {{ "%+.4f"|format(today_data.get('trade_delta_tinteraction', 0)|float) }} TIA · IA +{{ today_data.get('trade_pia_count', 0)|default(0) }} PIA / +{{ today_data.get('trade_tia_count', 0)|default(0) }} TIA</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-shop"><span data-i18n="in_depth_score_board.today_shop_purchases">{{ _('in_depth_score_board.today_shop_purchases') }}</span> {{ today_data['shop_purchases']|default(0) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-playtime"><span data-i18n="in_depth_score_board.today_playtime">{{ _('in_depth_score_board.today_playtime') }}</span> {{ today_data['playtime']|format_time }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-session-playtime"><span data-i18n="in_depth_score_board.today_session_playtime">{{ _('in_depth_score_board.today_session_playtime') }}</span> {{ today_data.get('session_playtime', 0)|format_time }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-live-points"><span data-i18n="in_depth_score_board.today_live_points">{{ _('in_depth_score_board.today_live_points') }}</span> {{ "%.6f"|format(today_data.get('live_points', 0)|float) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-fuel"><span data-i18n="in_depth_score_board.today_fuel">{{ _('in_depth_score_board.today_fuel') }}</span> {{ "%.9f"|format(today_data['fuel']|default(0)) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-gas"><span data-i18n="in_depth_score_board.today_gas">{{ _('in_depth_score_board.today_gas') }}</span> {{ "%.9f"|format(today_data['gas']|default(0)) }}</h5>
+    <h5 class="scoreboard-metric" id="scoreboard-mccc"><span data-i18n="in_depth_score_board.today_mccc">{{ _('in_depth_score_board.today_mccc') }}</span> {{ "%.9f"|format(today_data['mccc']|default(0)) }}</h5>
+    <h5 id="in-depth-score-board-seed-node" class="scoreboard-metric scoreboard-seed-node">
+      <span data-i18n="in_depth_score_board.today_seed_a_node">{{ _('in_depth_score_board.today_seed_a_node') }}</span> {{ today_data['seed_node_validations']|default(0) }} <span data-i18n="in_depth_score_board.validated">{{ _('in_depth_score_board.validated') }}</span>
+      · <span data-i18n="in_depth_score_board.network_impact">{{ _('in_depth_score_board.network_impact') }}</span>
+      <span class="itc-c">+{{ "%.9f"|format(today_data['network_impact_itc']|default(0)) }} ITC</span>
+      · 💎 {{ "%.9f"|format(today_data['seed_node_mccc']|default(0)) }} McCC
+      · ⛽ {{ "%.9f"|format(today_data['seed_node_fuel']|default(0)) }} FUEL
+      · 🛢️ {{ "%.9f"|format(today_data['seed_node_gas']|default(0)) }} GAS
+    </h5>
+    <h5 id="in-depth-score-board-effectificienty" class="scoreboard-metric scoreboard-effectificienty">
+      <span data-i18n="in_depth_score_board.today_effectificienty_impact">{{ _('in_depth_score_board.today_effectificienty_impact') }}</span>
+      <strong class="scoreboard-eff-score">{{ "%.6f"|format(today_data['effectificienty']|default(0)) }}</strong>
+      {% if today_data.get('effectificienty_delta') is not none %}
+      <span class="eff-delta {% if today_data.effectificienty_delta > 0 %}eff-delta-up{% elif today_data.effectificienty_delta < 0 %}eff-delta-down{% else %}eff-delta-neutral{% endif %}">
+        {%- if today_data.effectificienty_delta > 0 %}+{% endif -%}
+        {{ "%.6f"|format(today_data.effectificienty_delta) }}
+        {%- if today_data.get('effectificienty_delta_pct') is not none %} ({{ "%.2f"|format(today_data.effectificienty_delta_pct) }}% <span data-i18n="in_depth_score_board.vs_yesterday">{{ _('in_depth_score_board.vs_yesterday') }}</span>){% endif -%}
+      </span>
+      {% endif %}
+    </h5>
+  </div>
+  <h5 class="scoreboard-itc" id="in-depth-score-board-itc"><span data-i18n="in_depth_score_board.today_total_itc">{{ _('in_depth_score_board.today_total_itc') }}</span> {{ "%.9f"|format(today_data['itc']|default(0)) }} <small class="scoreboard-itc-note"><span data-i18n="in_depth_score_board.includes_network_impact">{{ _('in_depth_score_board.includes_network_impact') }}</span></small></h5>
+</div>
+
+<br>
+<br>
+
+<div id="scoreboard-container" data-progression='{{ progression_json | tojson | default("[]") }}' data-today="{{ progression_json[-1].date if progression_json else '' }}"></div>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/in_depth_score_board.js') }}?v=20260703grid"></script>
+
+<br>
+<h2><span data-i18n="in_depth_score_board.last_31_days_in_depth_scoreboard">{{ _('in_depth_score_board.last_31_days_in_depth_scoreboard') }}</span></h2>
+
+<div class="scoreboard-window-summary" aria-label="31-day accumulated totals">
+  <h3><span data-i18n="in_depth_score_board.31_days_accumulated">{{ _('in_depth_score_board.31_days_accumulated') }}</span></h3>
+  <p class="scoreboard-window-meta"><span data-i18n="in_depth_score_board.rolling_totals_for_the_last_31_calendar_days">{{ _('in_depth_score_board.rolling_totals_for_the_last_31_calendar_days') }}</span></p>
+  <div class="scoreboard-window-grid">
+    <span><span data-i18n="in_depth_score_board.window_listens">{{ _('in_depth_score_board.window_listens') }}</span> <strong>{{ window_totals.listens }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_logins">{{ _('in_depth_score_board.window_logins') }}</span> <strong>{{ window_totals.logins }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_interactions">{{ _('in_depth_score_board.window_interactions') }}</span> <strong>{{ window_totals.interaction_total }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_playtime">{{ _('in_depth_score_board.window_playtime') }}</span> <strong>{{ window_totals.playtime | format_time }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_mccc">{{ _('in_depth_score_board.window_mccc') }}</span> <strong>{{ "%.6f"|format(window_totals.mccc) }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_fuel">{{ _('in_depth_score_board.window_fuel') }}</span> <strong>{{ "%.6f"|format(window_totals.fuel) }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_gas">{{ _('in_depth_score_board.window_gas') }}</span> <strong>{{ "%.6f"|format(window_totals.gas) }}</strong></span>
+    <span><span data-i18n="in_depth_score_board.window_itc">{{ _('in_depth_score_board.window_itc') }}</span> <strong>{{ "%.6f"|format(window_totals.itc) }}</strong></span>
+  </div>
+</div>
+
+<div class="scoreboard-chart-wrap">
+  <canvas id="scoreboardChart" width="1200" height="700"></canvas>
+</div>
+<br>
+<br>
+<div class="scoreboard-table-wrap">
+<table id="scoreboardTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="in_depth_score_board.date">{{ _('in_depth_score_board.date') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.tracks">{{ _('in_depth_score_board.tracks') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.logins">{{ _('in_depth_score_board.logins') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.interaction_total">{{ _('in_depth_score_board.interaction_total') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.claims">{{ _('in_depth_score_board.claims') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.listens">{{ _('in_depth_score_board.listens') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.trades">{{ _('in_depth_score_board.trades') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.shop">{{ _('in_depth_score_board.shop') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.playtime">{{ _('in_depth_score_board.playtime') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.live_pts">{{ _('in_depth_score_board.live_pts') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.fuel">{{ _('in_depth_score_board.fuel') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.gas">{{ _('in_depth_score_board.gas') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.mccc">{{ _('in_depth_score_board.mccc') }}</span></th>
+      <th><span data-i18n="in_depth_score_board.itc">{{ _('in_depth_score_board.itc') }}</span></th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+  <tfoot>
+    <tr class="scoreboard-accum-row">
+      <td><span data-i18n="in_depth_score_board.31d">{{ _('in_depth_score_board.31d') }}</span></td>
+      <td>{{ window_totals.tracks }}</td>
+      <td>{{ window_totals.logins }}</td>
+      <td>{{ window_totals.interaction_total }}</td>
+      <td>{{ window_totals.claims }}</td>
+      <td>{{ window_totals.listens }}</td>
+      <td>{{ window_totals.trades }}</td>
+      <td>{{ window_totals.shop_purchases }}</td>
+      <td>{{ "%.2f"|format(window_totals.playtime) }}</td>
+      <td>{{ "%.6f"|format(window_totals.live_points) }}</td>
+      <td>{{ "%.6f"|format(window_totals.fuel) }}</td>
+      <td>{{ "%.6f"|format(window_totals.gas) }}</td>
+      <td>{{ "%.6f"|format(window_totals.mccc) }}</td>
+      <td>{{ "%.6f"|format(window_totals.itc) }}</td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+
+</div>
+
+{% endblock %}

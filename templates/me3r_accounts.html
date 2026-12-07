@@ -1,0 +1,320 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+<div class="me3r-panel">
+  <header class="me3r-panel__header">
+    <h2><span data-i18n="me3r_accounts.me_r_connected_accounts">{{ _('me3r_accounts.me_r_connected_accounts') }}</span></h2>
+    <p class="me3r-panel__subtitle"><span data-i18n="me3r_accounts.me3r_panel_subtitle">{{ _('me3r_accounts.me3r_panel_subtitle') }}</span></p>
+  </header>
+
+  <div class="me3r-accounts-grid">
+    {% for account in me3r_accounts %}
+    <div class="me3r-account-card" data-account-id="{{ account.id }}">
+      <div class="me3r-account-card__header">
+        <div class="me3r-account-card__id">ID: {{ account.id }}</div>
+        <div class="me3r-account-card__status me3r-account-card__status--{{ account.status }}">
+          {{ account.status|capitalize }}
+        </div>
+      </div>
+      
+      <div class="me3r-account-card__body">
+        <h3 class="me3r-account-card__name">
+          {% if account.login_enabled %}
+          <a href="{{ url_for('user', username=account.name, user_id=account.id) }}" class="me3r-account-card__name-link">
+            {{ account.name }}
+          </a>
+          {% else %}
+          <span class="me3r-account-card__name-link me3r-account-card__name-link--disabled">
+            {{ account.name }}
+          </span>
+          {% endif %}
+        </h3>
+        <div class="me3r-account-card__type">
+          <span class="me3r-account-card__label"><span data-i18n="me3r_accounts.type">{{ _('me3r_accounts.type') }}</span></span>
+          <span class="me3r-account-card__value">{{ account.connection_type|capitalize }}</span>
+        </div>
+        <p class="me3r-account-card__description"><span data-i18n="me3r_accounts.me3r_account_card_description">{{ _('me3r_accounts.me3r_account_card_description') }}</span></p>
+        {% if account.view_only %}
+        <div class="me3r-account-card__badge me3r-account-card__badge--view-only">
+          🔒 View-Only
+        </div>
+        {% endif %}
+        {% if account.controlled_by %}
+        <div class="me3r-account-card__controlled-by">
+          <span class="me3r-account-card__label"><span data-i18n="me3r_accounts.controlled_by">{{ _('me3r_accounts.controlled_by') }}</span></span>
+          <span class="me3r-account-card__value">{{ account.controlled_by }}</span>
+        </div>
+        {% endif %}
+      </div>
+      
+      <div class="me3r-account-card__footer">
+        {% if account.login_enabled %}
+        <a href="{{ url_for('user', username=account.name, user_id=account.id) }}" class="me3r-btn me3r-btn--secondary">
+          View Profile
+        </a>
+        {% else %}
+        <a href="{{ url_for('me3r.musicchain_viewpoint') }}" class="me3r-btn me3r-btn--secondary">
+          🎵 View ViewPoint
+        </a>
+        <a href="{{ url_for('me3r.act_as_musicchain') }}" class="me3r-btn me3r-btn--tertiary">
+          ⚡ Act as MusicChain
+        </a>
+        <a href="{{ url_for('me3r.switch_to_i3lackout') }}" class="me3r-btn me3r-btn--tertiary">
+          🔙 Switch to I3LACKOUT
+        </a>
+        {% endif %}
+        <button class="me3r-btn me3r-btn--primary" onclick="viewAccountDetails({{ account.id }})">
+          View Details
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="me3r-accounts-summary">
+    <div class="me3r-summary-card">
+      <div class="me3r-summary-card__value">{{ me3r_accounts|length }}</div>
+      <div class="me3r-summary-card__label">Total Accounts</div>
+    </div>
+    <div class="me3r-summary-card">
+      <div class="me3r-summary-card__value">
+        {{ me3r_accounts|selectattr('status', 'equalto', 'connected')|list|length }}
+      </div>
+      <div class="me3r-summary-card__label">Connected</div>
+    </div>
+    <div class="me3r-summary-card">
+      <div class="me3r-summary-card__value">
+        {{ me3r_accounts|selectattr('connection_type', 'equalto', 'primary')|list|length }}
+      </div>
+      <div class="me3r-summary-card__label">Primary</div>
+    </div>
+  </div>
+</div>
+
+<style>
+.me3r-panel {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.me3r-panel__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.me3r-panel__header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.me3r-panel__subtitle {
+  color: #888;
+  font-size: 1rem;
+}
+
+.me3r-accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.me3r-account-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.me3r-account-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.me3r-account-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.me3r-account-card__id {
+  font-size: 0.875rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.me3r-account-card__status {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.me3r-account-card__status--connected {
+  background: #10b981;
+  color: #fff;
+}
+
+.me3r-account-card__status--disconnected {
+  background: #ef4444;
+  color: #fff;
+}
+
+.me3r-account-card__body {
+  margin-bottom: 1.5rem;
+}
+
+.me3r-account-card__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+
+.me3r-account-card__type {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.me3r-account-card__label {
+  color: #888;
+}
+
+.me3r-account-card__value {
+  color: #fff;
+  font-weight: 500;
+}
+
+.me3r-account-card__description {
+  color: #aaa;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.me3r-account-card__footer {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.me3r-btn {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.me3r-btn--secondary {
+  background: #333;
+  color: #fff;
+}
+
+.me3r-btn--secondary:hover {
+  background: #444;
+}
+
+.me3r-btn--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  text-decoration: none;
+}
+
+.me3r-btn--primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.me3r-btn--tertiary {
+  background: #444;
+  color: #fff;
+  text-decoration: none;
+}
+
+.me3r-btn--tertiary:hover {
+  background: #555;
+}
+
+.me3r-account-card__name-link {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.me3r-account-card__name-link:hover {
+  color: #667eea;
+}
+
+.me3r-account-card__name-link--disabled {
+  color: #888;
+  cursor: not-allowed;
+}
+
+.me3r-account-card__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.me3r-account-card__badge--view-only {
+  background: #ef4444;
+  color: #fff;
+}
+
+.me3r-account-card__controlled-by {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #333;
+  font-size: 0.875rem;
+}
+
+.me3r-accounts-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.me3r-summary-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.me3r-summary-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.me3r-summary-card__label {
+  font-size: 0.875rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+</style>
+
+<script>
+function viewAccountDetails(accountId) {
+  alert('Viewing details for account ID: ' + accountId);
+}
+</script>
+{% endblock %}

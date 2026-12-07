@@ -1,0 +1,130 @@
+/**
+ * Library-view tinteraction fields for mobile subtemplates
+ * (track, tracks, favourites, profile). Same grid as the library page:
+ * emoji, name, total on the left, personal count on the right.
+ */
+body.mc-mobile-web .tinteraction-buttons {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 8px;
+  clear: both;
+  align-items: stretch;
+}
+
+body.mc-mobile-web .tinteraction-buttons br {
+  display: none !important;
+}
+
+body.mc-mobile-web .tinteraction-buttons dialog:not([open]) {
+  display: none !important;
+}
+
+body.mc-mobile-web .tinteraction-buttons .listens-btn {
+  grid-column: 1 / -1;
+}
+
+body.mc-mobile-web .tinteraction-buttons .tinteraction-spacer {
+  display: none;
+}
+
+body.mc-mobile-web .tinteraction-buttons .u-btn,
+body.mc-mobile-web .playtime-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  position: relative !important;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+  min-height: 60px;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  padding: 12px 14px !important;
+  display: grid !important;
+  grid-template-columns: auto auto auto 1fr auto !important;
+  grid-template-areas: "emoji text count1 . count2" !important;
+  align-items: center;
+  column-gap: 10px;
+}
+
+body.mc-mobile-web .playtime-btn {
+  margin: 10px 0 !important;
+  grid-template-columns: auto auto 1fr auto !important;
+  grid-template-areas: "emoji text count1 count2" !important;
+}
+
+body.mc-mobile-web .tinteraction-buttons .tbtn-text,
+body.mc-mobile-web .playtime-btn .tbtn-text {
+  grid-area: text;
+  float: none !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web .tinteraction-buttons .u-emoji,
+body.mc-mobile-web .playtime-btn .u-emoji {
+  grid-area: emoji;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+body.mc-mobile-web .tinteraction-buttons .u-check,
+body.mc-mobile-web .playtime-btn .u-check {
+  display: none;
+}
+
+body.mc-mobile-web .tinteraction-buttons .u-counter,
+body.mc-mobile-web .playtime-btn .u-counter {
+  grid-area: count1 !important;
+  left: auto !important;
+  position: static !important;
+  margin: 0 !important;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-likes,
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-boosts,
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-comments,
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-downloads,
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-track-followers,
+body.mc-mobile-web .tinteraction-buttons .u-counter-solo-listens,
+body.mc-mobile-web .playtime-btn .u-counter-playtime {
+  grid-area: count2 !important;
+  left: auto !important;
+  position: static !important;
+  margin: 0 !important;
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.mc-mobile-web .playtime-btn .u-counter,
+body.mc-mobile-web .playtime-btn .u-counter-playtime {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 1em;
+}
+
+@media (max-width: 420px) {
+  body.mc-mobile-web .tinteraction-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  body.mc-mobile-web .tinteraction-buttons .tinteraction-spacer {
+    display: none;
+  }
+}

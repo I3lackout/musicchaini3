@@ -1,0 +1,247 @@
+#delete-account-btn {
+    height: 31px;
+    width: 31px;
+    color: rgba(255, 102, 0, 1);
+    background-color: rgba(255, 102, 0, 1);
+    position: relative;
+    bottom: 5px;
+}
+
+#delete-account-btn:hover {
+    border-bottom: 5px solid rgb(0, 255, 0);
+}
+
+/* ==========================================================================
+   Settings Pages — Obsidian & Gold Premium Style (body.mci3-premium.page-settings)
+   ========================================================================== */
+
+body.mci3-premium.page-settings #SecondaryNavigation {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+body.mci3-premium.page-settings main > h1,
+body.mci3-premium.page-settings main > h2 {
+    color: var(--mci3-gold, #ffd700) !important;
+    background: linear-gradient(120deg, rgba(255, 215, 0, 0.12) 0%, rgba(13, 12, 8, 0.92) 40%, rgba(8, 9, 13, 0.96) 100%);
+    border: 1px solid var(--mci3-gold-line-strong, rgba(255, 215, 0, 0.72)) !important;
+    border-radius: 20px;
+    box-shadow:
+        var(--mci3-shadow, 0 18px 44px rgba(0, 0, 0, 0.62)),
+        0 0 34px rgba(255, 215, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    padding: 18px 24px;
+    margin: 20px auto 22px;
+    max-width: 920px;
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 22px rgba(255, 215, 0, 0.32);
+}
+
+body.mci3-premium.page-settings .mci3-settings-card,
+body.mci3-premium.page-settings main > form,
+body.mci3-premium.page-settings .settings-form,
+body.mci3-premium.page-settings .Settings-Form,
+body.mci3-premium.page-settings .container .card {
+    max-width: 920px;
+    margin: 20px auto;
+    padding: 26px 28px;
+    background: var(--mci3-card-bg, linear-gradient(160deg, rgba(25, 21, 11, 0.96) 0%, rgba(11, 12, 18, 0.97) 58%, rgba(6, 7, 11, 0.98) 100%)) !important;
+    border: 1px solid var(--mci3-gold-line, rgba(255, 215, 0, 0.42)) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--mci3-shadow, 0 18px 44px rgba(0, 0, 0, 0.62)), 0 0 26px rgba(255, 215, 0, 0.08) !important;
+    color: var(--mci3-text, #f4ecd8) !important;
+    text-align: left;
+}
+
+body.mci3-premium.page-settings .container .card-header {
+    background: rgba(255, 215, 0, 0.10) !important;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.28) !important;
+    color: var(--mci3-gold, #ffd700) !important;
+    border-radius: 14px 14px 0 0 !important;
+    padding: 14px 18px;
+}
+
+body.mci3-premium.page-settings .mci3-settings-card h2,
+body.mci3-premium.page-settings .mci3-settings-card h3,
+body.mci3-premium.page-settings main > form h3 {
+    color: var(--mci3-gold, #ffd700) !important;
+    text-decoration: none !important;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 22px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.24);
+}
+
+body.mci3-premium.page-settings .mci3-settings-hint {
+    color: var(--mci3-text-muted, #c9bfa6);
+    font-size: 0.9rem;
+    margin: 0 0 14px;
+}
+
+body.mci3-premium.page-settings .mci3-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+body.mci3-premium.page-settings .mci3-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+body.mci3-premium.page-settings .mci3-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+body.mci3-premium.page-settings .mci3-check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--mci3-gold-soft, #e8c766);
+    cursor: pointer;
+    user-select: none;
+}
+
+body.mci3-premium.page-settings main label {
+    color: var(--mci3-gold-soft, #e8c766) !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    margin: 6px 0 4px;
+    display: inline-block;
+}
+
+body.mci3-premium.page-settings main input[type="text"],
+body.mci3-premium.page-settings main input[type="email"],
+body.mci3-premium.page-settings main input[type="password"],
+body.mci3-premium.page-settings main input[type="url"],
+body.mci3-premium.page-settings main input[type="tel"],
+body.mci3-premium.page-settings main input[type="number"],
+body.mci3-premium.page-settings main input[type="file"],
+body.mci3-premium.page-settings main select,
+body.mci3-premium.page-settings main textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: 12px !important;
+    background: rgba(6, 7, 11, 0.92) !important;
+    border: 1px solid rgba(255, 215, 0, 0.34) !important;
+    color: #ffffff !important;
+    font-size: 0.95rem;
+    text-align: left !important;
+    margin: 0 !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.mci3-premium.page-settings main input:focus,
+body.mci3-premium.page-settings main select:focus,
+body.mci3-premium.page-settings main textarea:focus {
+    outline: none;
+    border-color: var(--mci3-gold, #ffd700) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.16);
+}
+
+body.mci3-premium.page-settings .mci3-settings-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+body.mci3-premium.page-settings main button[type="submit"],
+body.mci3-premium.page-settings main .btnbtn-success,
+body.mci3-premium.page-settings main .btn-primary,
+body.mci3-premium.page-settings main .btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.65);
+    background: linear-gradient(135deg, #ffd700 0%, #d4a017 100%);
+    color: #0b0c10 !important;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.22);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.mci3-premium.page-settings main button[type="submit"]:hover,
+body.mci3-premium.page-settings main .btnbtn-success:hover,
+body.mci3-premium.page-settings main .btn-primary:hover,
+body.mci3-premium.page-settings main .btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(255, 215, 0, 0.36);
+}
+
+body.mci3-premium.page-settings .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+    border-color: rgba(248, 113, 113, 0.65) !important;
+    color: #fff !important;
+}
+
+body.mci3-premium.page-settings main > p {
+    max-width: 920px;
+    margin: 0 auto 14px;
+    text-align: center;
+    color: var(--mci3-text-muted, #c9bfa6);
+}
+
+body.mci3-premium.page-settings .mci3-settings-card ol.More {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.mci3-premium.page-settings .mci3-settings-card ol.More li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.mci3-premium.page-settings .mci3-settings-card ol.More li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 215, 110, 0.14);
+    color: var(--mci3-text, #f5f2eb);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+body.mci3-premium.page-settings .mci3-settings-card ol.More li a:hover {
+    background: rgba(255, 215, 110, 0.08);
+    border-color: rgba(255, 215, 110, 0.42);
+    color: var(--mci3-gold, #f5c96b);
+    text-decoration: none;
+    transform: translateX(3px);
+}
+
+@media (max-width: 720px) {
+    body.mci3-premium.page-settings .mci3-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.mci3-premium.page-settings .mci3-settings-card,
+    body.mci3-premium.page-settings main > form {
+        padding: 18px 16px;
+    }
+}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}i3_users_directory{% endblock %}
+
+{% block title %}i3 Users Directory{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mt-4">
+    <h1 class="mb-2"><span data-i18n="i3_users_directory.useri3lockchain_directory">{{ _('i3_users_directory.useri3lockchain_directory') }}</span></h1>
+    {% set chain_nav_active = 'i3_identity' %}
+    {% include 'partials/chain_explorer_nav.html' %}
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label"><span data-i18n="i3_users_directory.filter_by_role">{{ _('i3_users_directory.filter_by_role') }}</span></label>
+                    <select name="role" class="form-select">
+                        <option value="all" {% if role_filter == 'all' %}selected{% endif %}><span data-i18n="i3_users_directory.all_roles">{{ _('i3_users_directory.all_roles') }}</span></option>
+                        <option value="Fan" {% if role_filter == 'Fan' %}selected{% endif %}><span data-i18n="i3_users_directory.fan">{{ _('i3_users_directory.fan') }}</span></option>
+                        <option value="Artist" {% if role_filter == 'Artist' %}selected{% endif %}><span data-i18n="i3_users_directory.creator">{{ _('i3_users_directory.creator') }}</span></option>
+                        <option value="Admin" {% if role_filter == 'Admin' %}selected{% endif %}><span data-i18n="i3_users_directory.admin">{{ _('i3_users_directory.admin') }}</span></option>
+                        <option value="Moderator" {% if role_filter == 'Moderator' %}selected{% endif %}><span data-i18n="i3_users_directory.moderator">{{ _('i3_users_directory.moderator') }}</span></option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><span data-i18n="i3_users_directory.filter_by_state">{{ _('i3_users_directory.filter_by_state') }}</span></label>
+                    <select name="state" class="form-select">
+                        <option value="all" {% if state_filter == 'all' %}selected{% endif %}><span data-i18n="i3_users_directory.all_states">{{ _('i3_users_directory.all_states') }}</span></option>
+                        <option value="active" {% if state_filter == 'active' %}selected{% endif %}><span data-i18n="i3_users_directory.active">{{ _('i3_users_directory.active') }}</span></option>
+                        <option value="blackout" {% if state_filter == 'blackout' %}selected{% endif %}>Blackout</option>
+                        <option value="probation" {% if state_filter == 'probation' %}selected{% endif %}>Probation</option>
+                        <option value="verified" {% if state_filter == 'verified' %}selected{% endif %}>Verified</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit"><span data-i18n="i3_users_directory.filter">{{ _('i3_users_directory.filter') }}</span></button>
+                    <a href="{{ url_for('i3.i3_users_directory') }}" class="btn btn-secondary ms-2"><span data-i18n="i3_users_directory.reset">{{ _('i3_users_directory.reset') }}</span></a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Users Grid -->
+    <div class="row">
+        {% for item in users_data %}
+        {% set user = item.user %}
+        {% set profile = item.profile %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {{ user.username }}
+                        {% if profile.state == 'blackout' %}
+                        <span class="badge bg-danger"><span data-i18n="i3_users_directory.blackout">{{ _('i3_users_directory.blackout') }}</span></span>
+                        {% elif profile.state == 'verified' %}
+                        <span class="badge bg-success"><span data-i18n="i3_users_directory.verified">{{ _('i3_users_directory.verified') }}</span></span>
+                        {% elif profile.state == 'probation' %}
+                        <span class="badge bg-warning"><span data-i18n="i3_users_directory.probation">{{ _('i3_users_directory.probation') }}</span></span>
+                        {% endif %}
+                    </h5>
+                    <p class="card-text">
+                        <strong><span data-i18n="i3_users_directory.role">{{ _('i3_users_directory.role') }}</span></strong> {{ profile.primary_role }}<br>
+                        <strong><span data-i18n="i3_users_directory.state">{{ _('i3_users_directory.state') }}</span></strong> {{ profile.state }}<br>
+                        <strong><span data-i18n="i3_users_directory.trust_score">{{ _('i3_users_directory.trust_score') }}</span></strong> {{ "%.2f"|format(profile.trust_score) }}/10.0<br>
+                        <strong><span data-i18n="i3_users_directory.i3_code">{{ _('i3_users_directory.i3_code') }}</span></strong> {{ profile.i3_code }}
+                    </p>
+                    <a href="{{ url_for('i3.i3_user_chain', user_id=user.id) }}" class="btn btn-sm btn-outline-primary">
+                        View i3 Chain
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">No i3 profiles found matching your filters.</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

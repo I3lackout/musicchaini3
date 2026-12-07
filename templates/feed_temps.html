@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}feed_temps{% endblock %}
+{% block page_body_class %}page-feed-temps mci3-premium{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/feed_temps.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_intelligence_cards.css') }}?v=20261123all">
+
+{% set feed_nav_active = 'feed' %}
+{% include 'partials/feed_secondary_nav.html' %}
+
+<h1>🌡️ Feed-Temps 🌡️</h1>
+<center>
+{% for category, tracks in feed_data.items() %}
+<br>
+<br>
+  <h2 class="section-title">{{ category }}</h2>
+  <br>
+  <br>
+  <br>
+  <div class="tracks-row">
+    {% for track in tracks %}
+    {% set ti_title = track['title'] or track['trackname'] %}
+    {% set ti_creator = track['artistname'] or 'Unknown Artist' %}
+    {% set ti_uploader = track['username'] %}
+    {% set ti_intel = track.get('intel') %}
+    {% set ti_mccc_fallback = track['total_mccc'] %}
+    {% set ti_playtime_fallback = track['playtime'] %}
+    {% set ti_interactions_fallback = (track['like_count']|default(0,true)|int) + (track['boost_count']|default(0,true)|int) + (track['comment_count']|default(0,true)|int) + (track['download_count']|default(0,true)|int) + (track['follow_count']|default(0,true)|int) %}
+    {% set ti_video_clip_url = none %}
+    {% set ti_subline = none %}
+    {% set ti_show_play_hint = true %}
+    {% if track['track_image_filename'] and track['track_image_filename'] != 'default_cover.jpg' and not track['track_image_filename'].startswith('img/') %}
+      {% set ti_image_url = url_for('static', filename='uploads/' ~ track['track_image_filename']) %}
+    {% else %}
+      {% set ti_image_url = url_for('static', filename='img/default_cover.jpg') %}
+    {% endif %}
+    <a href="{{ url_for('track', track_id=track['id'], track_title=track['encoded_title']|replace(' ', '+')) }}">
+      <div class="track-container ti-feed-card" id="track-{{ track['id'] }}" data-track-id="{{ track['id'] }}">
+        <div class="ti-card-head">
+          <span class="ti-pill">#{{ loop.index }}</span>
+          <div class="ti-card-badges">
+            {% if track['genre'] %}<span class="ti-pill">🏷️ {{ track['genre'] }}</span>{% endif %}
+            {% if track['uploaded_at'] %}<span class="ti-pill">📅 {{ track['uploaded_at'].strftime('%Y-%m-%d') if track['uploaded_at'].strftime is defined else track['uploaded_at'] }}</span>{% endif %}
+          </div>
+        </div>
+
+        {% include 'partials/track_intelligence_card_body.html' %}
+      </div>
+    </a>
+    {% else %}
+    <p class="feed-empty">No tracks in this category yet.</p>
+    {% endfor %}
+  </div>
+{% endfor %}
+<br>
+<br>
+<br>
+</center>
+{% endblock %}

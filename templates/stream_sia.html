@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIA Analytics - MusicChain</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/analytics.css" rel="stylesheet">
+</head>
+<body data-page="stream_sia">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-music"></i> MusicChain
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/analytics/">
+                    <i class="fas fa-arrow-left"></i> Back to Analytics
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid analytics-dashboard">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-analytics">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/analytics/"><span data-i18n="stream_sia.analytics">{{ _('stream_sia.analytics') }}</span></a></li>
+                        <li class="breadcrumb-item active"><span data-i18n="stream_sia.sia_analytics">{{ _('stream_sia.sia_analytics') }}</span></li>
+                    </ol>
+                </nav>
+                <div class="analytics-header">
+                    <h1><i class="fas fa-chart-line"></i><span data-i18n="stream_sia.sia_analytics">{{ _('stream_sia.sia_analytics') }}</span></h1>
+                    <p class="text-muted"><span data-i18n="stream_sia.social_interaction_analytics_for_live_sessions">{{ _('stream_sia.social_interaction_analytics_for_live_sessions') }}</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>{{ sia_points_total or 0 }}</h4>
+                <p><span data-i18n="stream_sia.sia_points">{{ _('stream_sia.sia_points') }}</span></p>
+                <small><span data-i18n="stream_sia.total_points_earned">{{ _('stream_sia.total_points_earned') }}</span></small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ sia_audience_totals.mccc or 0 }}</h4>
+                <p><span data-i18n="stream_sia.mccc_total">{{ _('stream_sia.mccc_total') }}</span></p>
+                <small><span data-i18n="stream_sia.audience_rewards">{{ _('stream_sia.audience_rewards') }}</span></small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ sia_audience_totals.fuel or 0 }}</h4>
+                <p><span data-i18n="stream_sia.fuel_total">{{ _('stream_sia.fuel_total') }}</span></p>
+                <small><span data-i18n="stream_sia.audience_rewards">{{ _('stream_sia.audience_rewards') }}</span></small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ sia_audience_totals.gas or 0 }}</h4>
+                <p><span data-i18n="stream_sia.gas_total">{{ _('stream_sia.gas_total') }}</span></p>
+                <small><span data-i18n="stream_sia.audience_rewards">{{ _('stream_sia.audience_rewards') }}</span></small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ sia_multiplier_breakdown.get(1, 0) }}</h4>
+                <p><span data-i18n="stream_sia.x1_sessions">{{ _('stream_sia.x1_sessions') }}</span></p>
+                <small><span data-i18n="stream_sia.basic_multiplier">{{ _('stream_sia.basic_multiplier') }}</span></small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ sia_multiplier_breakdown.get(3, 0) }}</h4>
+                <p><span data-i18n="stream_sia.x3_sessions">{{ _('stream_sia.x3_sessions') }}</span></p>
+                <small><span data-i18n="stream_sia.triple_multiplier">{{ _('stream_sia.triple_multiplier') }}</span></small>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i><span data-i18n="stream_sia.sia_totals">{{ _('stream_sia.sia_totals') }}</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th><span data-i18n="stream_sia.role">{{ _('stream_sia.role') }}</span></th>
+                                        <th class="text-end"><span data-i18n="stream_sia.mccc">{{ _('stream_sia.mccc') }}</span></th>
+                                        <th class="text-end"><span data-i18n="stream_sia.fuel">{{ _('stream_sia.fuel') }}</span></th>
+                                        <th class="text-end"><span data-i18n="stream_sia.gas">{{ _('stream_sia.gas') }}</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong><span data-i18n="stream_sia.viewer">{{ _('stream_sia.viewer') }}</span></strong></td>
+                                        <td class="text-end">{{ sia_totals_formatted.viewer.mccc or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.viewer.fuel or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.viewer.gas or 0 }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><span data-i18n="stream_sia.host">{{ _('stream_sia.host') }}</span></strong></td>
+                                        <td class="text-end">{{ sia_totals_formatted.host.mccc or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.host.fuel or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.host.gas or 0 }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><span data-i18n="stream_sia.chain">{{ _('stream_sia.chain') }}</span></strong></td>
+                                        <td class="text-end">{{ sia_totals_formatted.chain.mccc or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.chain.fuel or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.chain.gas or 0 }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><span data-i18n="stream_sia.audience">{{ _('stream_sia.audience') }}</span></strong></td>
+                                        <td class="text-end">{{ sia_totals_formatted.audience.mccc or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.audience.fuel or 0 }}</td>
+                                        <td class="text-end">{{ sia_totals_formatted.audience.gas or 0 }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-pie"></i><span data-i18n="stream_sia.multiplier_breakdown">{{ _('stream_sia.multiplier_breakdown') }}</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-primary">{{ sia_multiplier_breakdown.get(1, 0) }}</h4>
+                                    <p class="mb-0"><span data-i18n="stream_sia.x1_sessions">{{ _('stream_sia.x1_sessions') }}</span></p>
+                                    <small class="text-muted"><span data-i18n="stream_sia.basic_multiplier">{{ _('stream_sia.basic_multiplier') }}</span></small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-success">{{ sia_multiplier_breakdown.get(3, 0) }}</h4>
+                                    <p class="mb-0"><span data-i18n="stream_sia.x3_sessions">{{ _('stream_sia.x3_sessions') }}</span></p>
+                                    <small class="text-muted"><span data-i18n="stream_sia.triple_multiplier">{{ _('stream_sia.triple_multiplier') }}</span></small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-warning">{{ sia_multiplier_breakdown.get(5, 0) }}</h4>
+                                    <p class="mb-0"><span data-i18n="stream_sia.x5_sessions">{{ _('stream_sia.x5_sessions') }}</span></p>
+                                    <small class="text-muted"><span data-i18n="stream_sia.high_multiplier">{{ _('stream_sia.high_multiplier') }}</span></small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-danger">{{ sia_multiplier_breakdown.get(8, 0) }}</h4>
+                                    <p class="mb-0"><span data-i18n="stream_sia.x8_sessions">{{ _('stream_sia.x8_sessions') }}</span></p>
+                                    <small class="text-muted"><span data-i18n="stream_sia.ultra_multiplier">{{ _('stream_sia.ultra_multiplier') }}</span></small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-info">{{ sia_multiplier_breakdown.get(13, 0) }}</h4>
+                                    <p class="mb-0"><span data-i18n="stream_sia.x13_sessions">{{ _('stream_sia.x13_sessions') }}</span></p>
+                                    <small class="text-muted"><span data-i18n="stream_sia.maximum_multiplier">{{ _('stream_sia.maximum_multiplier') }}</span></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-history"></i><span data-i18n="stream_sia.recent_sia_interactions">{{ _('stream_sia.recent_sia_interactions') }}</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th><span data-i18n="stream_sia.session">{{ _('stream_sia.session') }}</span></th>
+                                        <th><span data-i18n="stream_sia.action">{{ _('stream_sia.action') }}</span></th>
+                                        <th><span data-i18n="stream_sia.host">{{ _('stream_sia.host') }}</span></th>
+                                        <th><span data-i18n="stream_sia.viewer">{{ _('stream_sia.viewer') }}</span></th>
+                                        <th><span data-i18n="stream_sia.points">{{ _('stream_sia.points') }}</span></th>
+                                        <th><span data-i18n="stream_sia.timestamp">{{ _('stream_sia.timestamp') }}</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for interaction in sia_recent_interactions %}
+                                    <tr>
+                                        <td>{{ interaction.session_title }}</td>
+                                        <td>{{ interaction.icon }} {{ interaction.label }}</td>
+                                        <td>{{ interaction.host_username }}</td>
+                                        <td>{{ interaction.viewer_username }}</td>
+                                        <td>{{ interaction.points }}</td>
+                                        <td>{{ interaction.timestamp.strftime('%Y-%m-%d %H:%M') if interaction.timestamp else 'N/A' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/analytics.js"></script>
+</body>
+</html>

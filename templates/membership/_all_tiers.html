@@ -1,0 +1,38 @@
+    <div class="all-tiers">
+      <h2>All Tiers & Requirements</h2>
+  
+      {% for tier in TIER_ORDER %}
+        <div class="tier-box {% if display_tier == tier %}current-tier{% endif %}" id="p-c-white">
+          <h3 class="p-c-orange">{{ TIER_ICONS.get(tier, '') }} {{ tier }}</h3>
+          {% if display_tier == tier and vault_storage is defined and vault_storage %}
+            <p style="margin: 4px 0 8px; font-size: 0.95rem; color: #60a5fa;">
+              💾 Studio Vault Storage: <strong>{{ vault_storage.total_gb }} GB</strong>
+              <span style="font-size: 0.82em; color: #94a3b8;">(Tier base {{ vault_storage.base_gb }} GB + purchased {{ vault_storage.purchased_gb }} GB)</span>
+            </p>
+          {% elif vault_limits is defined and vault_limits.get(tier | lower) %}
+            <p style="margin: 4px 0 8px; font-size: 0.95rem; color: #60a5fa;">
+              💾 Studio Vault Storage Allowance: <strong>{{ vault_limits.get(tier | lower) }} GB</strong>
+            </p>
+          {% endif %}
+          <ul>
+            {% for path in TIER_REQUIREMENTS[tier] %}
+              <li class="p-c-white">
+                Uploads: <span class="p-c-red-span">{{ path.uploads }}</span>,
+                Interactions: <span class="interactions-c-span">{{ path.interactions }}</span>,
+                Playtime: 
+                <span class="playtime-c-span">
+                  {{ (path.playtime // 3600) }} h 
+                  (≈ {{ (path.playtime / 86400) | round(1) }} days)
+                </span>,
+                MCCC: <span class="mccc-c-span">{{ path.mccc }}</span>,
+                Fuel: <span class="fuel-c-span">{{ path.fuel }}</span>,
+                Gas: <span class="gas-c-span">{{ path.gas }}</span>,
+                Money: <span class="p-c-red-span">{{ path.money }}</span>
+              </li><br>
+            {% endfor %}
+          </ul>
+        </div>
+        <br>
+        <hr class="orange-c">
+      {% endfor %}
+    </div>

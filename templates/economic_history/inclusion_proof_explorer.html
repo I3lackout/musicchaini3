@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub eh-proof-explorer">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <header class="eh-header">
+    <h1>{{ title }}</h1>
+    <p class="eh-subtitle"><span data-i18n="inclusion_proof_explorer.eh_subtitle">{{ _('inclusion_proof_explorer.eh_subtitle') }}</span></p>
+    <nav class="eh-nav">
+      <a href="{{ url_for('economic_history.birth_certificates_gallery') }}" class="eh-nav-link"><span data-i18n="inclusion_proof_explorer.birth_certificates">{{ _('inclusion_proof_explorer.birth_certificates') }}</span></a>
+      <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link"><span data-i18n="inclusion_proof_explorer.settlements">{{ _('inclusion_proof_explorer.settlements') }}</span></a>
+      <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="eh-nav-link"><span data-i18n="inclusion_proof_explorer.digital_twin">{{ _('inclusion_proof_explorer.digital_twin') }}</span></a>
+      <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link is-active"><span data-i18n="inclusion_proof_explorer.proof_explorer">{{ _('inclusion_proof_explorer.proof_explorer') }}</span></a>
+    </nav>
+  </header>
+
+  <div class="proof-search-card">
+    <h2><span data-i18n="inclusion_proof_explorer.look_up_a_proof">{{ _('inclusion_proof_explorer.look_up_a_proof') }}</span></h2>
+    <p class="eh-muted"><span data-i18n="inclusion_proof_explorer.eh_muted">{{ _('inclusion_proof_explorer.eh_muted') }}</span></p>
+    <ul class="proof-hint-list">
+      <li><strong><span data-i18n="inclusion_proof_explorer.interaction_hash">{{ _('inclusion_proof_explorer.interaction_hash') }}</span></strong><span data-i18n="inclusion_proof_explorer.64_character_hex_from_chunk_identity">{{ _('inclusion_proof_explorer.64_character_hex_from_chunk_identity') }}</span></li>
+      <li><strong><span data-i18n="inclusion_proof_explorer.birth_certificate_serial">{{ _('inclusion_proof_explorer.birth_certificate_serial') }}</span></strong> — e.g. <code>MC3-BC-000000284</code></li>
+      <li><strong><span data-i18n="inclusion_proof_explorer.chunk_proof_ref">{{ _('inclusion_proof_explorer.chunk_proof_ref') }}</span></strong><span data-i18n="inclusion_proof_explorer.32_character_reference_on_finalized_chunks">{{ _('inclusion_proof_explorer.32_character_reference_on_finalized_chunks') }}</span></li>
+    </ul>
+    <form id="proofLookupForm" class="proof-lookup-form">
+      <input
+        type="text"
+        id="proofQueryInput"
+        name="q"
+        class="proof-query-input"
+        placeholder="MC3-BC-000000284 or interaction hash…"
+        value="{{ initial_query or '' }}"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="submit" id="prooflookupbtn"><span data-i18n="inclusion_proof_explorer.lookup_proof">{{ _('inclusion_proof_explorer.lookup_proof') }}</span></button>
+    </form>
+  </div>
+
+  <div id="proofStatusBanner" class="proof-status-banner" hidden></div>
+
+  <div id="proofChainVisual" class="proof-chain-visual" hidden>
+    <h2><span data-i18n="inclusion_proof_explorer.cryptographic_proof_chain">{{ _('inclusion_proof_explorer.cryptographic_proof_chain') }}</span></h2>
+    <ol id="proofChainSteps" class="proof-chain-steps"></ol>
+  </div>
+
+  <div id="proofMeta" class="proof-meta-grid" hidden></div>
+
+  <details id="proofRawDetails" class="proof-raw-details" hidden>
+    <summary>Full JSON response</summary>
+    <pre id="proofRawJson"></pre>
+  </details>
+</section>
+
+<script>
+  window.INCLUSION_PROOF_INITIAL_QUERY = {{ (initial_query or '')|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/inclusion_proof_explorer.js') }}"></script>
+{% endblock %}

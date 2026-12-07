@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <meta http-equiv="refresh" content="4;url={{ fallback_url }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile_app_landing.css') }}?v=20260623b">
+</head>
+<body class="mc-app-landing"
+  data-deep-link="{{ deep_link }}"
+  data-ios-store="{{ ios_store_url or '' }}"
+  data-android-store="{{ android_store_url or '' }}"
+  data-android-package="{{ android_package }}"
+  data-apk-ready="{{ '1' if apk_available else '0' }}"
+  data-apk-url="{{ apk_download_url }}"
+  data-landing-url="/app/home">
+  <main class="mc-app-shell mc-app-shell-compact">
+    <p>Opening MusicChain app…</p>
+    <p class="mc-app-tagline"><a href="{{ fallback_url }}">Tap here</a> to continue in the mobile web app.</p>
+    <button type="button" id="mc-app-open" hidden>Open</button>
+  </main>
+  <script src="{{ url_for('static', filename='js/mobile_app_landing.js') }}?v=20260623b" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var openBtn = document.getElementById('mc-app-open');
+      if (openBtn) openBtn.click();
+    });
+  </script>
+</body>
+</html>

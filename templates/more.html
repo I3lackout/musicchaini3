@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block mobile_page_css %}more{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<h1>✨📚🎵 <span data-i18n="more.title">{{ _('more.title') }}</span> ✨📚🎵</h1>
+<div class="mci3-settings-card">
+<ol class="More">
+  <li><a href="{{ url_for('attention.attention') }}" class="More">1. <span data-i18n="more.attention">{{ _('more.attention') }}</span></a></li>
+  <li><a href="{{ url_for('aboutus.aboutus') }}" class="More">2. <span data-i18n="more.about">{{ _('more.about') }}</span></a></li>
+  {% if current_user.is_authenticated %}
+  <li><a href="{{ url_for('settings') }}" class="More">3. ⚙️ <span data-i18n="more.settings">{{ _('more.settings') }}</span></a></li>
+  {% endif %}
+  <li><a href="{{ url_for('report_bug') }}" id="Profile-Link">{% if current_user.is_authenticated %}4{% else %}3{% endif %}. <span data-i18n="more.bug_report">{{ _('more.bug_report') }}</span></a></li>
+  <li><a href="{{ url_for('blog.blog') }}" class="More">{% if current_user.is_authenticated %}5{% else %}4{% endif %}. <span data-i18n="more.blog">{{ _('more.blog') }}</span></a></li>
+  <li><a href="{{ url_for('copyright.copyright') }}" class="More">{% if current_user.is_authenticated %}6{% else %}5{% endif %}. <span data-i18n="more.copyright">{{ _('more.copyright') }}</span></a></li>
+  <li><a href="{{ url_for('creators.creators') }}" class="More">{% if current_user.is_authenticated %}7{% else %}6{% endif %}. <span data-i18n="more.creators">{{ _('more.creators') }}</span></a></li>
+  <li><a href="{{ url_for('dapp.dapp') }}" class="More">{% if current_user.is_authenticated %}8{% else %}7{% endif %}. <span data-i18n="more.dapp">{{ _('more.dapp') }}</span></a></li>
+  <li><a href="{{ url_for('development.development') }}" class="More">{% if current_user.is_authenticated %}9{% else %}8{% endif %}. <span data-i18n="more.development">{{ _('more.development') }}</span></a></li>
+  <li><a href="{{ url_for('feature_request') }}" class="More">{% if current_user.is_authenticated %}10{% else %}9{% endif %}. <span data-i18n="more.feature_request">{{ _('more.feature_request') }}</span></a></li>
+  <li><a href="{{ url_for('mccc.mccc') }}" class="More">{% if current_user.is_authenticated %}11{% else %}10{% endif %}. <span data-i18n="more.mccc">{{ _('more.mccc') }}</span></a></li>
+  <li><a href="{{ url_for('musicchainfuel') }}" class="More">{% if current_user.is_authenticated %}12{% else %}11{% endif %}. <span data-i18n="more.fuel">{{ _('more.fuel') }}</span></a></li>
+  <li><a href="{{ url_for('musicchaingas') }}" class="More">{% if current_user.is_authenticated %}13{% else %}12{% endif %}. <span data-i18n="more.gas">{{ _('more.gas') }}</span></a></li>
+  <li><a href="{{ url_for('musicchainitc') }}" class="More">{% if current_user.is_authenticated %}14{% else %}13{% endif %}. <span data-i18n="more.itc">{{ _('more.itc') }}</span></a></li>
+  <li><a href="{{ url_for('support.support') }}" class="More">{% if current_user.is_authenticated %}15{% else %}14{% endif %}. <span data-i18n="more.support">{{ _('more.support') }}</span></a></li>
+</ol>
+</div>
+{% endblock %}

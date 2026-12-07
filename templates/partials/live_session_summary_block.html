@@ -1,0 +1,13 @@
+{# Compact live session summary — emoji stats only, no per-leg tx logs #}
+{% set summary = live_session_summary_block_display(block) %}
+<div class="live-session-summary-card pentablock-tx-detail">
+  {% for line in summary.context_lines %}
+  <p class="live-summary-line">{{ line.emoji }}{% if line.label %} <strong>{{ line.label }}:</strong>{% endif %} {{ line.value }}</p>
+  {% endfor %}
+  {% for line in summary.resource_lines %}
+  <p class="live-summary-line">{{ line.emoji }} <strong>{{ line.label }}:</strong> {{ line.value }}</p>
+  {% endfor %}
+  {% for line in summary.summary_lines %}
+  <p class="live-summary-line">{{ line.emoji }} <strong>{{ line.label }}:</strong> {{ line.value }}</p>
+  {% endfor %}
+</div>

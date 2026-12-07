@@ -1,0 +1,1448 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user{% endblock %}
+{% block page_body_class %}page-user mci3-premium{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}?v=20261107pia">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile_perspectives.css') }}?v=4">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/listening_activity_charts.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile_membership.css') }}?v=6">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+{% set own_profile = current_user.is_authenticated and current_user.id == user.id %}
+<div class="lg"></div>
+
+<div class="user-profile-page">
+<div class="Headline-Div">
+    <h1 class="Headline">{{ title | default('MusicChain - Profile', true) }}</h1>
+</div>
+
+<section class="profile-perspective-shell" id="profilePerspectiveShell"
+         data-profile-owner="{{ user.id }}"
+         data-profile-id="{{ user.id }}"
+         data-viewer-id="{{ current_user.id if current_user.is_authenticated else '' }}">
+    <div class="profile-perspective-heading">
+        <div>
+            <span class="profile-perspective-kicker">PROFILE PENTABLOCKS</span>
+            <h2 id="profilePerspectiveTitle">Profile</h2>
+        </div>
+        <span class="profile-perspective-count" id="profilePerspectiveCount">1 / 7</span>
+    </div>
+    <nav class="profile-perspective-nav" aria-label="Profile perspectives">
+        <button type="button" class="is-active" data-profile-slide-to="0">Profile</button>
+        <button type="button" data-profile-slide-to="1">Library Blocks</button>
+        <button type="button" data-profile-slide-to="2">Track Blocks</button>
+        <button type="button" data-profile-slide-to="3">Membership Evolution</button>
+        <button type="button" data-profile-slide-to="4">Track Sub-block I</button>
+        <button type="button" data-profile-slide-to="5">Track Sub-block II</button>
+        <button type="button" data-profile-slide-to="6">Track Sub-block III</button>
+    </nav>
+    <div class="profile-perspective-controls" aria-label="Change profile perspective">
+        <button type="button" id="profilePerspectivePrevious" aria-label="Previous perspective">‹</button>
+        <div class="profile-perspective-dots" id="profilePerspectiveDots"></div>
+        <button type="button" id="profilePerspectiveNext" aria-label="Next perspective">›</button>
+    </div>
+    <div class="profile-perspective-track" id="profilePerspectiveTrack">
+        <section class="profile-perspective-slide is-active" data-profile-slide="0" aria-label="Profile overview">
+            <div class="perspective-intro"><span>01 · PROFILE</span><p>Identity, activity, resources, PIA and followings.</p></div>
+            <div class="profile-followings-shortcut"><a href="/profilefollowings/{{ user.id }}">👥 View {{ user.username }}’s followings</a></div>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="1" aria-label="Library Blocks">
+            <div class="perspective-intro"><span>02 · LIBRARY BLOCKS</span><h3>Creative library</h3><p>Collected, uploaded and managed music assets.</p></div>
+            <section class="profile-library-xp" aria-labelledby="profile-library-xp-title">
+                <h4 id="profile-library-xp-title">Library Blocks XP</h4>
+                <p data-library-xp-status role="status">Loading stage activity XP…</p>
+                <dl data-library-xp-values hidden>
+                    {% for state, label in (('hot', 'Hot'), ('neutral', 'Neutral'), ('emerging', 'Rising'), ('cold', 'Cold'), ('frozen', 'Frozen'), ('unclassified', 'Unclassified')) %}
+                    <div data-xp-state="{{ state }}" {% if state == 'unclassified' %}hidden{% endif %}>
+                        <dt>{{ label }}</dt><dd></dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+            </section>
+            <div class="profile-favourite-note"><strong>★ Marked as favourite</strong><span>Analytic only: later compare track efficiency around favourite marks. No micro-transaction is created.</span></div>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="2" aria-label="Track Blocks">
+            <div class="perspective-intro"><span>03 · TRACK BLOCKS</span><h3>Individual tracks and releases</h3><p>Track metadata, interaction history and resource activity.</p></div>
+            <section class="profile-track-favourites" id="profileTrackFavouriteAnalytics" aria-label="Favourite listening analytics">
+                <h4>★ Marked as favourite · track analytics</h4>
+                <p>Compare creator resource flows while listeners had favourited a track. This is analytics only and creates no micro-transaction.</p>
+                <div class="profile-track-favourites-grid">Loading event-time favourite data…</div>
+            </section>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="3" aria-label="Membership Evolution Analytics">
+            <div class="perspective-intro"><span>04 · ECONOMICS ANALYTICS</span><h3>Membership Evolution</h3><p>Your economic history belongs to the moment it happened.</p></div>
+            {% if current_user.is_authenticated and current_user.id == user.id %}
+            <div id="profileListeningActivity">{% include 'partials/listening_activity_charts.html' %}</div>
+            {% endif %}
+            <div id="profileMembershipXpCharts" class="profile-mxp-charts" data-profile-mxp-charts aria-label="Membership XP analytics charts" hidden></div>
+            <div class="profile-evolution-content" id="profileEvolutionContent">Loading saved membership snapshots…</div>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="4" aria-label="Track Block Chart Sub-blocks">
+            <div class="perspective-intro"><span>05 · TRACK SUB-BLOCK I</span><h3>Track Block Charts</h3><p>Performance charts inside each individual Track Block.</p></div>
+            <div id="profileTrackChartSubblocks" class="profile-subblock-list"></div>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="5" aria-label="Profile Performance Sub-blocks">
+            <div class="perspective-intro"><span>06 · TRACK SUB-BLOCK II</span><h3>Top Chainers · Profile Performance</h3><p>Public creative performance with event-snapshot membership comparisons.</p></div>
+            <div class="profile-top-chainer-block" id="profileTopChainerBlock">Loading profile performance…</div>
+            <div class="profile-performance-grid">
+                <article><strong>{{ track_count }}</strong><span>Track Blocks</span></article>
+                <article><strong>{{ total_received_listenings | default(0) }}</strong><span>Received listens</span></article>
+                <article><strong>{{ total_given_listenings | default(0) }}</strong><span>Given listens</span></article>
+                <article><strong>{{ like_count }}</strong><span>Likes received</span></article>
+                <article><strong>{{ boost_count }}</strong><span>Boosts received</span></article>
+                <article><strong>{{ comment_count }}</strong><span>Comments received</span></article>
+                <article><strong>{{ track_follow_count }}</strong><span>Track follows</span></article>
+                <article><strong>{{ download_count }}</strong><span>Downloads</span></article>
+            </div>
+            <p class="profile-analytics-note">Portfolio totals describe activity. Membership-relative efficiency uses saved event snapshots.</p>
+        </section>
+        <section class="profile-perspective-slide" data-profile-slide="6" aria-label="Chronicle Matrix Sub-blocks">
+            <div class="perspective-intro"><span>07 · TRACK SUB-BLOCK III</span><h3>Chronicle Matrix</h3><p>Track activity and event-time membership history through the Live-313 timeline.</p></div>
+            <div id="profileChronicleLinks" class="profile-subblock-list"></div>
+        </section>
+    </div>
+</section>
+
+<section class="user-profile-hero">
+<div class="Profile-Background-Picture">
+  {% if user.background_picture_path %}
+    <img
+      src="{{ url_for('static', filename='uploads/' ~ user.background_picture_path) }}"
+      alt="{{ user.username }} background"
+      class="BackgroundPicture"
+    >
+  {% else %}
+    <img
+      src="{{ url_for('static', filename='img/default_background_image.png') }}"
+      alt="Default background"
+      class="BackgroundPicture"
+    >
+  {% endif %}
+  <div class="Profile-Background-Overlay"></div>
+</div>
+<div class="Profile-Picture">
+    {% if user.profile_picture_path %}
+    <div class="ProfilePictureWrapper">
+        <img src="{{ url_for('static', filename='uploads/' ~ user.profile_picture_path) }}" alt="{{ user.username }}'s Profile Picture" class="ProfilePicture">
+    </div>
+    {% else %}
+        <div>
+            <img src="{{ url_for('static', filename='img/default_profile.png') }}" alt="Default Profile Picture" class="ProfilePicture">
+        </div>
+    {% endif %}
+</div>
+<div id="pinteraction-container" data-target-user-id="{{ user.id }}" data-target-username="{{ user.username }}">
+    <select id="pinteraction-type" aria-label="{{ _('user.choose_pinteraction') }}">
+        <option value="" disabled selected data-i18n="user.choose_pinteraction">{{ _('user.choose_pinteraction') }}</option>
+        <option value="favourite" data-i18n="user.favourite">{{ _('user.favourite') }}</option>
+        <option value="stalk" data-i18n="user.stalk">{{ _('user.stalk') }}</option>
+        <option value="hugg" data-i18n="user.hugg">{{ _('user.hugg') }}</option>
+        <option value="inspire" data-i18n="user.inspire">{{ _('user.inspire') }}</option>
+        <option value="mindblown" data-i18n="user.mindblown">Mind-blown</option>
+        <option value="promote" data-i18n="user.promote">{{ _('user.promote') }}</option>
+        <option value="peek" data-i18n="user.peek">{{ _('user.peek') }}</option>
+        <option value="mentor" data-i18n="user.mentor">{{ _('user.mentor') }}</option>
+        <option value="collab_request" data-i18n="user.collab_request">{{ _('user.collab_request') }}</option>
+        <option value="remix_request" data-i18n="user.remix_request">{{ _('user.remix_request') }}</option>
+        <option value="propose_trade" data-i18n="user.propose_trade">{{ _('user.propose_trade') }}</option>
+        <option value="send_gift" data-i18n="user.send_gift">{{ _('user.send_gift') }}</option>
+    </select>
+    <button id="pinteraction-button" type="button" data-i18n="user.send_pinteraction">{{ _('user.send_pinteraction') }}</button>
+    {% if current_user.is_authenticated and not own_profile %}
+    <button type="button"
+            class="mc-report-trigger mc-profile-safety-btn"
+            data-mc-report="1"
+            data-target-type="user"
+            data-target-id="{{ user.id }}"
+            data-target-user-id="{{ user.id }}"
+            data-target-label="@{{ user.username }}">
+        🛡️ Report / Block User
+    </button>
+    {% endif %}
+    <div id="pinteraction-feedback" class="pinteraction-feedback-msg" role="status" aria-live="polite"></div>
+</div>
+<section class="profile-membership" aria-label="Membership"
+  data-profile-membership="{{ url_for('i3ank.profile_membership_api', username=user.username) }}"
+  data-own-profile="{{ '1' if own_profile else '0' }}">
+    <div class="profile-membership__identity" data-tier="{{ profile_membership_tier | lower }}">
+        <span class="profile-membership__emblem" aria-hidden="true">{{ TIER_ICONS.get(profile_membership_tier, '◆') }}</span>
+        <div>
+            <p class="profile-membership__label">Membership</p>
+            <h2>{{ profile_membership_tier }}</h2>
+            {% if profile_triad_role_label or profile_roles_display %}
+            <div class="profile-membership__roles" aria-label="Profile roles">
+                {% if profile_triad_role_label %}
+                <span class="mc-user-role mc-role-{{ profile_triad_role | default('activist', true) }}" title="Role: {{ profile_triad_role_label }}">{{ profile_triad_role_icon | default('🎧', true) }}&nbsp;{{ profile_triad_role_label }}</span>
+                {% endif %}
+                {% if profile_roles_display %}
+                <span class="profile-membership__industry-roles" title="Industry role(s)">{{ profile_roles_display }}</span>
+                {% endif %}
+            </div>
+            {% endif %}
+            <p class="profile-membership__audience" data-profile-visibility-badge hidden></p>
+            {% set _ec_badges = eventchain_badges if eventchain_badges is defined else (get_user_eventchain_badges(user, surface='musicchain') if get_user_eventchain_badges is defined else []) %}
+            {% if _ec_badges %}
+            <div class="profile-membership__eventchain-badges" aria-label="EventChain Badges">
+                {% for b in _ec_badges %}
+                <a href="/eventchain/user/{{ user.id }}" class="mc-user-event-badge{% if b.is_featured %} is-featured{% endif %}" title="EventChain: {{ b.badge_code }} ({{ b.collection_slug }})">⛓️&nbsp;{{ b.badge_code }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="profile-membership__progress">
+        <p data-profile-xp-status role="status">Loading membership progress…</p>
+        <div data-profile-xp-details hidden>
+            <div class="profile-membership__numbers">
+                <strong data-profile-xp-total></strong>
+                <span data-profile-xp-target></span>
+            </div>
+            <progress data-profile-xp-meter aria-label="Membership stage XP"></progress>
+            <p data-profile-xp-bonus hidden></p>
+            <ul class="profile-membership__checks" data-profile-xp-checks></ul>
+        </div>
+        <div class="profile-membership__economics" data-profile-economics hidden></div>
+        <div class="profile-membership__actions">
+            <a href="/eventchain/user/{{ user.id }}">⛓️ EventChain <span aria-hidden="true">→</span></a>
+            {% if own_profile %}
+            <a href="{{ url_for('membership.membership_page') }}">View membership <span aria-hidden="true">→</span></a>
+            <a href="{{ url_for('creator_identity_settings') }}#profile-visibility-settings" class="profile-membership__vis-link">Visibility settings <span aria-hidden="true">👁️</span></a>
+            <div class="profile-membership__preview" role="group" aria-label="Preview profile visibility as audience role">
+                <span>Preview as:</span>
+                <button type="button" class="is-active" data-preview-role="">Owner</button>
+                <button type="button" data-preview-role="activist">🎧 Activist</button>
+                <button type="button" data-preview-role="contributor">🤝 Contributor</button>
+                <button type="button" data-preview-role="creator">🎨 Creator</button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+</section>
+<script src="{{ url_for('static', filename='js/profile_membership.js', v=4) }}" defer></script>
+
+<section class="user-profile-balances">
+<div class="Generations">
+    <p>
+        <span class="mccc-c-span underlined">🤑💎 {{ get_unit_display_name_template('mccc') }}'s = '{{ format_unit_template(user.mccc_balance, 'mccc', show_symbol=False) }}' 💎🤑</span>
+        <br>
+        <span class="itc-c-span underlined">🎉🏆✨ {{ get_unit_display_name_template('itc') }}'s = '{{ format_unit_template(user_data.itc_balance, 'itc', show_symbol=False) }}' ✨🏆🎉</span>
+    </p>
+    <p>
+        <span class="fuel-c-span underlined">{{ get_unit_symbol_template('fuel') }} {{ get_unit_display_name_template('fuel') }} = '{{ format_unit_template(user_data.fuel_balance, 'fuel', show_symbol=False) }}' {{ get_unit_symbol_template('fuel') }}</span>
+        <span class="gas-c-span underlined">{{ get_unit_symbol_template('gas') }} {{ get_unit_display_name_template('gas') }} = '{{ format_unit_template(user_data.gas_balance, 'gas', show_symbol=False) }}' {{ get_unit_symbol_template('gas') }}</span>
+    </p>
+    <p> 
+        <span class="p-c-yellow-span underlined">💥⚡ PIA's = '{{ user_data.pinteraction_balance }}' ⚡💥</span>
+        <span class="p-c-green-span underlined">💥📼 TIA's = '{{ user_data.tinteraction_balance }}' 📼💥</span>
+ 
+    </p>
+</div>
+</section>
+
+<section class="user-profile-stats-grid">
+<div id="User-Stats" class="section-pulsed-zoom-in">
+    <p class="User-Received-Listenings"><span data-i18n="user.received_listenings">{{ _('user.received_listenings') }}</span> <span id="User-Received-Listenings">{{ total_received_listenings | default(0) }}</span></p>
+    <p class="User-Total-Listenings"><span data-i18n="user.given_listenings">{{ _('user.given_listenings') }}</span> <span id="User-Total-Listenings">{{ total_given_listenings | default(user_total_given_listenings | default(0)) }}</span></p>
+    <p class="User-Received-Playtime"><span data-i18n="user.received_playtime">{{ _('user.received_playtime') }}</span>
+        <span id="User-Received-Playtime">
+            {{ (total_received_playtime | default(0)) | format_time }}
+        </span>
+    </p>
+    <p class="User-Total-Playtime"><span data-i18n="user.given_playtime">{{ _('user.given_playtime') }}</span> <span id="User-Total-Playtime">{{ (total_given_playtime | default(0)) | format_time }}</span></p>
+    <div class="user-own-play-declaration" style="font-size: 0.78rem; line-height: 1.35; padding: 5px 8px; margin: 6px 0; background: rgba(255, 170, 0, 0.12); border-left: 3px solid #ffaa00; border-radius: 4px;">
+        <span style="color: #ffaa00; font-weight: bold;">🛡️ Self-Play Protection: Active</span><br>
+        <span style="color: #ddd;">Own playtime is ca. 4x less than average &amp; counted only in listeneds (not both).</span><br>
+        <span style="color: #00ff88;">Specification: Listener {{ user.username }} &amp; Artist/Creator {{ user.username }}</span>
+        {% if own_plays_count and own_plays_count > 0 %}
+            <br><span style="color: #ffcc66;">Recorded: {{ own_plays_count }} own plays ({{ (own_plays_playtime | default(0)) | format_time }})</span>
+        {% endif %}
+    </div>
+    {% set ef = economic_fingerprint or {} %}
+    {% set efs = ef.get('shares', {}) %}
+    {% if efs.get('listening', 0) or efs.get('creating', 0) or efs.get('improving', 0) %}
+    <div class="user-economic-fingerprint" title="13-day economic identity">
+        <p class="User-Economic-Identity"><span data-i18n="user.economic_identity">{{ _('user.economic_identity') }}</span> <small>({{ ef.get('window_days', 13) }}d)</small></p>
+        <div class="uef-row"><span>🎧 {{ (ef.get('labels') or {}).get('listening', 'Activist') }}</span><span class="uef-bar">{% set bw = ef.get('bars', {}).get('listening', 0)|int %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span><span>{{ efs.get('listening', 0) }}%</span></div>
+        <div class="uef-row"><span>🎼 {{ (ef.get('labels') or {}).get('creating', 'Creator') }}</span><span class="uef-bar">{% set bw = ef.get('bars', {}).get('creating', 0)|int %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span><span>{{ efs.get('creating', 0) }}%</span></div>
+        <div class="uef-row"><span>🛠 {{ (ef.get('labels') or {}).get('improving', 'Contributor') }}</span><span class="uef-bar">{% set bw = ef.get('bars', {}).get('improving', 0)|int %}{% for i in range(bw) %}█{% endfor %}{% for i in range(10 - bw) %}░{% endfor %}</span><span>{{ efs.get('improving', 0) }}%</span></div>
+    </div>
+    {% endif %}
+</div>
+<div class="Counts1 section-pulsed-zoom-in">
+    <div class="Track-Count-Wrapper1">
+        <p class="Track-Count underlined" ></br><span data-i18n="user.total_tracks">{{ _('user.total_tracks') }}</span> <span id="Track-Count1">{{ track_count }}</span></p>
+    </div>
+    <div class="Track-Count-Wrapper2">
+        <p class="Track-Count"><span data-i18n="user.t_followings">{{ _('user.t_followings') }}</span> <span id="Track-Count2">{{ track_following_count }}</span></p>
+        <p class="Track-Count"><span data-i18n="user.t_followed">{{ _('user.t_followed') }}</span> <span id="Track-Count3">{{ track_follow_count }}</span></p>
+    </div>
+    <div class="Track-Count-Wrapper3">
+        <p class="Track-Count"><span data-i18n="user.likenings_count">{{ _('user.likenings_count') }}</span> <span id="Track-Count2">{{ likening_count }}</span></p>
+        <p class="Track-Count"><span data-i18n="user.liked_count">{{ _('user.liked_count') }}</span> <span id="Track-Count3">{{ like_count }}</span></p>
+    </div>
+    <br>
+    <div class="Counts2 section-pulsed-zoom-in">
+        <div class="Track-Count-Wrapper1">
+            <p class="Track-Count"><span data-i18n="user.boostings_count">{{ _('user.boostings_count') }}</span> <span id="Track-Count2">{{ boosting_count }}</span></p>
+            <p class="Track-Count"><span data-i18n="user.boosted_count">{{ _('user.boosted_count') }}</span> <span id="Track-Count3">{{ boost_count }}</span></p>
+        </div>
+        <div class="Track-Count-Wrapper2">
+            <p class="Track-Count"><span data-i18n="user.downloadings_count">{{ _('user.downloadings_count') }}</span> <span id="Track-Count2">{{ downloading_count }}</span></p>
+            <p class="Track-Count"><span data-i18n="user.downloaded_count">{{ _('user.downloaded_count') }}</span> <span id="Track-Count3">{{ download_count }}</span></p>
+        </div>
+        <div class="Track-Count-Wrapper3">
+            <p class="Track-Count"><span data-i18n="user.commentings_count">{{ _('user.commentings_count') }}</span> <span id="Track-Count2">{{ commenting_count }}</span></p>
+            <p class="Track-Count"><span data-i18n="user.commented_count">{{ _('user.commented_count') }}</span> <span id="Track-Count3">{{ comment_count }}</span></p>
+        </div>
+    </div>   
+</div>
+</section>
+
+<div class="Social-Icons-Wrapper">
+        <ul>{% if user.website %}
+                <li>
+                    <a href="{{ user.website }}" target="_blank"><img src="{{ url_for('static', filename='img/website.png') }}"  class="Social-Icons1"/></a>
+                </li>
+            {% endif %}
+            {% if user.soundcloud %}
+                <li>
+                    <a href="{{ user.soundcloud }}" target="_blank"><img src="{{ url_for('static', filename='img/soundcloud.png') }}"  class="Social-Icons2"/></a>
+                </li>
+            {% endif %}
+            {% if user.youtube %}
+                <li>
+                    <a href="{{ user.youtube }}" target="_blank"><img src="{{ url_for('static', filename='img/youtube.png') }}"  class="Social-Icons3"/></a>
+                </li>
+            {% endif %}
+            {% if user.spotify %}
+                <li>
+                    <a href="{{ user.spotify }}" target="_blank"><img src="{{ url_for('static', filename='img/spotify.png') }}"  class="Social-Icons4"/></a>
+                </li>
+            {% endif %}
+            {% if user.apple_music %}
+                <li>
+                    <a href="{{ user.apple_music }}" target="_blank"><img src="{{ url_for('static', filename='img/applemusic.png') }}"  class="Social-Icons5"/></a>
+                </li>
+            {% endif %}
+            {% if user.bandcamp %}
+                <li>
+                    <a href="{{ user.bandcamp }}" target="_blank"><img src="{{ url_for('static', filename='img/website2.png') }}"  class="Social-Icons6"/></a>
+                </li>
+            {% endif %}
+            {% if user.vimeo %}
+                <li>
+                    <a href="{{ user.vimeo }}" target="_blank"><img src="{{ url_for('static', filename='img/vimeo.png') }}"  class="Social-Icons7"/></a>
+                </li>
+            {% endif %}
+            {% if user.instagram %}
+                <li>
+                    <a href="{{ user.instagram }}" target="_blank"><img src="{{ url_for('static', filename='img/instagram.png') }}"  class="Social-Icons8"/></a>
+                </li>
+            {% endif %}
+            {% if user.twitter %}
+                <li>
+                    <a href="{{ user.twitter }}" target="_blank"><img src="{{ url_for('static', filename='img/twitter.png') }}"  class="Social-Icons9"/></a>
+            {% endif %}
+            {% if user.facebook %}
+                <li><a href="{{ user.facebook }}" target="_blank"><img src="{{ url_for('static', filename='img/facebook.png') }}"  class="Social-Icons10"/></a>
+                </li>
+            {% endif %}
+            {% if user.mixcloud %}
+                <li>
+                    <a href="{{ user.mixcloud }}" target="_blank"><img src="{{ url_for('static', filename='img/mixcloud.png') }}"  class="Social-Icons11"/></a>
+                </li>
+            {% endif %}
+            {% if user.tiktok %}
+                <li>
+                    <a href="{{ user.tiktok }}" target="_blank"><img src="{{ url_for('static', filename='img/tiktok.png') }}"  class="Social-Icons12"/></a>
+                </li>
+            {% endif %}
+            {% if user.other_link %}
+                <li>
+                    <a href="{{ user.other_link }}" target="_blank"><img src="{{ url_for('static', filename='img/website2.png') }}"  class="Social-Icons13"/></a>
+                </li>
+            {% endif %}
+        </ul>      
+</div>
+
+<nav class="user-profile-nav" aria-label="Profile interactions">
+    {% include 'partials/profile_interaction_nav.html' %}
+</nav>
+
+<section class="user-profile-jump">
+    <div id="smooth-jump-nav" class="smooth-jump-nav">
+        <h3 data-i18n="user.quick_jump_navigation">{{ _('user.quick_jump_navigation') }}</h3>
+        <div class="jump-buttons">
+            <button class="jump-btn" onclick="smoothJumpTo('tracks-section')" data-i18n="user.jump_tracks" id="jump-tracks-btn">{{ _('user.jump_tracks') }}</button>
+            <button class="jump-btn" onclick="smoothJumpTo('trackblocks-section')" data-i18n="user.jump_trackblocks" id="jump-trackblocks-btn">{{ _('user.jump_trackblocks') }}</button>
+            <button class="jump-btn" onclick="smoothJumpTo('followers-section')" data-i18n="user.jump_followers" id="jump-followers-btn">{{ _('user.jump_followers') }}</button>
+        </div>
+    </div>
+</section>
+
+<div id="pinteraction-received-section" class="section-pulsed-zoom-in">
+        <h2 class="Track-List" data-i18n="user.pinteractions">{{ _('user.pinteractions') }}</h2>
+        <h3 class="p-c-yellow underlined" data-i18n="user.received_pia_s">{{ _('user.received_pia_s') }}</h3>
+        <ul>
+        {% for p in received_pinteractions %}
+            {% set sender_obj = p.sender_user if p.sender_user is defined else none %}
+            {% set sender_uid = p.sender_user_id if (p.sender_user_id is defined and p.sender_user_id) else (sender_obj.id if sender_obj else p.user_id) %}
+            {% set sender_name = p.sender_username if (p.sender_username is defined and p.sender_username) else (sender_obj.username if sender_obj else ('user-' ~ sender_uid if sender_uid else 'Unknown')) %}
+            {% set ts_label = p.display_timestamp if (p.display_timestamp is defined and p.display_timestamp) else (p.timestamp.strftime('%Y-%m-%d') if p.timestamp else '—') %}
+            <li class="p-c-green underlined">
+            {{ ts_label }} <span>—</span>
+            {{ (p.interaction_type or 'interaction').replace('_', ' ').title() }}
+            <span>— </span>{% if sender_obj or (p.sender_username is defined and p.sender_username and not p.sender_username.startswith('user-') and p.sender_username != 'Unknown') %}<a href="{{ url_for('user', username=sender_name, user_id=sender_uid or user.id) }}" class="fuel-c">{{ sender_name }}</a>{{ render_user_badges(sender_obj or sender_name) }}{% else %}<span class="fuel-c">{{ sender_name }}</span>{% endif %}<br>
+            </li>
+        {% else %}
+            <li data-i18n="user.no_pinteractions_yet">{{ _('user.no_pinteractions_yet') }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+{% if (user.biography and user.biography.strip()) or user.country or user.town or user.label or profile_roles_display or profile_triad_role_label %}
+    <div class="biography">
+        {% if user.biography and user.biography.strip() %}
+        <p class="biography-I b-b-yellow underlined">{{ user.biography | nl2br }}</p>
+        {% endif %}
+        {% if user.country or user.town %}
+        <p class="biography-I underlined">{{ user.country }}{% if user.country and user.town %}, {% endif %}{{ user.town }}</p>
+        {% endif %}
+        {% if user.label %}
+        <p class="biography-I b-b-yellow underlined">{{ user.label }}</p>
+        {% endif %}
+        <p class="biography-I underlined">
+          {% if profile_roles_display %}
+            <span data-i18n="user.roles">{{ _('user.roles') }}</span> {{ profile_roles_display }}
+          {% elif profile_triad_role_label %}
+            <span data-i18n="user.roles">{{ _('user.roles') }}</span> {{ profile_triad_role_icon | default('🎧', true) }} {{ profile_triad_role_label }}
+          {% else %}
+            <span data-i18n="user.roles_not_specified">{{ _('user.roles_not_specified') }}</span>
+          {% endif %}
+        </p>
+    </div> 
+{% endif %}
+</div>
+{% if user_trackblocks %}
+<script defer src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/mc-soul-style.js') }}?v=20260624a"></script>
+<script defer src="{{ url_for('static', filename='js/mc-field-renderer.js') }}?v=20260624b"></script>
+<script defer src="{{ url_for('static', filename='js/mc-analytics-engine.js') }}?v=20260623f"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_blockchain.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mc-field-renderer.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mc-analytics-dashboard.css') }}"/>
+{% endif %}
+<div id="tracks-section" class="Tracks">
+    <h1 data-i18n="user.tracks">{{ _('user.tracks') }}</h1>
+    <br>
+    {% include 'partials/library_combo_keyboard.html' %}
+        <div id="library-container" class="PMC">
+        {% for track in tracks_data %}
+        {% if track.type in ['song', 'mix'] %}
+        {% set listener_blocked = False %}
+        {% set creator_blocked = False %}
+        {% set blocked = False %}
+        <div class="track">
+        <div>
+            <center>
+            <!-- Track Description -->
+                <a href="{{ url_for('descriptions', track_id=track.id, track_title=track.encoded_title) }}">
+                    <p class="Description">{{ track.description | nl2br }}</p>
+                </a>
+                {% include 'partials/track_meta_line.html' %}
+                <br>
+                <br>
+                <div class="border-bottom-orange"></div>
+            </center>
+        </div> 
+        {% set effective_video_url = track.video_url or (url_for('static', filename='uploads/' ~ track.video_filename) if track.video_filename else none) %}
+        {% set pb_mode = track.effective_playback_mode or ('both' if effective_video_url and track.audio_filename and track.playback_mode != 'video' else (track.playback_mode or ('video' if effective_video_url else 'audio'))) %}
+        <div class="PMC-Body" data-track-id="{{ track.id }}"
+             data-playback-mode="{{ pb_mode }}"
+             data-video-resolution="{{ track.video_resolution or '720p' }}">
+            {% if pb_mode == 'both' %}
+            <div class="playback-switcher" data-track-id="{{ track.id }}" role="group" aria-label="Playback mode">
+              <button type="button" class="playback-switch-btn" data-playback="audio" data-track-id="{{ track.id }}">
+                <span class="playback-switch-icon" aria-hidden="true">🎧</span>
+                <span class="playback-switch-label"><span data-i18n="user.audio">{{ _('user.audio') }}</span></span>
+              </button>
+              <button type="button" class="playback-switch-btn" data-playback="video" data-track-id="{{ track.id }}">
+                <span class="playback-switch-icon" aria-hidden="true">🎬</span>
+                <span class="playback-switch-label"><span data-i18n="user.video">{{ _('user.video') }}</span></span>
+              </button>
+              <button type="button" class="playback-switch-btn" data-playback="both" data-track-id="{{ track.id }}">
+                <span class="playback-switch-icon" aria-hidden="true">🎧🎬</span>
+                <span class="playback-switch-label"><span data-i18n="user.both">{{ _('user.both') }}</span></span>
+              </button>
+              <button type="button" class="track-fullscreen-btn" data-track-id="{{ track.id }}" aria-label="Full-Screen" title="Full-Screen" aria-pressed="false" disabled>
+                <span class="playback-switch-icon" aria-hidden="true">⛶</span>
+                <span class="playback-switch-label"><span data-i18n="library.fullscreen">{{ _('library.fullscreen') }}</span></span>
+              </button>
+            </div>
+            {% elif pb_mode == 'video' and effective_video_url %}
+            <div class="playback-switcher playback-switcher-video" data-track-id="{{ track.id }}" role="group" aria-label="Video controls">
+              <button type="button" class="track-fullscreen-btn" data-track-id="{{ track.id }}" aria-label="Full-Screen" title="Full-Screen" aria-pressed="false">
+                <span class="playback-switch-icon" aria-hidden="true">⛶</span>
+                <span class="playback-switch-label"><span data-i18n="library.fullscreen">{{ _('library.fullscreen') }}</span></span>
+              </button>
+            </div>
+            {% endif %}
+
+            {% if pb_mode in ('video', 'both') and effective_video_url %}
+                <div class="video-container track-container-special{% if pb_mode == 'both' %} both-mode-video{% endif %}" data-track-id="{{ track.id }}"{% if pb_mode == 'video' and track.background_image_filename %} style="--track-fullscreen-bg: url('{{ url_for('static', filename='uploads/' ~ track.background_image_filename) }}')"{% endif %}>
+                    <video 
+                        id="data-{{ track.id }}" 
+                        width="800px" 
+                        height="400px" 
+                        preload="metadata" 
+                        data-track-id="{{ track.id }}" 
+                        controls
+                        playsinline disablepictureinpicture 
+                        controlslist="nodownload noremoteplayback noplaybackrate nofullscreen"
+                    >
+                        <source src="{{ effective_video_url }}" type="video/mp4">
+                    </video>
+                </div>
+            {% endif %}
+            {% if track.background_image_filename and pb_mode in ('audio', 'both') %}
+                    <div class="track-background-image" 
+                        data-bg="{{ url_for('static', filename='uploads/' ~ track.background_image_filename) }}">
+                    </div>
+            {% endif %}
+
+                {% if pb_mode in ('audio', 'both') and track.audio_filename %}
+                <div class="waveform-container no-pointer track-container-special"
+                    id="waveform-{{ track.id }}" 
+                    data-track-id="{{ track.id }}" 
+                    data-audio-url="{{ url_for('static', filename='uploads/' ~ track.audio_filename) }}">
+                </div>
+                {% elif pb_mode == 'audio' and track.video_filename %}
+                <div class="waveform-container no-pointer track-container-special"
+                    id="waveform-{{ track.id }}" 
+                    data-track-id="{{ track.id }}" 
+                    data-audio-url="{{ url_for('convert_video_to_mp3', filename=track.video_filename) }}">
+                </div>
+                {% endif %}
+
+                <!-- Playtime + Play / Pause -->
+                <div class="playtime-container">
+                        <div class="library-player-start">
+                            <span id="current-time-{{ track.id }}" class="playtime1 p-c-green">00:00</span>
+                            {% include 'partials/library_previous_track.html' %}
+                        </div>
+                        <div class="player-controls">
+                          {% if blocked %}
+                          <button class="Restricted" onclick="smoothJumpTo('followers-section')">
+                              <span><span data-i18n="user.play">{{ _('user.play') }}</span></span>
+                          </button>
+                          {% else %}
+                              <button class="play-button snake-border active" data-track-id="{{ track.id }}"><span data-i18n="user.play">{{ _('user.play') }}</span></button>
+                          {% endif %}
+                          <button class="pause-button" data-track-id="{{ track.id }}"><span data-i18n="user.pause">{{ _('user.pause') }}</span></button>
+                        </div>
+                        <div class="library-player-volume">
+                            <label for="volume-{{ track.id }}" class="volume-bar" id="font-size-21px"><span data-i18n="user.volume">{{ _('user.volume') }}</span></label>
+                            <input type="range" id="volume-{{ track.id }}" min="0" max="1" step="0.01" value="0.75" class="volume-slider" data-track-id="{{ track.id }}">
+                        </div>
+                        <div class="library-player-end">
+                            {% include 'partials/library_next_track.html' %}
+                            <span id="duration-{{ track.id }}" class="playtime2">00:00</span>
+                        </div>
+                    </div>
+
+                <!-- Audio Element (hidden or separate if needed) -->
+                <audio id="audio-{{ track.id }}" data-track-id="{{ track.id }}" preload="none">
+                    <source src="{% if track.audio_filename %}{{ url_for('static', filename='uploads/' ~ track.audio_filename) }}{% elif track.video_filename %}{{ url_for('convert_video_to_mp3', filename=track.video_filename) }}{% endif %}" type="audio/mpeg">
+                </audio>
+            <br>
+            <!-- === TInteraction Buttons === -->
+            <div class="tinteraction-buttons">
+                <!-- 💖 LIKE -->
+                <button class="u-btn tbtn like-button like-btn {% if 'liked' in track.actions %}active{% endif %}"
+                        id="tbtn-like-{{ track.id }}" data-action="liked" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">💖</span>
+                    <span class="tbtn-text u-text-l"><span data-i18n="user.like_s">{{ _('user.like_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'liked' in track.actions %}active{% endif %}"></div>
+                    {% if 'liked' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    <span class="tbtn-indicator u-counter" id="likeCount_{{ track.id }}">{{ track.like_count }}</span>
+                    <span class="tbtn-indicator u-counter-solo-likes" id="likeCountSolo_{{ track.id }}">{{ current_user_likes.get(track.id, 0) }}</span>
+                </button>
+                <br>
+                <!-- 🚀 BOOST -->
+                <button class="u-btn tbtn boost-button boost-btn {% if 'boosted' in track.actions %}active{% endif %}"
+                        id="tbtn-boost-{{ track.id }}" data-action="boosted" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">🔋</span>
+                    <span class="tbtn-text u-text-b"><span data-i18n="user.boost_s">{{ _('user.boost_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'boosted' in track.actions %}active{% endif %}"></div>
+                    {% if 'boosted' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    <span class="tbtn-indicator u-counter" id="boost-count-{{ track.id }}">{{ track.boost_count }}</span>
+                    <span class="tbtn-indicator u-counter-solo-boosts" id="boostCountSolo_{{ track.id }}">{{ current_user_boosts.get(track.id, 0) if current_user_boosts is defined else 0 }}</span>
+                </button>
+                <br>
+                <!-- 💬 COMMENT -->
+                <button class="u-btn tbtn comment-button comment-btn {% if 'commented' in track.actions %}active{% endif %}"
+                        id="tbtn-comment-{{ track.id }}" data-action="commented" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">💬</span>
+                    <span class="tbtn-text u-text-c"><span data-i18n="user.comment_s">{{ _('user.comment_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'commented' in track.actions %}active{% endif %}"></div>
+                    {% if 'commented' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    <span class="tbtn-indicator u-counter" id="commentCount_{{ track.id }}">{{ track.comment_count | default(0) }}</span>
+                    <span class="tbtn-indicator u-counter-solo-comments" id="commentCountSolo_{{ track.id }}">{{ current_user_comments.get(track.id, 0) }}</span>
+                </button>
+                <!-- Popup for Comment Form -->
+                <dialog id="commentPopup" data-track-id="">
+                    <form method="dialog" id="commentForm">
+                        <textarea id="commentText" placeholder="_.~*'Add a comment..'" required></textarea>
+                        <button type="submit" id="submitButtonComment"><span data-i18n="user.comment">{{ _('user.comment') }}</span></button>
+                        <button type="button" id="cancelButton"><span data-i18n="user.cancel">{{ _('user.cancel') }}</span></button>
+                    </form>
+                </dialog>
+                <br>
+                <!-- 💾 DOWNLOAD -->
+                {% if track.audio_filename or track.video_filename %}
+                <button class="u-btn tbtn download-button download-btn {% if 'downloaded' in track.actions %}active{% endif %}"
+                        id="tbtn-download-{{ track.id }}" data-action="downloaded" data-track-id="{{ track.id }}"
+                        data-filename="{{ track.audio_filename or track.video_filename }}">
+                    <span class="tbtn-icon u-emoji">💾</span>
+                    <span class="tbtn-text u-text-d"><span data-i18n="user.download_s">{{ _('user.download_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'downloaded' in track.actions %}active{% endif %}"></div>
+                    {% if 'downloaded' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    <span class="tbtn-indicator u-counter" id="downloadCount_{{ track.id }}">{{ track.downloads_count }}</span>
+                    <span class="tbtn-indicator u-counter-solo-downloads" id="downloadsCountSolo_{{ track.id }}">{{ current_user_downloads.get(track.id, 0) }}</span>
+                </button>
+                {% endif %}
+                <span class="tinteraction-spacer" aria-hidden="true"></span>
+                <br>
+                <!-- 🎧 FOLLOW -->
+                <button class="u-btn tbtn follow-button follow-btn {% if 'followed' in track.actions %}active{% endif %}"
+                        id="tbtn-follow-{{ track.id }}" data-action="followed" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">🕵️</span>
+                    <span class="tbtn-text u-text-tf"><span data-i18n="user.track_follow_s">{{ _('user.track_follow_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'followed' in track.actions %}active{% endif %}"></div>
+                    {% if 'followed' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    <span class="tbtn-indicator u-counter" id="followCount_{{ track.id }}">{{ track.track_followers_count }}</span>
+                    <span class="tbtn-indicator u-counter-solo-track-followers" id="followCountSolo_{{ track.id }}">{{ current_user_track_followers.get(track.id, 0) }}</span>
+                </button>
+                <br>
+                <button class="u-btn tbtn listens-button listens-btn {% if 'listened' in track.actions %}active{% endif %}"
+                        id="tbtn-listens-{{ track.id }}" data-action="listens" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">🎵</span>
+                    <span class="tbtn-text u-text-li"><span data-i18n="user.listen_s">{{ _('user.listen_s') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'listened' in track.actions %}active{% endif %}"></div>
+                    {% if 'listens' in track.actions %}<span class="tbtn-indicator u-check"></span>{% endif %}
+                    {% include 'partials/track_listen_counters.html' ignore missing %}
+                </button>
+            </div>
+                <br>
+                <button class="u-btn tbtn playtime-button playtime-btn {% if 'playtimed' in track.actions %}active{% endif %}"
+                        id="tbtn-playtime-{{ track.id }}" data-action="playtime" data-track-id="{{ track.id }}">
+                    <span class="tbtn-icon u-emoji">⏱️</span>
+                    <span class="tbtn-text u-text-p"><span data-i18n="user.playtime">{{ _('user.playtime') }}</span></span>
+                    <div class="button-indicator u-blink {% if 'playtimed' in track.actions %}active{% endif %}"></div>
+                    {% set total_seconds = track.playtime %}
+                    {% set seconds = '%.3f' | format(total_seconds % 60) %}
+                    {% set minutes = (total_seconds // 60) % 60 %}
+                    {% set hours = (total_seconds // 3600) % 24 %}
+                    {% set days = total_seconds // 86400 %}
+                    {% set years = days // 365 %}
+                    {% set months = (days % 365) // 30 %}
+                    <span class="tbtn-indicator u-counter" id="playtimeCount_{{ track.id }}">
+                    {%- if years > 0 %}{{ years }}y {% endif -%}
+                    {%- if months > 0 %}{{ months }}mo {% endif -%}
+                    {%- if hours > 0 %}{{ hours }}h {% endif -%}
+                    {%- if minutes > 0 %}{{ minutes }}m {% endif -%}
+                    {%- if seconds|float > 0 %}{{ seconds }}s{% endif -%}
+                    </span>
+
+                    {% set total_seconds = current_user_playtime.get(track.id, 0) %}
+                    {% set seconds = '%.3f' | format(total_seconds % 60) %}
+                    {% set minutes = (total_seconds // 60) % 60 %}
+                    {% set hours = (total_seconds // 3600) % 24 %}
+                    {% set days = total_seconds // 86400 %}
+                    {% set years = days // 365 %}
+                    {% set months = (days % 365) // 30 %}
+                    <span class="tbtn-indicator u-counter-playtime" id="playtimeCountSolo_{{ track.id }}">
+                    {%- if years > 0 %}{{ years }}y {% endif -%}
+                    {%- if months > 0 %}{{ months }}mo {% endif -%}
+                    {%- if hours > 0 %}{{ hours }}h {% endif -%}
+                    {%- if minutes > 0 %}{{ minutes }}m {% endif -%}
+                    {%- if seconds|float > 0 %}{{ seconds }}s{% endif -%}
+                    </span>
+                </button>
+                {% include 'partials/track_thermal_scale.html' %}
+                <br>
+            {% include 'partials/library_tfps.html' %}
+            <div class="pmc-economy-row">
+            <a href="{{ url_for('stream',) }}" class="gas-button2">
+            <button class="gas-button" data-track-id="{{ track.id }}">Available
+                <span class="button-text">
+                    {{ format_unit_template(track.available_owner_gas if track.available_owner_gas is defined else user.gas_balance, 'gas', show_symbol=False, precision=6) }}
+                </span>&nbsp;{{ get_unit_symbol_template('gas') }}&nbsp;{{ get_unit_display_name_template('gas') }}&nbsp;{{ get_unit_symbol_template('gas') }}
+            </button>
+            </a>
+            <a href="{{ url_for('cash',) }}" class="fuel-button2">
+            <button class="fuel-button" data-track-id="{{ track.id }}">Available
+                <span class="button-text">
+                    {{ format_unit_template(current_user.fuel_balance, 'fuel', show_symbol=False, precision=6) }}
+                </span>&nbsp;{{ get_unit_symbol_template('fuel') }}&nbsp;{{ get_unit_display_name_template('fuel') }}&nbsp;{{ get_unit_symbol_template('fuel') }}
+            </button>
+            </a>
+            <a href="{{ url_for('musicchain',) }}" class="mccc-button2">
+            <button class="mccc-button" data-track-id="{{ track.id }}">
+                Track-Worth&nbsp;~&nbsp;
+                    <span class="button-text">
+                        {{ format_unit_template(track.total_mccc, 'mccc', show_symbol=False, precision=10) }}
+                    </span>&nbsp;{{ get_unit_symbol_template('mccc') }}&nbsp;{{ get_unit_display_name_template('mccc') }}&nbsp;{{ get_unit_symbol_template('mccc') }}
+            </button>
+            </a>
+            <button
+                class="favourite-button {% if track.is_favourited %}active{% endif %}"
+                data-track-id="{{ track.id }}">
+                {% if track.is_favourited %}★{% else %}☆{% endif %}
+            </button>
+            </div>
+            {% if current_user.is_authenticated and (track.user_id is not defined or track.user_id is none or (track.user_id|int) != (current_user.id|int)) %}
+            <div class="mc-track-report-row">
+            <button type="button"
+                    class="mc-report-trigger"
+                    data-mc-report="1"
+                    data-target-type="track"
+                    data-target-id="{{ track.id }}"
+                    data-target-user-id="{{ track.user_id or '' }}"
+                    data-target-label="{{ track.title }} — {{ track.artistname }}">
+                🚩 Report
+            </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+        {% endif %}
+        {% else %}
+        <p class="library-empty muted" style="text-align: center; padding: 24px;">
+            <span data-i18n="library.no_tracks_available">{{ _('library.no_tracks_available') }}</span>
+        </p>
+        {% endfor %}
+    </div>
+    {% include 'partials/library_combo_keyboard.html' %}
+</div>
+
+<!-- 🧊 USER TRACKBLOCKS SECTION -->
+<div id="trackblocks-section" class="user-trackblocks-section section-pulsed-zoom-in">
+    <h2 class="trackblocks-title" data-i18n="user.trackblocks_title" data-i18n-vars='{"username": "{{ user.username }}"}'>🧊 {{ user.username }}'s Track-Blocks 🧊</h2>
+    <br>
+    
+    {% if user_trackblocks %}
+    {% for block in user_trackblocks %}
+    <div class="track-block user-track-block" id="trackblock-{{ block.track_id }}">
+        <div class="track-header">
+            <h3><code class="code-tb">#{{ block.blockchain_sequence }}</code> – {{ block.title }}</h3>
+            <br>
+            <p class="font-size-23-px-mono p-c-orange">By: <strong>{{ block.artistname }}</strong></p>
+            <br>
+            <p class="p-c-green font-size-23-px-mono">
+                🧱 Block Hash: <code class="code-tb-1">{{ block.block_hash }}</code>
+            </p>
+            <p class="p-c-green font-size-23-px-mono">
+                🔗 Previous Hash: <code class="code-tb-1">{{ block.previous_hash or '—' }}</code>
+            </p>
+            <p class="p-c-green font-size-23-px-mono">
+                🧮 Nonce: <code class="code-tb-1">{{ block.nonce }}</code>
+            </p>
+            <p class="p-c-green font-size-23-px-mono">
+                ⏱️ Timestamp: <code class="code-tb-1">{{ block.timestamp }}</code>
+            </p>
+        </div>
+        <br>
+        <hr>
+        {% set totals = per_track_totals.get(block.track_id, {}) %}
+        <div>
+            <h3 style="color: #f9f871 !important; font-weight: bolder !important;" data-i18n="user.track_interactions">{{ _('user.track_interactions') }}</h3>
+            <ul>
+                <li class="listening-c">🎧 <code class="code-tb-2">Listenings: {{ totals.get('listenings', 0) or 0 }}</code></li>
+                <li class="playtime-c">▶️ <code class="code-tb-2">Playtime: 
+                    {% set pt = totals.get('playtime', 0) | int %}
+                    {% set d = pt // 86400 %}
+                    {% set h = (pt % 86400) // 3600 %}
+                    {% set m = (pt % 3600) // 60 %}
+                    {% set s = pt % 60 %}
+                    {{ d }}d {{ h }}h {{ m }}m {{ s }}s</code>
+                </li>
+                <br>
+                <li class="like-c">💖 <code class="code-tb-2">Likes: {{ totals.get('likes', 0) or 0 }}</code></li>
+                <li class="boost-c">🔋 <code class="code-tb-2">Boosts: {{ totals.get('boosts', 0) or 0 }}</code></li>
+                <br>
+                <li class="track-follow-c">👀 <code class="code-tb-2">Follows: {{ totals.get('track_follows', totals.get('follows', 0)) or 0 }}</code></li>
+                <li class="download-c">⬇️ <code class="code-tb-2">Downloads: {{ totals.get('downloads', 0) or 0 }}</code></li>
+                <li class="comment-c">💬 <code class="code-tb-2">Comments: {{ totals.get('comments', 0) or 0 }}</code></li>
+                <br>
+            </ul>
+        </div>
+        <br>
+        <hr>
+        {% set fp = totals.get('field_pressure') %}
+        {% if fp %}
+        <div>
+            <h3><a href="/live-313/matrix?track_id={{ block.track_id }}">🌌 TFPS (Field Pressure v{{ fp.get('field_pressure_version', 1) }})</a></h3>
+            <ul>
+                <li class="p-c-white"><code class="code-tb-3">as_of: {{ fp.get('as_of', fp.get('day_label')) }}</code></li>
+                {% include 'partials/tfps_metrics.html' %}
+            </ul>
+            {% set base_m = totals.get('base_mccc') or 0 %}
+            {% if base_m %}
+                {% set eff = ((block.total_mccc or 0) / base_m) %}
+                <p class="p-c-green font-size-23-px-mono">
+                    Efficiency: <code class="code-tb-1">{{ "%.2f"|format(eff * 100) }}%</code>
+                </p>
+            {% endif %}
+        </div>
+        <hr>
+        {% endif %}
+        {% set soul = soul_by_track.get(block.track_id) if soul_by_track is defined else none %}
+        {% set soul_present = soul_present_by_track.get(block.track_id) if soul_present_by_track is defined else none %}
+        {% set energy_proof = energy_proof_by_track.get(block.track_id) if energy_proof_by_track is defined else none %}
+        {% include 'partials/track_soul_panel.html' %}
+        {% if soul %}<hr>{% endif %}
+        <div>
+            <h3><span data-i18n="track_blockchain.economy">{{ _('track_blockchain.economy') }}</span></h3>
+            <ul>
+                <li class="mccc-c"><code class="code-tb-3">💎 MCCC: {{ "%.6f"|format(block.total_mccc or 0) }}</code></li>
+                <li class="fuel-c"><code class="code-tb-3">⛽ Fuel: {{ "%.6f"|format(block.total_fuel or 0) }}</code></li>
+                <li class="gas-c"><code class="code-tb-3">🛢️ Gas: {{ "%.6f"|format(block.total_gas or 0) }}</code></li>
+                <br>
+            </ul>
+            {% if not soul and energy_proof %}
+            {% include 'partials/mc_energy_field.html' ignore missing %}
+            {% endif %}
+            <p class="p-c-white soul-panel-note">
+                <a href="/api/track/{{ block.track_id }}/energy/proof"><span data-i18n="track_blockchain.energy_proof">{{ _('track_blockchain.energy_proof') }}</span></a>
+                · <a href="/live-313/matrix?track_id={{ block.track_id }}">Live-313</a>
+                · <a href="/api/track/{{ block.track_id }}/charts">Charts</a>
+                · <a href="/api/track/{{ block.track_id }}/history">History</a>
+            </p>
+            {% set track_id = block.track_id %}
+            {% include 'partials/mc_analytics_dashboard.html' %}
+        </div>
+        <br>
+        <hr>
+        <br>
+        <div class="track-links">
+            <a href="{{ url_for('track_blockchain') }}#track-{{ block.track_id }}" class="TB-Link" data-i18n="user.visit_track_blockchain">{{ _('user.visit_track_blockchain') }}</a>
+            <a href="{{ url_for('track', track_id=block.track_id, track_title=block.title|replace(' ', '+')) }}" class="TB-Link" data-i18n="user.tune_into">{{ _('user.tune_into') }}</a>
+            <a href="{{ url_for('user_listenings', username=block.artistname) }}" class="TB-Link"><span data-i18n="track_blockchain.listenings">{{ _('track_blockchain.listenings') }}</span></a>
+            <a href="{{ url_for('trackfollowings', username=block.artistname) }}" class="TB-Link"><span data-i18n="track_blockchain.interactions">{{ _('track_blockchain.interactions') }}</span></a>
+        </div>
+        <br>
+        <hr class="orange-c">
+        <br>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="track-block user-track-block" style="text-align: center;">
+        <p class="font-size-23-px-mono p-c-white" data-i18n="library.no_tracks_available">{{ _('library.no_tracks_available') }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- � Jump Back Button for TrackBlocks Section -->
+
+
+<!-- � FOLLOWERS SECTION -->
+<div id="followers-section" class="followers-section section-pulsed-zoom-in">
+    <h2 class="followers-title" data-i18n="user.followers_title" data-i18n-vars='{"username": "{{ user.username }}"}'>👥 {{ user.username }}'s Followers 👥</h2>
+    <br>
+    
+    <div class="followers-grid">
+        {% if followers %}
+            {% for follower in followers %}
+            <div class="follower-card">
+                <div class="follower-avatar">
+                    {% if follower.profile_picture_path %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ follower.profile_picture_path) }}" 
+                             alt="{{ follower.username }}'s profile" class="follower-img">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='img/default_profile.png') }}" 
+                             alt="Default profile" class="follower-img">
+                    {% endif %}
+                </div>
+                <div class="follower-info">
+                    <h4 class="follower-name">
+                        <a href="{{ url_for('user', username=follower.username) }}" 
+                           class="follower-link">{{ follower.username }}</a>{{ render_user_badges(follower.username) }}
+                    </h4>
+                    <p class="follower-role">
+                        {% if follower.roles_display %}
+                            {{ follower.roles_display }}
+                        {% else %}
+                            <span data-i18n="user.music_enthusiast">{{ _('user.music_enthusiast') }}</span>
+                        {% endif %}
+                    </p>
+                    <div class="follower-stats">
+                        <span class="stat">📼 {{ follower.track_count or 0 }}</span>
+                        <span class="stat">👥 {{ follower.followers_count or 0 }}</span>
+                    </div>
+                    <!-- PIA Summary -->
+                    <div class="pia-summary">
+                        <span class="pia-text">
+                            PIA ⭐ {{ follower.pia_summary.get('favourite', 0) }} | 🕵️ {{ follower.pia_summary.get('stalk', 0) }}
+                        </span>
+                        {% if follower.pia_summary.get('hugg', 0) > 0 or follower.pia_summary.get('promote', 0) > 0 or follower.pia_summary.get('inspire', 0) > 0 or follower.pia_summary.get('send_gift', 0) > 0 %}
+                        <br>
+                        <span class="pia-extra">
+                            {% if follower.pia_summary.get('hugg', 0) > 0 %}🤗 {{ follower.pia_summary.get('hugg', 0) }} {% endif %}
+                            {% if follower.pia_summary.get('promote', 0) > 0 %}📢 {{ follower.pia_summary.get('promote', 0) }} {% endif %}
+                            {% if follower.pia_summary.get('inspire', 0) > 0 %}💡 {{ follower.pia_summary.get('inspire', 0) }} {% endif %}
+                            {% if follower.pia_summary.get('send_gift', 0) > 0 %}🎁 {{ follower.pia_summary.get('send_gift', 0) }}{% endif %}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="follower-actions">
+                    <button class="follow-back-btn" onclick="followUser({{ follower.id }}, this)" id="follow-back-{{ follower.id }}" data-action="follow">
+                        {% if follower.is_following %}<span data-i18n="user.following_btn">{{ _('user.following_btn') }}</span>{% else %}<span data-i18n="user.follow">{{ _('user.follow') }}</span>{% endif %}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-followers">
+                <h3 data-i18n="user.no_followers_yet">{{ _('user.no_followers_yet') }}</h3>
+                <p data-i18n="user.be_first_to_follow" data-i18n-vars='{"username": "{{ user.username }}"}'>Be the first to follow {{ user.username }}!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</center>
+
+<!-- 🚀 Single Jump Back to Top at Bottom of Page -->
+<div class="user-profile-bottom-jump" style="text-align: center; margin: 22px 0 12px;">
+    <button class="jump-btn" id="Jump-To-Top" type="button" onclick="smoothJumpTo('top')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 28px; border: none; border-radius: 25px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" data-i18n="user.jump_back_to_top">{{ _('user.jump_back_to_top') }}</button>
+</div>
+
+<!-- Hidden media elements -->
+<audio id="globalAudio" preload="metadata"></audio>
+<video id="globalVideo" preload="metadata" controls></video>
+
+<input type="hidden" id="csrf_token" name="csrf_token" value="{{ csrf_token() }}">
+<script src="{{ url_for('static', filename='js/listening_activity_charts.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='js/profile_perspectives.js') }}?v=13" defer></script>
+
+
+
+<!-- Now Playing Widget -->
+<div id="mc-nowplaying" class="mc-nowplaying" aria-hidden="true">
+  <div class="mc-btn-cube mc-nowplaying-cube" id="mc-viz-cube">
+    <!-- Cube faces will be cloned from button -->
+  </div>
+  <div class="mc-nowplaying-meta">
+    <div id="mc-np-title" class="mc-np-title"></div>
+    <div id="mc-np-artist" class="mc-np-artist"></div>
+  </div>
+</div>
+
+
+
+<!-- Resource Tracker Left Sidebar -->
+<div id="resource-tracker-sidebar" class="resource-tracker-sidebar">
+  <div class="resource-tracker-header">
+    <h3 data-i18n="user.user_resources">{{ _('user.user_resources') }}</h3>
+    <button id="resource-tracker-close" class="resource-tracker-close-btn" type="button" data-i18n-aria="library.close" aria-label="Close">×</button>
+  </div>
+
+  <div class="resource-tracker-content">
+    <div class="resource-item">
+      <span class="resource-icon">⛽</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+        <span class="resource-value" id="resource-fuel">0.000000</span>
+        <span class="resource-flow" id="resource-fuel-flow">-0.0000007/s ⛽</span>
+      </div>
+    </div>
+    
+    <div class="resource-item">
+      <span class="resource-icon">🛢️</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+        <span class="resource-value" id="resource-gas">0.000000</span>
+        <span class="resource-flow" id="resource-gas-flow">0.000000 🛢️</span>
+      </div>
+    </div>
+    
+    <div class="resource-item">
+      <span class="resource-icon">💎</span>
+      <div class="resource-info">
+        <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+        <span class="resource-value" id="resource-mccc">0.0000000000</span>
+        <span class="resource-flow" id="resource-mccc-flow">0.0000000000 💎</span>
+      </div>
+    </div>
+    
+    <!-- Real-time Resource Changes -->
+    <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #00d4ff; margin-bottom: 15px; text-align: center;" data-i18n="library.today_sessions_changes">{{ _('Today Session(s) Changes') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">⛽</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+          <span class="resource-value" id="session-fuel-change">-0.000000</span>
+          <span class="resource-flow" id="session-fuel-change-rate">-0.0000007/s ⛽</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">🛢️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+          <span class="resource-value" id="session-gas-change">+0.000000</span>
+          <span class="resource-flow" id="session-gas-change-rate"><span data-i18n="user.0_0000003_s">{{ _('user.0_0000003_s') }}</span></span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">💎</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+          <span class="resource-value" id="session-mccc-change">+0.0000000000</span>
+          <span class="resource-flow" id="session-mccc-change-rate"><span data-i18n="user.0_0000003521316_s">{{ _('user.0_0000003521316_s') }}</span></span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- User Stats -->
+    <div style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #667eea; margin-bottom: 15px; text-align: center;" data-i18n="library.generation_rate">{{ _('library.generation_rate') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">🎧</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.songs_listened">{{ _('library.songs_listened') }}</span>
+          <span class="resource-value" id="user-songs-listened">0</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">⛓️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.blockchain_commits">{{ _('library.blockchain_commits') }}</span>
+          <span class="resource-value" id="user-blockchain-commits">0</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Playtime Resources Button -->
+    <div class="resource-item" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <button id="playtime-resources-btn" class="playtime-resources-btn" style="
+        width: 100%;
+        background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(102,126,234,0.1));
+        border: 1px solid rgba(102,126,234,0.3);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        text-align: center;
+        transition: all 0.2s ease;
+        margin-bottom: 10px;
+      " onmouseover="this.style.background='linear-gradient(135deg, rgba(102,126,234,0.3), rgba(102,126,234,0.2))'" 
+         onmouseout="this.style.background='linear-gradient(135deg, rgba(102,126,234,0.2), rgba(102,126,234,0.1))'" data-i18n="library.calculate_playtime_resources">⏱️ Calculate Playtime Resources</button>
+    </div>
+    
+    <!-- Calculate Playtime Resources Section -->
+    <div id="playtime-resources-section" class="playtime-resources-section" style="display: none; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+      <h4 style="color: #00d4ff; margin-bottom: 15px; text-align: center;" data-i18n="library.current_session_changes">{{ _('Current Session Changes') }}</h4>
+      <div class="resource-item">
+        <span class="resource-icon">⛽</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.fuel">{{ _('library.fuel') }}</span>
+          <span class="resource-value" id="playtime-fuel">-0.000000</span>
+          <span class="resource-flow" id="playtime-fuel-flow">-0.0000007/s ⛽</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">🛢️</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.gas">{{ _('library.gas') }}</span>
+          <span class="resource-value" id="playtime-gas">0.000000</span>
+          <span class="resource-flow" id="playtime-gas-flow">0.000000 🛢️</span>
+        </div>
+      </div>
+      
+      <div class="resource-item">
+        <span class="resource-icon">💎</span>
+        <div class="resource-info">
+          <span class="resource-label" data-i18n="library.mccc">{{ _('library.mccc') }}</span>
+          <span class="resource-value" id="playtime-mccc">0.0000000000</span>
+          <span class="resource-flow" id="playtime-mccc-flow">0.0000000000 💎</span>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 15px; padding: 10px; background: rgba(102,126,234,0.1); border-radius: 8px;">
+        <small style="color: #aaa;"><span data-i18n="user.current_session_playtime">{{ _('Current session playtime') }}</span></small><br>
+        <small id="playtime-total-time" style="color: #00d4ff; font-weight: bold;">0s</small><br>
+        <small id="current-tier" style="color: #ffa500; font-weight: bold;"><span data-i18n="user.tier_0_1_0x">{{ _('user.tier_0_1_0x') }}</span></small>
+      </div>
+    </div>
+    
+    <div class="resource-status">
+      <div class="status-indicator" id="resource-status-indicator"></div>
+      <span class="status-text" id="resource-status-text"><span data-i18n="user.loading">{{ _('user.loading') }}</span></span>
+    </div>
+    
+    <div class="resource-stats">
+      <div class="stat-item">
+        <span class="stat-label"><span data-i18n="user.generation_rate">{{ _('user.generation_rate') }}</span></span>
+        <span class="stat-value"><span data-i18n="user.every_1_sec">{{ _('user.every_1_sec') }}</span></span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label"><span data-i18n="user.playtime_tracking">{{ _('user.playtime_tracking') }}</span></span>
+        <span class="stat-value" id="playtime-status"><span data-i18n="user.inactive">{{ _('user.inactive') }}</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JSON data block (safe for CSP) -->
+<script type="application/json" id="appdata-json">
+{
+  "userFuel": {{ current_user.fuel_balance | default(0.0) | tojson }},
+  "creatorGas": {{ (profile_creator_gas if profile_creator_gas is defined else user.gas_balance) | default(0.0, true) | tojson }},
+  "playlist": [
+    {% for track in tracks_data %}
+    {% set effective_video_url = track.video_url or (url_for('static', filename='uploads/' ~ track.video_filename) if track.video_filename else none) %}
+    {% set pb_mode = track.effective_playback_mode or ('both' if effective_video_url and track.audio_filename and track.playback_mode != 'video' else (track.playback_mode or ('video' if effective_video_url else 'audio'))) %}
+    {
+      "id": "{{ track.id }}",
+      "title": "{{ track.title|escape }}",
+      "artist": "{{ track.artistname|escape }}",
+      "genre": "{{ track.genre|escape }}",
+      "bpm": {{ track.bpm|default(none)|tojson }},
+      "energy": {{ track.energy|default(none)|tojson }},
+      "moodTag": {{ track.mood_tag|default(none)|tojson }},
+      "playbackMode": {{ pb_mode|tojson }},
+      "videoResolution": {{ (track.video_resolution or none)|tojson }},
+      "waveformImageUrl": {{ (track.waveform_image_url if track.waveform_image_url is defined else none)|tojson }},
+      "artworkUrl": {% if track.track_image_filename %}{{ url_for('static', filename='uploads/' ~ track.track_image_filename)|tojson }}{% else %}null{% endif %},
+      "audioSrc": "{% if track.audio_filename %}{{ url_for('static', filename='uploads/' ~ track.audio_filename) }}{% elif track.video_filename %}{{ url_for('convert_video_to_mp3', filename=track.video_filename) }}{% endif %}",
+      "videoSrc": {{ (effective_video_url or 'null')|tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+
+
+<script src="{{ url_for('static', filename='js/appdata.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/jquery-3.6.0.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/wavesurfer.min.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/library_restrictions.js') }}"></script>
+<script src="{{ url_for('static', filename='js/library.js') }}?v=20261125loud1"></script>
+<script src="{{ url_for('static', filename='js/library2.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tinteractions.js') }}?v=20261122safety1"></script>
+<script src="{{ url_for('static', filename='js/library_helper.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pinteractions.js') }}?v=20261107pia"></script>
+<script src="{{ url_for('static', filename='js/user.js') }}"></script>
+<script src="{{ url_for('static', filename='js/library_search.js') }}?v=20261112librarynav"></script>
+<script src="{{ url_for('static', filename='js/volume_control.js') }}?v=20261124norm1"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=20261107pia" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}?v=20261125report2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pmc.css') }}?v=20261125report2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/library_pmc_compact.css') }}?v=20261125report2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile/user.css') }}?v=20260710profilematch">
+
+<style>
+/* Acting As Banner Styles */
+.acting-as-banner {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #667eea;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 48px rgba(102, 126, 234, 0.6);
+    }
+}
+
+.acting-as-banner__content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.acting-as-banner__icon {
+    font-size: 3rem;
+    animation: flash 1.5s ease-in-out infinite;
+}
+
+@keyframes flash {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.acting-as-banner__text {
+    flex: 1;
+}
+
+.acting-as-banner__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.acting-as-banner__subtitle {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.acting-as-banner__btn {
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.acting-as-banner__btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+/* Me³r Connections Section Styles */
+.me3r-connections-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.me3r-connections-title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.me3r-connections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.me3r-connection-card {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.me3r-connection-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+}
+
+.me3r-connection-card__id {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 500;
+}
+
+.me3r-connection-card__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.me3r-connection-card__type {
+    font-size: 0.875rem;
+    color: #aaa;
+}
+
+.me3r-connection-card__status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.me3r-connection-card__status--connected {
+    background: #10b981;
+    color: #fff;
+}
+
+.me3r-connection-card__name-link {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.me3r-connection-card__name-link:hover {
+    color: #667eea;
+}
+
+.me3r-connection-card__name-link--disabled {
+    color: #888;
+    cursor: not-allowed;
+}
+
+.me3r-connection-card__badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+.me3r-connection-card__badge--view-only {
+    background: #ef4444;
+    color: #fff;
+}
+
+.me3r-connection-card__controlled-by {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #444;
+    font-size: 0.875rem;
+}
+
+.me3r-connection-card__label {
+    color: #888;
+}
+
+.me3r-connection-card__value {
+    color: #fff;
+    font-weight: 500;
+}
+
+.me3r-connection-card__footer {
+    margin-top: 0.75rem;
+}
+
+.me3r-connection-card__btn {
+    display: block;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.me3r-connection-card__btn:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.me3r-connection-card__btn--primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-bottom: 0.5rem;
+}
+
+.me3r-connection-card__btn--primary:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.me3r-connection-card__btn--secondary {
+    background: #333;
+}
+
+.me3r-connection-card__btn--secondary:hover {
+    background: #444;
+}
+
+.me3r-connections-view-all {
+    display: block;
+    text-align: center;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: color 0.2s;
+}
+
+.me3r-connections-view-all:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+</style>
+
+<!-- 🚀 Smooth Jump Navigation Script -->
+<script>
+function smoothJumpTo(sectionId) {
+    if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    const element = document.getElementById(sectionId);
+    if (element && element.offsetParent !== null) {
+        // Calculate offset to account for fixed headers
+        const offset = 100; // Adjust based on your header height
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - offset;
+        
+        // Smooth scroll with easing
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+        
+        // Add visual feedback
+        element.style.animation = 'pulse 0.6s ease-in-out';
+        setTimeout(() => {
+            element.style.animation = '';
+        }, 600);
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+// Add pulse animation for visual feedback
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+        50% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+{% endblock %}    

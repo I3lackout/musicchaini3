@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}cash{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script defer src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/cash.js') }}?v=20261106a"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cash.css') }}?v=20261115b">
+
+<h1 class="Cash">💰 {{ title }} 💰</h1>
+<br>
+{% if request.args.get('claimed') %}
+<p class="p-c-green cash-claim-success" role="status"><span data-i18n="cash.claim_successful_your_balances_and_cooldowns_have_been">{{ _('cash.claim_successful_your_balances_and_cooldowns_have_been') }}</span></p>
+<br>
+{% endif %}
+{% if eligible_daily or eligible_3day %}
+<form id="cash-claim-form" method="POST" action="{{ url_for('cash_claim') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btnbtn-success"><span data-i18n="cash.claim_1_3_day_s">{{ _('cash.claim_1_3_day_s') }}</span></button>
+</form>
+{% else %}
+  <p class="p-c-white"><span data-i18n="cash.claim_not_available_yet">{{ _('cash.claim_not_available_yet') }}</span></p>
+{% endif %}
+<br>
+{% if (user.free_pinteractions or 0) > 0 or (user.free_tinteractions or 0) > 0
+   or (user.free_fuel or 0) > 0 or (user.free_gas or 0) > 0 or (user.free_mccc or 0) > 0 %}
+<form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" name="transfer_freebies" class="btnbtn-success"><span data-i18n="cash.transfer_my_freebies">{{ _('cash.transfer_my_freebies') }}</span></button>
+</form>
+{% endif %}
+<div class="cash-cointainer">
+    <div class="cash-border">
+        <h2>{{ current_user.username }}</h2>
+        <br>
+
+        <p class="mccc-c">
+            <strong class="underlined" id="font-size-24"><span data-i18n="cash.available_musicchain_coins">{{ _('cash.available_musicchain_coins') }}</span></strong> 
+            <span id="font-size-24">🤑💎 McCC's = <span class="underlined" id="font-size-24" data-balance-field="mccc_balance">'{{ user_data.mccc_balance | format_non_scientific }}'</span> 💎🤑</span>
+        </p>
+
+        <p class="fuel-c">
+            <strong class="underlined" id="font-size-24"><span data-i18n="cash.available_musicchain_fuel">{{ _('cash.available_musicchain_fuel') }}</span></strong> 
+            <span id="font-size-24">⛽ Fuel = <span class="underlined" id="font-size-24" data-balance-field="fuel_balance">'{{ user_data.fuel_balance | format_non_scientific }}'</span> ⛽</span>
+        </p>
+
+        <p class="gas-c" id="font-size-24">
+            <strong class="underlined"><span data-i18n="cash.available_musicchain_gas">{{ _('cash.available_musicchain_gas') }}</span></strong> 
+            <span id="font-size-24">🛢️ Gas = <span class="underlined" id="font-size-24" data-balance-field="gas_balance">'{{ user_data.gas_balance | format_non_scientific }}'</span> 🛢️</span>
+        </p>
+
+        <p class="p-c-yellow" id="font-size-24">
+            <strong class="underlined"><span data-i18n="cash.available_profile_interactions">{{ _('cash.available_profile_interactions') }}</span></strong> 
+            <span class="p-c-yellow" id="font-size-24">💥⚡ PIA's = <span class="underlined" id="font-size-24" data-balance-field="pinteraction_balance">'{{ user_data.pinteraction_balance }}'</span> ⚡💥</span>
+        </p>
+
+        <p class="p-c-green" id="font-size-24">
+            <strong class="underlined"><span data-i18n="cash.available_track_interactions">{{ _('cash.available_track_interactions') }}</span></strong> 
+            <span class="p-c-green" id="font-size-24">💥📼 TIA's = <span class="underlined" id="font-size-24" data-balance-field="tinteraction_balance">'{{ user_data.tinteraction_balance }}'</span> 📼💥</span>
+        </p>
+
+        <p class="itc-c">
+            <strong class="underlined" id="font-size-24"><span data-i18n="cash.available_ithree_coins">{{ _('cash.available_ithree_coins') }}</span></strong> 
+            <span id="font-size-24">🎉🏆✨ ITC's = <span class="underlined" id="font-size-24" data-balance-field="itc_balance">'{{ user_data.itc_balance | format_non_scientific }}'</span> ✨🏆🎉</span>
+        </p>
+    </div>
+    <br>
+    <br>
+    <br>
+    <hr>
+    <a href="{{ url_for('economics_page') }}" id="a-shop"><span data-i18n="cash.visit_the_shop">{{ _('cash.visit_the_shop') }}</span></a>
+    <hr>
+<br>
+<br>
+<h2><span data-i18n="cash.conversion_rates_for_exchange">{{ _('cash.conversion_rates_for_exchange') }}</span></h2>
+<br>
+<div class="MbnB">
+    <p>
+        <span class="mccc-c"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></span> To <span class="fuel-c"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></span> = <span class="mccc-c">1</span> For <span class="fuel-c">3</span><br>
+        <span class="mccc-c"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></span> To <span class="gas-c"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></span> = <span class="mccc-c">1</span> For <span class="gas-c">12</span><br>
+        <span class="fuel-c"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></span> To <span class="mccc-c"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></span> = <span class="fuel-c">1</span> For <span class="mccc-c">0.33</span><br>
+        <span class="gas-c"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></span> <span data-i18n="cash.for">{{ _('cash.for') }}</span> <span class="mccc-c"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></span> = <span class="gas-c">1</span> <span data-i18n="cash.for">{{ _('cash.for') }}</span> <span class="mccc-c">0.0825</span><br>
+        <span class="fuel-c"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></span> For <span class="gas-c"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></span> = <span class="fuel-c">1</span> For <span class="gas-c">4</span><br>
+        <span class="gas-c"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></span> For <span class="fuel-c"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></span> = <span class="gas-c">1</span> For <span class="fuel-c">0.25</span><br>
+    </p>
+</div>
+<br>
+<br>
+<form id="exchange-form" method="POST">
+ <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="number" name="amount" placeholder="Amount" step="0.01" required
+    class="exchange-border">
+
+  <select name="from_currency"
+    class="exchange-select">
+    <option value="mccc"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></option>
+    <option value="fuel"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></option>
+    <option value="gas"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></option>
+  </select>
+
+  <select name="to_currency"
+    class="exchange-select">
+    <option value="fuel"><span data-i18n="cash.fuel">{{ _('cash.fuel') }}</span></option>
+    <option value="gas"><span data-i18n="cash.gas">{{ _('cash.gas') }}</span></option>
+    <option value="mccc"><span data-i18n="cash.mccc">{{ _('cash.mccc') }}</span></option>
+  </select>
+
+  <button type="submit" class="btnbtn-success"><span data-i18n="cash.exchange">{{ _('cash.exchange') }}</span></button>
+</form>
+
+<div id="exchange-result"></div>
+<br>
+<br>
+<br>
+    <!-- Top Buttons to Jump to Section -->
+    <div class="top-buttons">
+        <a class="nav-button2" href="#mccc-stats">📈 2. Resources Generation Overview 📈</a>
+        <a class="nav-button3" href="#ia-section"><span data-i18n="cash.3_passive_ia_gain_info">{{ _('cash.3_passive_ia_gain_info') }}</span></a>
+        <a class="nav-button4" href="#itc-upgrade"><span data-i18n="cash.4_upgrade_mccc_to_itc">{{ _('cash.4_upgrade_mccc_to_itc') }}</span></a>
+    </div>
+    <br>
+    <br><br>
+    <h2 class="p-c-orange"><span data-i18n="cash.cash_analytics_dashboard">{{ _('cash.cash_analytics_dashboard') }}</span></h2>
+    <div class="container my-5">
+    <div class="row g-4">
+        <div class="col-12 col-lg-6">
+        <div class="chart-wrapper">
+            <h3 class="p-c-orange"><span data-i18n="cash.resource_balances_overview">{{ _('cash.resource_balances_overview') }}</span></h3>
+            <div id="Chart-Size">
+                <canvas id="cashBalanceChart"></canvas>
+            </div>
+        </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+        <div class="chart-wrapper">
+            <h3 class="p-c-orange"><span data-i18n="cash.daily_vs_3_day_rewards">{{ _('cash.daily_vs_3_day_rewards') }}</span></h3>
+                <div id="Chart-Size">
+                    <canvas id="cashClaimChart"></canvas>
+                </div>
+        </div>
+        </div>
+
+        <div class="col-12">
+        <div class="chart-wrapper">
+            <h3 class="p-c-orange"><span data-i18n="cash.conversion_ratios">{{ _('cash.conversion_ratios') }}</span></h3>
+                <div id="Chart-Size">
+                    <canvas id="cashConversionChart"></canvas>
+                </div>
+        </div>
+        </div>
+    </div>
+    </div>
+    <br>
+    <h2 class="p-c-yellow"><span data-i18n="cash.usefull">{{ _('cash.usefull') }}</span></h2>
+    <br>
+    <br>
+    <!-- Temporal Thermo (i+3) Status & Simulator -->
+    {% include "partials/temporal_thermo_card.html" ignore missing %}
+
+    <!-- Section 2 -->
+    <div id="mccc-stats" class="section-box">
+        <h3><span data-i18n="cash.2_resources_generation_overview">{{ _('cash.2_resources_generation_overview') }}</span></h3>
+        <p class="p-c-white">⏳ Claim not available yet ⏳</p>
+        <p class="p-counter">Daily Claims: <span class="mccc-c">{{ "%.6f"|format(daily_mccc) }} McCC</span> + <span class="fuel-c">{{ "%.6f"|format(daily_fuel) }} FUEL </span>+ <span class="gas-c">{{ "%.6f"|format(daily_gas) }} GAS</span></p>
+        <p class="p-counter">3-Day Claims: <span class="mccc-c">{{ "%.6f"|format(three_day_mccc) }} McCC</span> + <span class="fuel-c">{{ "%.6f"|format(three_day_fuel) }} FUEL </span>+ <span class="gas-c">{{ "%.6f"|format(three_day_gas) }} GAS</span></p>
+        <p class="p-counter">3 x Daily Claim + 3-Day Claim: <span class="mccc-c">{{ "%.6f"|format(three_day_combined_mccc) }} McCC</span> + <span class="fuel-c">{{ "%.6f"|format(three_day_combined_fuel) }} FUEL </span>+ <span class="gas-c">{{ "%.6f"|format(three_day_combined_gas) }} GAS</span></p>
+        <li class="font-size-21px">
+        <span class="underlined"><span data-i18n="cash.passive_profile_earnings">{{ _('cash.passive_profile_earnings') }}</span></span><br>
+        
+        <span class="p-c-yellow">
+        💤 Daily Claims: <span class="p-counter">{{ current_user.count_one_day | default (0) }}</span> 💤 | 
+        </span>
+        💤 Amounts: 
+        <span class="mccc-c">
+            McCC: {{ "%.6f"|format((current_user.count_one_day | default(0)) * (current_user.amount_mccc_day | default(0.0))) }}
+        </span>, 
+        <span class="fuel-c">
+            Fuel: {{ "%.6f"|format((current_user.count_one_day | default(0)) * (current_user.amount_fuel_day | default(0.0))) }}
+        </span>, 
+        <span class="gas-c">
+            Gas: {{ "%.6f"|format((current_user.count_one_day | default(0)) * (current_user.amount_gas_day | default(0.0))) }}
+        </span> 💤
+        <br>
+
+        💤 3-Day Claims: 
+        <span class="p-counter">
+            {{ cash_overview.cash_claims.three_day.claim_count | default(0) }}
+        </span> 💤 | 
+        💤 Amounts: 
+        <span class="mccc-c">
+            McCC: {{ "%.6f"|format(cash_overview.cash_claims.three_day.total_mccc_claims) }}
+        </span>, 
+        <span class="fuel-c">
+            Fuel: {{ "%.6f"|format(cash_overview.cash_claims.three_day.total_fuel_claims) }}
+        </span>, 
+        <span class="gas-c">
+            Gas: {{ "%.6f"|format(cash_overview.cash_claims.three_day.total_gas_claims) }}
+        </span> 💤
+        <br>
+
+        💤 Total Claims: 
+        <span class="p-counter">
+            {{ (current_user.count_one_day | default(0)) + (current_user.count_three_days | default(0)) }}
+        </span> 💤 | 
+        💤 Amounts: 
+        <span class="mccc-c">
+            McCC: {{ "%.6f"|format(((current_user.count_one_day | default(0)) * (current_user.amount_mccc_day | default(0.0))) + ((current_user.count_three_days | default(0)) * (current_user.amount_mccc_3_days | default(0.0)))) }}
+        </span>, 
+        <span class="fuel-c">
+            Fuel: {{ "%.6f"|format(((current_user.count_one_day | default(0)) * (current_user.amount_fuel_day | default(0.0))) + ((current_user.count_three_days | default(0)) * (current_user.amount_fuel_3_days | default(0.0)))) }}
+        </span>, 
+        <span class="gas-c">
+            Gas: {{ "%.6f"|format(((current_user.count_one_day | default(0)) * (current_user.amount_gas_day | default(0.0))) + ((current_user.count_three_days | default(0)) * (current_user.amount_gas_3_days | default(0.0)))) }}
+        </span> 💤
+        <br>
+        </li>
+        <br>
+            <li class="CashYellow">Passive Listening Gains: 🎧 <span class="mccc-c">{{ "%.6f"|format(listening_mccc) }} McCC</span> | <span class="fuel-c">{{ "%.6f"|format(listening_fuel) }} FUEL</span> | <span class="gas-c">{{ "%.6f"|format(listening_gas) }} GAS</span> 🎧</li>
+            <br>
+            <li class="CashYellow">Active Listened Gains: 🎧 <span class="mccc-c">{{ "%.6f"|format(listened_mccc) }} McCC</span> | <span class="fuel-c">{{ "%.6f"|format(listened_fuel) }} FUEL </span>| <span class="gas-c">{{ "%.6f"|format(listened_gas) }} GAS</span> 🎧</li>
+            <br>
+            <li class="CashYellow">
+                <br>Other Resources-Impact:
+                <a href="{{ url_for('start', username=user.username) }}" class="underlined">
+                    &nbsp;<button class="btnbtn-success" id="upgrade-btn"><span data-i18n="cash.analytics">{{ _('cash.analytics') }}</span></button>
+                </a> 
+            </li>
+        </ul>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <!-- Section 3 -->
+    <div id="ia-section" class="section-box">
+        <h3><span data-i18n="cash.3_passive_ia_gain_for_your_membership_tier">{{ _('cash.3_passive_ia_gain_for_your_membership_tier') }}</span></h3>
+        <p class="p-c-white">You gain <span class="p-c-purple">+{{ daily_pia }}</span> PIA's & <span class="p-c-purple">+{{ daily_tia }}</span><span data-i18n="cash.tia_s_in_one_day">{{ _('cash.tia_s_in_one_day') }}</span></span>.</p>
+        <p class="p-c-white">You gain <span class="p-c-purple">+{{ three_day_pia }}</span> PIA's & <span class="p-c-purple">+{{ three_day_tia }}</span><span data-i18n="cash.tia_s_every_3_days">{{ _('cash.tia_s_every_3_days') }}</span></span>.</p>
+        <p class="underlined">So if you come online every Day and visit the Cash-Site, then you can claim <span class="p-c-purple">{{ three_day_pia_total_amount }} PIA's & {{ three_day_tia_total_amount }} TIA's</span><span data-i18n="cash.in_three_days">{{ _('cash.in_three_days') }}</span></p>
+        <a href="{{ url_for('recommendation') }}">
+            <button class="btnbtn-success" id="copy-wallet-btn"><span data-i18n="cash.use_free_interactions">{{ _('cash.use_free_interactions') }}</span></button>
+        </a>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <!-- Section 4 -->
+        <div id="itc-upgrade" class="section-box">
+        <h3><span data-i18n="cash.4_convert_mccc_to_itc">{{ _('cash.4_convert_mccc_to_itc') }}</span></h3>
+        <p class="p-c-white">⏳ Claim not available yet ⏳</p>
+        <a href="{{ url_for('itc_exchange') }}">
+            <button class="btnbtn-success" id="upgrade-btn"><span data-i18n="cash.upgrade_now">{{ _('cash.upgrade_now') }}</span></button>
+        </a>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div id="itc-upgrade" class="section-box">
+        <h3><span data-i18n="cash.5_purchase_history">{{ _('cash.5_purchase_history') }}</span></h3>
+        <p class="p-c-white">⏳ Claim not available yet ⏳</p>
+        <a href="{{ url_for('purchases') }}">
+            <button class="btnbtn-success" id="copy-wallet-btn"><span data-i18n="cash.purchases">{{ _('cash.purchases') }}</span></button>
+        </a>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+</div>
+<div id="cash-data"
+     data-balances="{{ {
+        'mccc': user_data.mccc_balance or 0,
+        'fuel': user_data.fuel_balance or 0,
+        'gas': user_data.gas_balance or 0,
+        'pia': user_data.pinteraction_balance or 0,
+        'tia': user_data.tinteraction_balance or 0,
+        'itc': user_data.itc_balance or 0
+     } | tojson | forceescape }}"
+     data-claims="{{ {
+        'daily_mccc': daily_mccc, 'three_mccc': three_day_mccc,
+        'daily_fuel': daily_fuel, 'three_fuel': three_day_fuel,
+        'daily_gas': daily_gas, 'three_gas': three_day_gas
+     } | tojson | forceescape }}">
+</div>
+{% endblock %}

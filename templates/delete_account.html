@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}delete_account{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">⚠️ <span data-i18n="delete_account.title">{{ _('delete_account.title') }}</span></h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger" role="alert">
+                        <h5 class="alert-heading">⚠️ <span data-i18n="delete_account.warning_heading">{{ _('delete_account.warning_heading') }}</span></h5>
+                        <p data-i18n="delete_account.warning_lead">{{ _('delete_account.warning_lead') }}</p>
+                        <ul>
+                            <li data-i18n="delete_account.effect_account">{{ _('delete_account.effect_account') }}</li>
+                            <li data-i18n="delete_account.effect_tracks">{{ _('delete_account.effect_tracks') }}</li>
+                            <li data-i18n="delete_account.effect_balance">{{ _('delete_account.effect_balance') }}</li>
+                            <li data-i18n="delete_account.effect_logout">{{ _('delete_account.effect_logout') }}</li>
+                        </ul>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('delete_account') }}" onsubmit="return confirmDeletion()">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            <label for="confirmation-text" class="form-label" data-i18n="delete_account.confirm_label">
+                                {{ _('delete_account.confirm_label') }}
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="confirmation-text" 
+                                   name="confirmation_text" 
+                                   data-i18n-placeholder="delete_account.confirm_placeholder"
+                                   placeholder="{{ _('delete_account.confirm_placeholder') }}"
+                                   required>
+                            <div class="form-text" data-i18n="delete_account.confirm_hint">
+                                {{ _('delete_account.confirm_hint') }}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                🗑️ <span data-i18n="delete_account.submit">{{ _('delete_account.submit') }}</span>
+                            </button>
+                            <a href="{{ url_for('settings') }}" class="btn btn-secondary" data-i18n="common.cancel">
+                                {{ _('common.cancel') }}
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDeletion() {
+    var i18n = window.McSiteI18n;
+    var t = i18n && i18n.t ? i18n.t.bind(i18n) : function (k, fb) { return fb || k; };
+    var confirmationText = document.getElementById('confirmation-text').value;
+    if (confirmationText !== 'DELETE MY ACCOUNT') {
+        alert(t('delete_account.alert_exact', 'Please type "DELETE MY ACCOUNT" exactly to confirm.'));
+        return false;
+    }
+    
+    if (!confirm(t('delete_account.confirm_final', 'Are you absolutely sure you want to delete your account? This action is permanent and cannot be undone.'))) {
+        return false;
+    }
+    
+    return true;
+}
+</script>
+
+<style>
+.card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+}
+
+.form-control:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.25);
+}
+
+.alert-danger {
+    border-left: 4px solid #ef4444;
+}
+
+.alert ul {
+    margin-bottom: 0;
+}
+</style>
+{% endblock %}

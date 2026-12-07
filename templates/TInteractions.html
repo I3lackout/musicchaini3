@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}TInteractions{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics_modern.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="analytics3">📊 {{ title | default('MusicChain - Analytics', true) }} 📊</h1>
+</div>
+{% if total_pages is defined and total_pages > 1 %}
+<div>
+    {% if total_pages > 1 %}
+        <div class="pagination" style="display:inline-block;">
+            {% if page > 1 %}
+                <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=(track.id if track else (default_track.id if default_track else 0)), page=page-1) }}"><span data-i18n="TInteractions.laquo_prev">{{ _('TInteractions.laquo_prev') }}</span></a>
+            {% endif %}
+
+            {% for p in range(1, total_pages + 1) %}
+                {% if p == page %}
+                    <span class="p-c-green">{{ p }}</span>
+                {% else %}
+                    <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=(track.id if track else (default_track.id if default_track else 0)), page=p) }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page < total_pages %}
+                <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=(track.id if track else (default_track.id if default_track else 0)), page=page+1) }}"><span data-i18n="TInteractions.next_raquo">{{ _('TInteractions.next_raquo') }}</span></a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+<br>
+<br>
+<div class="container my-5">
+  <h2 class="mb-4"><span data-i18n="TInteractions.track_interaction_analytics">{{ _('TInteractions.track_interaction_analytics') }}</span></h2>
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="TInteractions.engagement_overview">{{ _('TInteractions.engagement_overview') }}</span></h6>
+          <canvas id="trackEngagementChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title mb-2"><span data-i18n="TInteractions.resource_flow_overview">{{ _('TInteractions.resource_flow_overview') }}</span></h6>
+          <canvas id="trackResourceChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+{% for interaction in interactions_data %}
+<br>
+<ul>
+    <li class="li-orange-mono underlined font-size-23-px itc-c">
+        <span>
+            <a href="{{ url_for('track', track_id=interaction.track.id, track_title=interaction.encoded_title) }}" class="p-c-red">
+                {{ interaction.track.trackname if interaction.track and interaction.track.trackname else "Track #" ~ (interaction.track_id or "Unknown") }}
+            </a>
+            <a href="{{ url_for('user', username=interaction.artist) }}" class="p-c-orange">
+                ~ {{ interaction.artist or 'Unknown Creator' }} ~
+            </a>{{ render_user_badges(interaction.artist) }}
+            <a href="{{ url_for('tracks_by_genre', track_id=interaction.track_id, track_genre=interaction.genre|replace(' ', '+')) }}" class="p-c-yellow">
+                {{ interaction.genre or 'Unknown' }}
+            </a>
+            <br>
+        </span>
+
+        <br><br>
+        <ul>       
+            {% if interaction.listenings_count %}
+                <li class="listening-c">
+                    <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Listened: {{ interaction.listenings_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.total_playtime %}
+                <li class="playtime-c">
+                    <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Playtime: {{ interaction.total_playtime | format_time }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.liked %}
+                <li class="like-c">
+                    <a href="{{ url_for('user_tinteraction_liked', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Liked: {{ interaction.liked_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.boosted %}
+                <li class="boost-c">
+                    <a href="{{ url_for('user_tinteraction_boosted', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Boosted: {{ interaction.boosted_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.commented %}
+                <li class="comment-c">
+                    <a href="{{ url_for('user_tinteraction_commented', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Commented: {{ interaction.commented_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.downloaded %}
+                <li class="download-c">
+                    <a href="{{ url_for('user_tinteraction_downloaded', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Downloaded: {{ interaction.downloaded_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            {% if interaction.followed %}
+                <li class="track-follow-c">
+                    <a href="{{ url_for('user_tinteraction_track_followed', username=user.username, track_id=interaction.track_id) }}" class="p-c-green underlined">
+                        Track-Followed: {{ interaction.followed_count }}
+                    </a>
+                </li><br>
+            {% endif %}
+            <br><br>
+            {% if interaction.total_mccc %}
+            <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=interaction.track_id) }}" class="HoverUnderlineLink4">
+                <li class="mccc-c">Track-Worth-Activist-Value~McCC: <span class="p-c-cyan underlined;">{{ interaction.total_mccc }} McCC</span></li>
+            </a><br><br>
+            {% endif %}
+
+            {% if interaction.total_fuel %}
+            <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=interaction.track_id) }}" class="HoverUnderlineLink5">
+                <li class="fuel-c">FUEL-Value: <span class="p-c-fuel underlined;">{{ interaction.total_fuel }} FUEL</span></li>
+            </a><br><br>
+            {% endif %}
+
+            {% if interaction.total_gas %}
+            <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=interaction.track_id) }}" class="HoverUnderlineLink5">
+                <li class="gas-c">GAS-Value: <span class="p-c-gas underlined;">{{ interaction.total_gas }} GAS</span></li>
+            </a><br><br>
+            {% endif %}
+        </ul>
+    </li>
+</ul>
+<br>
+<br>
+<hr class="itc-c">
+<br>
+{% endfor %}
+
+{% set interaction_summary = [] %}
+{% for i in interactions_data %}
+    {% set _ = interaction_summary.append({
+        "name": i.track.trackname if i.track and i.track.trackname else "Track #" ~ (i.track_id or "Unknown"),
+        "track_id": i.track_id,
+        "listenings": i.listenings_count or 0,
+        "likes": i.liked_count if i.liked else 0,
+        "boosts": i.boosted_count if i.boosted else 0,
+        "comments": i.commented_count if i.commented else 0,
+        "downloads": i.downloaded_count if i.downloaded else 0,
+        "follows": i.followed_count if i.followed else 0,
+        "playtime": i.total_playtime or 0,
+        "mccc": i.total_mccc or 0,
+        "fuel": i.total_fuel or 0,
+        "gas": i.total_gas or 0
+    }) %}
+{% endfor %}
+
+<div id="track-interaction-data"
+     data-summary="{{ interaction_summary|tojson|forceescape }}">
+</div>
+
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tinteraction_analytics.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+{% endblock %}

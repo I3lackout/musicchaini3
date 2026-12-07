@@ -1,0 +1,128 @@
+.chronicle-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e8e0d4;
+}
+
+.chronicle-banner {
+  color: #ff8c32;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+  white-space: pre-wrap;
+}
+
+.chronicle-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.chronicle-link {
+  color: #ff8c32;
+  text-decoration: none;
+}
+
+.chronicle-link:hover {
+  text-decoration: underline;
+}
+
+.chronicle-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1rem;
+}
+
+.chronicle-panel {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 140, 50, 0.35);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.chronicle-panel-wide {
+  grid-column: span 1;
+}
+
+.chronicle-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: #ff8c32;
+  letter-spacing: 0.04em;
+}
+
+.chronicle-pages-list,
+.chronicle-events-feed,
+.chronicle-monthly-table,
+.chronicle-track-history {
+  max-height: 420px;
+  overflow: auto;
+  font-size: 0.78rem;
+}
+
+.chronicle-page-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 140, 50, 0.12);
+  cursor: pointer;
+}
+
+.chronicle-page-row:hover {
+  background: rgba(255, 140, 50, 0.08);
+}
+
+.chronicle-event {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 140, 50, 0.12);
+}
+
+.chronicle-event-time {
+  color: #9aa0a6;
+  font-size: 0.72rem;
+}
+
+.chronicle-event-enter { color: #7dcea0; }
+.chronicle-event-leave { color: #e74c3c; }
+.chronicle-event-rank_change { color: #f5b041; }
+
+.chronicle-passport {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  border: 1px dashed rgba(255, 140, 50, 0.25);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.chronicle-formula {
+  font-size: 0.72rem;
+  color: #9aa0a6;
+  margin: 0 0 0.5rem;
+}
+
+.chronicle-monthly-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 5rem 5rem;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(255, 140, 50, 0.08);
+}
+
+.chronicle-history-step {
+  padding: 0.2rem 0;
+}
+
+.chronicle-history-up { color: #7dcea0; }
+.chronicle-history-down { color: #e74c3c; }
+
+@media (max-width: 900px) {
+  .chronicle-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}theater{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<!-- Secondary Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+
+        <a href="{{ url_for('insights') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/insight.png') }}" class="Insights" alt="Insights" title="Insights" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('insights_diary') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/diary.png') }}" class="Insights" alt="Daily Diary" title="Daily Diary" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('effectificienty.effectificienty') }}" id="Effectificienty">
+            <img src="{{ url_for('static', filename='img/visionary_aspiration.png') }}" class="Effectificienty" alt="Effectificienty" title="Effectificienty" width="30px" height="28px">
+        </a>
+
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/theater.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+</nav>
+
+<br>
+
+<div class="container">
+  <h2><span data-i18n="theater.hall_of_fame_theater">{{ _('theater.hall_of_fame_theater') }}</span></h2>
+  <p><span data-i18n="theater.ai_mixing_as_a_radio_built_from_musicchain_track_lists_a">{{ _('theater.ai_mixing_as_a_radio_built_from_musicchain_track_lists_a') }}</span></p>
+
+  <form method="post" class="theater-controls">
+    <label><span data-i18n="theater.mode">{{ _('theater.mode') }}</span></label>
+    <select name="mode">
+      <option value="fresh" {% if mode=='fresh' %}selected{% endif %}><span data-i18n="theater.fresh">{{ _('theater.fresh') }}</span></option>
+      <option value="hot" {% if mode=='hot' %}selected{% endif %}><span data-i18n="theater.hot">{{ _('theater.hot') }}</span></option>
+    </select>
+
+    <label><span data-i18n="theater.genre_optional">{{ _('theater.genre_optional') }}</span></label>
+    <input type="text" name="genre" value="{{ genre or '' }}" placeholder="e.g. techno">
+
+    <label><span data-i18n="theater.tracks">{{ _('theater.tracks') }}</span></label>
+    <input type="number" name="limit" value="{{ limit }}" min="3" max="30">
+
+    <button class="btn btn-primary" type="submit"><span data-i18n="theater.generate_show">{{ _('theater.generate_show') }}</span></button>
+  </form>
+
+  <div class="theater-grid">
+    <div class="theater-left">
+      <h4><span data-i18n="theater.show_notes">{{ _('theater.show_notes') }}</span></h4>
+      <pre class="show-notes">{{ show_notes.text }}</pre>
+    </div>
+
+    <div class="theater-right">
+      <h4><span data-i18n="theater.radio_queue">{{ _('theater.radio_queue') }}</span></h4>
+
+      {% if tracks_data %}
+        <div class="queue">
+          {% for t in tracks_data %}
+            <div class="queue-item">
+              <div class="meta">
+                <strong>{{ t.artistname }} — {{ t.title }}</strong>
+                <div class="small">Genre: {{ t.genre or '—' }}</div>
+                <div class="small">Listens: {{ t.listenings or 0 }}</div>
+              </div>
+
+              <!-- Hook into your existing player controls as you do on /index -->
+              <!-- Example link to track page if you have it -->
+              <div class="actions">
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('track_detail', track_id=t.id) }}"><span data-i18n="theater.open">{{ _('theater.open') }}</span></a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p><span data-i18n="theater.no_tracks_found_for_this_selection">{{ _('theater.no_tracks_found_for_this_selection') }}</span></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}"> -->
+
+{% endblock %}

@@ -1,0 +1,254 @@
+/* Hide mobile nav on desktop */
+@media (min-width: 768px) {
+  .mobile-nav { display: none; }
+  .footer-player { display: none; }
+}
+
+/* Mobile nav styling */
+.mobile-nav {
+  background-color: #000000;
+  color: white;
+  width: 43%;
+}
+
+/* Mobile header with logo + burger */
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+/* Burger button */
+.burger-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Mobile menu links (stacked) */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background-color: #000000;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid #000000;
+}
+
+.mobile-menu a:hover {
+  background-color: #ff8c00;
+}
+
+.mobile-menu p {
+    color: #ffa500;
+}
+
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    width: 100%;
+  }
+
+  #unread_notif {
+    position: relative;
+    bottom: 16.25px;
+    right: -4px;
+    right: -19.5px;
+    width: 7.1px;
+    height: 7.1px;
+    border-radius: 200px;
+    background-color: rgb(255, 255, 0);
+    box-shadow: 0 0 6px 2px rgb(255, 255, 0);
+    pointer-events: none;
+    display: inline-block;
+  }
+
+.unread_notif2 {
+  position: relative; left: -19px;
+}
+
+#no_notif {
+  position: relative;
+  top: -1px;
+  right: 3px;
+  width: -1.3px;
+  height: -1px;
+  border-radius: 200px;
+  pointer-events: none;
+  display: inline-block;
+}
+
+      @media (max-width: 767px) {
+  .Backpage-Image {
+    width: 100%;
+    height: 100%;
+  }
+    h1, h2, h3, h4, h5, h6 {
+    font-size: 2.25rem !important;
+  }
+}
+
+/* === Notification Alert Glow === */
+.unread_notif2 {
+  position: relative;
+  left: -43.5px;
+  bottom: 28.5px;
+  width: 13px !important;
+  height: 13px !important;
+  background-color: yellow !important;
+  animation: notifGlowCycle 2.8s ease-in-out infinite;
+  box-shadow: 0 0 9px 3px yellow;
+  border-radius: 50%;
+  border: 3.13px solid rgb(0, 0, 0);
+}
+
+#more-scale {
+  position: relative;
+  left: -43.5px;
+}
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

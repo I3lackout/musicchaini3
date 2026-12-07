@@ -1,0 +1,32 @@
+{%- set _meta_user_id = track_meta_user_id if track_meta_user_id is defined and track_meta_user_id is not none else (user.id if user is defined and user else (track.user.id if track.user is defined and track.user else (track.artist_id if track.artist_id is defined else none))) -%}
+<div class="track-meta-line">
+  {%- if render_user_badges is defined -%}
+    {%- set _artist_badges = render_user_badges(track.artistname) -%}
+    {%- if _artist_badges and (_artist_badges | string | trim) -%}
+  <span class="track-meta-badges">{{ _artist_badges }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  <a href="{{ url_for('user', username=track.artistname, user_id=_meta_user_id) }}" class="Description font-size-23-px-mono">
+    {{ track.artistname }} ~
+  </a>
+  <a href="{{ url_for('track', track_id=track.id, track_title=track.title) }}" class="Description font-size-23-px-mono"{% if track_meta_title_link_attr is defined and track_meta_title_link_attr %} data-track-title-link="1"{% endif %}>
+    {{ track.title }}
+  </a>
+  {%- if track.genre -%}
+  <a href="{{ url_for('tracks_by_genre', track_id=track.id, track_genre=track.genre|replace(' ', '+')) }}" class="Description font-size-23-px-mono">
+    ~ {{ track.genre }}
+  </a>
+  {%- endif -%}
+  {%- set _subgenres_html %}{% include 'partials/track_subgenres.html' %}{% endset -%}
+  {%- if _subgenres_html and (_subgenres_html | trim) -%}
+  <span class="track-meta-subgenres Description font-size-23-px-mono">{{ _subgenres_html }}</span>
+  {%- endif -%}
+  {%- set _version_badges = (track.classification | default({}, true)).get('version_badges', []) -%}
+  {%- if _version_badges -%}
+  <span class="track-meta-version-badges">
+    {% for badge in _version_badges %}
+      <a class="badge text-bg-info" href="{{ url_for('search', q=badge, category='tracks') }}">{{ badge }}</a>
+    {% endfor %}
+  </span>
+  {%- endif -%}
+</div>

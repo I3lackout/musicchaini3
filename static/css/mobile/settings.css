@@ -1,0 +1,35 @@
+/**
+ * Mobile web app — Settings hub (profile picture + account links)
+ */
+
+body.mc-mobile-web .mc-settings-page {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 calc(1.5rem + env(safe-area-inset-bottom, 0));
+}
+
+body.mc-mobile-web .mc-settings-header h1 {
+  font-size: clamp(1.15rem, 4.8vw, 1.65rem);
+  word-break: break-word;
+}
+
+body.mc-mobile-web .mc-settings-card {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+body.mc-mobile-web .mc-settings-link {
+  min-height: 56px;
+}
+
+body.mc-mobile-web .mc-settings-btn,
+body.mc-mobile-web .mc-settings-upload-form input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.mc-mobile-web .container,
+body.mc-mobile-web main .container {
+  width: 100% !important;
+  max-width: 100% !important;
+}

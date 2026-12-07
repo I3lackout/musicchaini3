@@ -1,0 +1,21 @@
+{% block content %}
+        <center>
+            <h1>{{ title }}</h1>
+            </br>
+            </br>
+            </br>
+            <div class="Maintenance">
+                <img src="/static/img/maintenance.png" alt="Maintenance" class="discord-bg"/>
+                <!-- Logo Images with url_for -->
+                <img src="{{ url_for('static', filename='img/MusicChain_Logo.jpeg') }}" alt="MusicChain Logo" class="logo" width="200" style="border: 2.3px solid red;">
+                <img src="{{ url_for('static', filename='img/iThree_Logo.png') }}" alt="iThree Logo" class="logo" width="200" style="border: 2.3px solid red;">
+                </br>
+                </br>
+                </br>
+                </br>
+                </br>
+                <h1 style="color: red;">We're still under construction!</h1>
+                <p style="color: red;">MusicChain is currently in Alpha-Version. Stay tuned for updates.</p>
+            </div>
+        </center>
+{% endblock %}

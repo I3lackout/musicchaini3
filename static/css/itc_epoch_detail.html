@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1>{{ title }}</h1>
+            <p>Detailed view of ITC epoch activity and allocations</p>
+        </div>
+        
+        <!-- Epoch Summary -->
+        <div class="card">
+            <h2>📊 Epoch Summary</h2>
+            <div class="epoch-info">
+                <div class="info-row">
+                    <span class="label">Epoch ID:</span>
+                    <span class="value">{{ epoch_summary.epoch_id }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Status:</span>
+                    <span class="value status-badge status-{{ epoch_summary.status }}">{{ epoch_summary.status }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Start Time:</span>
+                    <span class="value">{{ epoch_summary.time_start if epoch_summary.time_start else 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">End Time:</span>
+                    <span class="value">{{ epoch_summary.time_end if epoch_summary.time_end else 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Created By:</span>
+                    <span class="value">{{ epoch_summary.created_by_username if epoch_summary.created_by_username else 'Unknown' }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ITC Flow Summary -->
+        <div class="card">
+            <h2>💰 ITC Flow Summary</h2>
+            <div class="flow-summary">
+                <div class="flow-card inflow">
+                    <h3>📥 Inflow</h3>
+                    <div class="amount">{{ "%.2f"|format(epoch_summary.itc_in_total or 0) }} ITC</div>
+                    <div class="entries">{{ epoch_summary.source_entries|length }} source entries</div>
+                </div>
+                <div class="flow-card outflow">
+                    <h3>📤 Outflow</h3>
+                    <div class="amount">{{ "%.2f"|format(epoch_summary.itc_out_total or 0) }} ITC</div>
+                    <div class="entries">{{ epoch_summary.allocation_entries|length }} allocation entries</div>
+                </div>
+                <div class="flow-card net">
+                    <h3>⚖️ Net Change</h3>
+                    <div class="amount {% if (epoch_summary.itc_out_total or 0) - (epoch_summary.itc_in_total or 0) > 0 %}negative{% elif (epoch_summary.itc_out_total or 0) - (epoch_summary.itc_in_total or 0) < 0 %}positive{% else %}neutral{% endif %}">
+                        {{ "%.2f"|format((epoch_summary.itc_out_total or 0) - (epoch_summary.itc_in_total or 0)) }} ITC
+                    </div>
+                    <div class="entries">Treasury impact</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Source Entries -->
+        {% if epoch_summary.source_entries %}
+        <div class="card">
+            <h2>📥 Source Entries (ITC Generation)</h2>
+            <div class="entries-list">
+                {% for entry in epoch_summary.source_entries %}
+                <div class="entry-item source-entry">
+                    <div class="entry-header">
+                        <span class="entry-type">{{ entry.source_type }}</span>
+                        <span class="entry-amount">{{ "%.2f"|format(entry.itc_amount or 0) }} ITC</span>
+                    </div>
+                    <div class="entry-details">
+                        <p><strong>Description:</strong> {{ entry.description or 'No description' }}</p>
+                        <p><strong>Created:</strong> {{ entry.created_at if entry.created_at else 'N/A' }}</p>
+                        {% if entry.metadata %}
+                        <p><strong>Metadata:</strong> {{ entry.metadata }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Allocation Entries -->
+        {% if epoch_summary.allocation_entries %}
+        <div class="card">
+            <h2>📤 Allocation Entries (Governance)</h2>
+            <div class="entries-list">
+                {% for entry in epoch_summary.allocation_entries %}
+                <div class="entry-item allocation-entry">
+                    <div class="entry-header">
+                        <span class="entry-type">{{ entry.allocation_type }}</span>
+                        <span class="entry-amount">{{ "%.2f"|format(entry.itc_amount or 0) }} ITC</span>
+                    </div>
+                    <div class="entry-details">
+                        <p><strong>Recipient:</strong> {{ entry.recipient_address or 'Not specified' }}</p>
+                        <p><strong>Description:</strong> {{ entry.description or 'No description' }}</p>
+                        <p><strong>Created:</strong> {{ entry.created_at if entry.created_at else 'N/A' }}</p>
+                        {% if entry.metadata %}
+                        <p><strong>Metadata:</strong> {{ entry.metadata }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Actions -->
+        <div class="actions">
+            <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-primary">
+                📋 Back to Epochs
+            </a>
+            <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                📊 Dashboard
+            </a>
+            <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-success">
+                🎨 Visual View
+            </a>
+            {% if epoch_summary.status == 'open' %}
+            <button class="btn btn-warning close-current-epoch-btn" data-epoch-id="{{ epoch_summary.epoch_id }}">
+                🔒 Close Epoch
+            </button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/itc_epoch_detail.js') }}"></script>
+</body>
+</html>

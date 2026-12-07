@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}following_hub{% endblock %}
+{% block page_body_class %}page-following-hub mci3-premium{% endblock %}
+
+{% block title %}Following Hub{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261127feednav">
+
+{% set feed_nav_active = 'following_hub' %}
+{% include 'partials/feed_secondary_nav.html' %}
+<br>
+<div class="hub-container">
+  <header class="hub-header">
+    <h1><span data-i18n="following_hub.following_hub">{{ _('following_hub.following_hub') }}</span></h1>
+    <p><span data-i18n="following_hub.keep_tabs_on_who_follows_or_stalks_you_and_who_shares_yo">{{ _('following_hub.keep_tabs_on_who_follows_or_stalks_you_and_who_shares_yo') }}</span></p>
+  </header>
+
+  <section class="hub-grid">
+    <article class="hub-card">
+      <h2><span data-i18n="following_hub.followers">{{ _('following_hub.followers') }}</span></h2>
+      {% if followers %}
+        <ul>
+          {% for follower in followers %}
+            <li>
+              {{ follower.username }}
+              <span class="pia-summary">
+                PIA ☆ {{ follower.pia_summary.get('favourite', 0) }} | Stalks {{ follower.pia_summary.get('stalk', 0) }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="following_hub.no_followers_yet">{{ _('following_hub.no_followers_yet') }}</span></p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2><span data-i18n="following_hub.followings">{{ _('following_hub.followings') }}</span></h2>
+      {% if followings %}
+        <ul>
+          {% for following in followings %}
+            <li>
+              {{ following.username }}
+              <span class="pia-summary">
+                PIA ☆ {{ following.pia_summary.get('favourite', 0) }} | Stalks {{ following.pia_summary.get('stalk', 0) }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="following_hub.you_are_not_following_anyone_yet">{{ _('following_hub.you_are_not_following_anyone_yet') }}</span></p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2><span data-i18n="following_hub.stalkers">{{ _('following_hub.stalkers') }}</span></h2>
+      {% if stalking_current %}
+        <ul>
+          {% for stalker in stalking_current %}
+            <li>
+              {{ stalker.username }}
+              {% if stalker.last_at %}
+                <small>Latest: {{ stalker.last_at.strftime('%Y-%m-%d %H:%M') }}</small>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="following_hub.no_stalkers_right_now">{{ _('following_hub.no_stalkers_right_now') }}</span></p>
+      {% endif %}
+    </article>
+    <article class="hub-card">
+      <h2><span data-i18n="following_hub.shared_favorites">{{ _('following_hub.shared_favorites') }}</span></h2>
+      {% if shared_favorites %}
+        <ul>
+          {% for row in shared_favorites %}
+            <li>{{ row.username }} ({{ row.count }} shared)</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><span data-i18n="following_hub.no_overlapping_collectors_yet">{{ _('following_hub.no_overlapping_collectors_yet') }}</span></p>
+      {% endif %}
+    </article>
+  </section>
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hub.css') }}">
+{% endblock %}

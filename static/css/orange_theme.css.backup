@@ -1,0 +1,214 @@
+
+/* MusicChain Orange/Golden Theme */
+/* Primary colors changed to orange/golden */
+/* Red kept for focus elements (links, buttons, borders) */
+
+:root {
+    --primary-orange: #ff8c00;      /* Dark orange */
+    --golden-orange: #ffa500;       /* Golden orange */
+    --light-orange: #ffb347;        /* Light orange */
+    --focus-red: #ff0000;           /* Keep red for focus */
+}
+
+/* Primary elements - Orange/Golden */
+.primary-orange {
+    background-color: var(--primary-orange) !important;
+    color: white !important;
+}
+
+.primary-golden {
+    background-color: var(--golden-orange) !important;
+    color: white !important;
+}
+
+.primary-light {
+    background-color: var(--light-orange) !important;
+    color: black !important;
+}
+
+/* Keep red for focus elements */
+.focus-red {
+    background-color: var(--focus-red) !important;
+    color: white !important;
+}
+
+/* Navigation - Orange */
+#Main-Nav {
+    background-color: var(--primary-orange);
+}
+
+.Nav-1, .Nav-2 {
+    background-color: var(--golden-orange);
+}
+
+/* Buttons - Orange */
+button:not(.focus-red):not(.link-red) {
+    background-color: var(--primary-orange);
+}
+
+button:hover:not(.focus-red):not(.link-red) {
+    background-color: var(--golden-orange);
+}
+
+/* Links - Keep Red */
+a:link, a:visited, a:hover {
+    color: var(--focus-red) !important;
+}
+
+/* Borders - Keep Red for focus */
+.border-focus {
+    border-color: var(--focus-red) !important;
+}
+
+/* Headers - Orange */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--golden-orange);
+}
+
+/* Mobile menu - Orange */
+.mobile-menu {
+    background-color: var(--primary-orange);
+}
+
+.mobile-menu a:hover {
+    background-color: var(--golden-orange);
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MusicChain-iThree · Phone Remote (B4-R1)</title>
+  <link rel="stylesheet" href="/static/css/b4_r1_remote.css">
+  <script type="module" src="/static/js/b4_r1_remote.js"></script>
+</head>
+<body>
+  <header class="b4-hdr">
+    <div class="b4-brand">MusicChain<span>-iThree</span></div>
+    <span class="b4-pill" id="connection-pill">Not paired</span>
+  </header>
+
+  <main class="b4-main">
+    <input id="b4-csrf" type="hidden" value="{{ csrf_token_value }}">
+
+    <section id="auth-bar" class="b4-panel b4-panel-compact">
+      <div class="b4-row-between">
+        <span id="op-account-label" class="b4-hint">Checking session…</span>
+        <div class="b4-row-gap">
+          <a id="op-claim-link" class="b4-btn b4-btn-secondary" href="/tv/op-claim?next=/tv/remote" hidden>Sign in</a>
+          <button id="op-logout-btn" class="b4-btn b4-btn-secondary" type="button" hidden>Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="entitlement-denied-view" class="b4-panel" hidden>
+      <h1>TV+ Remote Required</h1>
+      <p class="b4-error" id="entitlement-error" role="status">Your active synthetic account is not entitled to TV+ Remote.</p>
+    </section>
+
+    <section id="pair-view" class="b4-panel" hidden>
+      <h1>Pair with TV</h1>
+      <p class="b4-hint">Open the <strong>Remote</strong> tab on the Samsung M7 TV and enter the 8-digit pairing code.</p>
+      <form id="pair-form" autocomplete="off">
+        <label class="b4-lbl" for="code-input">Pairing code</label>
+        <input id="code-input" class="b4-input" type="text" inputmode="numeric" maxlength="12" autocomplete="one-time-code" placeholder="12345678" required>
+        <button id="pair-submit" class="b4-btn b4-btn-primary" type="submit">Connect to TV</button>
+      </form>
+      <p id="pair-error" class="b4-error" role="status"></p>
+    </section>
+
+    <section id="controller-view" class="b4-panel" hidden>
+      <div class="b4-row-between b4-mb">
+        <span class="b4-connected-label">Paired · Seq <span id="seq-counter">0</span></span>
+        <button id="disconnect-btn" class="b4-btn b4-btn-secondary" type="button">Revoke &amp; Disconnect</button>
+      </div>
+
+      <div class="b4-transport">
+        <button id="remote-prev" class="b4-btn b4-btn-secondary" type="button">Previous</button>
+        <button id="remote-play" class="b4-btn b4-btn-primary" type="button">Play</button>
+        <button id="remote-pause" class="b4-btn b4-btn-secondary" type="button">Pause</button>
+        <button id="remote-next" class="b4-btn b4-btn-secondary" type="button">Next</button>
+      </div>
+
+      <div class="b4-smart-grid">
+        <button id="smart-playback" class="b4-btn b4-btn-secondary" type="button" data-smart-cmd="PLAYBACK_TOGGLE">SmartClick: Play/Pause</button>
+        <button id="smart-visual" class="b4-btn b4-btn-secondary" type="button" data-smart-cmd="VISUAL_MODE_TOGGLE">SmartClick: Cinema/Visual</button>
+        <button id="smart-eco" class="b4-btn b4-btn-secondary" type="button" data-smart-cmd="ECO_MODE_TOGGLE">SmartClick: ECO View</button>
+      </div>
+
+      <p id="remote-status" class="b4-hint" role="status"></p>
+      <p id="remote-error" class="b4-error" role="alert"></p>
+    </section>
+  </main>
+</body>
+</html>

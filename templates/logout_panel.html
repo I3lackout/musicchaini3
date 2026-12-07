@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Successfully Logged Out - MusicChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/logout_panel.css') }}">
+</head>
+<body>
+    <div class="logout-container">
+        <!-- Animated Background -->
+        <div class="security-bg">
+            <div class="shield-animation">
+                <div class="shield">
+                    <div class="shield-inner"></div>
+                    <div class="shield-lock">🔒</div>
+                </div>
+            </div>
+            <div class="data-particles">
+                <div class="particle particle-1"></div>
+                <div class="particle particle-2"></div>
+                <div class="particle particle-3"></div>
+                <div class="particle particle-4"></div>
+                <div class="particle particle-5"></div>
+                <div class="particle particle-6"></div>
+            </div>
+        </div>
+
+        <!-- Main Logout Panel -->
+        <div class="logout-panel">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <div class="checkmark"></div>
+                </div>
+            </div>
+
+            <div class="logout-content">
+                <h1 class="logout-title"><span data-i18n="logout_panel.you_re_safe_secure">{{ _('logout_panel.you_re_safe_secure') }}</span></h1>
+                <p class="logout-message"><span data-i18n="logout_panel.successfully_logged_out_from_musicchain">{{ _('logout_panel.successfully_logged_out_from_musicchain') }}</span></p>
+                
+                <div class="security-features">
+                    <div class="security-item">
+                        <div class="security-icon">🛡️</div>
+                        <div class="security-text">
+                            <h3><span data-i18n="logout_panel.session_cleared">{{ _('logout_panel.session_cleared') }}</span></h3>
+                            <p><span data-i18n="logout_panel.all_active_sessions_terminated">{{ _('logout_panel.all_active_sessions_terminated') }}</span></p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">🔐</div>
+                        <div class="security-text">
+                            <h3><span data-i18n="logout_panel.data_protected">{{ _('logout_panel.data_protected') }}</span></h3>
+                            <p><span data-i18n="logout_panel.your_personal_information_remains_encrypted">{{ _('logout_panel.your_personal_information_remains_encrypted') }}</span></p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">💾</div>
+                        <div class="security-text">
+                            <h3><span data-i18n="logout_panel.data_preserved">{{ _('logout_panel.data_preserved') }}</span></h3>
+                            <p><span data-i18n="logout_panel.your_music_and_preferences_saved_safely">{{ _('logout_panel.your_music_and_preferences_saved_safely') }}</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="primary-btn" onclick="returnToHome()">
+                        <span class="btn-text"><span data-i18n="logout_panel.return_to_home">{{ _('logout_panel.return_to_home') }}</span></span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="secondary-btn" onclick="loginAgain()">
+                        <span class="btn-text"><span data-i18n="logout_panel.login_again">{{ _('logout_panel.login_again') }}</span></span>
+                    </button>
+                </div>
+
+                <div class="reassurance-text">
+                    <p><span data-i18n="logout_panel.your_music_library_is_waiting_when_you_return_your_chai">{{ _('logout_panel.your_music_library_is_waiting_when_you_return_your_chai') }}</span></p>
+                </div>
+            </div>
+
+            <!-- Security Animation Elements -->
+            <div class="floating-shields">
+                <div class="mini-shield shield-1">🛡️</div>
+                <div class="mini-shield shield-2">🔒</div>
+                <div class="mini-shield shield-3">🔐</div>
+            </div>
+
+            <div class="data-waves">
+                <div class="wave wave-1"></div>
+                <div class="wave wave-2"></div>
+                <div class="wave wave-3"></div>
+            </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="redirect-timer">
+            <p>Redirecting to home in <span id="countdown">10</span><span data-i18n="logout_panel.seconds">{{ _('logout_panel.seconds') }}</span></p>
+            <div class="timer-bar">
+                <div class="timer-progress" id="timerProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/logout_panel.js') }}"></script>
+</body>
+</html>

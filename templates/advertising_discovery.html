@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}advertising_discovery{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_discovery.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising" title="Advertising" width="30" height="28">
+        </a>
+
+        {% if campaigns %}
+            {% set first_campaign = campaigns[0] %}
+            <a href="{{ url_for('advertising_active', campaign_id=first_campaign.id) }}" 
+               id="Profile-Information-Icon" 
+               title="{{ first_campaign.title }} - {{ first_campaign.total_aia_points|round(2) }} AIA Points{% if first_campaign.total_ratings > 0 %} - Rating: {{ "%.1f"|format(first_campaign.average_rating) }}⭐ ({{ first_campaign.total_ratings }} vote{{ 's' if first_campaign.total_ratings != 1 else '' }}){% endif %} - Click to rate this campaign!">
+                <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                     alt="Advertising Active" width="30" height="28">
+            </a>
+        {% else %}
+            <span class="Profile-Information-Icon disabled" title="No campaigns available">
+                <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                     alt="Advertising Active" width="30" height="28">
+            </span>
+        {% endif %}
+
+        <a href="{{ url_for('advertising_manage') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Manage" title="Advertising-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_create') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Create" title="Advertising-Create" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_settings') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Settings" title="Advertising-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_exchange') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+<h1 id="Headline-Advertising">📢 {{ title | default('MusicChain - Advertising Discovery', true) }} 📢</h1>
+<br>
+<br>
+<div class="ad-discovery-container">
+    
+    <!-- Search and Filter Section -->
+    <div class="search-filter-section">
+        <div class="search-controls">
+            <div class="search-box">
+                <input type="text" 
+                       id="searchInput" 
+                       name="search" 
+                       placeholder="🔍 Search campaigns..." 
+                       value="{{ search_query }}"
+                       class="search-input">
+            </div>
+            
+            <div class="filter-controls">
+                <select id="genreFilter" name="genre" class="genre-select">
+                    <option value=""><span data-i18n="advertising_discovery.all_genres">{{ _('advertising_discovery.all_genres') }}</span></option>
+                    {% for genre in genres %}
+                        <option value="{{ genre }}" {% if selected_genre == genre %}selected{% endif %}>
+                            {{ genre }}
+                        </option>
+                    {% endfor %}
+                </select>
+                
+                <select id="sortBy" name="sort" class="sort-select">
+                    <option value="aia_points" {% if sort_by == 'aia_points' %}selected{% endif %}>
+                        🏆 Most AIA Points
+                    </option>
+                    <option value="budget" {% if sort_by == 'budget' %}selected{% endif %}>
+                        💰 Highest Budget
+                    </option>
+                    <option value="created_at" {% if sort_by == 'created_at' %}selected{% endif %}>
+                        📅 Newest First
+                    </option>
+                    <option value="title" {% if sort_by == 'title' %}selected{% endif %}>
+                        🔤 Title A-Z
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Genre Grid -->
+    <div class="genre-grid">
+        {% if selected_genre %}
+            <div class="genre-header">
+                <h2>🎵 {{ selected_genre }} Campaigns</h2>
+                <span class="campaign-count">{{ campaigns|length }} campaigns found</span>
+            </div>
+        {% else %}
+            <div class="genre-header">
+                <h2><span data-i18n="advertising_discovery.all_genre_campaigns">{{ _('advertising_discovery.all_genre_campaigns') }}</span></h2>
+                <span class="campaign-count">{{ campaigns|length }} campaigns found</span>
+            </div>
+        {% endif %}
+        
+        <div class="campaigns-grid">
+            {% for campaign in campaigns %}
+                <div class="campaign-card">
+                    <div class="campaign-header">
+                        <h3 class="campaign-title"><span data-i18n="advertising_discovery.campaign_title">{{ _('advertising_discovery.campaign_title') }}</span></h3>
+                        <div class="campaign-meta">
+                            <span class="aia-points">🏆 {{ "%.2f"|format(campaign.total_aia_points) }} AIA</span>
+                            <span class="budget">💰 {{ "%.2f"|format(campaign.budget_mccc) }} McCC</span>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-content">
+                        <p class="campaign-description"><span data-i18n="advertising_discovery.campaign_description">{{ _('advertising_discovery.campaign_description') }}</span></p>
+                        
+                        {% if campaign.genre_target %}
+                            <div class="genres-tags">
+                                {% for genre in campaign.genre_target.split(',') %}
+                                    {% if genre.strip() %}
+                                        <span class="genre-tag">{{ genre.strip() }}</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="campaign-stats">
+                            <div class="stat-item">
+                                <span class="stat-label"><span data-i18n="advertising_discovery.views">{{ _('advertising_discovery.views') }}</span></span>
+                                <span class="stat-value">{{ campaign.total_views or 0 }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"><span data-i18n="advertising_discovery.total_watch">{{ _('advertising_discovery.total_watch') }}</span></span>
+                                <span class="stat-value">{{ "%.1f"|format(campaign.total_seconds_viewed or 0) }}s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"><span data-i18n="advertising_discovery.advertiser">{{ _('advertising_discovery.advertiser') }}</span></span>
+                                <span class="stat-value">{{ Advertiser.query.get(campaign.advertiser_id).brand_name if Advertiser.query.get(campaign.advertiser_id) else 'Unknown' }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Rewards Information -->
+                        <div class="rewards-section">
+                            <h4><span data-i18n="advertising_discovery.available_rewards">{{ _('advertising_discovery.available_rewards') }}</span></h4>
+                            <div class="rewards-grid">
+                                {% if campaign.reward_mccc and campaign.reward_mccc > 0 %}
+                                    <div class="reward-item mccc">
+                                        <span class="reward-icon">💰</span>
+                                        <span class="reward-amount">{{ "%.6f"|format(campaign.reward_mccc) }}</span>
+                                        <span class="reward-label"><span data-i18n="advertising_discovery.mccc">{{ _('advertising_discovery.mccc') }}</span></span>
+                                    </div>
+                                {% endif %}
+                                {% if campaign.reward_fuel and campaign.reward_fuel > 0 %}
+                                    <div class="reward-item fuel">
+                                        <span class="reward-icon">⛽</span>
+                                        <span class="reward-amount">{{ "%.6f"|format(campaign.reward_fuel) }}</span>
+                                        <span class="reward-label"><span data-i18n="advertising_discovery.fuel">{{ _('advertising_discovery.fuel') }}</span></span>
+                                    </div>
+                                {% endif %}
+                                {% if campaign.reward_gas and campaign.reward_gas > 0 %}
+                                    <div class="reward-item gas">
+                                        <span class="reward-icon">🔥</span>
+                                        <span class="reward-amount">{{ "%.6f"|format(campaign.reward_gas) }}</span>
+                                        <span class="reward-label"><span data-i18n="advertising_discovery.gas">{{ _('advertising_discovery.gas') }}</span></span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% if campaign.max_views %}
+                                <div class="views-remaining">
+                                    <span class="remaining-label"><span data-i18n="advertising_discovery.views_remaining">{{ _('advertising_discovery.views_remaining') }}</span></span>
+                                    <span class="remaining-value">{{ (campaign.max_views - campaign.total_views) if campaign.max_views > campaign.total_views else 0 }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Rating Information -->
+                        {% if campaign.total_ratings > 0 %}
+                            <div class="rating-section">
+                                <div class="rating-display">
+                                    <span class="rating-stars">⭐ {{ "%.1f"|format(campaign.average_rating) }}</span>
+                                    <span class="rating-count">({{ campaign.total_ratings }} vote{{ 's' if campaign.total_ratings != 1 else '' }})</span>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="campaign-actions">
+                        <a href="{{ url_for('advertising_active', campaign_id=campaign.id) }}" 
+                           class="btn btn-primary view-btn">
+                            👁️ View Campaign
+                        </a>
+                        {% set earned = (user_earned_by_campaign or {}).get(campaign.id) %}
+                        {% if current_user.is_authenticated and earned %}
+                            <div class="btn btn-secondary watch-btn watched-earnings-badge"
+                                 data-campaign-id="{{ campaign.id }}"
+                                 style="text-align: left; white-space: normal; line-height: 1.45; cursor: default;">
+                                <div><strong>✅ Earned ({{ earned.seconds_fmt }} · {{ earned.aia_fmt }} AIA)</strong></div>
+                                <div>💎 {{ earned.mccc_fmt }} McCC <small>(Δ {{ earned.delta_mccc_fmt }})</small></div>
+                                <div>⛽ {{ earned.fuel_fmt }} FUEL <small>(Δ {{ earned.delta_fuel_fmt }})</small></div>
+                                <div>🛢️ {{ earned.gas_fmt }} GAS <small>(Δ {{ earned.delta_gas_fmt }})</small></div>
+                                <div>∑ SUM: {{ earned.sum_fmt }} · ⚖️ EQV: {{ earned.eqv_mccc_fmt }} McCC</div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        {% if not campaigns %}
+            <div class="no-results">
+                <h3><span data-i18n="advertising_discovery.no_campaigns_found">{{ _('advertising_discovery.no_campaigns_found') }}</span></h3>
+                <p><span data-i18n="advertising_discovery.try_adjusting_your_search_filters_or_browse_all_genres">{{ _('advertising_discovery.try_adjusting_your_search_filters_or_browse_all_genres') }}</span></p>
+                <a href="{{ url_for('advertising_discovery') }}" class="btn btn-primary">
+                    🔄 Reset Filters
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Navigation to main advertising page -->
+    <div class="navigation-section">
+        <a href="{{ url_for('advertising') }}" class="btn btn-outline-primary">
+            📣 Go to Main Advertising Page
+        </a>
+    </div>
+</div>
+
+<script>
+// Search and filter functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const genreFilter = document.getElementById('genreFilter');
+    const sortBy = document.getElementById('sortBy');
+    
+    function updateFilters() {
+        const params = new URLSearchParams(window.location.search);
+        
+        if (searchInput.value.trim()) {
+            params.set('search', searchInput.value);
+        } else {
+            params.delete('search');
+        }
+        
+        if (genreFilter.value) {
+            params.set('genre', genreFilter.value);
+        } else {
+            params.delete('genre');
+        }
+        
+        if (sortBy.value !== 'aia_points') {
+            params.set('sort', sortBy.value);
+        } else {
+            params.delete('sort');
+        }
+        
+        window.location.href = `${window.location.pathname}?${params.toString()}`;
+    }
+    
+    // Debounced search
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(updateFilters, 500);
+    });
+    
+    genreFilter.addEventListener('change', updateFilters);
+    sortBy.addEventListener('change', updateFilters);
+    
+    // Watch button functionality
+    document.querySelectorAll('.watch-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const campaignId = this.dataset.campaignId;
+            // Implement watch functionality here
+            console.log('Watch campaign:', campaignId);
+        });
+    });
+});
+</script>
+
+{% endblock %}

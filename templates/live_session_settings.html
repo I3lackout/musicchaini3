@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_settings{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114settings">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261114settings">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session_discovery_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Create" title="Live-Session-Create" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_active_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Live-Session-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2 class="mb-3"><span data-i18n="live_session_settings.musicchain_live_session_settings">{{ _('live_session_settings.musicchain_live_session_settings') }}</span></h2>
+  <br>
+  
+  <div class="row">
+    <div class="col-md-8">
+      <form method="POST">
+        <div class="card">
+          <div class="card-header">
+            <h5><span data-i18n="live_session_settings.stream_settings">{{ _('live_session_settings.stream_settings') }}</span></h5>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="default_quality"></label>
+              <select class="form-control" id="default_quality" name="default_quality">
+                <option value="auto"><span data-i18n="live_session_settings.auto">{{ _('live_session_settings.auto') }}</span></option>
+                <option value="1080p">1080p</option>
+                <option value="720p">720p</option>
+                <option value="480p">480p</option>
+                <option value="360p">360p</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="max_duration"></label>
+              <input type="number" class="form-control" id="max_duration" name="max_duration" value="4" min="1" max="24">
+            </div>
+
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="auto_record" name="auto_record">
+                <label class="form-check-label" for="auto_record"><span data-i18n="live_session_settings.form_check_label_for_auto_record">{{ _('live_session_settings.form_check_label_for_auto_record') }}</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="enable_chat" name="enable_chat" checked>
+                <label class="form-check-label" for="enable_chat"><span data-i18n="live_session_settings.form_check_label_for_enable_chat">{{ _('live_session_settings.form_check_label_for_enable_chat') }}</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="enable_tips" name="enable_tips" checked>
+                <label class="form-check-label" for="enable_tips"><span data-i18n="live_session_settings.form_check_label_for_enable_tips">{{ _('live_session_settings.form_check_label_for_enable_tips') }}</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-header">
+            <h5><span data-i18n="live_session_settings.notification_settings">{{ _('live_session_settings.notification_settings') }}</span></h5>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="notify_start" name="notify_start" checked>
+                <label class="form-check-label" for="notify_start"><span data-i18n="live_session_settings.form_check_label_for_notify_start">{{ _('live_session_settings.form_check_label_for_notify_start') }}</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="notify_reminder" name="notify_reminder" checked>
+                <label class="form-check-label" for="notify_reminder"><span data-i18n="live_session_settings.form_check_label_for_notify_reminder">{{ _('live_session_settings.form_check_label_for_notify_reminder') }}</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reminder_time"></label>
+              <input type="number" class="form-control" id="reminder_time" name="reminder_time" value="15" min="5" max="60">
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><span data-i18n="live_session_settings.monetization_settings">{{ _('live_session_settings.monetization_settings') }}</span></h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="tip_minimum"></label>
+                    <input type="number" class="form-control" id="tip_minimum" name="tip_minimum" value="1" min="1" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="tip_suggestions"></label>
+                    <input type="text" class="form-control" id="tip_suggestions" name="tip_suggestions" value="1,5,10,25,50" placeholder="1,5,10,25,50">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="enable_super_likes" name="enable_super_likes" checked>
+                        <label class="form-check-label" for="enable_super_likes"><span data-i18n="live_session_settings.form_check_label_for_enable_super_likes">{{ _('live_session_settings.form_check_label_for_enable_super_likes') }}</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="enable_virtual_gifts" name="enable_virtual_gifts" checked>
+                        <label class="form-check-label" for="enable_virtual_gifts"><span data-i18n="live_session_settings.form_check_label_for_enable_virtual_gifts">{{ _('live_session_settings.form_check_label_for_enable_virtual_gifts') }}</span></label>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    <h6><span data-i18n="live_session_settings.revenue_breakdown">{{ _('live_session_settings.revenue_breakdown') }}</span></h6>
+                    <p><strong><span data-i18n="live_session_settings.platform_fee">{{ _('live_session_settings.platform_fee') }}</span></strong><span data-i18n="live_session_settings.13_musicchain">{{ _('live_session_settings.13_musicchain') }}</span></p>
+                    <p><strong><span data-i18n="live_session_settings.your_earnings">{{ _('live_session_settings.your_earnings') }}</span></strong><span data-i18n="live_session_settings.87_of_all_tips_and_donations">{{ _('live_session_settings.87_of_all_tips_and_donations') }}</span></p>
+                    <p><strong><span data-i18n="live_session_settings.sia_costs">{{ _('live_session_settings.sia_costs') }}</span></strong><span data-i18n="live_session_settings.calculated_per_viewer_interaction">{{ _('live_session_settings.calculated_per_viewer_interaction') }}</span></p>
+                    <small><span data-i18n="live_session_settings.all_transactions_are_processed_through_the_blockchain_wi">{{ _('live_session_settings.all_transactions_are_processed_through_the_blockchain_wi') }}</span></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions mt-4">
+          <button type="submit" class="btn btn-primary btn-lg"><span data-i18n="live_session_settings.save_settings">{{ _('live_session_settings.save_settings') }}</span></button>
+          <a href="{{ url_for('live_session_manage_new') }}" class="btn btn-secondary btn-lg">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_settings.current_settings">{{ _('live_session_settings.current_settings') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <div class="setting-item">
+            <strong><span data-i18n="live_session_settings.default_quality">{{ _('live_session_settings.default_quality') }}</span></strong> Auto<br>
+            <strong><span data-i18n="live_session_settings.max_duration">{{ _('live_session_settings.max_duration') }}</span></strong> 4 hours<br>
+            <strong><span data-i18n="live_session_settings.auto_record">{{ _('live_session_settings.auto_record') }}</span></strong> Enabled<br>
+            <strong><span data-i18n="live_session_settings.chat_enabled">{{ _('live_session_settings.chat_enabled') }}</span></strong> Yes<br>
+            <strong><span data-i18n="live_session_settings.tips_enabled">{{ _('live_session_settings.tips_enabled') }}</span></strong> Yes
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_settings.pro_tips">{{ _('live_session_settings.pro_tips') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled small">
+            <li><span data-i18n="live_session_settings.use_720p_for_balanced_quality">{{ _('live_session_settings.use_720p_for_balanced_quality') }}</span></li>
+            <li><span data-i18n="live_session_settings.keep_chat_enabled_for_engagement">{{ _('live_session_settings.keep_chat_enabled_for_engagement') }}</span></li>
+            <li><span data-i18n="live_session_settings.enable_tips_for_monetization">{{ _('live_session_settings.enable_tips_for_monetization') }}</span></li>
+            <li><span data-i18n="live_session_settings.notify_followers_to_boost_attendance">{{ _('live_session_settings.notify_followers_to_boost_attendance') }}</span></li>
+            <li><span data-i18n="live_session_settings.set_reasonable_session_durations">{{ _('live_session_settings.set_reasonable_session_durations') }}</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5><span data-i18n="live_session_settings.advanced">{{ _('live_session_settings.advanced') }}</span></h5>
+        </div>
+        <div class="card-body">
+          <button class="btn btn-outline-secondary btn-sm d-block mb-2" onclick="resetSettings()"><span data-i18n="live_session_settings.btn_btn_outline_secondary_btn_sm_d_block_mb_2_oncl">{{ _('live_session_settings.btn_btn_outline_secondary_btn_sm_d_block_mb_2_oncl') }}</span></button>
+          <button class="btn btn-outline-info btn-sm d-block mb-2" onclick="exportSettings()"><span data-i18n="live_session_settings.btn_btn_outline_info_btn_sm_d_block_mb_2_onclick_e">{{ _('live_session_settings.btn_btn_outline_info_btn_sm_d_block_mb_2_onclick_e') }}</span></button>
+          <button class="btn btn-outline-warning btn-sm d-block" onclick="importSettings()"><span data-i18n="live_session_settings.btn_btn_outline_warning_btn_sm_d_block_onclick_imp">{{ _('live_session_settings.btn_btn_outline_warning_btn_sm_d_block_onclick_imp') }}</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function resetSettings() {
+    if (confirm('Reset all settings to default values?')) {
+        document.getElementById('default_quality').value = 'auto';
+        document.getElementById('max_duration').value = '4';
+        document.getElementById('auto_record').checked = false;
+        document.getElementById('enable_chat').checked = true;
+        document.getElementById('enable_tips').checked = true;
+        document.getElementById('notify_start').checked = true;
+        document.getElementById('notify_reminder').checked = true;
+        document.getElementById('reminder_time').value = '15';
+        document.getElementById('tip_minimum').value = '1';
+        document.getElementById('tip_suggestions').value = '1,5,10,25,50';
+        document.getElementById('enable_super_likes').checked = true;
+        document.getElementById('enable_virtual_gifts').checked = true;
+    }
+}
+
+function exportSettings() {
+    const settings = {
+        default_quality: document.getElementById('default_quality').value,
+        max_duration: document.getElementById('max_duration').value,
+        auto_record: document.getElementById('auto_record').checked,
+        enable_chat: document.getElementById('enable_chat').checked,
+        enable_tips: document.getElementById('enable_tips').checked,
+        notify_start: document.getElementById('notify_start').checked,
+        notify_reminder: document.getElementById('notify_reminder').checked,
+        reminder_time: document.getElementById('reminder_time').value,
+        tip_minimum: document.getElementById('tip_minimum').value,
+        tip_suggestions: document.getElementById('tip_suggestions').value,
+        enable_super_likes: document.getElementById('enable_super_likes').checked,
+        enable_virtual_gifts: document.getElementById('enable_virtual_gifts').checked
+    };
+    
+    const blob = new Blob([JSON.stringify(settings, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'live_session_settings.json';
+    a.click();
+}
+
+function importSettings() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            try {
+                const settings = JSON.parse(event.target.result);
+                // Apply settings to form
+                Object.keys(settings).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = settings[key];
+                        } else {
+                            element.value = settings[key];
+                        }
+                    }
+                });
+                alert('Settings imported successfully!');
+            } catch (error) {
+                alert('Error importing settings: ' + error.message);
+            }
+        };
+        reader.readAsText(file);
+    };
+    input.click();
+}
+</script>
+
+<style>
+.form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.card {
+    border: 1px solid #007bff;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: #007bff;
+    color: white;
+    border-bottom: none;
+}
+
+.setting-item {
+    line-height: 1.8;
+}
+</style>
+
+{% endblock %}

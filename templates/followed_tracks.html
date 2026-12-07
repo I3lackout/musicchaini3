@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}followed_tracks{% endblock %}
+
+{% block content %}
+<nav id="SecondaryNavigation2" style="position: relative; top:-23px;">
+    <div id="AnalyticsProfile-Buttons">
+        {% set default_track = interactions_data[0].track if interactions_data|length > 0 else None %}
+        <!-- User Interactions Analytics -->
+        <a href="{{ url_for('user_interactions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/AnalyticsUserInterarctions.png') }}" class="Analytics-UserInteractions" alt="Analytics-User_Interactions" title="Analytics-User_Interactions" width="30px" height="25px">
+        </a>
+
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/analyticsUploadedTracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Followed Tracks -->
+        <a href="{{ url_for('followed_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Followeds-Tracks-Icon">
+            <img src="{{ url_for('static', filename='img/followeds_track.png') }}" class="Followeds-Tracks" alt="Analytics-Followeds_Tracks" title="Analytics-Followeds_Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Following Tracks -->
+        <a href="{{ url_for('following_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Followings-Tracks-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Followings-Tracks" alt="Analytics-Followings_Tracks" title="Analytics-Followings_Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Profile Follows -->
+        <a href="{{ url_for('profile_follows', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Follows-Icon">
+            <img src="{{ url_for('static', filename='img/profile_follows.png') }}" class="Profile-Follows" alt="Analytics-Profile_Follows" title="Analytics-Profile_Follows" width="30px" height="28px">
+        </a>
+    </div>
+</nav>
+<div>
+    <h2>{{ title }}</h2>
+    
+    {% if followed_tracks %}
+        <div>
+            {% for track_info in followed_tracks %}
+                <div>
+                    <div class="track-card">
+                        <img src="{{ url_for('static', filename='uploads/' + track_info.track_image_filename) }}" 
+                             class="card-img-top" alt="Track Image">
+                        <div class="card-body">
+                            <h5 class="card-title">Card Title</h5>
+                            <p class="card-text">By
+                                {{ track_info.original_poster.username }}</a></p>
+                            <p class="card-text">Card Text</p>
+                            <p class="card-text">Card Text</p>
+                            <p class="card-text">Card Text</p>
+                            <p class="card-text">Card Text</p>
+                            <p class="card-text">Card Text</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No followed tracks found.</p>
+    {% endif %}
+</div>
+{% endblock %}

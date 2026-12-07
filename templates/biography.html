@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/creator_identity.css') }}?v=20261114">
+{% endblock %}
+
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/upload_profile_picture.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+<script src="{{ url_for('static', filename='js/biography.js') }}"></script>
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+<h1>📝📖 {{ title }} 📖📝</h1>
+
+<form action="{{ url_for('biography') }}" method="POST" class="Biography2 mci3-settings-card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <!-- Biography Text Area -->
+    <label for="biography">Biography:</label>
+    <textarea id="biography" class="Biography3" name="biography" rows="5" cols="25" placeholder="Write your biography here...">{{ user.biography }}</textarea>
+
+    <!-- External Links Section -->
+    <h3>External Links</h3>
+    <p class="mci3-settings-hint">Tick <strong>Update</strong> (or edit a field) to save or clear that link.</p>
+    <div class="mci3-settings-grid">
+      {% set bio_links = [
+        ('website', 'Official Website:', user.website, 'Enter official website link'),
+        ('soundcloud', 'SoundCloud:', user.soundcloud, 'Enter SoundCloud link'),
+        ('youtube', 'YouTube:', user.youtube, 'Enter YouTube link'),
+        ('spotify', 'Spotify:', user.spotify, 'Enter Spotify link'),
+        ('apple_music', 'Apple Music:', user.apple_music, 'Enter Apple Music link'),
+        ('bandcamp', 'Bandcamp:', user.bandcamp, 'Enter Bandcamp link'),
+        ('vimeo', 'Vimeo:', user.vimeo, 'Enter Vimeo link'),
+        ('instagram', 'Instagram:', user.instagram, 'Enter Instagram link'),
+        ('twitter', 'Twitter:', user.twitter, 'Enter Twitter link'),
+        ('facebook', 'Facebook:', user.facebook, 'Enter Facebook link'),
+        ('mixcloud', 'Mixcloud:', user.mixcloud, 'Enter Mixcloud link'),
+        ('tiktok', 'TikTok:', user.tiktok, 'Enter TikTok link'),
+        ('other_link', 'Other Link:', user.other_link, 'Enter additional link'),
+      ] %}
+      {% for field_name, field_label, field_val, field_ph in bio_links %}
+      <div class="mci3-field">
+        <div class="mci3-field-head">
+          <label for="{{ field_name }}" class="Biography4">{{ field_label }}</label>
+          <label class="mci3-check-pill">
+            <input type="checkbox" name="update_{{ field_name }}" value="1" class="mci3-link-update-cb">
+            <span>Update</span>
+          </label>
+        </div>
+        <input type="url" class="Biography6 mci3-link-input" id="{{ field_name }}" name="{{ field_name }}" value="{{ field_val or '' }}" placeholder="{{ field_ph }}">
+      </div>
+      {% endfor %}
+    </div>
+    <script>
+      document.querySelectorAll('.mci3-link-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const cb = inp.closest('.mci3-field')?.querySelector('.mci3-link-update-cb');
+          if (cb) cb.checked = true;
+        });
+      });
+    </script>
+
+    <div class="mci3-settings-actions">
+      <button type="submit" class="btnbtn-success">Save</button>
+    </div>
+</form>
+
+{% set is_identity_owner = true %}
+{% include 'partials/creator_identity_panel.html' %}
+<script src="{{ url_for('static', filename='js/creator_identity.js') }}" defer></script>
+
+{% endblock %}

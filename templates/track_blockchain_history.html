@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Track-Blockchain 🧱📀{% endblock %}
+{% block mobile_page_css %}track_blockchain_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="track-blockchain-history-page">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/track_blockchain.css') }}"/>
+
+{% set chain_nav_active = 'track' %}
+{% include 'partials/chain_explorer_nav.html' %}
+<h1 class="Headline-Track-Blockchain" id="Headline-Track-Blockchain">🧱💿 <span data-i18n="track_blockchain.page_headline">{{ _('track_blockchain.page_headline') }}</span> 🧱📀</h1>
+
+<p class="p-c-white ontsd-history-intro">
+  Daily Overall Network Stats archive — older days beyond
+  <a href="{{ url_for('trackblockchain.track_blockchain') }}" class="ontsd-deeper-link"><span data-i18n="track_blockchain_history.track_blockchain">{{ _('track_blockchain_history.track_blockchain') }}</span></a>
+  (all-time, today, yesterday).
+  Page {{ page }} of {{ total_pages }} · {{ per_page }} days per page.
+</p>
+
+{% for day_row in day_stats %}
+  {% set stats = day_row %}
+  {% set title = '📅 ' ~ day_row.day_label %}
+  {% set panel_class = 'overall-network-stats-history-day' %}
+  {% set stat_item_class = 'ontsd-stat-item ontsd-stat-item-history' %}
+  {% set footer_link_url = '' %}
+  {% include 'partials/overall_network_stats_panel.html' %}
+{% else %}
+  <div class="global-summary overall-network-stats-history-day">
+    <p class="p-c-white"><span data-i18n="track_blockchain_history.claim_not_available_yet">{{ _('track_blockchain_history.claim_not_available_yet') }}</span></p>
+  </div>
+{% endfor %}
+
+{% if total_pages > 1 %}
+<nav class="ontsd-history-pagination" aria-label="Network stats history pages">
+  {% if page > 1 %}
+    <a class="ontsd-deeper-link" href="{{ url_for('trackblockchain.track_blockchain_history', page=page - 1) }}"><span data-i18n="track_blockchain_history.newer_days">{{ _('track_blockchain_history.newer_days') }}</span></a>
+  {% endif %}
+  <span class="ontsd-history-page-label">Page {{ page }} / {{ total_pages }}</span>
+  {% if page < total_pages %}
+    <a class="ontsd-deeper-link" href="{{ url_for('trackblockchain.track_blockchain_history', page=page + 1) }}"><span data-i18n="track_blockchain_history.older_days">{{ _('track_blockchain_history.older_days') }}</span></a>
+  {% endif %}
+</nav>
+{% endif %}
+
+<p class="ontsd-history-back">
+  <a href="{{ url_for('trackblockchain.track_blockchain') }}" class="ontsd-deeper-link"><span data-i18n="track_blockchain_history.back_to_track_blockchain">{{ _('track_blockchain_history.back_to_track_blockchain') }}</span></a>
+</p>
+</div>
+{% endblock %}

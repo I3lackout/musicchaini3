@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}neural_economy_terminal{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_313_matrix.css') }}"/>
+
+<div class="matrix313-page" id="neuralEconomyRoot">
+  <pre class="matrix313-banner">╔══════════════════════════════════════════════════════════════╗
+║ MUSICCHAIN NEURAL ECONOMY LAYER v{{ version }}                         ║
+║ L0 Ingress → L7 Observability · influence · ghost field       ║
+╚══════════════════════════════════════════════════════════════╝</pre>
+
+  <p class="matrix313-link-row">
+    <a href="{{ url_for('live_313.live_313_terminal') }}"><span data-i18n="neural_economy_terminal.live_313">{{ _('neural_economy_terminal.live_313') }}</span></a>
+    · <a href="{{ url_for('live_313.live_313_matrix') }}"><span data-i18n="neural_economy_terminal.matrix_flow">{{ _('neural_economy_terminal.matrix_flow') }}</span></a>
+  </p>
+
+  <section class="matrix313-panel">
+    <h2 class="matrix313-stream-title"><span data-i18n="neural_economy_terminal.matrix313_stream_title">{{ _('neural_economy_terminal.matrix313_stream_title') }}</span></h2>
+    <ul class="neural-kv">
+      <li><span><span data-i18n="neural_economy_terminal.ghost_tracks">{{ _('neural_economy_terminal.ghost_tracks') }}</span></span><span>{{ snapshot.ghost_tracks }}</span></li>
+      <li><span><span data-i18n="neural_economy_terminal.phantom_pressure">{{ _('neural_economy_terminal.phantom_pressure') }}</span></span><span>{{ snapshot.phantom_pressure_total }}</span></li>
+    </ul>
+    <h3 class="neural-subhead"><span data-i18n="neural_economy_terminal.neural_subhead">{{ _('neural_economy_terminal.neural_subhead') }}</span></h3>
+    <div class="neural-hot-list">
+      {% for node in snapshot.hot_nodes %}
+      <div class="neural-hot-row">
+        <span class="neural-regime neural-regime-{{ node.regime }}">{{ node.regime }}</span>
+        <span>{{ node.title }}</span>
+        <span>act {{ node.activation }}</span>
+        <a href="{{ url_for('live_313.live_313_matrix', track_id=node.track_id) }}"><span data-i18n="neural_economy_terminal.matrix">{{ _('neural_economy_terminal.matrix') }}</span></a>
+      </div>
+      {% else %}
+      <p class="matrix313-stream-hint"><span data-i18n="neural_economy_terminal.matrix313_stream_hint">{{ _('neural_economy_terminal.matrix313_stream_hint') }}</span></p>
+      {% endfor %}
+    </div>
+    <h3 class="neural-subhead"><span data-i18n="neural_economy_terminal.neural_subhead">{{ _('neural_economy_terminal.neural_subhead') }}</span></h3>
+    <ol class="neural-layers">
+      {% for layer in snapshot.layers %}
+      <li>{{ layer }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+
+<style>
+.neural-kv { list-style: none; padding: 0; margin: 0 0 1rem; }
+.neural-kv li { display: flex; justify-content: space-between; color: #9effb8; font-size: 12px; padding: 0.2rem 0; }
+.neural-subhead { color: #ffd166; font-size: 13px; margin: 1rem 0 0.5rem; }
+.neural-hot-list { font-size: 12px; }
+.neural-hot-row { display: grid; grid-template-columns: 5rem 1fr auto auto; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px dashed #1a3d24; align-items: center; }
+.neural-regime { text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; }
+.neural-regime-cascade { color: #ff6b6b; }
+.neural-regime-resonance { color: #ffb347; }
+.neural-regime-coupling { color: #9effb8; }
+.neural-regime-dormant { color: #6a8a72; }
+.neural-layers { color: #6bdc88; font-size: 11px; line-height: 1.6; }
+.matrix313-link-row { margin-bottom: 1rem; }
+.matrix313-link-row a { color: #7dff9a; font-size: 12px; }
+</style>
+{% endblock %}

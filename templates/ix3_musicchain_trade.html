@@ -1,0 +1,151 @@
+{% extends "base3.html" %}
+
+{% block title %}MusicChain Trade Console | iX3{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ix3_musicchain_trade.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  <section class="musicchain-trade">
+    <div class="musicchain-trade__hero">
+      <h1><span data-i18n="ix3_musicchain_trade.trade_with_musicchain">{{ _('ix3_musicchain_trade.trade_with_musicchain') }}</span></h1>
+      <p>
+        Build an offer that swaps your assets for MusicChain balances (McCC, FUEL, GAS, ITC).
+        Offers are created pending so you can double-check the details, then confirm the settlement via the accept button below.
+      </p>
+    </div>
+
+    <div class="musicchain-trade__stats">
+      <div class="musicchain-trade__stat">
+        <small><span data-i18n="ix3_musicchain_trade.mccc">{{ _('ix3_musicchain_trade.mccc') }}</span></small>
+        <span>{{ "%.4f"|format(musicchain.musicchain_balance_mccc or 0) }}</span>
+      </div>
+      <div class="musicchain-trade__stat">
+        <small><span data-i18n="ix3_musicchain_trade.fuel">{{ _('ix3_musicchain_trade.fuel') }}</span></small>
+        <span>{{ "%.4f"|format(musicchain.musicchain_balance_fuel or 0) }}</span>
+      </div>
+      <div class="musicchain-trade__stat">
+        <small><span data-i18n="ix3_musicchain_trade.gas">{{ _('ix3_musicchain_trade.gas') }}</span></small>
+        <span>{{ "%.4f"|format(musicchain.musicchain_balance_gas or 0) }}</span>
+      </div>
+      <div class="musicchain-trade__stat">
+        <small><span data-i18n="ix3_musicchain_trade.itc">{{ _('ix3_musicchain_trade.itc') }}</span></small>
+        <span>{{ "%.4f"|format(musicchain.musicchain_balance_itc or 0) }}</span>
+      </div>
+    </div>
+
+    <div class="musicchain-trade__form">
+      <h2><span data-i18n="ix3_musicchain_trade.create_a_musicchain_offer">{{ _('ix3_musicchain_trade.create_a_musicchain_offer') }}</span></h2>
+      <form method="post">
+        <input type="hidden" name="action" value="create_offer">
+        <label>
+          Asset you give
+          <select name="resource_from" required>
+            {% for asset in allowed_assets %}
+              <option value="{{ asset }}">{{ asset.upper() }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Amount you give
+          <input type="number" name="amount_from" step="0.0001" min="0" required placeholder="0.0">
+        </label>
+        <label>
+          Asset you want from MusicChain
+          <select name="resource_to" required>
+            {% for asset in allowed_assets %}
+              <option value="{{ asset }}">{{ asset.upper() }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Amount MusicChain should deliver
+          <input type="number" name="amount_to" step="0.0001" min="0" required placeholder="0.0">
+        </label>
+        <button type="submit"><span data-i18n="ix3_musicchain_trade.create_offer">{{ _('ix3_musicchain_trade.create_offer') }}</span></button>
+      </form>
+      <p class="musicchain-note"><span data-i18n="ix3_musicchain_trade.musicchain_note">{{ _('ix3_musicchain_trade.musicchain_note') }}</span></p>
+    </div>
+
+    <div class="musicchain-trade__offers">
+      <h2><span data-i18n="ix3_musicchain_trade.pending_offers">{{ _('ix3_musicchain_trade.pending_offers') }}</span></h2>
+      {% if open_offers %}
+        <table class="musicchain-offers__table">
+          <thead>
+            <tr>
+              <th><span data-i18n="ix3_musicchain_trade.id">{{ _('ix3_musicchain_trade.id') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.offer">{{ _('ix3_musicchain_trade.offer') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.requested">{{ _('ix3_musicchain_trade.requested') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.status">{{ _('ix3_musicchain_trade.status') }}</span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for offer in open_offers %}
+              {% set target_asset = offer.resource_to.split(':')[-1] %}
+              <tr>
+                <td>#{{ offer.id }}</td>
+                <td>{{ "%.4f"|format(offer.amount_from) }} {{ offer.resource_from.upper() }}</td>
+                <td>{{ "%.4f"|format(offer.amount_to) }} {{ target_asset.upper() }}</td>
+                <td>{{ offer.status|capitalize }}</td>
+                <td>
+                  <div class="musicchain-offers__actions">
+                    <form method="post">
+                      <input type="hidden" name="action" value="accept_offer">
+                      <input type="hidden" name="offer_id" value="{{ offer.id }}">
+                      <button type="submit" class="accept js-musicchain-accept"><span data-i18n="ix3_musicchain_trade.accept">{{ _('ix3_musicchain_trade.accept') }}</span></button>
+                    </form>
+                    <form method="post">
+                      <input type="hidden" name="action" value="cancel_offer">
+                      <input type="hidden" name="offer_id" value="{{ offer.id }}">
+                      <button type="submit" class="cancel"><span data-i18n="ix3_musicchain_trade.cancel">{{ _('ix3_musicchain_trade.cancel') }}</span></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="musicchain-note"><span data-i18n="ix3_musicchain_trade.musicchain_note">{{ _('ix3_musicchain_trade.musicchain_note') }}</span></p>
+      {% endif %}
+    </div>
+
+    <div class="musicchain-trade__history">
+      <h2><span data-i18n="ix3_musicchain_trade.recent_settlements">{{ _('ix3_musicchain_trade.recent_settlements') }}</span></h2>
+      {% if offer_history %}
+        <table class="musicchain-offers__table">
+          <thead>
+            <tr>
+              <th><span data-i18n="ix3_musicchain_trade.id">{{ _('ix3_musicchain_trade.id') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.offer">{{ _('ix3_musicchain_trade.offer') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.requested">{{ _('ix3_musicchain_trade.requested') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.status">{{ _('ix3_musicchain_trade.status') }}</span></th>
+              <th><span data-i18n="ix3_musicchain_trade.created">{{ _('ix3_musicchain_trade.created') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for offer in offer_history %}
+              {% set target_asset = offer.resource_to.split(':')[-1] %}
+              <tr>
+                <td>#{{ offer.id }}</td>
+                <td>{{ "%.4f"|format(offer.amount_from) }} {{ offer.resource_from.upper() }}</td>
+                <td>{{ "%.4f"|format(offer.amount_to) }} {{ target_asset.upper() }}</td>
+                <td>{{ offer.status|capitalize }}</td>
+                <td>{{ offer.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="musicchain-note"><span data-i18n="ix3_musicchain_trade.musicchain_note">{{ _('ix3_musicchain_trade.musicchain_note') }}</span></p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/ix3_musicchain_trade.js') }}" defer></script>
+{% endblock %}

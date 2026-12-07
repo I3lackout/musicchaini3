@@ -1,0 +1,10 @@
+  #Cash-Link {
+      color: white !important;
+    }
+
+.cash-cointainer .section-box {
+  background:
+    radial-gradient(circle at top right, rgba(126, 232, 250, 0.12), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(245, 215, 110, 0.1), transparent 46%),
+    linear-gradient(145deg, rgba(14, 18, 30, 0.95), rgba(8, 12, 22, 0.98));
+}

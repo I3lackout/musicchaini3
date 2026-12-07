@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}home{% endblock %}
+
+{% block content %}
+
+<!-- Secondary Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+
+        <a href="{{ url_for('insights') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/insight.png') }}" class="Insights" alt="Insights" title="Insights" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('insights_diary') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/diary.png') }}" class="Insights" alt="Daily Diary" title="Daily Diary" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('effectificienty.effectificienty') }}" id="Effectificienty">
+            <img src="{{ url_for('static', filename='img/visionary_aspiration.png') }}" class="Effectificienty" alt="Effectificienty" title="Effectificienty" width="30px" height="28px">
+        </a>
+
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/theater.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+</nav>
+
+<br>
+
+<!-- District Kugel Container -->
+<div class="container">
+  <h2>KI MusicChain District</h2>
+  <p>"Kugel" access rings — deeper rings require higher membership or admin rights.</p>
+
+  <div class="district-kugel">
+    {% for r in rings|sort(attribute='depth') %}
+      <div class="ring-card ring-depth-{{ r.depth }} {% if not r.allowed %}ring-locked{% endif %}">
+        <div class="ring-header">
+          <strong>{{ r.name }}</strong>
+          {% if r.allowed %}
+            <span class="tag tag-ok">OPEN</span>
+          {% else %}
+            <span class="tag tag-lock">LOCKED</span>
+          {% endif %}
+        </div>
+        <div class="ring-body">
+          <p>{{ r.description }}</p>
+          {% if r.allowed %}
+            <a class="btn btn-primary" href="{{ r.url }}">Take a step deeper</a>
+          {% else %}
+            <button class="btn btn-secondary" disabled>Btn Btn Secondary Disabled</button>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}"> -->
+
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}mci3-premium mci3-cyan page-notifications{% endblock %}
+{% block mobile_page_css %}notifications{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124cyan1">
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notifications_inbox.css') }}?v=20260707a">
+<script src="{{ url_for('static', filename='js/notifications.js') }}?v=20261114d"></script>
+
+<style>
+.notif-pentablock-box {
+  margin: 10px 0 6px 0;
+}
+.notif-pentablock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(147, 112, 219, 0.18), rgba(106, 90, 205, 0.28));
+  border: 1px solid rgba(147, 112, 219, 0.45);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #e0d4ff;
+  text-decoration: none;
+  font-size: 0.9em;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.notif-pentablock-link:hover {
+  background: linear-gradient(135deg, rgba(147, 112, 219, 0.35), rgba(123, 104, 238, 0.45));
+  border-color: #b19cd9;
+  color: #ffffff;
+}
+.notif-user-link {
+  color: #00ffff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.notif-user-link:hover {
+  color: #f9f871;
+}
+  box-shadow: 0 0 14px rgba(147, 112, 219, 0.5);
+  transform: translateY(-1px);
+}
+.notif-pentablock-link code.pb-hash {
+  background: rgba(0, 0, 0, 0.4);
+  color: #00ffcc;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.88em;
+  letter-spacing: 0.5px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+.notif-pentablock-link .pb-arrow {
+  color: #ffcc00;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-shadow: 0 0 6px rgba(255, 204, 0, 0.4);
+}
+.notif-cash-box {
+  margin: 10px 0 6px 0;
+}
+.notif-cash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.25), rgba(0, 212, 255, 0.3));
+  border: 1px solid rgba(0, 255, 204, 0.6);
+  border-radius: 8px;
+  padding: 7px 15px;
+  color: #00ffcc;
+  text-decoration: none;
+  font-size: 0.95em;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 10px rgba(0, 255, 204, 0.25);
+}
+.notif-cash-link:hover {
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.45), rgba(0, 212, 255, 0.5));
+  border-color: #39ff14;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(0, 255, 204, 0.6);
+  transform: translateY(-1px);
+}
+.notif-cash-link .cash-arrow {
+  color: #ffdd00;
+  font-weight: bold;
+  font-size: 0.92em;
+  text-shadow: 0 0 6px rgba(255, 221, 0, 0.5);
+}
+.notif-inline-cash-link {
+  color: #00ffcc;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.notif-inline-cash-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+}
+.notif-claim-clickable {
+  cursor: pointer;
+}
+
+.notif-pentablock-link {
+  background: linear-gradient(135deg, rgba(150, 230, 255, 0.15), rgba(70, 170, 220, 0.28)) !important;
+  border-color: rgba(150, 230, 255, 0.6) !important;
+  color: #d6f6ff !important;
+}
+.notif-pentablock-link:hover {
+  border-color: #bff1ff !important;
+  box-shadow: 0 0 14px rgba(150, 230, 255, 0.6) !important;
+}
+</style>
+
+<h1>🔔 {{ title }} 🔔</h1>
+
+<div class="notif-inbox-tabs" role="tablist" aria-label="Notification filters">
+  {% set _tab_onclick = "if(window.switchNotifTab){window.switchNotifTab(this);}else{var t=this.closest('.notif-inbox-tabs'),c=this.dataset.channel||'all',d=this.dataset.direction||'all';t.querySelectorAll('.notif-tab').forEach(function(x){var a=x===this;x.classList.toggle('active',a);x.setAttribute('aria-selected',a?'true':'false');},this);document.querySelectorAll('#notif-inbox-list .notification').forEach(function(e){var ec=e.dataset.channel||'messages',ed=e.dataset.direction||'',v=(c==='all'||ec===c)&&(c!=='messages'||d==='all'||ed===d);e.classList.toggle('hidden-by-filter',!v);e.style.display=v?'':'none';var n=e.nextElementSibling;if(n&&n.tagName==='HR')n.style.display=v?'':'none';});}" %}
+  <button type="button" class="notif-tab active" role="tab" aria-selected="true" data-channel="all" data-direction="all" onclick="{{ _tab_onclick }}">
+    <span data-i18n="notifications.tab_all">{{ _('notifications.tab_all') }}</span>
+  </button>
+  <button type="button" class="notif-tab" role="tab" aria-selected="false" data-channel="system" data-direction="all" onclick="{{ _tab_onclick }}">
+    <span data-i18n="notifications.tab_system">{{ _('notifications.tab_system') }}</span>
+  </button>
+  <button type="button" class="notif-tab" role="tab" aria-selected="false" data-channel="messages" data-direction="input" onclick="{{ _tab_onclick }}">
+    Messages [Input]
+  </button>
+  <button type="button" class="notif-tab" role="tab" aria-selected="false" data-channel="messages" data-direction="output" onclick="{{ _tab_onclick }}">
+    Messages [Output]
+  </button>
+</div>
+<p class="notif-inbox-hint">
+  <span data-i18n="notifications.notif_inbox_hint">{{ _('notifications.notif_inbox_hint') }}</span>
+</p>
+
+<p class="notif-inbox-toolbar">
+  <a href="{{ url_for('notifications.notification_settings') }}">
+    <span data-i18n="notifications.notification_settings">{{ _('notifications.notification_settings') }}</span>
+  </a>
+</p>
+
+<div id="notif-inbox-list">
+{% for n in notifications %}
+{% set notif_type = n.notif_type|default('', true) %}
+{% set row_channel = n.channel|default(notif_type|notification_channel, true) %}
+{% set row_direction = n.direction|default(notif_type|notification_direction, true) %}
+{% set row_title = n.title|default(notif_type|notification_title, true) %}
+{% set row_class = 'notif-system' if row_channel == 'system' else 'notif-message' %}
+{% set is_claim_alert = (notif_type in ('claim_eligible', 'cash_claim') or 'claim' in notif_type|lower or 'claim' in (n.message|lower) or 'claim' in ((n.message2 or '')|lower)) %}
+<div class="notification {% if not n.is_read %}unread{% endif %} {{ row_class }} {% if is_claim_alert %}notif-claim-clickable{% endif %}"
+     data-id="{{ n.id }}"
+     data-channel="{{ row_channel }}"
+     data-direction="{{ row_direction or '' }}"
+     data-is-claim="{{ 'true' if is_claim_alert else 'false' }}"
+     onclick="markAsRead(this, event)">
+  {% if row_title and row_title != 'Notification' %}
+  <p class="notif-type-label">{{ row_title }}</p>
+  {% endif %}
+  <p class="p-c-orange">
+    {% if is_claim_alert %}
+    <a href="{{ url_for('cash') }}" style="color: inherit; text-decoration: none;" title="Go to Cash & Claim">{{ n.message }}</a><br><br>
+    {% else %}
+    {{ n.message | notification_user_links }}<br><br>
+    {% endif %}
+    {% if n.message2 %}
+      {% if is_claim_alert and 'open Cash' in n.message2 %}
+      <span class="mccc-c-span">{{ n.message2 | replace('open Cash', '<a href="' ~ url_for('cash') ~ '" class="notif-inline-cash-link" onclick="event.stopPropagation();">open Cash</a>') | safe }}</span>
+      {% elif is_claim_alert and 'Cash' in n.message2 %}
+      <span class="mccc-c-span">{{ n.message2 | replace('Cash', '<a href="' ~ url_for('cash') ~ '" class="notif-inline-cash-link" onclick="event.stopPropagation();">Cash</a>') | safe }}</span>
+      {% else %}
+      <span class="mccc-c-span">{{ n.message2 }}</span>
+      {% endif %}
+    {% endif %}
+  </p>
+  {% if is_claim_alert %}
+  <p class="notif-cash-box">
+    <a href="{{ url_for('cash') }}"
+       class="notif-cash-link"
+       title="Open Cash & Collect Claim"
+       onclick="event.stopPropagation();">
+      <span class="cash-icon">💸</span>
+      <span class="cash-label">Eligible Claim:</span>
+      <span class="cash-arrow">➔ 💰 Go to Cash</span>
+    </a>
+  </p>
+  {% endif %}
+  {% set pb_hash = n.pentablock_hash or n.resolved_pentablock_hash %}
+  {% if pb_hash %}
+  <p class="notif-pentablock-box">
+    <a href="{{ url_for('I3lockchain_view', q=pb_hash) }}#block-{{ pb_hash }}"
+       class="notif-pentablock-link"
+       title="Find this Pentablock in I3lockchain View Point"
+       onclick="event.stopPropagation();">
+      <span class="pb-icon">🧊</span>
+      <span class="pb-label">Pentablock:</span>
+      <code class="pb-hash">{{ pb_hash }}</code>
+      <span class="pb-arrow">➔ 🔍 View~Point</span>
+    </a>
+  </p>
+  {% endif %}
+  <span class="a-c-green">{{ n.timestamp.strftime('%Y-%m-%d %H:%M:%S') if n.timestamp else '' }}</span><br>
+</div>
+<hr>
+{% else %}
+<p class="notif-empty">
+  <span data-i18n="notifications.notif_empty">{{ _('notifications.notif_empty') }}</span>
+</p>
+{% endfor %}
+</div>
+
+{% endblock %}

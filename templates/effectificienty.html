@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}effectificienty{% endblock %}
+
+{% block content %}
+
+{% include 'partials/insights_subnav.html' %}
+<br>
+<!-- 3rd Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation3">
+    <div id="ProfileSettings-Buttonsi3">
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/KIQAI3.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+  </nav>
+<br>
+<h1 class="effectificient">Effectificient</h1>
+
+<section class="musicchain-effectificienty-canvas">
+    <h2 class="effectificient-sub effectificient-sub--cyan"><span data-i18n="effectificienty.chart_composite">{{ _('effectificienty.chart_composite') }}</span></h2>
+    <canvas id="progressChart" width="400" height="200"></canvas>
+</section>
+
+<nav class="effectificienty-inline-nav" aria-label="Effectificienty sub charts">
+    <span class="effectificienty-inline-label">[inline]</span>
+    <a href="#effectiv-canvas" class="effectificienty-inline-link">Effectiv</a>
+    <a href="#efficient-canvas" class="effectificienty-inline-link">Efficient-Canvas</a>
+</nav>
+
+<section id="effectiv-canvas" class="musicchain-effectificienty-canvas effectificienty-sub-canvas">
+    <h2 class="effectificient-sub effectificient-sub--effectivity"><span data-i18n="effectificienty.chart_effectivity">{{ _('effectificienty.chart_effectivity') }}</span></h2>
+    <p class="metric effectificienty-metric-hint"><span data-i18n="effectificienty.hint_effectivity">{{ _('effectificienty.hint_effectivity') }}</span></p>
+    <canvas id="effectivCanvas" width="400" height="200"></canvas>
+</section>
+
+<section id="efficient-canvas" class="musicchain-effectificienty-canvas effectificienty-sub-canvas">
+    <h2 class="effectificient-sub effectificient-sub--efficienz"><span data-i18n="effectificienty.chart_efficienz">{{ _('effectificienty.chart_efficienz') }}</span></h2>
+    <p class="metric effectificienty-metric-hint"><span data-i18n="effectificienty.hint_efficienz">{{ _('effectificienty.hint_efficienz') }}</span></p>
+    <canvas id="efficientCanvas" width="400" height="200"></canvas>
+</section>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261126eff1">
+<style>
+  .effectificient {
+    color: #00f5ff;
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 12px 12px 16px;
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.35);
+  }
+  .musicchain-effectificienty-canvas {
+    background: linear-gradient(145deg, rgba(8, 28, 39, 0.96) 0%, rgba(12, 37, 49, 0.94) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    border-radius: 14px;
+    padding: 16px 14px;
+    margin: 14px auto;
+    max-width: 960px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .effectificient-sub {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .effectificient-sub--cyan { color: #00ffff; }
+  .effectificient-sub--effectivity { color: #ffaa00; }
+  .effectificient-sub--efficienz { color: #90ee90; }
+  .effectificienty-metric-hint,
+  .effectificienty-chart-status {
+    color: #d4ecf4 !important;
+    font-size: 0.9rem;
+    margin: 6px 0 12px;
+    line-height: 1.4;
+  }
+  .effectificienty-inline-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 12px;
+  }
+  .effectificienty-inline-label {
+    color: #8ab4c4;
+    font-size: 0.85rem;
+  }
+  .effectificienty-inline-link {
+    color: #00f5ff;
+    background: rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(0, 245, 255, 0.4);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  #progressChart,
+  #effectivCanvas,
+  #efficientCanvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 200px;
+    display: block;
+  }
+</style>
+<script>
+  window.__EFFECTIFICIENTY_BOOTSTRAP__ = {{ (bootstrap_data if bootstrap_data is defined and bootstrap_data else {}) | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}?v=20260705a"></script>
+<script src="{{ url_for('static', filename='js/effectificienty_charts.js') }}?v=20261126eff1"></script>
+
+{% endblock %}

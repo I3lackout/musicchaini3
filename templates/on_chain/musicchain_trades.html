@@ -1,0 +1,87 @@
+{% extends "base2.html" %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mt-4">
+    <h2><span data-i18n="musicchain_trades.musicchain_trades">{{ _('musicchain_trades.musicchain_trades') }}</span></h2>
+    <p><span data-i18n="musicchain_trades.view_and_analyze_blockchain_trades_and_transactions_on_t">{{ _('musicchain_trades.view_and_analyze_blockchain_trades_and_transactions_on_t') }}</span></p>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><span data-i18n="musicchain_trades.recent_trades">{{ _('musicchain_trades.recent_trades') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th><span data-i18n="musicchain_trades.transaction_id">{{ _('musicchain_trades.transaction_id') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.type">{{ _('musicchain_trades.type') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.from">{{ _('musicchain_trades.from') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.to">{{ _('musicchain_trades.to') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.amount">{{ _('musicchain_trades.amount') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.timestamp">{{ _('musicchain_trades.timestamp') }}</span></th>
+                                    <th><span data-i18n="musicchain_trades.status">{{ _('musicchain_trades.status') }}</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center"><span data-i18n="musicchain_trades.no_trades_available_yet">{{ _('musicchain_trades.no_trades_available_yet') }}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><span data-i18n="musicchain_trades.trade_statistics">{{ _('musicchain_trades.trade_statistics') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span><span data-i18n="musicchain_trades.total_volume_24h">{{ _('musicchain_trades.total_volume_24h') }}</span></span>
+                            <strong><span data-i18n="musicchain_trades.0_mccc">{{ _('musicchain_trades.0_mccc') }}</span></strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span><span data-i18n="musicchain_trades.total_trades_24h">{{ _('musicchain_trades.total_trades_24h') }}</span></span>
+                            <strong>0</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span><span data-i18n="musicchain_trades.active_traders">{{ _('musicchain_trades.active_traders') }}</span></span>
+                            <strong>0</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><span data-i18n="musicchain_trades.market_overview">{{ _('musicchain_trades.market_overview') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="tradeChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Basic chart placeholder
+const tradeCanvas = document.getElementById('tradeChart');
+if (tradeCanvas && tradeCanvas.getContext) {
+    const c = tradeCanvas.getContext('2d');
+    c.fillStyle = '#ffcc80';
+    c.font = "14px 'Share Tech Mono', monospace";
+    c.fillText('Trade volume chart coming soon', 20, 50);
+}
+</script>
+{% endblock %}

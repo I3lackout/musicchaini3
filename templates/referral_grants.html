@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="aboutus">🎁 {{ title }}</h1>
+    <br>
+    <p>
+        When you help grow the MusicChain network, you earn <strong>referral
+        grants</strong> &mdash; on-chain rewards credited to your account for
+        every creator or listener you bring into the ecosystem who goes on to
+        seed a node, stream, or transact on the chain.
+    </p>
+    <br>
+
+    <h3 class="Footer-Heading">1. How Referral Grants Work</h3>
+    <p>
+        Each grant is recorded as a transparent, immutable entry on the
+        MusicChain. There are no middlemen: rewards are calculated from real,
+        verifiable on-chain activity and credited directly to your balance.
+    </p>
+    <ul>
+        <li><strong>Invite:</strong> share your referral link with creators and fans.</li>
+        <li><strong>Activate:</strong> the grant unlocks when your referral takes a qualifying on-chain action (seeds a node, uploads, or streams).</li>
+        <li><strong>Claim:</strong> granted rewards land in your wallet balance, visible from this page once the feature goes live.</li>
+    </ul>
+    <br>
+
+    <h3 class="Footer-Heading">2. Your Referrals</h3>
+    <p>
+        You are signed in as <strong>{{ current_user.username }}</strong>. Once
+        the referral system is live, this section will list your active
+        referrals, their status, and the grants you have earned so far.
+    </p>
+    <br>
+
+    <h3 class="Footer-Heading">3. Notes</h3>
+    <p>
+        Referral grants are subject to MusicChain's consensus rules and are
+        recorded transparently on-chain. Abusive or self-referral activity is
+        detected and rejected by the network. Keep building genuine connections
+        &mdash; that is what the grants are designed to reward.
+    </p>
+    <br>
+{% endblock %}

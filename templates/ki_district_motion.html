@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block page_body_class %}mci3-premium page-ki-district page-ki-studio{% endblock %}
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124ki1">
+{% endblock %}
+{% block content %}
+{% include 'partials/insights_subnav.html' %}
+<br>
+<div class="container i3-studio">
+  <p><a href="{{ url_for('ki_district.district_home') }}">← KI District</a></p>
+  <div class="theater-banner">
+    <h2>🎬 I3 Motion &amp; Clipping</h2>
+    <p>Audio uploads can generate a 15-second reel and a full-length 9:16 video. You can also cut a highlight here.</p>
+  </div>
+
+  {% if tracks %}
+    <div class="i3-track-list">
+      {% for t in tracks %}
+        {% set full_video_ready = t.id in full_video_ids %}
+        {% set full_video_url = url_for('ki_district.track_video', track_id=t.id) %}
+        <article class="module-card i3-track-card">
+          <div>
+            <h4>{{ t.title or 'Untitled' }}</h4>
+            <p>{{ t.artistname or 'Unknown' }} · {{ t.genre or '—' }}{% if t.bpm %} · {{ t.bpm }} BPM{% endif %}{% if t.mood_tag %} · {{ t.mood_tag }}{% endif %}</p>
+          </div>
+          <label>Motion look
+            <select class="motion-style">
+              {% for style, label in motion_styles.items() %}
+                <option value="{{ style }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="i3-actions">
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="cutReel({{ t.id }}, 15, this)">15s</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="cutReel({{ t.id }}, 30, this)">30s</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="cutReel({{ t.id }}, 60, this)">60s</button>
+            {% if t.audio_filename %}
+              <button type="button" class="btn btn-sm btn-outline-primary"
+                data-queue="{{ url_for('ki_district.api_promo_pack', track_id=t.id) }}"
+                data-status="{{ url_for('ki_district.api_promo_status', track_id=t.id) }}"
+                data-video="{{ full_video_url }}"
+                onclick="renderFullVideo(this)">{{ 'Re-render full track' if full_video_ready else 'Full track' }}</button>
+            {% endif %}
+            <button type="button" class="btn btn-sm btn-outline-primary"
+              data-waveform-url="{{ url_for('ki_district.api_generate_waveform', track_id=t.id) }}"
+              onclick="generateWaveform({{ t.id }}, this)">Generate waveform</button>
+            <button type="button" class="btn btn-sm btn-outline-warning"
+              onclick="runMotionTrackCoach({{ t.id }}, 'motion-coach-{{ t.id }}', this)">🧠 AI Coach</button>
+          </div>
+          <div class="i3-result" id="motion-result-{{ t.id }}"></div>
+          <div class="mci3-coach-box" id="motion-coach-{{ t.id }}" hidden></div>
+          {% if t.audio_filename or full_video_ready %}
+            <p class="motion-full-status" role="status" hidden></p>
+            <div class="i3-result motion-full-video"{% if not full_video_ready %} hidden{% endif %}>
+              <h5>Full-track video</h5>
+              <video controls playsinline preload="none" aria-label="Full-track video for {{ t.title }}"
+                {% if full_video_ready %}src="{{ full_video_url }}"{% endif %}></video>
+              <p><a href="{{ full_video_url }}" download>Download full MP4</a></p>
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Upload a track and the first reel is cut for you. This studio lists the tracks on your account.</p>
+  {% endif %}
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261109i3">
+<script>
+async function renderFullVideo(button) {
+  const card = button.closest('.i3-track-card');
+  const status = card.querySelector('.motion-full-status');
+  const result = card.querySelector('.motion-full-video');
+  const csrf = {{ csrf_token() | tojson }};
+  button.disabled = true;
+  status.hidden = false;
+  status.textContent = 'Rendering in the background…';
+  try {
+    const queued = await fetch(button.dataset.queue, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+      body: JSON.stringify({style: card.querySelector('.motion-style').value})
+    });
+    if (!queued.ok) throw new Error('Could not queue the render.');
+    let {promo: job} = await queued.json();
+    for (let attempt = 0; attempt < 720; attempt++) {
+      if (job.full_video?.status === 'ready') {
+        result.querySelector('video').src = button.dataset.video + '?render=' + Date.now();
+        result.hidden = false;
+        status.textContent = 'Full-track video ready.';
+        button.textContent = 'Re-render full track';
+        return;
+      }
+      if (['error', 'partial', 'ready'].includes(job.status)) {
+        throw new Error('The full track video could not be rendered.');
+      }
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      const response = await fetch(button.dataset.status, {cache: 'no-store'});
+      if (!response.ok) throw new Error('Could not check render status.');
+      job = await response.json();
+    }
+    status.textContent = 'Render still running. Check Motion Studio later.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function cutReel(trackId, duration, button) {
+  const box = document.getElementById('motion-result-' + trackId);
+  const style = button.closest('.i3-track-card').querySelector('.motion-style').value;
+  const csrf = document.querySelector('input[name="csrf_token"]')?.value
+    || document.querySelector('meta[name="csrf-token"]')?.content
+    || '';
+  button.disabled = true;
+  box.textContent = 'Finding the energy peak and rendering ' + duration + 's…';
+  fetch('/ki-musicchain-district/api/generate-clip/' + trackId, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+    body: JSON.stringify({duration: duration, generate_video: true, style})
+  }).then(r => r.json()).then(data => {
+    button.disabled = false;
+    const clip = (data && (data.clip || data)) || {};
+    if (!data || !data.success) {
+      box.textContent = data && data.error ? data.error : 'Clip failed.';
+      return;
+    }
+    const video = clip.video_clip_url ? '<video controls playsinline src="' + clip.video_clip_url + '"></video>' : '';
+    const audio = clip.audio_clip_url ? '<a href="' + clip.audio_clip_url + '" download>Audio snippet</a>' : '';
+    const mp4 = clip.video_clip_url ? '<a href="' + clip.video_clip_url + '" download>Download reel</a>' : '';
+    box.innerHTML = '<p>Highlight starts at ' + clip.start_time + 's.</p>' + video + '<p>' + audio + ' ' + mp4 + '</p>';
+  }).catch(err => {
+    button.disabled = false;
+    box.textContent = 'Request failed.';
+    console.error(err);
+  });
+}
+
+async function generateWaveform(trackId, button) {
+  const box = document.getElementById('motion-result-' + trackId);
+  const csrf = {{ csrf_token() | tojson }};
+  button.disabled = true;
+  box.textContent = 'Generating fresh waveform…';
+  try {
+    const response = await fetch(button.dataset.waveformUrl, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+      body: JSON.stringify({})
+    });
+    const data = await response.json();
+    if (!response.ok || !data || !data.success) {
+      box.textContent = (data && data.error) ? data.error : 'Waveform generation failed.';
+      return;
+    }
+    const imgUrl = data.waveform_image_url + '?v=' + Date.now();
+    box.innerHTML = '';
+    const statusP = document.createElement('p');
+    statusP.textContent = 'Fresh waveform generated.';
+    const img = document.createElement('img');
+    img.src = imgUrl;
+    img.alt = 'Generated waveform';
+    img.style.maxWidth = '100%';
+    img.style.borderRadius = '8px';
+    const dlP = document.createElement('p');
+    const dl = document.createElement('a');
+    dl.href = imgUrl;
+    dl.download = data.waveform_image_filename || 'waveform.png';
+    dl.textContent = 'Download waveform PNG';
+    dlP.appendChild(dl);
+    box.appendChild(statusP);
+    box.appendChild(img);
+    box.appendChild(dlP);
+  } catch (err) {
+    box.textContent = 'Waveform request failed.';
+    console.error(err);
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+<script>
+function runMotionTrackCoach(trackId, boxId, button) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  box.hidden = false;
+  box.textContent = 'Running KAI Track Coach...';
+  if (button) button.disabled = true;
+  fetch('/ki-musicchain-district/api/track-coach/' + String(trackId), { credentials: 'same-origin' })
+    .then(r => r.json())
+    .then(data => {
+      if (button) button.disabled = false;
+      box.textContent = '';
+      if (!data || !data.ok) {
+        box.textContent = (data && data.error) ? String(data.error) : 'Track Coach unavailable.';
+        return;
+      }
+      const header = document.createElement('div');
+      header.className = 'mci3-coach-head';
+      const score = document.createElement('strong');
+      score.textContent = 'Readiness: ' + String(data.readiness_score) + '/100 (' + String(data.readiness_tier) + ')';
+      header.appendChild(score);
+      box.appendChild(header);
+      if (Array.isArray(data.checks)) {
+        const ul = document.createElement('ul');
+        ul.className = 'mci3-coach-list';
+        data.checks.forEach(c => {
+          const li = document.createElement('li');
+          li.textContent = (c.ok ? '✅ ' : '⚠️ ') + String(c.label || '');
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      if (Array.isArray(data.actions) && data.actions.length) {
+        const nextRow = document.createElement('div');
+        nextRow.className = 'mci3-coach-actions';
+        data.actions.slice(0, 2).forEach(act => {
+          if (act.href && /^(\/|https?:\/\/)/i.test(act.href)) {
+            const a = document.createElement('a');
+            a.className = 'mci3-kai-card-cta';
+            a.href = act.href;
+            a.textContent = String(act.title || 'Action') + ' →';
+            nextRow.appendChild(a);
+          }
+        });
+        box.appendChild(nextRow);
+      }
+    })
+    .catch(() => {
+      if (button) button.disabled = false;
+      box.textContent = 'Track Coach request failed.';
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+
+{% if action_key == 'listened' %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_listened_search.js') }}"></script>
+{% elif action_key == 'liked' %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_liked_search.js') }}"></script>
+{% elif action_key == 'boosted' %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_boosted_search.js') }}"></script>
+{% elif action_key in ('track-followed', 'track_followed') %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_track_followed_search.js') }}"></script>
+{% elif action_key == 'downloaded' %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_downloaded_search.js') }}"></script>
+{% elif action_key == 'commented' %}
+<script src="{{ url_for('static', filename='js/user_tinteraction_commented_search.js') }}"></script>
+{% endif %}
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Analytics-SInteractions" alt="Session Interactions" title="Session Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Analytics-Advertising-Analytics-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Advertising-Analytics" alt="Advertising Analytics" title="Advertising Analytics" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+
+<div id="Profile-Navigation3">
+    <a href="{{ url_for('user_tinteraction_listened', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'listened' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.listened">{{ _('tinteraction_detail_shar.listened') }}</span></a>
+    <a href="{{ url_for('user_tinteraction_liked', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'liked' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.liked">{{ _('tinteraction_detail_shar.liked') }}</span></a>
+    <a href="{{ url_for('user_tinteraction_boosted', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'boosted' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.boosted">{{ _('tinteraction_detail_shar.boosted') }}</span></a>
+    <a href="{{ url_for('user_tinteraction_track_followed', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key in ('track-followed','track_followed') %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.track_followed">{{ _('tinteraction_detail_shar.track_followed') }}</span></a>
+    <a href="{{ url_for('user_tinteraction_downloaded', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'downloaded' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.downloaded">{{ _('tinteraction_detail_shar.downloaded') }}</span></a>
+    <a href="{{ url_for('user_tinteraction_commented', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'commented' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.commented">{{ _('tinteraction_detail_shar.commented') }}</span></a>
+    <a href="{{ url_for('total_track_tinteraction_resources', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"{% if action_key == 'totals' %} style="text-decoration: underline;"{% endif %}><span data-i18n="tinteraction_detail_shar.totals">{{ _('tinteraction_detail_shar.totals') }}</span></a>
+</div>
+
+<br>
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+<br>
+
+{% if summary.entries > 0 %}
+<div class="container my-4">
+    <h3 class="mccc-c">Total {{ action_label }} Summary</h3>
+    <ul class="li-orange-mono underlined font-size-23-px itc-c style-d">
+        <li class="p-c-green">Entries: <span class="p-c-green underlined">{{ summary.entries }}</span></li>
+        <li class="p-c-yellow">{{ summary.quantity_label }}: <span class="p-c-yellow underlined">{{ summary.quantity }}</span></li>
+        <li class="mccc-c">Your McCC Δ: <span class="mccc-c-span">{{ '%.10f'|format(summary.listener.mccc) }}</span></li>
+        <li class="fuel-c">Your Fuel Δ: <span class="fuel-c-span">{{ '%.10f'|format(summary.listener.fuel) }}</span></li>
+        <li class="gas-c">Your Gas Δ: <span class="gas-c-span">{{ '%.10f'|format(summary.listener.gas) }}</span></li>
+        <li class="mccc-c">Creator McCC Δ: <span class="mccc-c-span">{{ '%.10f'|format(summary.creator.mccc) }}</span></li>
+        <li class="fuel-c">Creator Fuel Δ: <span class="fuel-c-span">{{ '%.10f'|format(summary.creator.fuel) }}</span></li>
+        <li class="gas-c">Creator Gas Δ: <span class="gas-c-span">{{ '%.10f'|format(summary.creator.gas) }}</span></li>
+        <li class="mccc-c">MusicChain McCC Δ: <span class="mccc-c-span">{{ '%.10f'|format(summary.chain.mccc) }}</span></li>
+        <li class="fuel-c">MusicChain Fuel Δ: <span class="fuel-c-span">{{ '%.10f'|format(summary.chain.fuel) }}</span></li>
+        <li class="gas-c">MusicChain Gas Δ: <span class="gas-c-span">{{ '%.10f'|format(summary.chain.gas) }}</span></li>
+    </ul>
+</div>
+<br>
+{% else %}
+<p class="p-c-green">No {{ action_label|lower }} interactions recorded for this track yet.</p>
+{% endif %}
+
+{% if entries %}
+<table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass-Analytics" width="85%;">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="tinteraction_detail_shar.ix_id">{{ _('tinteraction_detail_shar.ix_id') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.timestamp">{{ _('tinteraction_detail_shar.timestamp') }}</span></th>
+            <th class="td-c-yellow">{{ summary.quantity_label }}</th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.your_mccc">{{ _('tinteraction_detail_shar.your_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.your_fuel">{{ _('tinteraction_detail_shar.your_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.your_gas">{{ _('tinteraction_detail_shar.your_gas') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.creator_mccc">{{ _('tinteraction_detail_shar.creator_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.creator_fuel">{{ _('tinteraction_detail_shar.creator_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.creator_gas">{{ _('tinteraction_detail_shar.creator_gas') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.musicchain_mccc">{{ _('tinteraction_detail_shar.musicchain_mccc') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.musicchain_fuel">{{ _('tinteraction_detail_shar.musicchain_fuel') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="tinteraction_detail_shar.musicchain_gas">{{ _('tinteraction_detail_shar.musicchain_gas') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in entries %}
+        <tr id="track-row-{{ loop.index }}" class="ix-id-row searchable-row"
+            data-ts="{{ entry.timestamp.timestamp()|int if entry.timestamp and entry.timestamp is not string else 0 }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-green">{{ entry.timestamp }}</td>
+            <td class="td-c-yellow">{{ entry.quantity if entry.quantity is not none else '—' }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.listener.mccc) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.listener.fuel) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.listener.gas) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.creator.mccc) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.creator.fuel) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.creator.gas) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.chain.mccc) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.chain.fuel) }}</td>
+            <td class="td-c-cyan">{{ '%.10f'|format(entry.chain.gas) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}

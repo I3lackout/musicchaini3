@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}track_comments{% endblock %}
+
+{% block content %}
+
+{% if tracks_data %}
+<ul>
+  {% for user_id, user_tracks in tracks_data.items() %}
+    <h2>User ID: {{ user_id }}</h2>
+    <ul>
+      {% for track in user_tracks %}
+        <li>{{ track.artist }} - {{ track.title }}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No tracks available.</p>
+{% endif %}
+{% endblock %}
+
+<h1>{{ title }}</h1>
+    {% if user %}
+    <p>Welcome, {{ user.username }}!</p>
+    {% endif %}
+    <div id="track-list">
+        <ul>
+            {% for track in tracks_data %}
+            <li>
+                <audio controls>
+                    <source src="{{ url_for('static', filename=track.audio_filename) }}">
+                    Your browser does not support the audio element.
+                </audio>
+                <p>Title: {{ track.title }}</p>
+                <p>Creator: {{ track.artist }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+{% block sidebar_content %}
+<div id="Profile-Navigation-S">
+    <a href="{{ url_for('profilesettings') }}" class="Profile-Link-S">Profilesettings</a>
+</div>
+{% endblock %}

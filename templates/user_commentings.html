@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user_commentings{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<nav id="SecondaryNavigation2">
+    <div id="AnalyticsProfile-Buttons">
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('start', username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Analytics" alt="Analytics" title="Analytics" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/AnalyticsUserInterarctions.png') }}" class="Analytics-TInteractions" alt="Track Interactions" title="Track Interactions" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/analyticsUploadedTracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+        <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Analytics-PInteractions" alt="Profile Interactions" title="Profile Interactions" width="30px" height="25px">
+        </a>
+    </div>
+</nav>
+
+<div id="Profile-Navigation3">
+    <a href="{{ url_for('user_track_listenings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.listenings">{{ _('user_commentings.listenings') }}</span></a>
+    <a href="{{ url_for('user_track_likenings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.likenings">{{ _('user_commentings.likenings') }}</span></a>
+    <a href="{{ url_for('user_track_boostings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.boostings">{{ _('user_commentings.boostings') }}</span></a>
+    <a href="{{ url_for('user_track_followings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.followings">{{ _('user_commentings.followings') }}</span></a>
+    <a href="{{ url_for('user_track_downloadings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.downloadings">{{ _('user_commentings.downloadings') }}</span></a>
+    <a href="{{ url_for('user_track_commentings', username=user.username, track_id=track.id) }}" class="Profile3-Link" id="Nav2-Space2"><span data-i18n="user_commentings.commentings">{{ _('user_commentings.commentings') }}</span></a>
+</div>
+<br>
+
+<h1>{{ title }}</h1>
+<br>
+
+<h3 class="mccc-c"><span data-i18n="user_commentings.total_rewards_for_entire_track_commentings">{{ _('user_commentings.total_rewards_for_entire_track_commentings') }}</span></h3>
+<ul id="Desktop" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Followers⛽</span> {{ '%.13f' | format(rewards.listener.fuel) }}  FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Followers🛢️</span> +{{ '%.13f' | format(rewards.listener.gas) }}  GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="user_commentings.followers">{{ _('user_commentings.followers') }}</span></span> {{ '%.13f' | format(rewards.listener.mccc) }}  McCC</li>
+
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator⛽</span> +{{ '%.13f' | format(rewards.creator.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator🛢️</span> {{ '%.13f' | format(rewards.creator.gas) }} GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator💎</span> +{{ '%.13f' | format(rewards.creator.mccc) }} McCC</li>
+
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽</span> +{{ '%.13f' | format(rewards.musicchain.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️</span> +{{ '%.13f' | format(rewards.musicchain.gas) }} GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="user_commentings.musicchain">{{ _('user_commentings.musicchain') }}</span></span> +{{ '%.13f' | format(rewards.musicchain.mccc) }} McCC</li>
+</ul>
+
+<ul id="Mobile" class="style-m">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Followers⛽</span> {{ '%.13f' | format(rewards.listener.fuel) }}  FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Followers🛢️</span> +{{ '%.13f' | format(rewards.listener.gas) }}  GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="user_commentings.followers">{{ _('user_commentings.followers') }}</span></span> {{ '%.13f' | format(rewards.listener.mccc) }}  McCC</li>
+
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Creator⛽</span> +{{ '%.13f' | format(rewards.creator.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Creator🛢️</span> {{ '%.13f' | format(rewards.creator.gas) }} GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Creator💎</span> +{{ '%.13f' | format(rewards.creator.mccc) }} McCC</li>
+
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽</span> +{{ '%.13f' | format(rewards.musicchain.fuel) }} FUEL</li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️</span> +{{ '%.13f' | format(rewards.musicchain.gas) }} GAS</li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined"><span data-i18n="user_commentings.musicchain">{{ _('user_commentings.musicchain') }}</span></span> +{{ '%.13f' | format(rewards.musicchain.mccc) }} McCC</li>
+</ul>
+
+<br>
+
+{% if commentings_tracks %}
+<table border="2" cellspacing="5" cellpadding="5" class="table-container">
+    <thead>
+        <tr>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.comment_id">{{ _('user_commentings.comment_id') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.activist">{{ _('user_commentings.activist') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.activist_balance">{{ _('user_commentings.activist_balance') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.comment_count">{{ _('user_commentings.comment_count') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.comment">{{ _('user_commentings.comment') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.comment_time">{{ _('user_commentings.comment_time') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.creator">{{ _('user_commentings.creator') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.creator_balance">{{ _('user_commentings.creator_balance') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.track_title">{{ _('user_commentings.track_title') }}</span></th>
+            <th class="td-c-yellow"><span data-i18n="user_commentings.genre">{{ _('user_commentings.genre') }}</span></th>
+        </tr>
+    </thead>
+    <tbody class="centered">
+        {% for comment in commentings_tracks %}
+        <tr>
+            <td class="td-c-fuel"><span class="fuel-c underlined">{{ loop.index }}</span></td>
+            <td class="td-c-fuel">
+                <a href="{{ url_for('user', username=comment.commenter_username) }}" class="fuel-c underlined">
+                    {{ comment.commenter_username }}
+                </a>{{ render_user_badges(comment.commenter_username) }}
+            </td>
+            <td class="b-c-cyan">
+                <span class="mccc-c underlined">💎+{{ "%.10f"|format(comment.user_mccc_balance) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️+{{ "%.10f"|format(comment.user_gas_balance) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽{{ "%.10f"|format(comment.user_fuel_balance) }} FUEL 🤑</span>
+            </td>
+            <td class="b-c-green"><span class="p-c-green underlined">💬 {{ comment.comment_count }} 💬</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">📆 {{ comment.comment }} 📆</span></td>
+            <td class="b-c-green"><span class="p-c-green underlined">📆 {{ comment.comment_time }} 📆</span></td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('user', username=comment.artistname) }}" class="gas-c underlined">
+                    {{ comment.artistname }}
+                </a>{{ render_user_badges(comment.artistname) }}
+            </td>
+            <td class="b-c-cyan">
+                <span class="mccc-c underlined">💎+{{ "%.10f"|format(comment.artist_mccc_balance) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ "%.10f"|format(comment.artist_gas_balance) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽+{{ "%.10f"|format(comment.artist_fuel_balance) }} FUEL</span>
+            </td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('track', track_id=comment.track_id, track_title=comment.track_title|urlencode) }}" class="gas-c underlined">
+                    {{ comment.track_title }}
+                </a>
+            </td>
+            <td class="p-c-yellow"><span class="p-c-yellow underlined">{{ comment.track_genre }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><span data-i18n="user_commentings.no_comments_found_for_this_track">{{ _('user_commentings.no_comments_found_for_this_track') }}</span></p>
+{% endif %}
+
+{% endblock %}

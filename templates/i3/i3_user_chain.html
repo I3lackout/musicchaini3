@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}i3_user_chain{% endblock %}
+
+{% block title %}{{ user.username }}'s i3 Chain{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container mt-4">
+    {% set chain_nav_active = 'i3_identity' %}
+    {% set chain_nav_user = user %}
+    {% include 'partials/chain_explorer_nav.html' %}
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1>🔗 {{ user.username }}'s i3 Chain</h1>
+        <a href="{{ url_for('i3.i3_users_directory') }}" class="btn btn-secondary"><span data-i18n="i3_user_chain.back_to_directory">{{ _('i3_user_chain.back_to_directory') }}</span></a>
+    </div>
+    
+    <!-- Profile Summary -->
+    {% if profile %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title"><span data-i18n="i3_user_chain.card_title">{{ _('i3_user_chain.card_title') }}</span></h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <strong><span data-i18n="i3_user_chain.role">{{ _('i3_user_chain.role') }}</span></strong> {{ profile.primary_role }}
+                </div>
+                <div class="col-md-3">
+                    <strong><span data-i18n="i3_user_chain.state">{{ _('i3_user_chain.state') }}</span></strong> 
+                    <span class="badge 
+                        {% if profile.state == 'active' %}bg-success
+                        {% elif profile.state == 'blackout' %}bg-danger
+                        {% elif profile.state == 'probation' %}bg-warning
+                        {% elif profile.state == 'verified' %}bg-primary
+                        {% endif %}">
+                        {{ profile.state }}
+                    </span>
+                </div>
+                <div class="col-md-3">
+                    <strong><span data-i18n="i3_user_chain.trust_score">{{ _('i3_user_chain.trust_score') }}</span></strong> {{ "%.2f"|format(profile.trust_score) }}/10.0
+                </div>
+                <div class="col-md-3">
+                    <strong><span data-i18n="i3_user_chain.i3_code">{{ _('i3_user_chain.i3_code') }}</span></strong> {{ profile.i3_code }}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning mb-4">This user does not have an i3 profile yet.</div>
+    {% endif %}
+    
+    <!-- Blockchain View -->
+    <h3 class="mb-3"><span data-i18n="i3_user_chain.blockchain_events">{{ _('i3_user_chain.blockchain_events') }}</span></h3>
+    <div class="i3-blockchain">
+        {% for block in chain_blocks %}
+        <div class="i3-block" data-event-type="{{ block.event_type }}">
+            <div class="i3-block-header">
+                <span class="i3-block-id">#{{ block.id }}</span>
+                <span class="i3-block-type">{{ block.event_type|replace('_', ' ')|title }}</span>
+                <span class="i3-block-time">{{ block.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+            </div>
+            <div class="i3-block-content">
+                {% if block.old_value %}
+                <div class="i3-block-change">
+                    <span class="label"><span data-i18n="i3_user_chain.old">{{ _('i3_user_chain.old') }}</span></span>
+                    <code>{{ block.old_value|tojson }}</code>
+                </div>
+                {% endif %}
+                {% if block.new_value %}
+                <div class="i3-block-change">
+                    <span class="label"><span data-i18n="i3_user_chain.new">{{ _('i3_user_chain.new') }}</span></span>
+                    <code>{{ block.new_value|tojson }}</code>
+                </div>
+                {% endif %}
+                {% if block.reason %}
+                <div class="i3-block-reason">
+                    <span class="label"><span data-i18n="i3_user_chain.reason">{{ _('i3_user_chain.reason') }}</span></span>
+                    {{ block.reason }}
+                </div>
+                {% endif %}
+            </div>
+            <div class="i3-block-footer">
+                <span class="i3-block-hash">Hash: {{ block.hash[:16] }}...</span>
+                {% if block.previous_hash %}
+                <span class="i3-block-prev">Prev: {{ block.previous_hash[:16] }}...</span>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">No blockchain events found for this user.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.i3-blockchain {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.i3-block {
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    margin-left: 20px;
+}
+
+.i3-block::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background: #ddd;
+}
+
+.i3-block::after {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #007bff;
+    transform: translateY(-50%);
+}
+
+.i3-block:first-child::before {
+    display: none;
+}
+
+.i3-block[data-event-type="role_change"] {
+    border-color: #6f42c1;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f3e5f5 100%);
+}
+
+.i3-block[data-event-type="role_change"]::after {
+    background: #6f42c1;
+}
+
+.i3-block[data-event-type="state_change"] {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+}
+
+.i3-block[data-event-type="state_change"]::after {
+    background: #28a745;
+}
+
+.i3-block[data-event-type="trust_update"] {
+    border-color: #ffc107;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff8e1 100%);
+}
+
+.i3-block[data-event-type="trust_update"]::after {
+    background: #ffc107;
+}
+
+.i3-block[data-event-type="permission_update"] {
+    border-color: #17a2b8;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e0f7fa 100%);
+}
+
+.i3-block[data-event-type="permission_update"]::after {
+    background: #17a2b8;
+}
+
+.i3-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.i3-block-id {
+    font-weight: bold;
+    color: #666;
+}
+
+.i3-block-type {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #e9ecef;
+}
+
+.i3-block-time {
+    color: #888;
+    font-size: 0.9em;
+}
+
+.i3-block-content {
+    margin: 10px 0;
+}
+
+.i3-block-change {
+    margin: 5px 0;
+}
+
+.i3-block-change .label {
+    font-weight: bold;
+    color: #555;
+    margin-right: 8px;
+}
+
+.i3-block-change code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.i3-block-reason {
+    margin-top: 10px;
+    padding: 8px;
+    background: #fff3cd;
+    border-radius: 4px;
+    font-style: italic;
+}
+
+.i3-block-reason .label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.i3-block-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    font-size: 0.8em;
+    color: #999;
+    display: flex;
+    gap: 15px;
+}
+</style>
+{% endblock %}

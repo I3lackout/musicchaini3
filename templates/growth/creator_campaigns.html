@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Creator Campaigns & Spotlights | musicchaini3{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<style>
+  .cc-shell { max-width: 1020px; margin: 24px auto; padding: 0 16px; color: #f1f5f9; }
+  .cc-card {
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px; padding: 20px; margin-bottom: 18px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cc-shell">
+  <div class="cc-card">
+    <h1 style="margin-top: 0;">Creator Spotlights & Newcomer Challenges</h1>
+    <p style="color: #cbd5e1;">Join community discovery actions and spotlight cohorts with your published playable track.</p>
+  </div>
+
+  {% for c in campaigns %}
+    <div class="cc-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0; font-size: 1.25rem; color: #38bdf8;">{{ c.title }}</h2>
+        <span style="font-size: 0.82rem; color: #34d399;">{{ c.campaign_kind }} · {{ c.entry_count }} joined</span>
+      </div>
+      <p style="color: #cbd5e1;">{{ c.description }}</p>
+
+      {% if current_user.is_authenticated %}
+        {% if c.joined %}
+          <span style="color: #34d399; font-weight: 700;">Entered in this campaign</span>
+        {% else %}
+          <form method="POST" action="{{ url_for('growth.join_campaign', campaign_id=c.id) }}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if user_tracks %}
+              <select name="track_id" style="padding: 8px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc;">
+                <option value="">Optional: Link published track</option>
+                {% for t in user_tracks %}
+                  <option value="{{ t.id }}">{{ t.title }}</option>
+                {% endfor %}
+              </select>
+            {% endif %}
+            <input name="note" placeholder="Optional creator note..." style="flex: 1; min-width: 180px; padding: 8px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc;">
+            <button type="submit" style="background: #10b981; color: #04131c; font-weight: 700; border: 0; padding: 9px 16px; border-radius: 8px; cursor: pointer;">Join Campaign</button>
+          </form>
+        {% endif %}
+      {% else %}
+        <a href="/signup?role=creator" style="color: #38bdf8;">Sign up as a creator to join</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

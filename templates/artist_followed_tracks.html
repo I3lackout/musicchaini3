@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creator Followed Tracks</title>
+</head>
+<body>
+    <h1>Tracks Followed by Others</h1>
+    <ul>
+        {% for track in tracks %}
+            <li>{{ track.title }} by {{ track.artist }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_session_main{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('live_session_discovery_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_session.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Discovery" title="Live-Session-Discovery" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Create" title="Live-Session-Create" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_active_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_active.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Active" title="Live-Session-Active" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_manage_new') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/live_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Live-Session-Manage" title="Live-Session-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('live_session_settings_new') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/live-stream.png') }}" class="Upload-ProfilePicture"
+                 alt="Live-Session-Settings" title="Live-Session-Settings" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2 class="mb-3"><span data-i18n="live_session_main.musicchain_live_sessions">{{ _('live_session_main.musicchain_live_sessions') }}</span></h2>
+  <div class="mb-4">
+    <br>
+    <label for="sessionsearchinput_class_search_container"></label>
+    <input type="text" id="sessionSearchInput" class="search-bar" placeholder="Search by title, artist, or genre...">
+    <button class="analytics-search-submit" onclick="searchSessions()"><span data-i18n="live_session_main.analytics_search_submit_onclick_searchsessions">{{ _('live_session_main.analytics_search_submit_onclick_searchsessions') }}</span></button>
+  </div>
+
+  <div class="row">
+    {% if live_sessions %}
+      {% for session in live_sessions %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card live-session-card">
+          <div class="card-header">
+            <h5 class="card-title">{{ session.title }}</h5>
+            <span class="badge {% if session.is_live %}badge-success{% else %}badge-secondary{% endif %}">
+              {% if session.is_live %}🔴 LIVE{% else %}⏸️ OFFLINE{% endif %}
+            </span>
+          </div>
+          <div class="card-body">
+            <p class="card-text">
+              <strong><span data-i18n="live_session_main.creator">{{ _('live_session_main.creator') }}</span></strong> {{ session.user.username }}<br>
+              <strong><span data-i18n="live_session_main.genre">{{ _('live_session_main.genre') }}</span></strong> {{ session.genre or 'N/A' }}<br>
+              <strong><span data-i18n="live_session_main.viewers">{{ _('live_session_main.viewers') }}</span></strong> {{ session.viewer_count or 0 }}<br>
+              <strong><span data-i18n="live_session_main.started">{{ _('live_session_main.started') }}</span></strong> {{ session.started_at.strftime('%Y-%m-%d %H:%M') if session.started_at else 'N/A' }}
+            </p>
+            {% if session.track %}
+            <p class="card-text">
+              <strong><span data-i18n="live_session_main.now_playing">{{ _('live_session_main.now_playing') }}</span></strong> {{ session.track.title }}
+            </p>
+            {% endif %}
+          </div>
+          <div class="card-footer">
+            <a href="{{ url_for('live_session_view', session_id=session.id) }}" class="btn btn-primary btn-sm">
+              {% if session.is_live %}Join Session{% else %}View Recording{% endif %}
+            </a>
+            {% if session.user_id == current_user.id %}
+            <a href="{{ url_for('live_session_manage', session_id=session.id) }}" class="btn btn-secondary btn-sm">
+              Manage
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          <h4><span data-i18n="live_session_main.no_live_sessions_found">{{ _('live_session_main.no_live_sessions_found') }}</span></h4>
+          <p><span data-i18n="live_session_main.be_the_first_to_start_a_live_session">{{ _('live_session_main.be_the_first_to_start_a_live_session') }}</span></p>
+          <a href="{{ url_for('live_session_create_new') }}" class="btn btn-success">
+            🎥 Start Live Session
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if pagination %}
+  <nav aria-label="Live sessions pagination">
+    <ul class="pagination justify-content-center">
+      {% if pagination.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('live_session', page=pagination.prev_num) }}"><span data-i18n="live_session_main.previous">{{ _('live_session_main.previous') }}</span></a>
+      </li>
+      {% endif %}
+      
+      {% for page_num in pagination.iter_pages() %}
+        {% if page_num %}
+          {% if page_num != pagination.page %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('live_session', page=page_num) }}">{{ page_num }}</a>
+          </li>
+          {% else %}
+          <li class="page-item active">
+            <span class="page-link">{{ page_num }}</span>
+          </li>
+          {% endif %}
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">...</span>
+        </li>
+        {% endif %}
+      {% endfor %}
+      
+      {% if pagination.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('live_session', page=pagination.next_num) }}"><span data-i18n="live_session_main.next">{{ _('live_session_main.next') }}</span></a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+
+<script>
+function searchSessions() {
+    const searchTerm = document.getElementById('sessionSearchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.live-session-card');
+    
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// Auto-refresh live sessions every 30 seconds
+setInterval(() => {
+    location.reload();
+}, 30000);
+</script>
+
+<style>
+.live-session-card {
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.live-session-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.search-container {
+    display: block;
+    width: 300px;
+    margin-bottom: 10px;
+    color: #007bff;
+    border: 2px solid #007bff;
+    background-color: #f8f9fa;
+    font-family: 'Courier New', monospace;
+    padding: 5px;
+}
+
+.search-bar {
+    width: 300px;
+    padding: 8px;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.analytics-search-submit {
+    background-color: #007bff;
+    color: white;
+    border: 2px solid #007bff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    margin-left: 10px;
+}
+
+.analytics-search-submit:hover {
+    background-color: #0056b3;
+}
+</style>
+
+{% endblock %}

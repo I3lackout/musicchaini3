@@ -1,0 +1,566 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}mci3-premium mci3-cyan page-trading-market{% endblock %}
+
+{% block mobile_page_css %}trading_market{% endblock %}
+
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124cyan1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script defer src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}?v=20261106a"></script>
+<script defer src="{{ url_for('static', filename='js/trading_market.js') }}?v=20261106a"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/charts.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<h1 id="Headline-Trading-Market">{{ title | default('MusicChain - ⚖️🏦 Trading-Market 🏦⚖️', true) }}</h1>
+<br>
+
+<div class="cash-border" id="font-size-24">
+        <h2>{{ current_user.username }}</h2>
+        <br>
+
+        <p class="mccc-c">
+            <strong class="underlined"><span data-i18n="trading_market.available_musicchain_coins">{{ _('trading_market.available_musicchain_coins') }}</span></strong> 
+            <span id="font-size-24">🤑💎 McCC's = <span class="underlined" id="font-size-24">'{{ current_user.mccc_balance }}'</span> 💎🤑</span>
+        </p>
+
+        <p class="fuel-c">
+            <strong class="underlined"><span data-i18n="trading_market.available_musicchain_fuel">{{ _('trading_market.available_musicchain_fuel') }}</span></strong> 
+            <span id="font-size-24">⛽ FUEL = <span class="underlined" id="font-size-24">'{{ current_user.fuel_balance }}'</span> ⛽</span>
+        </p>
+
+        <p class="gas-c">
+            <strong class="underlined"><span data-i18n="trading_market.available_musicchain_gas">{{ _('trading_market.available_musicchain_gas') }}</span></strong> 
+            <span id="font-size-24">🛢️ GAS = <span class="underlined" id="font-size-24">'{{ current_user.gas_balance }}'</span> 🛢️</span>
+        </p>
+
+        <p class="p-c-yellow">
+            <strong class="underlined"><span data-i18n="trading_market.available_profile_interactions">{{ _('trading_market.available_profile_interactions') }}</span></strong> 
+            <span id="font-size-24">💥⚡ PIA's = <span class="underlined" id="font-size-24">'{{ current_user.pinteraction_balance }}'</span> ⚡💥</span>
+        </p>
+
+        <p class="p-c-green">
+            <strong class="underlined"><span data-i18n="trading_market.available_track_interactions">{{ _('trading_market.available_track_interactions') }}</span></strong> 
+            <span id="font-size-24">💥📼 TIA's = <span class="underlined" id="font-size-24">'{{ current_user.tinteraction_balance }}'</span> 📼💥</span>
+        </p>
+
+        <p class="itc-c">
+            <strong class="underlined"><span data-i18n="trading_market.available_ithree_coins">{{ _('trading_market.available_ithree_coins') }}</span></strong> 
+            <span id="font-size-24">🎉🏆✨ ITC's = <span class="underlined" id="font-size-24">'{{ current_user.itc_balance | format_non_scientific }}'</span> ✨🏆🎉</span>
+        </p>
+    </div>
+<br>
+
+<h2><span data-i18n="trading_market.create_a_new_trade_offer">{{ _('trading_market.create_a_new_trade_offer') }}</span></h2>
+<br>
+<br><br>
+<h2 class="p-c-orange"><span data-i18n="trading_market.trading_analytics_dashboard">{{ _('trading_market.trading_analytics_dashboard') }}</span></h2>
+<br>
+<form method="POST" action="{{ url_for('trading_market') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="create_offer" />
+    
+    <label class="s_resource"><span data-i18n="trading_market.s_resource">{{ _('trading_market.s_resource') }}</span></label>
+    <select name="resource_from" class="s_resource" required>
+        <option value="" class="s_resource">{{ _('trading_market.select_resource') }}</option>
+        <option value="mccc" class="s_resource">{{ _('trading_market.mccc') }}</option>
+        <option value="fuel" class="s_resource">{{ _('trading_market.fuel') }}</option>
+        <option value="gas" class="s_resource">{{ _('trading_market.gas') }}</option>
+        <option value="pinteraction" class="s_resource">{{ _('trading_market.pia') }}</option>
+        <option value="tinteraction" class="s_resource">{{ _('trading_market.tia') }}</option>
+    </select>
+    <input class="s_resource" type="number" name="amount_from" step="0.01" min="0.01" required />
+
+    <label class="s_resource"><span data-i18n="trading_market.s_resource">{{ _('trading_market.s_resource') }}</span></label>
+    <select class="s_resource" name="resource_to" required>
+        <option value="" class="s_resource">{{ _('trading_market.select_resource') }}</option>
+        <option value="mccc" class="s_resource">{{ _('trading_market.mccc') }}</option>
+        <option value="fuel" class="s_resource">{{ _('trading_market.fuel') }}</option>
+        <option value="gas" class="s_resource">{{ _('trading_market.gas') }}</option>
+        <option value="pinteraction" class="s_resource">{{ _('trading_market.pia') }}</option>
+        <option value="tinteraction" class="s_resource">{{ _('trading_market.tia') }}</option>
+    </select>
+    <input class="s_resource" type="number" name="amount_to" step="0.01" min="0.01" required />
+
+    <button type="submit" class="styled-button"><span data-i18n="trading_market.create_offer">{{ _('trading_market.create_offer') }}</span></button>
+</form>
+<br>
+<br>
+<h2><span data-i18n="trading_market.your_open_trade_offers">{{ _('trading_market.your_open_trade_offers') }}</span></h2>
+<br>
+{% if own_offers %}
+    <div class="mci3-table-scroll">
+    <table id="trading_table" class="TradingClass" border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th class="td-c-yellow"><span data-i18n="trading_market.you_give">{{ _('trading_market.you_give') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="trading_market.you_want">{{ _('trading_market.you_want') }}</span></th>
+                <th class="td-c-green"><span data-i18n="trading_market.time">{{ _('trading_market.time') }}</span></th>
+                <th class="td-c-cyan">Expires</th>
+                <th class="td-c-itc"><span data-i18n="trading_market.action">{{ _('trading_market.action') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for offer in own_offers %}
+            <tr>
+                <td class="td-c-yellow">{{ offer.amount_from }} {{ offer.resource_from.upper() }}</td>
+                <td class="td-c-orange">{{ offer.amount_to }} {{ offer.resource_to.upper() }}</td>
+                <td class="td-c-green">{{ offer.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="td-c-cyan"><span class="mci3-cyan-pill">{{ offer.expiry_label | default('No expiry', true) }}</span></td>
+                <td class="td-c-itc">
+                    {% if offer.resource_from in ['pinteraction', 'tinteraction'] or offer.resource_to in ['pinteraction', 'tinteraction'] %}
+                    <button type="button" class="styled-button cancel-btn" onclick="showCancelConfirmation('{{ offer.id }}')"><span data-i18n="trading_market.cancel">{{ _('trading_market.cancel') }}</span></button>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('trading_market') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="cancel_offer" />
+                        <input type="hidden" name="offer_id" value="{{ offer.id }}" />
+                        <button type="submit" class="styled-button"><span data-i18n="trading_market.cancel">{{ _('trading_market.cancel') }}</span></button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% else %}
+    <p><span data-i18n="trading_market.you_have_no_open_trade_offers">{{ _('trading_market.you_have_no_open_trade_offers') }}</span></p>
+{% endif %}
+<br><br>
+<h2><span data-i18n="trading_market.open_trade_offers_from_other_users">{{ _('trading_market.open_trade_offers_from_other_users') }}</span></h2>
+<br>
+{% if open_offers %}
+    <div class="mci3-table-scroll">
+    <table id="open_trading_table" class="TradingClass" border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th class="td-c-red"><span data-i18n="trading_market.user">{{ _('trading_market.user') }}</span></th>
+                <th class="td-c-yellow"><span data-i18n="trading_market.gives">{{ _('trading_market.gives') }}</span></th>
+                <th class="td-c-orange"><span data-i18n="trading_market.wants">{{ _('trading_market.wants') }}</span></th>
+                <th class="td-c-green"><span data-i18n="trading_market.time">{{ _('trading_market.time') }}</span></th>
+                <th class="td-c-cyan">Expires</th>
+                <th class="td-c-itc"><span data-i18n="trading_market.action">{{ _('trading_market.action') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for offer in open_offers %}
+            <tr>
+                <td class="td-c-red">{{ offer.display_username if offer.display_username is defined else offer.user_from.username }}</td>
+                <td class="td-c-yellow">{{ offer.amount_from }} {{ offer.resource_from.upper() }}</td>
+                <td class="td-c-orange">{{ offer.amount_to }} {{ offer.resource_to.upper() }}</td>
+                <td class="td-c-green">{{ offer.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="td-c-cyan"><span class="mci3-cyan-pill">{{ offer.expiry_label | default('No expiry', true) }}</span></td>
+                <td class="td-c-itc">
+                    <form method="POST" action="{{ url_for('trading_market') }}">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="accept_offer" />
+                        <input type="hidden" name="offer_id" value="{{ offer.id }}" />
+                        <button type="submit" class="styled-button"><span data-i18n="trading_market.accept">{{ _('trading_market.accept') }}</span></button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% else %}
+    <p><span data-i18n="trading_market.no_open_trade_offers_currently_available">{{ _('trading_market.no_open_trade_offers_currently_available') }}</span></p>
+{% endif %}
+
+{% if expired_offers is defined and expired_offers %}
+<br><br>
+<h2>⏳ Recently Expired Offers (Auto-Refunded)</h2>
+<div class="mci3-table-scroll">
+    <table id="expired_trading_table" class="TradingClass" border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th class="td-c-yellow">Refunded</th>
+                <th class="td-c-orange">Requested</th>
+                <th class="td-c-green">Created</th>
+                <th class="td-c-cyan">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for offer in expired_offers %}
+            <tr>
+                <td class="td-c-yellow">{{ offer.amount_from }} {{ offer.resource_from.upper() }}</td>
+                <td class="td-c-orange">{{ offer.amount_to }} {{ offer.resource_to.upper() }}</td>
+                <td class="td-c-green">{{ offer.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="td-c-cyan"><span class="mci3-cyan-pill mci3-cyan-pill--dark">Expired · Refunded</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+<br>
+<br>
+<!-- Confirmation Modal for PIA/TIA Offer Cancellation -->
+<div id="cancelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle" hidden>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="cancelModalTitle"><span data-i18n="trading_market.confirm_trading_offer_cancellation">{{ _('trading_market.confirm_trading_offer_cancellation') }}</span></h3>
+            <button type="button" class="close" aria-label="Close" onclick="closeCancelModal(event)"><span data-i18n="trading_market.times">{{ _('trading_market.times') }}</span></button>
+        </div>
+        <div class="modal-body">
+            <p><strong><span data-i18n="trading_market.pia_tia_trading_offer_cancellation">{{ _('trading_market.pia_tia_trading_offer_cancellation') }}</span></strong></p>
+            <p><span data-i18n="trading_market.this_action_will_cancel_your_trading_offer_and">{{ _('trading_market.this_action_will_cancel_your_trading_offer_and') }}</span></p>
+            <ul>
+                <li>Refund <strong>98%</strong><span data-i18n="trading_market.of_your_offered_tokens_to_your_balance">{{ _('trading_market.of_your_offered_tokens_to_your_balance') }}</span></li>
+                <li>Burn <strong>2%</strong><span data-i18n="trading_market.as_a_cancellation_fee_to_musicchain">{{ _('trading_market.as_a_cancellation_fee_to_musicchain') }}</span></li>
+                <li>Create a permanent <span style="color: #3498db;"><span data-i18n="trading_market.action_block">{{ _('trading_market.action_block') }}</span></span><span data-i18n="trading_market.on_the_blockchain">{{ _('trading_market.on_the_blockchain') }}</span></li>
+                <li>This action is <strong><span data-i18n="trading_market.irreversible">{{ _('trading_market.irreversible') }}</span></strong></li>
+            </ul>
+            
+            <div class="confirmation-section">
+                <label for="confirmationText"><strong>Type confirmation text:</strong></label>
+                <input type="text" id="confirmationText" class="confirmation-input" placeholder="CANCEL_OFFER_[offer_id]" readonly>
+                <small class="help-text"><span data-i18n="trading_market.copy_and_paste_the_exact_text_above_to_confirm_cancellat">{{ _('trading_market.copy_and_paste_the_exact_text_above_to_confirm_cancellat') }}</span></small>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeCancelModal(event)"><span data-i18n="trading_market.cancel">{{ _('trading_market.cancel') }}</span></button>
+            <button type="button" class="btn-danger" onclick="confirmCancelOffer()"><span data-i18n="trading_market.confirm_cancellation">{{ _('trading_market.confirm_cancellation') }}</span></button>
+        </div>
+    </div>
+</div>
+
+<style>
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #2d1800 0%, #402000 100%);
+    border: 2px solid #ffcc00;
+    border-radius: 15px;
+    margin: 10% auto;
+    padding: 0;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+    animation: slideInUp 0.3s ease-out;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 13px 13px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.close {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.close:hover {
+    opacity: 0.7;
+}
+
+.modal-body {
+    padding: 25px;
+    color: #ffa500;
+}
+
+.modal-body ul {
+    margin: 15px 0;
+    padding-left: 20px;
+}
+
+.modal-body li {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.confirmation-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.confirmation-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ffcc00;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.5);
+    color: #ffcc00;
+    font-family: monospace;
+    font-size: 14px;
+    text-align: center;
+}
+
+.help-text {
+    color: #ffa500;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+
+.modal-footer {
+    padding: 20px;
+    text-align: right;
+    border-top: 1px solid rgba(255, 204, 0, 0.2);
+}
+
+.btn-secondary, .btn-danger {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background: #666;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #777;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+</style>
+
+<script>
+let currentOfferId = null;
+
+function showCancelConfirmation(offerId) {
+    currentOfferId = offerId;
+    const modal = document.getElementById('cancelModal');
+    const confirmationText = document.getElementById('confirmationText');
+    confirmationText.value = `CANCEL_OFFER_${offerId}`;
+    modal.hidden = false;
+}
+
+function closeCancelModal(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const modal = document.getElementById('cancelModal');
+    modal.hidden = true;
+    currentOfferId = null;
+}
+
+function confirmCancelOffer() {
+    if (!currentOfferId) return;
+    
+    const confirmationText = document.getElementById('confirmationText').value;
+    const expectedText = `CANCEL_OFFER_${currentOfferId}`;
+    
+    if (confirmationText !== expectedText) {
+        alert('Please type the exact confirmation text to proceed.');
+        return;
+    }
+    
+    // Create and submit form
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '{{ url_for("trading_market") }}';
+    
+    const csrfToken = document.createElement('input');
+    csrfToken.type = 'hidden';
+    csrfToken.name = 'csrf_token';
+    csrfToken.value = '{{ csrf_token() }}';
+    
+    const actionInput = document.createElement('input');
+    actionInput.type = 'hidden';
+    actionInput.name = 'action';
+    actionInput.value = 'cancel_offer';
+    
+    const offerIdInput = document.createElement('input');
+    offerIdInput.type = 'hidden';
+    offerIdInput.name = 'offer_id';
+    offerIdInput.value = currentOfferId;
+    
+    const confirmationInput = document.createElement('input');
+    confirmationInput.type = 'hidden';
+    confirmationInput.name = 'confirmation_text';
+    confirmationInput.value = confirmationText;
+    
+    form.appendChild(csrfToken);
+    form.appendChild(actionInput);
+    form.appendChild(offerIdInput);
+    form.appendChild(confirmationInput);
+    
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('cancelModal');
+    if (event.target == modal) {
+        closeCancelModal();
+    }
+}
+</script>
+<h2 class="p-c-general"><span data-i18n="trading_market.trade_history_recent">{{ _('trading_market.trade_history_recent') }}</span></h2>
+{% if trade_history %}
+    <table id="trading_table" class="TradingClass p-c-general" border="2" cellspacing="5" cellpadding="5">
+        <thead>
+            <tr>
+                <th id="b-wbt-c-fuel"><span data-i18n="trading_market.from_user">{{ _('trading_market.from_user') }}</span></th>
+                <th id="b-wbt-c-fuel"><span data-i18n="trading_market.gave">{{ _('trading_market.gave') }}</span></th>
+                <th id="b-wbt-c-gas"><span data-i18n="trading_market.to_user">{{ _('trading_market.to_user') }}</span></th>
+                <th id="b-wbt-c-gas"><span data-i18n="trading_market.received">{{ _('trading_market.received') }}</span></th>
+                <th id="b-wbt-c-boost">Δ Signed</th>
+                <th id="b-wbt-c-boost"><span data-i18n="trading_market.time">{{ _('trading_market.time') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for trade in trade_history %}
+            <tr>
+                <td id="b-wbt-c-fuel">{{ trade.from_display_username if trade.from_display_username is defined else trade.user_from.username }}</td>
+                <td id="b-wbt-c-fuel">{{ trade.amount_from }} {{ trade.resource_from|upper }} {{ resource_emoji(trade.resource_from) }}</td>
+                <td id="b-wbt-c-gas">{{ trade.to_display_username if trade.to_display_username is defined else trade.user_to.username }}</td>
+                <td id="b-wbt-c-gas">{{ trade.amount_to }} {{ trade.resource_to|upper }} {{ resource_emoji(trade.resource_to) }}</td>
+                <td id="b-wbt-c-boost">{{ trade.delta_summary|default('', true) }}</td>
+                <td id="b-wbt-c-boost">{{ trade.traded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p><span data-i18n="trading_market.no_trades_have_been_made_yet">{{ _('trading_market.no_trades_have_been_made_yet') }}</span></p>
+{% endif %}
+<br>
+{% set trade_analytics = trade_analytics|default({
+  'resource_labels': [],
+  'gave_volume': {},
+  'received_volume': {},
+  'gave_counts': {},
+  'received_counts': {},
+  'user_totals': {},
+  'efficiency_trades': [],
+  'parity_note': '1 McCC = 3 FUEL = 12 GAS (100% = parity)',
+  'avg_efficiency_pct': none
+}) %}
+<br>
+<br>
+<div class="container my-5">
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <div class="chart-wrapper">
+        <h3 class="p-c-orange"><span data-i18n="trading_market.resource_volume_gave_vs_received">{{ _('trading_market.resource_volume_gave_vs_received') }}</span></h3>
+        
+            <div id="Chart-Size">
+                <canvas id="tradeVolumeChart"></canvas>
+            </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="chart-wrapper">
+        <h3 class="p-c-orange"><span data-i18n="trading_market.trades_by_resource_type">{{ _('trading_market.trades_by_resource_type') }}</span></h3>
+        
+            <div id="Chart-Size">
+                <canvas id="tradeCountChart"></canvas>
+            </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="chart-wrapper">
+        <h3 class="p-c-orange"><span data-i18n="trading_market.trade_efficiency_vs_mccc_parity">{{ _('trading_market.trade_efficiency_vs_mccc_parity') }}</span></h3>
+        <p class="p-c-general" style="font-size: 0.9rem; margin-bottom: 0.5rem;">
+          {{ trade_analytics.parity_note }}
+          {% if trade_analytics.avg_efficiency_pct is not none %}
+            — avg {{ trade_analytics.avg_efficiency_pct }}%
+            {% if trade_analytics.avg_efficiency_pct > 100 %}
+              (offer creators received above parity)
+            {% elif trade_analytics.avg_efficiency_pct < 100 %}
+              (offer creators received below parity)
+            {% else %}
+              (at parity)
+            {% endif %}
+          {% endif %}
+        </p>
+            <div id="Chart-Size">
+                <canvas id="tradeEfficiencyChart"></canvas>
+            </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="chart-wrapper">
+        <h3 class="p-c-orange"><span data-i18n="trading_market.mccc_equivalent_flow_mccc_fuel_gas">{{ _('trading_market.mccc_equivalent_flow_mccc_fuel_gas') }}</span></h3>
+        
+            <div id="Chart-Size">
+                <canvas id="tradeEquivChart"></canvas>
+            </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="chart-wrapper">
+        <h3 class="p-c-orange"><span data-i18n="trading_market.user_participation_recent">{{ _('trading_market.user_participation_recent') }}</span></h3>
+            <div id="Chart-Size">
+                <canvas id="tradeUserChart"></canvas>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="trade-data"
+     data-labels="{{ trade_analytics.resource_labels|tojson|forceescape }}"
+     data-gave-volume="{{ trade_analytics.gave_volume|tojson|forceescape }}"
+     data-received-volume="{{ trade_analytics.received_volume|tojson|forceescape }}"
+     data-gave-count="{{ trade_analytics.gave_counts|tojson|forceescape }}"
+     data-received-count="{{ trade_analytics.received_counts|tojson|forceescape }}"
+     data-users="{{ trade_analytics.user_totals|tojson|forceescape }}"
+     data-efficiency="{{ trade_analytics.efficiency_trades|tojson|forceescape }}">
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+
+document.addEventListener('DOMContentLoaded', function () {
+    const backgroundImageInput = document.getElementById('background_image');
+    const videoInput = document.getElementById('video');
+
+    backgroundImageInput.addEventListener('change', function () {
+        if (backgroundImageInput.files.length > 0) {
+            videoInput.disabled = true;
+        } else {
+            videoInput.disabled = false;
+        }
+    });
+
+    videoInput.addEventListener('change', function () {
+        if (videoInput.files.length > 0) {
+            backgroundImageInput.disabled = true;
+        } else {
+            backgroundImageInput.disabled = false;
+        }
+    });
+});
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const audioInput = document.getElementById('audio');
+        const videoInput = document.getElementById('video');
+    
+        function toggleInputs() {
+            // If a video file is selected, disable the audio input
+            if (videoInput.files.length > 0) {
+                audioInput.disabled = true;
+            } 
+            // If an audio file is selected, disable the video input
+            else if (audioInput.files.length > 0) {
+                videoInput.disabled = true;
+            } 
+            // If neither is selected, allow both inputs
+            else {
+                audioInput.disabled = false;
+                videoInput.disabled = false;
+            }
+        }
+    
+        // Event listeners to trigger the function when either input changes
+        audioInput.addEventListener('change', toggleInputs);
+        videoInput.addEventListener('change', toggleInputs);
+    
+        // Initialize on page load
+        toggleInputs();
+    });
+
+    document.getElementById('audio').addEventListener('change', function() {
+        const file = this.files[0];
+        if (file.size > 100 * 1024 * 1024) {  // 100MB limit
+            alert('File size is too large. Please select a smaller file.');
+            this.value = '';  // Reset file input
+        }
+    });
+
+document.getElementById('mediaImportForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = document.getElementById('mediaImportUrl').value;
+  const status = document.getElementById('mediaImportStatus');
+
+  status.textContent = "🔄 Fetching and converting...";
+
+  const response = await fetch(window.location.href, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+    body: JSON.stringify({ media_url: url }),
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    status.textContent = `✅ ${data.message}`;
+  } else {
+    status.textContent = `⚠️ ${data.error || 'Unexpected error'}`;
+  }
+});

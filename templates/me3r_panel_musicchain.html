@@ -1,0 +1,47 @@
+<section id="panel-musicchain" data-me3r-panel class="admin-section">
+  <h2><span data-i18n="me3r_panel_musicchain.musicchain_exchange_desk">{{ _('me3r_panel_musicchain.musicchain_exchange_desk') }}</span></h2>
+  <p>Linked Identity: <strong>{{ musicchain_user.username if musicchain_user else "—" }} (User ID 1)</strong></p>
+  <div class="admin-grid">
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_musicchain.current_balances">{{ _('me3r_panel_musicchain.current_balances') }}</span></strong>
+      <p>ITC: {{ musicchain.balances.itc }}</p>
+      <p>McCC: {{ musicchain.balances.mccc }}</p>
+      <p>FUEL: {{ musicchain.balances.fuel }}</p>
+      <p>GAS: {{ musicchain.balances.gas }}</p>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_musicchain.passive_generation">{{ _('me3r_panel_musicchain.passive_generation') }}</span></strong>
+      <p>ITC: {{ musicchain.generation.itc }}</p>
+      <p>McCC: {{ musicchain.generation.mccc }}</p>
+      <p>FUEL: {{ musicchain.generation.fuel }}</p>
+      <p>GAS: {{ musicchain.generation.gas }}</p>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_musicchain.burned_to_date">{{ _('me3r_panel_musicchain.burned_to_date') }}</span></strong>
+      <p>Total: {{ musicchain.burned.total }}</p>
+      <p>McCC: {{ musicchain.burned.mccc }}</p>
+      <p>FUEL: {{ musicchain.burned.fuel }}</p>
+      <p>GAS: {{ musicchain.burned.gas }}</p>
+    </div>
+  </div>
+  <div class="musicchain-action">
+    <p><span data-i18n="me3r_panel_musicchain.transfers_are_now_handled_through_the_ix3_bridge_trade_c">{{ _('me3r_panel_musicchain.transfers_are_now_handled_through_the_ix3_bridge_trade_c') }}</span></p>
+    <a href="{{ url_for('ix3_bp.musicchain_trade') }}" class="musicchain-action__link"><span data-i18n="me3r_panel_musicchain.launch_musicchain_trade_console">{{ _('me3r_panel_musicchain.launch_musicchain_trade_console') }}</span></a>
+  </div>
+
+  <div>
+    <h3><span data-i18n="me3r_panel_musicchain.recent_trade_history">{{ _('me3r_panel_musicchain.recent_trade_history') }}</span></h3>
+    <ul class="recent-trades">
+      {% for trade in recent_trades %}
+        <li>
+          {{ trade.traded_at.strftime('%Y-%m-%d %H:%M') }} &mdash;
+          {{ trade.user_from.username if trade.user_from else trade.user_from_id }}
+          → {{ trade.user_to.username if trade.user_to else trade.user_to_id }} :
+          {{ trade.amount_from }} {{ trade.resource_from }} ({{ trade.amount_to }} {{ trade.resource_to }})
+        </li>
+      {% else %}
+        <li><span data-i18n="me3r_panel_musicchain.no_trades_yet">{{ _('me3r_panel_musicchain.no_trades_yet') }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

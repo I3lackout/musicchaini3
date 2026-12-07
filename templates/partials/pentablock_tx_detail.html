@@ -1,0 +1,22 @@
+{# Standardized pentablock transaction row — expects `tx` and optional `block_type` #}
+{% set d = pentablock_tx_display(tx, block_type|default(none)) %}
+<li class="li-block-3 pentablock-tx-detail">
+    <strong>{{ d.tx_type }}</strong>
+    from {{ d.from_display }}
+    to {{ d.to_display }}
+    — {{ d.amount_display }}
+    {% for line in d.context_lines %}
+    <br>{{ line.emoji }}{% if line.label %} <strong>{{ line.label }}:</strong>{% endif %} {{ line.value }}
+    {% endfor %}
+    {% for line in d.resource_lines %}
+    <br>{{ line.emoji }} <strong>{{ line.label }}:</strong> {{ line.value }}
+    {% endfor %}
+    {% for line in d.summary_lines %}
+    <br>{{ line.emoji }} <strong>{{ line.label }}:</strong> {{ line.value }}
+    {% endfor %}
+    {% if not d.handled and d.raw_data %}
+    <br>📎 Data: {{ d.raw_data }}
+    {% elif not d.handled and tx.data %}
+    <br>📎 Data: {{ tx.data }}
+    {% endif %}
+</li>

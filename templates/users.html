@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}users{% endblock %}
+
+<h1>User List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Registered At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.signed_up_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>

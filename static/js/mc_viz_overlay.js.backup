@@ -1,0 +1,228 @@
+// mc_viz_overlay.js
+(() => {
+  const overlay = document.getElementById("mc-viz-overlay");
+  const panel   = overlay?.querySelector(".mc-viz-panel");
+  const canvas  = document.getElementById("mc-viz-canvas");
+  const closeBtn= document.getElementById("mc-viz-close");
+  const sideBtn = document.getElementById("mc-viz-side");
+  const modeBtn = document.getElementById("mc-viz-mode");
+  const sub     = document.getElementById("mc-viz-sub");
+
+  if (!overlay || !panel || !canvas) return;
+
+  const ctx2d = canvas.getContext("2d", { alpha: true });
+  let rafId = null;
+  let mode = "bars"; // bars | lines
+
+  // We will consume the same freq array as the cube visualizer.
+  // Expect: window.MCVisualizer has analyser + freq buffer in closure.
+  // If you used my earlier code, we can add one tiny "tap" method:
+  // MCVisualizer._getAnalyserState() -> { analyser, freqArray }
+  function getAnalyserState() {
+    // If you implement this in your MCVisualizer, use it:
+    if (window.MCVisualizer?._getAnalyserState) return window.MCVisualizer._getAnalyserState();
+
+    // Fallback: if not available, we can't draw—so show hint.
+    return null;
+  }
+
+  function resizeCanvasToCSSPixels() {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width  * dpr));
+    const h = Math.max(1, Math.floor(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  function draw() {
+    const st = getAnalyserState();
+    resizeCanvasToCSSPixels();
+
+    const W = canvas.width, H = canvas.height;
+    ctx2d.clearRect(0, 0, W, H);
+
+    // Background scanlines / fog
+    ctx2d.globalAlpha = 0.10;
+    for (let y = 0; y < H; y += Math.max(2, Math.floor(H / 80))) {
+      ctx2d.fillRect(0, y, W, 1);
+    }
+    ctx2d.globalAlpha = 1;
+
+    if (!st?.analyser || !st?.freq) {
+      // no analyser hooked yet
+      ctx2d.globalAlpha = 0.85;
+      ctx2d.font = `${Math.floor(H/22)}px system-ui, -apple-system, Segoe UI, Roboto`;
+      ctx2d.fillStyle = "rgba(255,255,255,0.6)";
+      ctx2d.fillText("Play a track to visualize.", Math.floor(W*0.08), Math.floor(H*0.12));
+      ctx2d.globalAlpha = 1;
+      rafId = requestAnimationFrame(draw);
+      return;
+    }
+
+    st.analyser.getByteFrequencyData(st.freq);
+
+    // Bass on top → highs on bottom means: map low bins to small y.
+    const bins = st.freq.length;
+    const padX = Math.floor(W * 0.06);
+    const padY = Math.floor(H * 0.06);
+    const usableW = W - padX*2;
+    const usableH = H - padY*2;
+
+    // Smoothing: we can "compress" bins so it looks massive
+    const rows = Math.min(bins, 220); // vertical resolution
+    const rowH = usableH / rows;
+
+    // A brutal "spectrum wall": each row is a horizontal bar length based on magnitude
+    for (let r = 0; r < rows; r++) {
+      const t = r / (rows - 1); // 0 top, 1 bottom
+      const bin = Math.floor(t * (bins - 1));
+      const v01 = st.freq[bin] / 255;
+
+      // psycho-ish weighting so bass punches harder visually
+      const weight = 1.2 - t * 0.65; // bass boost
+      const strength = Math.min(1, v01 * weight);
+
+      const y = padY + r * rowH;
+      const barLen = Math.floor(usableW * Math.pow(strength, 0.85));
+
+      // Color gradient from bass (orange) to highs (blue)
+      const hue = 30 - (t * 180); // orange to blue
+      const sat = 70 + (strength * 30);
+      const light = 40 + (strength * 30);
+      
+      // draw layered bar (glow)
+      ctx2d.globalAlpha = 0.22 + strength * 0.55;
+      ctx2d.fillStyle = `hsl(${hue}, ${sat}%, ${light}%)`;
+      ctx2d.fillRect(padX, y, barLen, Math.max(1, rowH * 0.78));
+
+      // "peak" dot
+      ctx2d.globalAlpha = 0.55 + strength * 0.40;
+      ctx2d.fillStyle = `hsl(${hue}, ${sat}%, ${light + 20}%)`;
+      ctx2d.fillRect(padX + barLen - 2, y, 4, Math.max(1, rowH * 0.78));
+    }
+
+    // Optional: lines mode (spectrum contour)
+    if (mode === "lines") {
+      ctx2d.globalAlpha = 0.85;
+      ctx2d.strokeStyle = "rgba(0,229,255,0.8)";
+      ctx2d.lineWidth = 2;
+      ctx2d.beginPath();
+      for (let r = 0; r < rows; r++) {
+        const t = r / (rows - 1);
+        const bin = Math.floor(t * (bins - 1));
+        const v01 = st.freq[bin] / 255;
+        const x = padX + usableW * Math.pow(v01, 0.85);
+        const y = padY + r * rowH;
+        if (r === 0) ctx2d.moveTo(x, y);
+        else ctx2d.lineTo(x, y);
+      }
+      ctx2d.stroke();
+      ctx2d.globalAlpha = 1;
+    }
+
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function open() {
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    // Kick draw loop
+    if (!rafId) rafId = requestAnimationFrame(draw);
+  }
+
+  function close() {
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  // Click outside panel closes
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+  closeBtn?.addEventListener("click", close);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
+  });
+
+  // Switch side
+  sideBtn?.addEventListener("click", () => {
+    const left = panel.classList.toggle("side-left");
+    sideBtn.dataset.side = left ? "left" : "right";
+    sideBtn.textContent = left ? "Switch Side" : "Switch Side";
+  });
+
+  // Mode toggle
+  modeBtn?.addEventListener("click", () => {
+    mode = (mode === "bars") ? "lines" : "bars";
+    modeBtn.dataset.mode = mode;
+    modeBtn.textContent = mode === "bars" ? "Mode: Bars" : "Mode: Lines";
+  });
+
+  // === Connect: click cube widget opens overlay ===
+  // You said: "little cube-visualizer-box" → that's #mc-nowplaying usually.
+  // Bind both the nowplaying widget and the button cube.
+  document.addEventListener("click", (e) => {
+    const hit =
+      e.target.closest("#mc-nowplaying") ||
+      e.target.closest("#mc-loader-btn") ||
+      e.target.closest(".mc-nowplaying-cube") ||
+      e.target.closest(".mc-btn-cube");
+
+    console.log("🖱️ Click detected, hit:", hit, "target:", e.target);
+    
+    if (!hit) return;
+
+    // Check if visualizer has active audio source
+    const analyserState = getAnalyserState();
+    const nowPlayingWidget = document.getElementById("mc-nowplaying");
+    const isTrackPlaying = nowPlayingWidget?.classList.contains("visible");
+    
+    console.log("🔍 Visualizer state check:", {
+      analyserExists: !!analyserState?.analyser,
+      isTrackPlaying,
+      nowPlayingWidgetVisible: nowPlayingWidget?.classList.contains("visible")
+    });
+    
+    if (!analyserState?.analyser && !isTrackPlaying) {
+      console.log("📺 Opening overlay with instructions (no track playing)");
+      // Show message that no track is playing
+      sub.textContent = "Play a track first to visualize";
+      
+      // Still open overlay but show hint message
+      open();
+      
+      // Show hint on canvas
+      const W = canvas.width, H = canvas.height;
+      ctx2d.clearRect(0, 0, W, H);
+      ctx2d.globalAlpha = 0.85;
+      ctx2d.font = `${Math.floor(H/18)}px system-ui, -apple-system, Segoe UI, Roboto`;
+      ctx2d.fillStyle = "rgba(255,255,255,0.7)";
+      ctx2d.textAlign = "center";
+      ctx2d.fillText("🎵 No track currently playing", W/2, H/2 - 40);
+      ctx2d.fillText("🎵 Click any ▶️ Play button to start", W/2, H/2);
+      ctx2d.fillText("🎵 Then click this cube again for full visualizer", W/2, H/2 + 40);
+      ctx2d.globalAlpha = 1;
+      return;
+    }
+
+    console.log("🎊 Opening overlay with active visualization");
+    // update subtitle if you have meta
+    const title = document.getElementById("mc-np-title")?.textContent?.trim();
+    const artist= document.getElementById("mc-np-artist")?.textContent?.trim();
+    sub.textContent = (title || artist) ? `${title || "Unknown"} — ${artist || ""}` : "..Loading..";
+
+    open();
+  });
+
+  // Handle window resize
+  window.addEventListener("resize", () => {
+    if (overlay.classList.contains("is-open")) {
+      resizeCanvasToCSSPixels();
+    }
+  });
+})();

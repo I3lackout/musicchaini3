@@ -1,0 +1,144 @@
+.continuity-restore-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12003;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.continuity-restore-overlay[hidden] {
+  display: none;
+}
+
+.continuity-restore-card {
+  background: linear-gradient(160deg, #141820 0%, #0d0f12 100%);
+  border: 1px solid #3a4a6a;
+  border-radius: 16px;
+  max-width: 26rem;
+  width: 100%;
+  padding: 1.5rem 1.35rem 1.25rem;
+  box-shadow: 0 16px 52px rgba(0, 0, 0, 0.55);
+}
+
+.continuity-restore-card h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+  color: #7df9ff;
+  text-align: center;
+}
+
+.continuity-restore-lead {
+  color: #ddd;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.continuity-restore-note {
+  color: #888;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.continuity-restore-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  text-align: left;
+  max-height: 10rem;
+  overflow-y: auto;
+}
+
+.continuity-restore-list li {
+  color: #ccc;
+  font-size: 0.86rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #222;
+}
+
+.continuity-restore-status {
+  color: #7df9a0;
+  font-size: 0.88rem;
+  text-align: center;
+  margin: 0 0 0.75rem;
+}
+
+.continuity-restore-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.continuity-restore-btn {
+  width: 100%;
+  border: none;
+  font-weight: 700;
+  padding: 0.65rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.continuity-restore-btn-primary {
+  background: #1db954;
+  color: #fff;
+}
+
+.continuity-restore-btn-ghost {
+  background: none;
+  color: #666;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.continuity-restore-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.continuity-restore-step-invite[hidden] {
+  display: none;
+}
+
+.continuity-restore-invite-label {
+  display: block;
+  color: #aaa;
+  font-size: 0.78rem;
+  margin: 0 0 0.35rem;
+}
+
+.continuity-restore-invite-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #3a4a6a;
+  background: #0d0f12;
+  color: #eee;
+  font-size: 0.92rem;
+}
+
+.continuity-restore-invite-hint {
+  color: #7df9a0;
+  font-size: 0.8rem;
+  margin: 0 0 0.65rem;
+  text-align: center;
+}
+
+.continuity-restore-seed-note {
+  color: #888;
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 0.75rem 0 0;
+}
+
+.continuity-restore-seed-note a {
+  color: #7df9ff;
+}

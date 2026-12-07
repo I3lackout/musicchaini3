@@ -1,0 +1,26 @@
+<table class="LibraryTracks">
+  <thead>
+    <tr>
+      <th>Track</th>
+      <th>Creator</th>
+      <th>Genre / Subgenre</th>
+      <th>Uploaded</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for track in tracks_data %}
+      <tr>
+        <td>{{ track.title }}</td>
+        <td>{{ track.username }}</td>
+        <td>{{ track.genre }}{% if track.classification %}{% for subgenre in [track.classification.get('subgenre'), track.classification.get('third_subgenre')] if subgenre %} · {{ subgenre }}{% endfor %}{% endif %}</td>
+        <td>{{ track.uploaded_at.strftime('%Y-%m-%d') }}</td>
+        <td>
+          {% if 'liked' in track.actions %}❤️{% endif %}
+          {% if 'reposted' in track.actions %}🔁{% endif %}
+          {% if 'downloaded' in track.actions %}⬇️{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

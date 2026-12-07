@@ -1,0 +1,26 @@
+/**
+ * Mobile overrides for membership
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .membership-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+body.mc-mobile-web .req-label {
+  min-width: 0;
+  flex: 1 1 100%;
+}
+
+body.mc-mobile-web .requirement-list li {
+  flex-wrap: wrap;
+}
+
+body.mc-mobile-web .tier-progress,
+body.mc-mobile-web .upgrade-requirements {
+  padding: 12px;
+}

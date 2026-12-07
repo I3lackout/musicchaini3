@@ -1,0 +1,199 @@
+{% extends 'me3r_base.html' %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/me3r_guardian_premium.css', v='20261123lifecycle1') }}">
+{% endblock %}
+
+{% block me3r_content %}
+  {% set _pulse = admin_pulse if admin_pulse is defined and admin_pulse else {} %}
+  {% set _cloud = _pulse.get('cloud_guardian', {}) %}
+  <div class="me3r-command-shell guardian-premium">
+    <section class="me3r-card">
+      <div class="me3r-card__head">
+        <div>
+          <span class="guardian-eyebrow">MUSICCHAIN · GOVERNANCE OPERATIONS</span>
+          <h2>I3 Guardian Council Cockpit</h2>
+          <p class="me3r-card__sub">
+            Review community ideas, trace decisions and manage scoped moderation.
+          </p>
+        </div>
+        <a href="/on_chain/governance" class="me3r-btn">⚖️ View Public Council Page</a>
+      </div>
+
+      <div class="me3r-panel-view__grid">
+        <article class="me3r-panel-view__tile">
+          <span>Council Nexus / Maturity</span>
+          <strong>{{ council_snapshot.get('nexus_level', 'L0') }} / {{ council_snapshot.get('maturity_stage', 'M0') }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Qualified Ideas</span>
+          <strong>{{ council_snapshot.get('qualified_ideas', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Ideas Awaiting Review</span>
+          <strong>{{ _pulse.get('review_ideas', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Injection / Abuse Flagged</span>
+          <strong>{{ _pulse.get('flagged_ideas', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Active Sanctions</span>
+          <strong>{{ _pulse.get('active_sanctions', 0) }}</strong>
+        </article>
+        <article class="me3r-panel-view__tile">
+          <span>Pending Appeals</span>
+          <strong>{{ _pulse.get('pending_appeals', 0) }}</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="me3r-card guardian-simulation">
+      <div class="me3r-card__head">
+        <div>
+          <span class="guardian-eyebrow">SIMULATION · ADVISORY ONLY</span>
+          <h3>☁️ Cloud I3 Guardian WIF Verification (`{{ _cloud.get('target_project', 'musicchain-i3-guardian') }}`)</h3>
+          <p class="me3r-card__sub">
+            Protocol <code>{{ _cloud.get('protocol_version', 'i3-guardian-v0.1') }}</code> · Origin <code>{{ _cloud.get('service_url') or 'Unconfigured' }}</code> · Runtime SA <code>{{ _cloud.get('runtime_service_account', '—') }}</code>
+          </p>
+        </div>
+        <span class="me3r-pill {{ 'me3r-pill--ok' if _cloud.get('wif_configured') else 'me3r-pill--warn' }}">
+          {{ 'WIF configured · verification on demand' if _cloud.get('wif_configured') else 'Local Mode' }}
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="me3r-btn" data-cloud-probe-mode="readiness" data-cloud-probe-signal="normal">Test Readiness (Secrets + GCS Nonces)</button>
+        <button type="button" class="me3r-btn" data-cloud-probe-mode="simulate" data-cloud-probe-signal="normal">Simulate Governance Normal</button>
+        <button type="button" class="me3r-btn me3r-btn--warn" data-cloud-probe-mode="simulate" data-cloud-probe-signal="anomaly">Simulate Governance Anomaly</button>
+      </div>
+      <div id="me3rCloudProbeOutput" class="me3r-probe-output" role="status" aria-live="polite">Ready for on-demand admin probe (zero PII, zero auto-enforcement, zero economic mutations).</div>
+    </section>
+
+    <section class="me3r-card guardian-lifecycle" aria-label="Council decision lifecycle">
+      <span class="guardian-eyebrow">DECISION LIFECYCLE</span>
+      <h3>Every idea keeps its history</h3>
+      <ol class="guardian-lifecycle-steps">
+        <li>Submitted</li><li>Integrity Check</li><li>Review</li><li>Published / Rejected</li><li>Version history</li><li>Archived</li>
+      </ol>
+      <p class="me3r-card__sub">Integrity checks can publish eligible ideas automatically. Manual decisions require a reason; rejected ideas can return to review through an appeal. Archiving preserves original versions and earned mission progress.</p>
+    </section>
+
+    <section class="me3r-card guardian-review">
+      <div class="me3r-card__head">
+        <div>
+          <span class="guardian-eyebrow">COMMUNITY DECISIONS</span>
+          <h3>💡 Council Idea Integrity Moderation Queue</h3>
+          <p class="me3r-card__sub">Original ideas are never deleted; moderators can publish, hold under review, or reject submissions safely.</p>
+        </div>
+        <select id="me3rIdeaFilter" class="me3r-input" style="width:auto;" aria-label="Filter Council ideas">
+          <option value="review">Review Queue ({{ _pulse.get('review_ideas', 0) }})</option>
+          <option value="flagged">Flagged / Injection ({{ _pulse.get('flagged_ideas', 0) }})</option>
+          <option value="all">All Recent Ideas</option>
+        </select>
+      </div>
+      <div id="me3rGuardianIdeasList" class="me3r-security-events__list">
+        {% if ideas_queue %}
+          {% for idea in ideas_queue %}
+            <article class="me3r-security-event {{ 'severity-critical' if idea.primary_classification == 'ABUSIVE_OR_INJECTION' else 'severity-medium' }}">
+              <div class="me3r-security-event__meta">
+                <strong>Idea #{{ idea.id }} · L{{ idea.level_target }} · {{ idea.username }}</strong>
+                <span class="me3r-security-event__badge">{{ idea.workflow_status }} · {{ idea.primary_classification }}</span>
+              </div>
+              <p class="me3r-security-event__reason">{{ idea.idea_text }}</p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="me3r-security-events__empty">No Council ideas currently waiting in review.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="me3r-card guardian-enforcement">
+      <div class="me3r-card__head">
+        <div>
+          <span class="guardian-eyebrow">ACTUAL MODERATION · SEPARATE FROM SIMULATION</span>
+          <h3>⚖️ Issue I3 Guardian Scope Sanction</h3>
+          <p class="me3r-card__sub">Proportional, time-limited enforcement across individual scopes (including <code>governance</code>). Balances are never touched.</p>
+        </div>
+      </div>
+      <form id="me3rQuickSanctionForm" class="me3r-form-grid">
+        <div class="me3r-field">
+          <label for="me3rSanctionUserId">Target User ID</label>
+          <input id="me3rSanctionUserId" name="user_id" type="number" min="1" required class="me3r-input" placeholder="e.g. 42">
+        </div>
+        <div class="me3r-field">
+          <label for="me3rSanctionScope">Scope</label>
+          <select id="me3rSanctionScope" name="scope" class="me3r-input">
+            {% for sc in guardian_scopes %}
+              <option value="{{ sc }}" {% if sc == 'governance' %}selected{% endif %}>{{ sc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="me3r-field">
+          <label for="me3rSanctionSeverity">Severity</label>
+          <select id="me3rSanctionSeverity" name="severity" class="me3r-input">
+            {% for sev in guardian_severities %}
+              <option value="{{ sev }}" {% if sev == 'cooldown' %}selected{% endif %}>{{ sev }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="me3r-field">
+          <label for="me3rSanctionDuration">Duration (seconds)</label>
+          <input id="me3rSanctionDuration" name="duration_seconds" type="number" min="60" value="3600" class="me3r-input">
+        </div>
+        <div class="me3r-field" style="grid-column: span 2;">
+          <label for="me3rSanctionReason">Reason</label>
+          <input id="me3rSanctionReason" name="reason" type="text" maxlength="255" required class="me3r-input" placeholder="Clear moderation reason">
+        </div>
+        <div>
+          <button type="submit" class="me3r-btn me3r-btn--danger">Issue Sanction</button>
+        </div>
+      </form>
+      <p id="me3rQuickSanctionStatus" class="me3r-card__sub" style="margin-top:8px;"></p>
+    </section>
+
+    <div class="me3r-split-grid">
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>🔒 Active Sanctions &amp; Appeals</h3>
+            <p class="me3r-card__sub">Live I3 Guardian enforcement state</p>
+          </div>
+        </div>
+        <div id="me3rGuardianSanctions" class="me3r-security-events__list">Loading sanctions…</div>
+        <h4 style="margin-top:16px;">Pending Appeals</h4>
+        <div id="me3rGuardianAppeals" class="me3r-security-events__list">Loading appeals…</div>
+      </section>
+
+      <section class="me3r-card">
+        <div class="me3r-card__head">
+          <div>
+            <h3>🧾 Decision Audit Trail</h3>
+            <p class="me3r-card__sub">Append-only Guardian Idea &amp; Enforcement log</p>
+          </div>
+        </div>
+        {% if decision_audits %}
+          <div class="me3r-security-events__list" style="margin-bottom:14px;">
+            {% for aud in decision_audits[:10] %}
+              <article class="me3r-security-event severity-info">
+                <div class="me3r-security-event__meta">
+                  <strong>{{ aud.action }} · {{ aud.domain }} #{{ aud.target_id }}</strong>
+                  <span>{{ aud.created_at }}</span>
+                </div>
+                <p class="me3r-security-event__reason" style="font-size:0.86rem;">{{ aud.reason }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div id="me3rGuardianAudit" class="me3r-security-events__list">Loading audit trail…</div>
+      </section>
+    </div>
+  </div>
+
+
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  <script src="{{ url_for('static', filename='js/me3r_security_moderation.js') }}?v=20261123lifecycle1" defer></script>
+{% endblock %}

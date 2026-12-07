@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}stalk_hub{% endblock %}
+
+{% block title %}Creator Stalker | MusicChain-i3{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stalk_hub.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/stalk_hub.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon"
+                 alt="Feed" title="Feed" width="30" height="28">
+        </a>
+
+        <!-- Feed-Icon Page Link -->
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon"
+                 alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon"
+                 alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+
+        <!-- Profile Picture Upload -->
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon"
+                 alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+
+        <!-- Background Picture Upload -->
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon"
+                 alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon"
+                 alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon"
+                 alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+<title>🕵️‍♂️✨ MusicChain - Stalk Hub ✨</title>
+  <br>
+  <nav class="stalk-nav stalk-nav--orange">
+    <a href="#target-feed">
+      <span><span data-i18n="stalk_hub.target_feed_hub">{{ _('stalk_hub.target_feed_hub') }}</span></span>
+    </a>
+    <a href="#stalk-news">
+      <span><span data-i18n="stalk_hub.new_upload_alerts">{{ _('stalk_hub.new_upload_alerts') }}</span></span>
+    </a>
+    <a href="#favorite-alerts">
+      <span><span data-i18n="stalk_hub.favourite_creator_messages">{{ _('stalk_hub.favourite_creator_messages') }}</span></span>
+    </a>
+    <a href="#stalk-form">
+      <span><span data-i18n="stalk_hub.track_new_profile">{{ _('stalk_hub.track_new_profile') }}</span></span>
+    </a>
+  </nav>
+
+  <section class="stalk-hub__panel" id="stalk-form">
+    <h2><span data-i18n="stalk_hub.stalk_someone_new">{{ _('stalk_hub.stalk_someone_new') }}</span></h2>
+    <form action="{{ url_for('stalk_bp.hub') }}" method="post" class="stalk-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="add">
+      <input type="text" name="username" placeholder="Creator username" required>
+      <button type="submit"><span data-i18n="stalk_hub.start_stalking">{{ _('stalk_hub.start_stalking') }}</span></button>
+    </form>
+    <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+  </section>
+
+  <section class="stalk-hub__panel">
+    <h2><span data-i18n="stalk_hub.your_stalked_creators">{{ _('stalk_hub.your_stalked_creators') }}</span></h2>
+    {% if stalks %}
+      <div class="stalk-list">
+        {% for stalk, user in stalks %}
+          <article class="stalk-card">
+            <div>
+              <strong><a href="{{ url_for('user', username=user.username if user else 'Unknown', user_id=user.id if user else stalk.target_user_id) }}">{{ user.username if user else 'Unknown' }}</a></strong>
+              <span>since {{ stalk.timestamp.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <div class="stalk-card__actions">
+              <a href="{{ url_for('stalk_bp.creator_tracks', target_id=user.id if user else stalk.target_user_id) }}"><span data-i18n="stalk_hub.view_latest">{{ _('stalk_hub.view_latest') }}</span></a>
+              <a href="{{ url_for('stalk_bp.creator_favorites', target_id=user.id if user else stalk.target_user_id) }}"><span data-i18n="stalk_hub.favorite_tracks">{{ _('stalk_hub.favorite_tracks') }}</span></a>
+              <form action="{{ url_for('stalk_bp.hub') }}" method="post">
+                <input type="hidden" name="action" value="remove">
+                <input type="hidden" name="stalk_id" value="{{ stalk.id }}">
+                <button type="submit" class="btn-link"><span data-i18n="stalk_hub.stop_stalking">{{ _('stalk_hub.stop_stalking') }}</span></button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+    {% endif %}
+  </section>
+
+  <div id="target-feed"></div>
+  <section class="stalk-hub__panel" id="stalk-news">
+    <h2><span data-i18n="stalk_hub.latest_alerts">{{ _('stalk_hub.latest_alerts') }}</span></h2>
+    {% if recent_tracks %}
+      <div class="stalk-news-grid">
+        {% for track in recent_tracks %}
+          <article class="stalk-card">
+            <h3>{{ track.title }}</h3>
+            <p>by <a href="{{ url_for('stalk_bp.creator_tracks', target_id=track.user_id) }}">{{ track.user.username }}</a></p>
+            <p class="stalk-card__meta"><span data-i18n="stalk_hub.stalk_card_meta">{{ _('stalk_hub.stalk_card_meta') }}</span></p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+    {% endif %}
+  </section>
+
+  <section class="stalk-hub__panel" id="favorite-alerts">
+    <h2><span data-i18n="stalk_hub.favourite_creator_alerts">{{ _('stalk_hub.favourite_creator_alerts') }}</span></h2>
+    <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+    {% if favorite_creators %}
+      <div class="stalk-list">
+        {% for creator in favorite_creators %}
+          <article class="stalk-card">
+            <div>
+              <strong><a class="stalk-card__name" href="{{ url_for('user', username=creator.username, user_id=creator.id) }}">{{ creator.username }}</a></strong>
+              <span>{{ creator.count }} favourites tracked</span>
+            </div>
+            <div class="stalk-card__actions">
+              <a href="{{ url_for('stalk_bp.creator_tracks', target_id=creator.id) }}"><span data-i18n="stalk_hub.latest_uploads">{{ _('stalk_hub.latest_uploads') }}</span></a>
+              <a href="{{ url_for('stalk_bp.creator_favorites', target_id=creator.id) }}"><span data-i18n="stalk_hub.favourite_list">{{ _('stalk_hub.favourite_list') }}</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+    {% endif %}
+    {% if favorite_alerts %}
+      <div class="stalk-news-grid">
+        {% for alert in favorite_alerts %}
+          <article class="stalk-card">
+            <h3>{{ alert.title }}</h3>
+            <p class="stalk-card__meta">
+              by <a href="{{ url_for('user', username=alert.user.username, user_id=alert.user_id) }}">{{ alert.user.username }}</a>
+            </p>
+            <p class="stalk-card__meta"><span data-i18n="stalk_hub.stalk_card_meta">{{ _('stalk_hub.stalk_card_meta') }}</span></p>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="stalk-hub__panel" id="follow-section">
+    <h2><span data-i18n="stalk_hub.follow_insights">{{ _('stalk_hub.follow_insights') }}</span></h2>
+    <p class="stalk-hub__hint"><span data-i18n="stalk_hub.stalk_hub_hint">{{ _('stalk_hub.stalk_hub_hint') }}</span></p>
+    <div class="follow-grid">
+      <div class="follow-card">
+        <h3><span data-i18n="stalk_hub.followers">{{ _('stalk_hub.followers') }}</span></h3>
+        {% if followers %}
+          <ul>
+            {% for follower, user in followers %}
+              <li>{{ user.username if user else 'Unknown' }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p><span data-i18n="stalk_hub.no_followers_yet">{{ _('stalk_hub.no_followers_yet') }}</span></p>
+        {% endif %}
+      </div>
+      <div class="follow-card">
+        <h3><span data-i18n="stalk_hub.stalkers">{{ _('stalk_hub.stalkers') }}</span></h3>
+        {% if stalking_current %}
+          <ul>
+            {% for stalker, user in stalking_current %}
+              <li>{{ user.username if user else 'Unknown' }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p><span data-i18n="stalk_hub.you_have_no_active_stalkers">{{ _('stalk_hub.you_have_no_active_stalkers') }}</span></p>
+        {% endif %}
+      </div>
+      <div class="follow-card">
+        <h3><span data-i18n="stalk_hub.shared_favourites">{{ _('stalk_hub.shared_favourites') }}</span></h3>
+        {% if shared_favorites %}
+          <ul>
+            {% for row in shared_favorites %}
+              <li>{{ row.username }} ({{ row.count }} shared)</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p><span data-i18n="stalk_hub.no_shared_favourite_collectors">{{ _('stalk_hub.no_shared_favourite_collectors') }}</span></p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

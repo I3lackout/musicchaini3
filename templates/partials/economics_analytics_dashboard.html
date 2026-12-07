@@ -1,0 +1,405 @@
+<!-- MusicChain-iThree: Economics Analytics & Intelligence Layer -->
+{% set ea = economics_summary or {} %}
+{% set ea_bal = ea.get('balances', {}) %}
+{% set ea_flows = ea.get('flows', {}) %}
+{% set ea_tfe = ea.get('tfe', {}) %}
+{% set ea_orders = ea.get('orders', {}) %}
+{% set ea_ents = ea.get('entitlements', {}) %}
+{% set ea_vault = ea.get('vault_storage') or ea_ents.get('vault_storage') or {} %}
+{% set ea_tf = ea.get('timeframe', {}) %}
+
+<div class="ea-dashboard" id="ea-dashboard" data-user-id="{{ user.id if user else '' }}">
+    <!-- Header & Timeframe Pills -->
+    <div class="ea-header">
+        <div class="ea-title-group">
+            <div>
+                <h2 class="ea-title">⚙️ Economics Analytics & Intelligence</h2>
+                <div class="ea-subtitle">
+                    Observability · Resource Flows · 95-Day TFE Dynamic Pricing · Revolut Orders
+                </div>
+            </div>
+        </div>
+        <div class="ea-timeframe-pills" role="tablist" aria-label="Economics Timeframe">
+            <button type="button" class="ea-pill-btn" data-range="24h">24h</button>
+            <button type="button" class="ea-pill-btn" data-range="7d">7d</button>
+            <button type="button" class="ea-pill-btn" data-range="30d">30d</button>
+            <button type="button" class="ea-pill-btn active" data-range="95d">95d (TFE)</button>
+            <button type="button" class="ea-pill-btn" data-range="365d">1y</button>
+            <button type="button" class="ea-pill-btn" data-range="all">All</button>
+        </div>
+    </div>
+
+    <!-- 4 Core Resources Grid -->
+    <div class="ea-resources-grid">
+        <!-- McCC -->
+        <div class="ea-card">
+            <div class="ea-card-header">
+                <span class="ea-card-name">McCC Balance</span>
+                <span class="ea-card-icon">💎</span>
+            </div>
+            <div class="ea-card-val" id="ea-val-mccc">{{ "%.4f"|format(ea_bal.get('mccc', 0.0)) }}</div>
+            <div class="ea-card-footer">
+                {% set net_mccc = ea_flows.get('mccc', {}).get('net', 0.0) %}
+                <span class="ea-card-badge {{ 'ea-badge-pos' if net_mccc > 0 else ('ea-badge-neg' if net_mccc < 0 else 'ea-badge-neutral') }}" id="ea-net-badge-mccc">
+                    Net: {{ "%+.4f"|format(net_mccc) }}
+                </span>
+            </div>
+        </div>
+
+        <!-- FUEL -->
+        <div class="ea-card">
+            <div class="ea-card-header">
+                <span class="ea-card-name">FUEL Balance</span>
+                <span class="ea-card-icon">⛽</span>
+            </div>
+            <div class="ea-card-val" id="ea-val-fuel">{{ "%.4f"|format(ea_bal.get('fuel', 0.0)) }}</div>
+            <div class="ea-card-footer">
+                {% set net_fuel = ea_flows.get('fuel', {}).get('net', 0.0) %}
+                <span class="ea-card-badge {{ 'ea-badge-pos' if net_fuel > 0 else ('ea-badge-neg' if net_fuel < 0 else 'ea-badge-neutral') }}" id="ea-net-badge-fuel">
+                    Net: {{ "%+.4f"|format(net_fuel) }}
+                </span>
+            </div>
+        </div>
+
+        <!-- GAS -->
+        <div class="ea-card">
+            <div class="ea-card-header">
+                <span class="ea-card-name">GAS Balance</span>
+                <span class="ea-card-icon">🛢️</span>
+            </div>
+            <div class="ea-card-val" id="ea-val-gas">{{ "%.4f"|format(ea_bal.get('gas', 0.0)) }}</div>
+            <div class="ea-card-footer">
+                {% set net_gas = ea_flows.get('gas', {}).get('net', 0.0) %}
+                <span class="ea-card-badge {{ 'ea-badge-pos' if net_gas > 0 else ('ea-badge-neg' if net_gas < 0 else 'ea-badge-neutral') }}" id="ea-net-badge-gas">
+                    Net: {{ "%+.4f"|format(net_gas) }}
+                </span>
+            </div>
+        </div>
+
+        <!-- ITC -->
+        <div class="ea-card">
+            <div class="ea-card-header">
+                <span class="ea-card-name">ITC Balance</span>
+                <span class="ea-card-icon">🏆</span>
+            </div>
+            <div class="ea-card-val" id="ea-val-itc">{{ "%.4f"|format(ea_bal.get('itc', 0.0)) }}</div>
+            <div class="ea-card-footer">
+                {% set net_itc = ea_flows.get('itc', {}).get('net', 0.0) %}
+                <span class="ea-card-badge {{ 'ea-badge-pos' if net_itc > 0 else ('ea-badge-neg' if net_itc < 0 else 'ea-badge-neutral') }}" id="ea-net-badge-itc">
+                    Net: {{ "%+.4f"|format(net_itc) }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dual Intelligence Grid: Flows vs TFE Participation -->
+    <div class="ea-columns-grid">
+        <!-- Column 1: Net Flow Ledger -->
+        <div class="ea-panel">
+            <div class="ea-panel-header">
+                <h3 class="ea-panel-title ea-title-flow">
+                    <span>⚡</span> Resource Net Flows (<span id="ea-flow-label">{{ ea_tf.get('key', '95d') }}</span>)
+                </h3>
+            </div>
+            <div class="ea-panel-body">
+                <!-- McCC Flow -->
+                <div class="ea-flow-row">
+                    <span class="ea-flow-token">💎 McCC</span>
+                    <div class="ea-flow-stats">
+                        <span class="ea-flow-earned" id="ea-mccc-earned">+{{ "%.4f"|format(ea_flows.get('mccc', {}).get('earned', 0.0)) }}</span>
+                        <span class="ea-flow-burned" id="ea-mccc-consumed">-{{ "%.4f"|format(ea_flows.get('mccc', {}).get('consumed', 0.0)) }}</span>
+                        <span class="ea-flow-net" id="ea-mccc-net">{{ "%+.4f"|format(ea_flows.get('mccc', {}).get('net', 0.0)) }}</span>
+                    </div>
+                </div>
+
+                <!-- FUEL Flow -->
+                <div class="ea-flow-row">
+                    <span class="ea-flow-token">⛽ FUEL</span>
+                    <div class="ea-flow-stats">
+                        <span class="ea-flow-earned" id="ea-fuel-earned">+{{ "%.4f"|format(ea_flows.get('fuel', {}).get('earned', 0.0)) }}</span>
+                        <span class="ea-flow-burned" id="ea-fuel-consumed">-{{ "%.4f"|format(ea_flows.get('fuel', {}).get('consumed', 0.0)) }}</span>
+                        <span class="ea-flow-net" id="ea-fuel-net">{{ "%+.4f"|format(ea_flows.get('fuel', {}).get('net', 0.0)) }}</span>
+                    </div>
+                </div>
+
+                <!-- GAS Flow -->
+                <div class="ea-flow-row">
+                    <span class="ea-flow-token">🛢️ GAS</span>
+                    <div class="ea-flow-stats">
+                        <span class="ea-flow-earned" id="ea-gas-earned">+{{ "%.4f"|format(ea_flows.get('gas', {}).get('earned', 0.0)) }}</span>
+                        <span class="ea-flow-burned" id="ea-gas-consumed">-{{ "%.4f"|format(ea_flows.get('gas', {}).get('consumed', 0.0)) }}</span>
+                        <span class="ea-flow-net" id="ea-gas-net">{{ "%+.4f"|format(ea_flows.get('gas', {}).get('net', 0.0)) }}</span>
+                    </div>
+                </div>
+
+                <!-- ITC Flow -->
+                <div class="ea-flow-row">
+                    <span class="ea-flow-token">🏆 ITC</span>
+                    <div class="ea-flow-stats">
+                        <span class="ea-flow-earned" id="ea-itc-earned">+{{ "%.4f"|format(ea_flows.get('itc', {}).get('earned', 0.0)) }}</span>
+                        <span class="ea-flow-burned" id="ea-itc-consumed">-{{ "%.4f"|format(ea_flows.get('itc', {}).get('consumed', 0.0)) }}</span>
+                        <span class="ea-flow-net" id="ea-itc-net">{{ "%+.4f"|format(ea_flows.get('itc', {}).get('net', 0.0)) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2: TFE 95-Day Participation & Dynamic Pricing -->
+        <div class="ea-panel">
+            <div class="ea-panel-header">
+                <h3 class="ea-panel-title ea-title-tfe">
+                    <span>🔮</span> TFE 95-Day Contribution Profile
+                </h3>
+                <span class="ea-tfe-tier-pill" id="ea-tfe-tier">{{ ea_tfe.get('tier_label', 'Baseline Citizen') }}</span>
+            </div>
+            <div class="ea-panel-body">
+                <!-- Score & Discount Hero Box -->
+                <div class="ea-tfe-hero">
+                    <div class="ea-tfe-score-block">
+                        <span class="ea-tfe-score-label">Participation Index</span>
+                        <span class="ea-tfe-score-val" id="ea-tfe-score">{{ "%.3f"|format(ea_tfe.get('score', 0.0)) }}</span>
+                    </div>
+                    <div class="ea-tfe-discount-box">
+                        <div class="ea-tfe-discount-val" id="ea-tfe-discount">-{{ ea_tfe.get('discount_pct', 0.0) }}%</div>
+                        <div class="ea-tfe-discount-sub">Dynamic Pricing Factor: <strong id="ea-tfe-factor">{{ "%.2f"|format(ea_tfe.get('pricing_factor_c_tfe', 1.0)) }}</strong></div>
+                    </div>
+                </div>
+
+                <!-- Progress Factors -->
+                {% set factors = ea_tfe.get('factors', {}) %}
+                <!-- Listening -->
+                <div class="ea-progress-item">
+                    <div class="ea-progress-header">
+                        <span>🎧 Listening Playtime (40% wt)</span>
+                        <span id="ea-lbl-listen">{{ factors.get('listening', {}).get('playtime_hours', 0) }}h / {{ factors.get('listening', {}).get('target_hours', 45) }}h</span>
+                    </div>
+                    <div class="ea-progress-bar-bg">
+                        <div class="ea-progress-bar-fill ea-fill-listen" id="ea-bar-listen" style="width: {{ (factors.get('listening', {}).get('score', 0.0) * 100)|round }}%;"></div>
+                    </div>
+                </div>
+
+                <!-- Creator Uploads -->
+                <div class="ea-progress-item">
+                    <div class="ea-progress-header">
+                        <span>🎵 Creator Output (35% wt)</span>
+                        <span id="ea-lbl-creator">{{ factors.get('creator', {}).get('uploads', 0) }} / {{ factors.get('creator', {}).get('target_uploads', 4) }} uploads</span>
+                    </div>
+                    <div class="ea-progress-bar-bg">
+                        <div class="ea-progress-bar-fill ea-fill-creator" id="ea-bar-creator" style="width: {{ (factors.get('creator', {}).get('score', 0.0) * 100)|round }}%;"></div>
+                    </div>
+                </div>
+
+                <!-- Engagement -->
+                <div class="ea-progress-item">
+                    <div class="ea-progress-header">
+                        <span>💬 Community Interactions (25% wt)</span>
+                        <span id="ea-lbl-engage">{{ factors.get('engagement', {}).get('interactions', 0) }} / {{ factors.get('engagement', {}).get('target_interactions', 40) }} acts</span>
+                    </div>
+                    <div class="ea-progress-bar-bg">
+                        <div class="ea-progress-bar-fill ea-fill-engage" id="ea-bar-engage" style="width: {{ (factors.get('engagement', {}).get('score', 0.0) * 100)|round }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Orders, Entitlements & Revolut Settlements -->
+    <div class="ea-panel">
+        <div class="ea-panel-header">
+            <h3 class="ea-panel-title ea-title-orders">
+                <span>💳</span> Orders, Passes & Entitlements
+            </h3>
+            <a href="{{ url_for('economics.orders_page') if 'economics.orders_page' in url_map_names else '#' }}" class="btn btn-sm btn-outline-success" style="font-size: 0.78rem;">
+                Economics Store & Passes
+            </a>
+        </div>
+        <div class="ea-panel-body">
+            <div class="ea-orders-summary">
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" id="ea-ents-active">{{ ea_ents.get('active_passes', 0) }}</div>
+                    <div class="ea-order-stat-lbl">Active Upload Passes</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" id="ea-vault-total">{{ ea_vault.get('total_gb', 0) }} GB</div>
+                    <div class="ea-order-stat-lbl" id="ea-vault-detail">Studio Vault (base {{ ea_vault.get('base_gb', 0) }} + purchased {{ ea_vault.get('purchased_gb', 0) }})</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" id="ea-orders-paid">{{ ea_orders.get('paid_count', 0) }}</div>
+                    <div class="ea-order-stat-lbl">Settled EUR Orders</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" id="ea-orders-gross">€{{ "%.2f"|format(ea_orders.get('gross_eur', 0.0)) }}</div>
+                    <div class="ea-order-stat-lbl">Total Volume</div>
+                </div>
+                <div class="ea-order-stat-box">
+                    <div class="ea-order-stat-val" id="ea-mem-tier">{{ ea_tfe.get('membership', {}).get('tier', 'Iron') }}</div>
+                    <div class="ea-order-stat-lbl">Membership Perks (-{{ ea_tfe.get('membership', {}).get('discount_pct', 0) }}%)</div>
+                </div>
+            </div>
+
+            <!-- Recent Orders List -->
+            {% if ea_orders.get('recent_orders') %}
+            <div class="ea-order-list" id="ea-order-list">
+                {% for ord in ea_orders.get('recent_orders', []) %}
+                <div class="ea-order-item">
+                    <span class="ea-order-ref" style="font-weight: 600; color: #fff;">{{ ord.product_name or ord.order_reference }} <small style="color: #888; font-family: monospace;">({{ ord.order_reference }})</small></span>
+                    <span class="ea-order-amt" style="color: #ffb74d;">{{ ord.amount_display if ord.amount_display else ('€' ~ ord.total_eur) }}</span>
+                    <span class="ea-order-badge {{ 'ea-order-paid' if ord.status in ['PAID', 'FULFILLED'] else 'ea-order-pending' }}">
+                        {{ ord.status }}
+                    </span>
+                    <span class="text-muted" style="font-size: 0.75rem;">{{ ord.created_at }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% set storage_buys = ea_ents.get('storage_purchases', []) %}
+            <div class="ea-passes-section" style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(96, 165, 250, 0.25);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #60a5fa;">💾 Studio Vault ({{ ea_vault.get('total_gb', 0) }} GB)</span>
+                    <span style="font-size: 0.75rem; color: #93c5fd;">base {{ ea_vault.get('base_gb', 0) }} + purchased {{ ea_vault.get('purchased_gb', 0) }}</span>
+                </div>
+                {% if storage_buys %}
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    {% for buy in storage_buys %}
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(59,130,246,0.08); border-radius: 4px; font-size: 0.8rem;">
+                        <strong style="color: #fff;">+{{ buy.storage_gb }} GB {{ buy.product_name }}</strong>
+                        <span style="color: #94a3b8;">{{ buy.created_at_fmt }} · {{ buy.price_display }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div style="font-size: 0.76rem; color: #94a3b8;">No extra Studio Vault storage purchased yet.</div>
+                {% endif %}
+            </div>
+
+            <!-- Upload Pass Buys -->
+            {% set passes = ea_ents.get('passes', []) %}
+            {% if passes %}
+            <div class="ea-passes-section" style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255, 140, 0, 0.2);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #ff8400;">📦 Purchased Upload Passes ({{ passes|length }} Buys)</span>
+                    <a href="{{ url_for('purchases') }}" class="btn btn-sm btn-outline-warning" style="font-size: 0.72rem; padding: 2px 8px;">
+                        Full Purchase History
+                    </a>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    {% for pass in passes %}
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 4px; font-size: 0.8rem;">
+                        <div>
+                            <strong style="color: #fff;">+{{ pass.quantity }} {{ pass.product_name }}</strong>
+                            <span class="badge" style="font-size: 0.68rem; margin-left: 6px; padding: 2px 5px; background: {{ '#28a745' if pass.is_active else '#6c757d' }}; color: #fff;">
+                                {{ pass.status | upper }}
+                            </span>
+                            {% if pass.is_active %}
+                                <span style="color: #5cdbb5; font-size: 0.74rem; margin-left: 6px;">✨ Ready for next upload</span>
+                            {% elif pass.is_consumed %}
+                                <span style="color: #64d2ff; font-size: 0.74rem; margin-left: 6px;">📼 Used on: <em>{{ pass.consumed_track_name }}</em></span>
+                            {% endif %}
+                        </div>
+                        <div style="color: #888; font-size: 0.72rem; text-align: right;">
+                            <span>{{ pass.created_at_fmt }}</span>
+                            {% if pass.price_display %} · <span style="color: #ffb74d;">{{ pass.price_display }}</span>{% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="ea-divider"></div>
+
+<!-- Client-side Synchronous Timeframe Switcher -->
+<script>
+(function() {
+    const dashboard = document.getElementById('ea-dashboard');
+    if (!dashboard) return;
+    const userId = dashboard.getAttribute('data-user-id');
+    const pills = dashboard.querySelectorAll('.ea-pill-btn');
+
+    pills.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const range = this.getAttribute('data-range');
+            pills.forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+
+            if (!userId) return;
+
+            // Synchronously update via fast API
+            fetch(`/api/economics/analytics/summary?user_id=${userId}&range=${range}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data || !data.summary) return;
+                    const s = data.summary;
+                    
+                    // Update Balances
+                    if (s.balances) {
+                        const m = document.getElementById('ea-val-mccc'); if (m) m.textContent = Number(s.balances.mccc || 0).toFixed(4);
+                        const f = document.getElementById('ea-val-fuel'); if (f) f.textContent = Number(s.balances.fuel || 0).toFixed(4);
+                        const g = document.getElementById('ea-val-gas'); if (g) g.textContent = Number(s.balances.gas || 0).toFixed(4);
+                        const i = document.getElementById('ea-val-itc'); if (i) i.textContent = Number(s.balances.itc || 0).toFixed(4);
+                    }
+
+                    // Update Flows
+                    if (s.flows) {
+                        const fl = document.getElementById('ea-flow-label'); if (fl) fl.textContent = range;
+                        ['mccc', 'fuel', 'gas', 'itc'].forEach(t => {
+                            const tok = s.flows[t] || {};
+                            const ern = document.getElementById(`ea-${t}-earned`); if (ern) ern.textContent = '+' + Number(tok.earned || 0).toFixed(4);
+                            const cns = document.getElementById(`ea-${t}-consumed`); if (cns) cns.textContent = '-' + Number(tok.consumed || 0).toFixed(4);
+                            const net = document.getElementById(`ea-${t}-net`); if (net) net.textContent = (tok.net >= 0 ? '+' : '') + Number(tok.net || 0).toFixed(4);
+
+                            const badge = document.getElementById(`ea-net-badge-${t}`);
+                            if (badge) {
+                                badge.textContent = 'Net: ' + (tok.net >= 0 ? '+' : '') + Number(tok.net || 0).toFixed(4);
+                                badge.className = 'ea-card-badge ' + (tok.net > 0 ? 'ea-badge-pos' : (tok.net < 0 ? 'ea-badge-neg' : 'ea-badge-neutral'));
+                            }
+                        });
+                    }
+
+                    // Update TFE
+                    if (s.tfe) {
+                        const tier = document.getElementById('ea-tfe-tier'); if (tier) tier.textContent = s.tfe.tier_label || 'Baseline Citizen';
+                        const score = document.getElementById('ea-tfe-score'); if (score) score.textContent = Number(s.tfe.score || 0).toFixed(3);
+                        const disc = document.getElementById('ea-tfe-discount'); if (disc) disc.textContent = '-' + (s.tfe.discount_pct || 0) + '%';
+                        const fact = document.getElementById('ea-tfe-factor'); if (fact) fact.textContent = Number(s.tfe.pricing_factor_c_tfe || 1).toFixed(2);
+
+                        const f = s.tfe.factors || {};
+                        if (f.listening) {
+                            const b = document.getElementById('ea-bar-listen'); if (b) b.style.width = Math.round((f.listening.score || 0) * 100) + '%';
+                            const l = document.getElementById('ea-lbl-listen'); if (l) l.textContent = (f.listening.playtime_hours || 0) + 'h / ' + (f.listening.target_hours || 45) + 'h';
+                        }
+                        if (f.creator) {
+                            const b = document.getElementById('ea-bar-creator'); if (b) b.style.width = Math.round((f.creator.score || 0) * 100) + '%';
+                            const l = document.getElementById('ea-lbl-creator'); if (l) l.textContent = (f.creator.uploads || 0) + ' / ' + (f.creator.target_uploads || 4) + ' uploads';
+                        }
+                        if (f.engagement) {
+                            const b = document.getElementById('ea-bar-engage'); if (b) b.style.width = Math.round((f.engagement.score || 0) * 100) + '%';
+                            const l = document.getElementById('ea-lbl-engage'); if (l) l.textContent = (f.engagement.interactions || 0) + ' / ' + (f.engagement.target_interactions || 40) + ' acts';
+                        }
+                    }
+
+                    // Update Orders
+                    if (s.orders) {
+                        const p = document.getElementById('ea-orders-paid'); if (p) p.textContent = s.orders.paid_count || 0;
+                        const g = document.getElementById('ea-orders-gross'); if (g) g.textContent = '€' + Number(s.orders.gross_eur || 0).toFixed(2);
+                    }
+                    if (s.entitlements) {
+                        const a = document.getElementById('ea-ents-active'); if (a) a.textContent = s.entitlements.active_passes || 0;
+                    }
+                    const vault = s.vault_storage || (s.entitlements && s.entitlements.vault_storage);
+                    if (vault) {
+                        const total = document.getElementById('ea-vault-total');
+                        if (total) total.textContent = (vault.total_gb || 0) + ' GB';
+                        const detail = document.getElementById('ea-vault-detail');
+                        if (detail) detail.textContent = 'Studio Vault (base ' + (vault.base_gb || 0) + ' + purchased ' + (vault.purchased_gb || 0) + ')';
+                    }
+                })
+                .catch(err => console.debug('Analytics sync error:', err));
+        });
+    });
+})();
+</script>

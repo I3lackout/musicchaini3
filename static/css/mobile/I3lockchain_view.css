@@ -1,0 +1,62 @@
+/**
+ * Mobile overrides for I3lockchain_view
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .Headline-I3lockchain {
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  word-break: break-word;
+}
+
+body.mc-mobile-web .utility-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  top: var(--mc-mobile-nav-height, 52px);
+}
+
+body.mc-mobile-web #pagination-controls {
+  width: 100% !important;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+body.mc-mobile-web .pagination-buttons {
+  gap: 6px;
+}
+
+body.mc-mobile-web .pagination-btn {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+body.mc-mobile-web .page-jump-form {
+  flex-wrap: wrap;
+}
+
+body.mc-mobile-web .page-input {
+  width: 100%;
+  max-width: 120px;
+}
+
+body.mc-mobile-web .i3lockchain-grid,
+body.mc-mobile-web .lockchain-container {
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.mc-mobile-web .ki-search-integration {
+  padding: 12px;
+  margin: 12px 0;
+}
+
+body.mc-mobile-web .i3lockchain-panel,
+body.mc-mobile-web .chain-block {
+  width: 100% !important;
+  max-width: 100% !important;
+  left: auto !important;
+  overflow-x: auto;
+}

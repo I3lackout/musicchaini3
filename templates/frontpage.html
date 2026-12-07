@@ -1,0 +1,811 @@
+{% extends 'base4.html' %}
+
+{% block mobile_page_css %}frontpage{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<h1 id="Zero" class="FrontpageTitle"><span data-i18n="frontpage.musicchain_frontpage">{{ _('frontpage.musicchain_frontpage') }}</span></h1>
+<br>
+<!-- Section 1 — Welcome -->
+<section id="One" class="FrontpageBox FrontpageBox-1">
+  <h2><span data-i18n="frontpage.dezentralized_web3_application">{{ _('frontpage.dezentralized_web3_application') }}</span></h2>
+  <p>
+    A more secured way to enjoy Music!<br>
+    Features like never before — no 3rd party, no limits.<br>
+    Earn. Create. Connect.
+  </p>
+  <img src="/static/img/dezentralized.png" alt="dezentralized" width="130" height="130">
+  <button class="Button-FP" data-scroll="#Two"><span data-i18n="frontpage.button_fp_data_scroll_two">{{ _('frontpage.button_fp_data_scroll_two') }}</span></button>
+</section>
+<br>
+<br>
+<!-- Section 2 — With Trust in Blockchain -->
+<section id="Two" class="FrontpageBox FrontpageBox-2">
+  <h2><span data-i18n="frontpage.with_trust_in_blockchain">{{ _('frontpage.with_trust_in_blockchain') }}</span></h2>
+  <img src="/static/img/blockchain.png" alt="blockchain" width="130" height="130">
+  <p>
+    Music on a Blockchain — Transparent &amp; Fair<br>
+    Highly secured, algorithmic, and dynamic<br>
+    Every play, like, and boost recorded<br>
+    Introducing digital-based MusicChain-Coin (McCC)
+  </p>
+  <button class="Button-FP" data-scroll="#Three"><span data-i18n="frontpage.button_fp_data_scroll_three">{{ _('frontpage.button_fp_data_scroll_three') }}</span></button>
+</section>
+<br>
+<br>
+<!-- Section 3 — McCC: The MusicChain-Coin -->
+<section id="Three" class="FrontpageBox FrontpageBox-3">
+  <h2><span data-i18n="frontpage.mccc_the_musicchain_coin">{{ _('frontpage.mccc_the_musicchain_coin') }}</span></h2>
+  <p>
+    Independent, low-fee, royalty-free tokenization<br>
+    Nearly no fees – self-contained Gas economy<br>
+    Smart contracts ensure creators keep 100%<br>
+    One coin, infinite creativity
+  </p>
+  <img src="/static/img/coin.png" alt="MusicChain-Coin" class="CoinYellow" width="130" height="130">
+  <button class="Button-FP" data-scroll="#Four"><span data-i18n="frontpage.button_fp_data_scroll_four">{{ _('frontpage.button_fp_data_scroll_four') }}</span></button>
+</section>
+<br>
+<br>
+<!-- Section 4 — Community -->
+<section id="Four" class="FrontpageBox FrontpageBox-4">
+  <h2><span data-i18n="frontpage.community">{{ _('frontpage.community') }}</span></h2>
+  <img src="/static/img/community.png" alt="community" width="130" height="130">
+  <p>
+    Big Interaction. Real Ownership.<br>
+    Join a social blockchain for music<br>
+    Be part of the development<br>
+    Invite your friends and earn boosts
+  </p>
+  <button class="Button-FP" data-scroll="#Five"><span data-i18n="frontpage.button_fp_data_scroll_five">{{ _('frontpage.button_fp_data_scroll_five') }}</span></button>
+</section>
+<br>
+<br>
+<!-- Section 5 — Free Gifts -->
+<section id="Five" class="FrontpageBox FrontpageBox-5">
+  <h2><span data-i18n="frontpage.your_start_capital">{{ _('frontpage.your_start_capital') }}</span></h2>
+  <img src="/static/img/gas.png" alt="gas" width="130" height="130">
+  <p>
+    Free welcome pack for every new account:<br>
+    {{ signup_freebie.mccc }} McCC · {{ signup_freebie.fuel|int }} Fuel · {{ signup_freebie.gas|int }} Gas ·
+    {{ signup_freebie.pinteractions }} PIA · {{ signup_freebie.tinteractions }} TIA<br>
+    Early users (first 130 000!) get exclusive airdrops<br>
+    Use your starter pack to upload, boost, and trade
+  </p>
+  <button class="Button-FP" data-scroll="#Six"><span data-i18n="frontpage.button_fp_data_scroll_six">{{ _('frontpage.button_fp_data_scroll_six') }}</span></button>
+</section>
+<br>
+<br>
+<!-- Section 6 — What to do with your Cash -->
+<section id="Six" class="FrontpageBox FrontpageBox-6">
+  <h2><span data-i18n="frontpage.what_to_do_with_your_cash">{{ _('frontpage.what_to_do_with_your_cash') }}</span></h2>
+  <img src="/static/img/bitcoin.png" alt="bitcoin" width="130" height="130">
+  <p>
+    From Earn to Burn — The MusicChain Cycle<br>
+    Every second you listen, create, or share generates value —<br>
+    all tracked transparently in McCC, Fuel, and Gas.
+  </p>
+  <button class="Button-FP" data-scroll="#Seven"><span data-i18n="frontpage.button_fp_data_scroll_seven">{{ _('frontpage.button_fp_data_scroll_seven') }}</span></button>
+</section>
+<br>
+<br>
+<!-- 🌌 Section 7 — The Equiva District -->
+<section id="Seven" class="FrontpageBox FrontpageBox-7">
+  <h2><span data-i18n="frontpage.the_equiva_district">{{ _('frontpage.the_equiva_district') }}</span></h2>
+  <p><span data-i18n="frontpage.where_value_meets_meaning">{{ _('frontpage.where_value_meets_meaning') }}</span></p>
+
+  <h3><span data-i18n="frontpage.part_7_1_resource_equivalence_equiva">{{ _('frontpage.part_7_1_resource_equivalence_equiva') }}</span></h3>
+  <p>
+    <strong><span data-i18n="frontpage.1_mccc_3_fuel_12_gas">{{ _('frontpage.1_mccc_3_fuel_12_gas') }}</span></strong><br>
+    McCC 💰💎 = Governance + Liquidity<br>
+    Fuel 🔥⛽ = Activity + Energy<br>
+    Gas 💨🛢️ = Stability + System Pulse<br>
+    <em>Every interaction feeds all three — McCC for worth, Fuel for motion, Gas for balance.</em>
+  </p>
+
+<h3><span data-i18n="frontpage.part_7_2_listening_equiva_per_hour_per_day_iron_membersh">{{ _('frontpage.part_7_2_listening_equiva_per_hour_per_day_iron_membersh') }}</span></h3>
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th rowspan="2"><span data-i18n="frontpage.role">{{ _('frontpage.role') }}</span></th>
+      <th colspan="4"><span data-i18n="frontpage.per_hour">{{ _('frontpage.per_hour') }}</span></th>
+      <th colspan="4"><span data-i18n="frontpage.per_day_24h">{{ _('frontpage.per_day_24h') }}</span></th>
+      <th rowspan="2"><span data-i18n="frontpage.description">{{ _('frontpage.description') }}</span></th>
+    </tr>
+    <tr>
+      <th><span data-i18n="frontpage.mccc_h">{{ _('frontpage.mccc_h') }}</span></th>
+      <th><span data-i18n="frontpage.fuel_h">{{ _('frontpage.fuel_h') }}</span></th>
+      <th><span data-i18n="frontpage.gas_h">{{ _('frontpage.gas_h') }}</span></th>
+      <th><span data-i18n="frontpage.h">{{ _('frontpage.h') }}</span></th>
+      <th><span data-i18n="frontpage.mccc_day">{{ _('frontpage.mccc_day') }}</span></th>
+      <th><span data-i18n="frontpage.fuel_day">{{ _('frontpage.fuel_day') }}</span></th>
+      <th><span data-i18n="frontpage.gas_day">{{ _('frontpage.gas_day') }}</span></th>
+      <th><span data-i18n="frontpage.day">{{ _('frontpage.day') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span data-i18n="frontpage.listener">{{ _('frontpage.listener') }}</span></td>
+      <td><code>+0.001267674</code></td>
+      <td><code>−0.002520000</code></td>
+      <td><code>+0.001080000</code></td>
+      <td><code>€ 0.00776</code></td>
+      <td><code>+0.030424170</code></td>
+      <td><code>−0.060480000</code></td>
+      <td><code>+0.025920000</code></td>
+      <td><code>€ 0.18636</code></td>
+      <td><span data-i18n="frontpage.consumes_energy_creates_sound_value">{{ _('frontpage.consumes_energy_creates_sound_value') }}</span></td>
+    </tr>
+    <tr>
+      <td>Creator</td>
+      <td><code>+0.000012996</code></td>
+      <td><code>+0.000016313</code></td>
+      <td><code>−0.000047160</code></td>
+      <td><code>€ 0.00022</code></td>
+      <td><code>+0.000311904</code></td>
+      <td><code>+0.000391504</code></td>
+      <td><code>−0.001131840</code></td>
+      <td><code>€ 0.00521</code></td>
+      <td><span data-i18n="frontpage.generates_content_pays_stability">{{ _('frontpage.generates_content_pays_stability') }}</span></td>
+    </tr>
+    <tr>
+      <td><span data-i18n="frontpage.chain">{{ _('frontpage.chain') }}</span></td>
+      <td><code>+0.000010836</code></td>
+      <td><code>+0.000098640</code></td>
+      <td><code>+0.000137160</code></td>
+      <td><code>€ 0.00083</code></td>
+      <td><code>+0.000260064</code></td>
+      <td><code>+0.002367360</code></td>
+      <td><code>+0.003291840</code></td>
+      <td><code>€ 0.01982</code></td>
+      <td><span data-i18n="frontpage.receives_burns_maintains_balance">{{ _('frontpage.receives_burns_maintains_balance') }}</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="EquivaNote">
+  🔸 Valuation used: 1 McCC = € 14.98, 1 Fuel = € 4.99 (⅓ McCC), 1 Gas = € 1.25 (¹⁄₁₂ McCC).<br>
+  🔸 “≈ €/h” and “≈ €/day” are net totals per role (McCC + Fuel + Gas converted to € and summed).
+</p>
+
+<h3><span data-i18n="frontpage.part_7_3_real_world_worth">{{ _('frontpage.part_7_3_real_world_worth') }}</span></h3>
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.token">{{ _('frontpage.token') }}</span></th>
+      <th><span data-i18n="frontpage.approx_value">{{ _('frontpage.approx_value') }}</span></th>
+      <th><span data-i18n="frontpage.notes">{{ _('frontpage.notes') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>McCC 💰💎</td>
+      <td><span data-i18n="frontpage.1_mccc_14_98">{{ _('frontpage.1_mccc_14_98') }}</span></td>
+      <td><span data-i18n="frontpage.base_currency_of_musicchain">{{ _('frontpage.base_currency_of_musicchain') }}</span></td>
+    </tr>
+    <tr>
+      <td>Fuel 🔥⛽</td>
+      <td><span data-i18n="frontpage.1_fuel_mccc_4_99">{{ _('frontpage.1_fuel_mccc_4_99') }}</span></td>
+      <td><span data-i18n="frontpage.operational_power_activity_resource">{{ _('frontpage.operational_power_activity_resource') }}</span></td>
+    </tr>
+    <tr>
+      <td>Gas 💨🛢️</td>
+      <td><span data-i18n="frontpage.1_gas_mccc_1_25">{{ _('frontpage.1_gas_mccc_1_25') }}</span></td>
+      <td><span data-i18n="frontpage.stability_transaction_medium">{{ _('frontpage.stability_transaction_medium') }}</span></td>
+    </tr>
+    <tr>
+      <td>🪙 iThree-Coin (ITC) ✨🏆</td>
+      <td>
+        <b>IX3 block mint:</b> 1 ITC ≈ 102.99 McCC + 51 Fuel + 51.99 Gas<br>
+        ≈ 124.32 McCC-eq ≈ <b>€ 1 862.03</b><br>
+        <small>(<code>i3_blockchain_pipeline.py</code> · <code>ITC_EUR_VALUE</code>)</small>
+      </td>
+      <td><span data-i18n="frontpage.meta_layer_token_for_governance_amp_staking">{{ _('frontpage.meta_layer_token_for_governance_amp_staking') }}</span></td>
+    </tr>
+    <tr>
+      <td><span data-i18n="frontpage.itc_tier_upgrade_path">{{ _('frontpage.itc_tier_upgrade_path') }}</span></td>
+      <td>
+        103 McCC + 64 Fuel + 65 Gas<br>
+        <small>(<code>MCCC_PER_ITC</code><span data-i18n="frontpage.membership_upgrade_constants">{{ _('frontpage.membership_upgrade_constants') }}</span></small>
+      </td>
+      <td><span data-i18n="frontpage.separate_on_chain_upgrade_deliver_resources_path_not_the">{{ _('frontpage.separate_on_chain_upgrade_deliver_resources_path_not_the') }}</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3><span data-i18n="frontpage.part_7_4_the_big_reveal">{{ _('frontpage.part_7_4_the_big_reveal') }}</span></h3>
+<ul>
+  <li>
+    🎧 <b>60 minutes of active listening (Iron, listener role)</b> →  
+    <b>≈ +0.00127 McCC  (−0.00252 Fuel  + 0.00108 Gas)</b>  
+    → net <b>≈ € 0.0078 per hour</b> for the listening user  
+    → or <b>≈ € 0.186 per day</b> for continuous listening.
+    <br><small><span data-i18n="frontpage.creator_chain_flows_are_separate_rows_in_part_7_2">{{ _('frontpage.creator_chain_flows_are_separate_rows_in_part_7_2') }}</span></small>
+  </li>
+  <li>
+    📺 <b>1 full ad view (AIA exchange)</b> → base reward aligned with playtime economics  
+    (<b>≈ € 0.0078 listener-equivalent</b> at Iron rates)  
+    <br>➕ <em>plus an advertiser-selected resource bonus</em>  
+    (<b>McCC 💰 / Fuel 🔥 / Gas 💨</b>) per campaign.
+    <br><small>Code: <code>AIA_SECONDS = 4000</code><span data-i18n="frontpage.66_7_min_per_1000_aia_exchange_unit_design_intent_1_hr">{{ _('frontpage.66_7_min_per_1000_aia_exchange_unit_design_intent_1_hr') }}</span></small>
+  </li>
+  <li>
+    🧱 <b>Chain treasury accrual</b> → follows the <b>Chain</b> row in Part 7.2  
+    (<b>+0.000010836 McCC/h</b> at Iron base rates, tier-scaled in app).
+  </li>
+</ul>
+
+<p class="EquivaNote">
+  🔸 Listening yields steady chain-flow value (see Part 7.2).  
+  🔸 Ad viewing provides playtime-equivalent base reward + advertiser-funded resource boosts.  
+  🔸 Chain-side McCC/Fuel/Gas accrual is continuous per second (<code>MCCC/FUEL/GAS_PER_SEC</code>), not a separate fixed “cycle” constant.
+</p>
+
+<p><span data-i18n="frontpage.music_isn_t_free_it_s_fair">{{ _('frontpage.music_isn_t_free_it_s_fair') }}</span></p>
+
+<h3><span data-i18n="frontpage.part_7_5_1_the_generation_stack">{{ _('frontpage.part_7_5_1_the_generation_stack') }}</span></h3>
+
+<p>
+Every account on MusicChain can draw from the <b>treasury redistribution loop</b> (see Part 7.7) — not free minting, but scheduled settlement from network equilibrium.  
+Two claimable flows work in tandem:
+</p>
+
+<ul>
+  <li>
+    <b>Daily Claim / Daily Settlement</b> (every 24 h) — steady redistribution share:<br>
+    +0.01 McCC 💰, +2 PIA 💬, +2 TIA ⚙️, +0.02 Fuel 🔥, +0.0333 Gas 💨  
+    <br><i>Available once every 24 hours (CLAIM_COOLDOWN).</i>
+  </li>
+
+  <li>
+    <b>Generation Cycle / Generation Settlement</b> (every 3 days) — structural participation bonus:<br>
+    +0.0431 McCC 💰, +4 PInteractions 💬, +6 TInteractions ⚙️, +0.03 Fuel 🔥, +0.06 Gas 💨  
+    <br><i>Becomes claimable after 72 hours (GENERATION_INTERVAL); must also be claimed manually.</i>
+  </li>
+</ul>
+
+<p>
+These two flows can overlap — daily claims provide quick rewards, while generation cycles accumulate larger bonuses for users who check in every 3 days to claim them.
+</p>
+
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.cycle">{{ _('frontpage.cycle') }}</span></th>
+      <th><span data-i18n="frontpage.mccc">{{ _('frontpage.mccc') }}</span></th>
+      <th><span data-i18n="frontpage.fuel">{{ _('frontpage.fuel') }}</span></th>
+      <th><span data-i18n="frontpage.gas">{{ _('frontpage.gas') }}</span></th>
+      <th>PIA</th>
+      <th>TIA</th>
+      <th><span data-i18n="frontpage.value_14_98_mccc">{{ _('frontpage.value_14_98_mccc') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span data-i18n="frontpage.1_day_claim">{{ _('frontpage.1_day_claim') }}</span></td>
+      <td>0.01</td>
+      <td>0.02</td>
+      <td>0.0333</td>
+      <td>2</td>
+      <td>2</td>
+      <td>≈ € 0.29</td>
+    </tr>
+    <tr>
+      <td><span data-i18n="frontpage.3_day_generation_claim">{{ _('frontpage.3_day_generation_claim') }}</span></td>
+      <td>0.0431</td>
+      <td>0.03</td>
+      <td>0.06</td>
+      <td>4</td>
+      <td>6</td>
+      <td>≈ € 0.87</td>
+    </tr>
+    <tr>
+      <td><b>Monthly planning baseline (≈ 30 days)</b></td>
+      <td><span data-i18n="frontpage.0_39_mccc">{{ _('frontpage.0_39_mccc') }}</span></td>
+      <td><span data-i18n="frontpage.0_45_fuel">{{ _('frontpage.0_45_fuel') }}</span></td>
+      <td><span data-i18n="frontpage.0_75_gas">{{ _('frontpage.0_75_gas') }}</span></td>
+      <td><span data-i18n="frontpage.60_pia">{{ _('frontpage.60_pia') }}</span></td>
+      <td><span data-i18n="frontpage.60_tia">{{ _('frontpage.60_tia') }}</span></td>
+      <td><b>≈ € 7.5 – 8.2</b></td>
+    </tr>
+    <tr>
+      <td><b>Monthly maximum (30 daily + 10× 3-day gen)</b></td>
+      <td><span data-i18n="frontpage.0_73_mccc">{{ _('frontpage.0_73_mccc') }}</span></td>
+      <td><span data-i18n="frontpage.0_90_fuel">{{ _('frontpage.0_90_fuel') }}</span></td>
+      <td><span data-i18n="frontpage.1_59_gas">{{ _('frontpage.1_59_gas') }}</span></td>
+      <td><span data-i18n="frontpage.100_pia">{{ _('frontpage.100_pia') }}</span></td>
+      <td><span data-i18n="frontpage.120_tia">{{ _('frontpage.120_tia') }}</span></td>
+      <td><b>≈ € 17 – 18</b></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="EquivaNote">
+  💡 Daily and 3-day claims both require <b>manual claiming</b>.  
+  The <b>planning baseline</b> row uses a simplified ~30-day mix (not every possible overlap).  
+  The <b>maximum</b> row is <code>30 × daily + 10 × generation</code> from <code>DAILY_*</code> / <code>*_PER_GEN</code> constants — before tier multipliers or interaction bonuses.
+</p>
+
+<h4><span data-i18n="frontpage.membership_tier_multipliers">{{ _('frontpage.membership_tier_multipliers') }}</span></h4>
+<p>
+Each membership tier scales the five core generation factors (<b>McCC, Fuel, Gas, PIA, TIA</b>) using its respective multiplier:
+</p>
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.tier">{{ _('frontpage.tier') }}</span></th>
+      <th>McCC ×</th>
+      <th><span data-i18n="frontpage.pia">{{ _('frontpage.pia') }}</span></th>
+      <th><span data-i18n="frontpage.tia">{{ _('frontpage.tia') }}</span></th>
+      <th>Fuel ×</th>
+      <th>Gas ×</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.iron">{{ _('frontpage.iron') }}</span></td>     <td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+    <tr><td><span data-i18n="frontpage.bronze">{{ _('frontpage.bronze') }}</span></td>   <td>1.3</td><td>1.5</td><td>1.5</td><td>1.3</td><td>2.5</td></tr>
+    <tr><td><span data-i18n="frontpage.silver">{{ _('frontpage.silver') }}</span></td>   <td>1.7</td><td>2.0</td><td>2.0</td><td>1.7</td><td>3.75</td></tr>
+    <tr><td><span data-i18n="frontpage.gold">{{ _('frontpage.gold') }}</span></td>     <td>2.5</td><td>3.0</td><td>3.0</td><td>2.5</td><td>5.1</td></tr>
+    <tr><td><span data-i18n="frontpage.platinum">{{ _('frontpage.platinum') }}</span></td> <td>3.1</td><td>3.5</td><td>3.5</td><td>3.1</td><td>7.3</td></tr>
+    <tr><td><span data-i18n="frontpage.emerald">{{ _('frontpage.emerald') }}</span></td>  <td>3.9</td><td>4.0</td><td>4.0</td><td>3.9</td><td>10.3</td></tr>
+    <tr><td><span data-i18n="frontpage.diamond">{{ _('frontpage.diamond') }}</span></td>  <td>4.5</td><td>5.0</td><td>5.0</td><td>4.5</td><td>14.3</td></tr>
+    <tr><td><span data-i18n="frontpage.saphir">{{ _('frontpage.saphir') }}</span></td>   <td>5.2</td><td>5.5</td><td>5.5</td><td>5.2</td><td>19.3</td></tr>
+    <tr><td><span data-i18n="frontpage.pearl">{{ _('frontpage.pearl') }}</span></td>    <td>6.1</td><td>6.5</td><td>6.5</td><td>6.3</td><td>25.0</td></tr>
+  </tbody>
+</table>
+
+
+<p class="EquivaNote">
+  📈 Example: A <b>Gold Member</b> earns 2.5 × McCC and 3 × Fuel from each claim,  
+  giving roughly <b>€ 18 – 20 per month</b> in baseline generation before interactions and boosts.  
+  Higher tiers amplify both passive generation and interaction efficiency exponentially.
+</p>
+
+<h4><span data-i18n="frontpage.interaction_economy">{{ _('frontpage.interaction_economy') }}</span></h4>
+<p>
+Each user interaction redistributes McCC, Fuel and Gas. Values below are <b>Iron-tier listener deltas</b> from
+<code>routes/constants/constants.py</code> (what the acting user pays/receives). Higher tiers scale gains and costs via
+<code>TIER_MULTIPLIERS</code> and tier cost discounts in <code>tier_functions.py</code>.
+</p>
+
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.action">{{ _('frontpage.action') }}</span></th>
+      <th><span data-i18n="frontpage.mccc_listener">{{ _('frontpage.mccc_listener') }}</span></th>
+      <th>Fuel Δ</th>
+      <th>Gas Δ</th>
+      <th><span data-i18n="frontpage.notes">{{ _('frontpage.notes') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.like">{{ _('frontpage.like') }}</span></td><td>+0.00023</td><td>−0.00850</td><td>−0.00380</td><td><span data-i18n="frontpage.creator_0_00016_mccc_chain_share_in_constants">{{ _('frontpage.creator_0_00016_mccc_chain_share_in_constants') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.boost">{{ _('frontpage.boost') }}</span></td><td>+0.00023</td><td>−0.00350</td><td>−0.00380</td><td><span data-i18n="frontpage.ecosystem_mccc_0_00039_listener_creator_combined">{{ _('frontpage.ecosystem_mccc_0_00039_listener_creator_combined') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.follow">{{ _('frontpage.follow') }}</span></td><td>−0.025 … −0.052</td><td>−0.00350</td><td>+0.00120</td><td>McCC tier-scaled (<code>ADJUSTABLE_ACTION_BOUNDS</code>)</td></tr>
+    <tr><td><span data-i18n="frontpage.download">{{ _('frontpage.download') }}</span></td><td>−0.231 … −0.333</td><td>−0.00350</td><td>+0.00120</td><td><span data-i18n="frontpage.iron_0_231_pearl_ceiling_0_333">{{ _('frontpage.iron_0_231_pearl_ceiling_0_333') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.comment">{{ _('frontpage.comment') }}</span></td><td>+0.00023</td><td>−0.00100</td><td>−0.00130</td><td>Matches <code>MCCC/FUEL/GAS_PER_COMMENT</code></td></tr>
+  </tbody>
+</table>
+
+<p class="EquivaNote">
+  🔸 Every interaction redistributes McCC, Fuel and Gas between users. <br>
+  🔸 <b>Burn Rates</b> (Fuel 0.008 / Gas 0.005) maintain deflation, while <b>Transfer Fees</b> (Fuel 0.004 ↔ Gas 0.002) govern active ↔ passive flows. <br>
+  🔸 Together with daily and generation claims, this builds MusicChain’s self-balancing circular economy.
+</p>
+
+<h3><span data-i18n="frontpage.part_7_5_2_tier_scaled_listening_flow_listener_role">{{ _('frontpage.part_7_5_2_tier_scaled_listening_flow_listener_role') }}</span></h3>
+<p><small>Continuous listening at tier-adjusted <b>listener</b><span data-i18n="frontpage.rates_not_a_sum_of_listener_creator_chain_see_part_7_2_f">{{ _('frontpage.rates_not_a_sum_of_listener_creator_chain_see_part_7_2_f') }}</span></small></p>
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th rowspan="2"><span data-i18n="frontpage.tier">{{ _('frontpage.tier') }}</span></th>
+      <th colspan="4"><span data-i18n="frontpage.per_hour">{{ _('frontpage.per_hour') }}</span></th>
+      <th colspan="5"><span data-i18n="frontpage.per_day_24h_month_30d">{{ _('frontpage.per_day_24h_month_30d') }}</span></th>
+    </tr>
+    <tr>
+      <th><span data-i18n="frontpage.mccc_h">{{ _('frontpage.mccc_h') }}</span></th>
+      <th><span data-i18n="frontpage.fuel_h">{{ _('frontpage.fuel_h') }}</span></th>
+      <th><span data-i18n="frontpage.gas_h">{{ _('frontpage.gas_h') }}</span></th>
+      <th><span data-i18n="frontpage.h">{{ _('frontpage.h') }}</span></th>
+      <th><span data-i18n="frontpage.mccc_day">{{ _('frontpage.mccc_day') }}</span></th>
+      <th><span data-i18n="frontpage.fuel_day">{{ _('frontpage.fuel_day') }}</span></th>
+      <th><span data-i18n="frontpage.gas_day">{{ _('frontpage.gas_day') }}</span></th>
+      <th><span data-i18n="frontpage.day">{{ _('frontpage.day') }}</span></th>
+      <th><span data-i18n="frontpage.month">{{ _('frontpage.month') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.iron">{{ _('frontpage.iron') }}</span></td>    <td>+0.0012677</td><td>−0.0025200</td><td>+0.0010800</td><td>€ 0.00776</td><td>+0.03042</td><td>−0.06048</td><td>+0.02592</td><td>€ 0.186</td><td><b>€ 5.58</b></td></tr>
+    <tr><td><span data-i18n="frontpage.bronze">{{ _('frontpage.bronze') }}</span></td>  <td>+0.0016480</td><td>−0.0019385</td><td>+0.0027000</td><td>€ 0.01839</td><td>+0.03955</td><td>−0.04652</td><td>+0.06480</td><td>€ 0.441</td><td><b>€ 13.23</b></td></tr>
+    <tr><td><span data-i18n="frontpage.silver">{{ _('frontpage.silver') }}</span></td>  <td>+0.0021550</td><td>−0.0014824</td><td>+0.0040500</td><td>€ 0.02995</td><td>+0.05172</td><td>−0.03558</td><td>+0.09720</td><td>€ 0.719</td><td><b>€ 21.57</b></td></tr>
+    <tr><td><span data-i18n="frontpage.gold">{{ _('frontpage.gold') }}</span></td>    <td>+0.0031692</td><td>−0.0010080</td><td>+0.0055080</td><td>€ 0.04933</td><td>+0.07606</td><td>−0.02419</td><td>+0.13219</td><td>€ 1.184</td><td><b>€ 35.52</b></td></tr>
+    <tr><td><span data-i18n="frontpage.platinum">{{ _('frontpage.platinum') }}</span></td><td>+0.0039298</td><td>−0.0008129</td><td>+0.0078840</td><td>€ 0.06467</td><td>+0.09432</td><td>−0.01951</td><td>+0.18922</td><td>€ 1.552</td><td><b>€ 46.56</b></td></tr>
+    <tr><td><span data-i18n="frontpage.emerald">{{ _('frontpage.emerald') }}</span></td> <td>+0.0049439</td><td>−0.0006462</td><td>+0.0111240</td><td>€ 0.08474</td><td>+0.11865</td><td>−0.01551</td><td>+0.26698</td><td>€ 2.034</td><td><b>€ 61.02</b></td></tr>
+    <tr><td><span data-i18n="frontpage.diamond">{{ _('frontpage.diamond') }}</span></td> <td>+0.0057045</td><td>−0.0005600</td><td>+0.0154440</td><td>€ 0.10196</td><td>+0.13691</td><td>−0.01344</td><td>+0.37066</td><td>€ 2.447</td><td><b>€ 73.41</b></td></tr>
+    <tr><td><span data-i18n="frontpage.saphir">{{ _('frontpage.saphir') }}</span></td>  <td>+0.0065919</td><td>−0.0004846</td><td>+0.0208440</td><td>€ 0.12238</td><td>+0.15821</td><td>−0.01163</td><td>+0.50026</td><td>€ 2.937</td><td><b>€ 88.11</b></td></tr>
+    <tr><td><span data-i18n="frontpage.pearl">{{ _('frontpage.pearl') }}</span></td>   <td>+0.0077328</td><td>−0.0004000</td><td>+0.0270000</td><td>€ 0.14759</td><td>+0.18559</td><td>−0.00960</td><td>+0.64800</td><td>€ 3.542</td><td><b>€ 106.26</b></td></tr>
+  </tbody>
+</table>
+
+<p class="EquivaNote">
+  🔹 <b>Listener-role</b> flow at each tier: base <code>MCCC/FUEL/GAS_PER_SEC</code> × tier multipliers + cost discounts.<br>
+  🔹 Conversion: 1 McCC = € 14.98, 1 Fuel = € 4.99, 1 Gas = € 1.25.<br>
+  🔹 “€/month” = €/day × 30; actuals vary with real listening hours and ad bonuses.
+</p>
+
+<h3><span data-i18n="frontpage.part_7_5_3_monthly_earnings_listening_claims_as_one_tota">{{ _('frontpage.part_7_5_3_monthly_earnings_listening_claims_as_one_tota') }}</span></h3>
+
+<table class="EquivaTable">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.tier">{{ _('frontpage.tier') }}</span></th>
+      <th><span data-i18n="frontpage.listening_month">{{ _('frontpage.listening_month') }}</span></th>
+      <th><span data-i18n="frontpage.claims_month">{{ _('frontpage.claims_month') }}</span></th>
+      <th><b>TOTAL €/month</b></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.iron">{{ _('frontpage.iron') }}</span></td>    <td>€ 5.58</td><td>€ 9.03</td><td><b>€ 14.61</b></td></tr>
+    <tr><td><span data-i18n="frontpage.bronze">{{ _('frontpage.bronze') }}</span></td>  <td>€ 13.23</td><td>€ 12.47</td><td><b>€ 25.70</b></td></tr>
+    <tr><td><span data-i18n="frontpage.silver">{{ _('frontpage.silver') }}</span></td>  <td>€ 21.57</td><td>€ 16.43</td><td><b>€ 38.00</b></td></tr>
+    <tr><td><span data-i18n="frontpage.gold">{{ _('frontpage.gold') }}</span></td>    <td>€ 35.52</td><td>€ 23.62</td><td><b>€ 59.14</b></td></tr>
+    <tr><td><span data-i18n="frontpage.platinum">{{ _('frontpage.platinum') }}</span></td><td>€ 46.56</td><td>€ 29.88</td><td><b>€ 76.44</b></td></tr>
+    <tr><td><span data-i18n="frontpage.emerald">{{ _('frontpage.emerald') }}</span></td> <td>€ 61.02</td><td>€ 36.60</td><td><b>€ 97.62</b></td></tr>
+  <tr><td><span data-i18n="frontpage.diamond">{{ _('frontpage.diamond') }}</span></td> <td>€ 73.41</td><td>€ 43.52</td><td><b>€ 116.93</b></td></tr>
+  <tr><td><span data-i18n="frontpage.saphir">{{ _('frontpage.saphir') }}</span></td>  <td>€ 88.11</td><td>€ 50.39</td><td><b>€ 138.50</b></td></tr>
+  <tr><td><span data-i18n="frontpage.pearl">{{ _('frontpage.pearl') }}</span></td>   <td>€ 106.26</td><td>€ 59.19</td><td><b>€ 165.45</b></td></tr>
+  </tbody>
+</table>
+
+<p class="EquivaNote">
+  ℹ️ <b>Assumptions:</b> <b>Listening €/month</b> from Part 7.5.2 (tier-scaled listener flow × 30 days).  
+  <b>Claims €/month</b> uses the <b>planning baseline</b> bundle (0.39 McCC · 0.45 Fuel · 0.75 Gas) × <code>TIER_MULTIPLIERS</code> — not the maximum-claim row.  
+  Conversions: 1 McCC = € 14.98, 1 Fuel = € 4.99, 1 Gas = € 1.25.  
+  PIA/TIA are not directly monetized here but affect passive-active balancing.
+</p>
+
+<p class="EquivaNote">
+  ⚙️ <b>Tier Interaction Deduction (TIA Cost):</b>  
+  Higher-tier users gain stronger multipliers but also contribute more to the chain’s sustainability pool.  
+  A small fraction of each interaction (<code>Fuel × cost discount</code> and <code>Gas × cost discount</code> from your tier)  
+  is automatically re-routed to maintain equilibrium in the MusicChain economy.  
+  Example: Diamond ≈ 24 % less Fuel cost and 22 % less Gas cost per interaction versus Iron.
+</p>
+
+<div class="tip-box">
+  💡 <strong><span data-i18n="frontpage.tip">{{ _('frontpage.tip') }}</span></strong> You can trade your earned crypto — swap <strong><span data-i18n="frontpage.mccc">{{ _('frontpage.mccc') }}</span></strong> or <strong><span data-i18n="frontpage.itc">{{ _('frontpage.itc') }}</span></strong> into other currencies like
+  <strong><span data-i18n="frontpage.bitcoin">{{ _('frontpage.bitcoin') }}</span></strong> (BTC), <strong><span data-i18n="frontpage.ethereum">{{ _('frontpage.ethereum') }}</span></strong> (ETH), or <strong><span data-i18n="frontpage.usdt">{{ _('frontpage.usdt') }}</span></strong> via the MusicChain DEX gateway.
+</div>
+
+<p class="EquivaNote"><span data-i18n="frontpage.equivanote">{{ _('frontpage.equivanote') }}</span></p>
+
+<h4><span data-i18n="frontpage.interaction_economy_market_flow">{{ _('frontpage.interaction_economy_market_flow') }}</span></h4>
+<p>
+All user interactions circulate McCC, Fuel and Gas throughout the ecosystem, reinforcing value through use rather than speculation.
+But you can also <b>trade</b> these resources directly:
+</p>
+
+<ul>
+  <li>🔄 <b>Exchange McCC ↔ Fuel ↔ Gas</b> via the integrated <b>MusicChain Market</b>.</li>
+  <li>💱 Convert earned McCC into <b>iThree-Coin (ITC)</b> for staking, governance, and cross-chain swaps.</li>
+  <li><span data-i18n="frontpage.bridge_your_itc_or_mccc_to_external_crypto_networks_eth">{{ _('frontpage.bridge_your_itc_or_mccc_to_external_crypto_networks_eth') }}</span></li>
+</ul>
+
+<p class="EquivaNote">
+  💡 The more you listen, interact, and claim, the more resources you can trade or reinvest.  
+  McCC acts as the base currency — Fuel powers activity, Gas stabilizes flow, and ITC unites them under one governance layer.  
+  Together, they form a <b>living, circular, tradeable economy</b> built from your daily music engagement.
+</p>
+
+<hr class="EquivaDivider">
+
+<h3><span data-i18n="frontpage.part_7_6_thermodynamic_triad_amp_resonance_field">{{ _('frontpage.part_7_6_thermodynamic_triad_amp_resonance_field') }}</span></h3>
+<p><em>Three actors · one emergent field · one regulator.</em></p>
+<p class="TriadQuote">
+  The Activist and Creator never exchange value directly. They communicate through the <b>Resonance Field</b>,
+  while MusicChain guarantees that the resulting energy remains balanced.
+</p>
+<p>
+  Instead of a fourth wallet, MusicChain shows <b>what happens between</b> 🎧 and 🎨 — the measurable consequence of interaction.
+  TFPS is the <b>weather report</b> of that field (pressure, momentum, resonance) — not another economic actor.
+</p>
+
+<table class="EquivaTable TriadLayerTable">
+  <thead>
+    <tr><th><span data-i18n="frontpage.layer">{{ _('frontpage.layer') }}</span></th><th><span data-i18n="frontpage.nature">{{ _('frontpage.nature') }}</span></th><th><span data-i18n="frontpage.owns_resources">{{ _('frontpage.owns_resources') }}</span></th><th><span data-i18n="frontpage.role">{{ _('frontpage.role') }}</span></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.activist">{{ _('frontpage.activist') }}</span></td><td><span data-i18n="frontpage.actor">{{ _('frontpage.actor') }}</span></td><td>✔</td><td><span data-i18n="frontpage.injects_attention_amp_energy_fuel_time">{{ _('frontpage.injects_attention_amp_energy_fuel_time') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.creator">{{ _('frontpage.creator') }}</span></td><td><span data-i18n="frontpage.actor">{{ _('frontpage.actor') }}</span></td><td>✔</td><td><span data-i18n="frontpage.converts_attention_into_culture_amp_economic_value">{{ _('frontpage.converts_attention_into_culture_amp_economic_value') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.resonance_field">{{ _('frontpage.resonance_field') }}</span></td><td><b>Emergent</b></td><td>✖</td><td><span data-i18n="frontpage.tfps_pressure_momentum_ccr_exists_only_when_both_meet">{{ _('frontpage.tfps_pressure_momentum_ccr_exists_only_when_both_meet') }}</span></td></tr>
+    <tr><td><span data-i18n="frontpage.musicchain">{{ _('frontpage.musicchain') }}</span></td><td><span data-i18n="frontpage.regulator">{{ _('frontpage.regulator') }}</span></td><td><span data-i18n="frontpage.treasury">{{ _('frontpage.treasury') }}</span></td><td><span data-i18n="frontpage.burn_validate_ledger_redistribute_equilibrium">{{ _('frontpage.burn_validate_ledger_redistribute_equilibrium') }}</span></td></tr>
+  </tbody>
+</table>
+
+<pre class="TriadFlowAscii TriadFlowResonance" aria-label="Resonance field architecture">                🌌 Resonance Field
+          (emergent — no wallet)
+     P_current · P_resonance · TFPS · η · CCR
+
+                 ▲            ▲
+                 │            │
+        injects energy     extracts value
+
+🎧 Activist ─────────────⇄──────────── 🎨 Creator
+      │                                  │
+      └──────────────┬───────────────────┘
+                     │
+             economic settlement
+                     │
+                     ▼
+            ⛓ MusicChain Regulator
+      Burn · Validation · Ledger · Equilibrium</pre>
+
+<h4><span data-i18n="frontpage.first_law_of_musicchain">{{ _('frontpage.first_law_of_musicchain') }}</span></h4>
+<p class="TriadLaw"><strong><span data-i18n="frontpage.nothing_is_created_from_nothing">{{ _('frontpage.nothing_is_created_from_nothing') }}</span></strong><span data-i18n="frontpage.energy_moves_between_actors_the_field_measures_the_excha">{{ _('frontpage.energy_moves_between_actors_the_field_measures_the_excha') }}</span></p>
+
+<pre class="TriadFlowAscii" aria-label="Attention to settlement pipeline">Attention → Listening → Interaction → Resonance → Economy → Settlement</pre>
+
+<p class="EquivaNote">
+  <b>Interaction pipeline (backend-aligned):</b> Listen · Like · Boost · Comment · Follow first change the <b>field state</b>,
+  then creator yield, then chain settlement — see <code>listen_triad.py</code>, <code>role_economics.py</code>, TFPS panels.
+</p>
+
+<pre class="TriadFlowAscii TriadFlowPipeline" aria-label="Interactions feed the field">Listen ─┐
+Like ───┤
+Boost ──├──► 🌌 Resonance Field ──► 🎨 Creator Yield ──► ⛓ Chain Settlement
+Comment ┤
+Follow ─┘</pre>
+
+<div class="TriadResonancePanel" aria-label="Example resonance field state">
+  <div class="TriadResonanceTitle">🌌 Resonance Field — example state (track view)</div>
+  <ul class="TriadResonanceMetrics">
+    <li><span><span data-i18n="frontpage.state">{{ _('frontpage.state') }}</span></span><code>Memory dominated</code></li>
+    <li><span><span data-i18n="frontpage.pressure_p">{{ _('frontpage.pressure_p') }}</span></span><code>0.684</code></li>
+    <li><span><span data-i18n="frontpage.momentum">{{ _('frontpage.momentum') }}</span></span><code>3.8×</code></li>
+    <li><span><span data-i18n="frontpage.resonance">{{ _('frontpage.resonance') }}</span></span><code>0.92</code></li>
+    <li><span>η</span><code id="triad-eta-playtime-inline">—</code> <small><span data-i18n="frontpage.live_below">{{ _('frontpage.live_below') }}</span></small></li>
+    <li><span><span data-i18n="frontpage.ccr">{{ _('frontpage.ccr') }}</span></span><code>field-derived</code></li>
+  </ul>
+  <p class="TriadResonanceNote"><small><span data-i18n="frontpage.illustrative_tfps_snapshot_live_values_appear_on_track_b">{{ _('frontpage.illustrative_tfps_snapshot_live_values_appear_on_track_b') }}</span></small></p>
+</div>
+
+<p class="EquivaNote">
+  🌌 <b>TFPS</b> → field health &amp; resonance (pressure, momentum, heat).<br>
+  ⚛️ <b>Thermodynamic Triad</b> → McCC / Fuel / Gas flow through activist, creator, and chain legs.<br>
+  <small><span data-i18n="frontpage.part_7_6_1_7_6_6_use_iron_baseline_rates_from_part_7_2_t">{{ _('frontpage.part_7_6_1_7_6_6_use_iron_baseline_rates_from_part_7_2_t') }}</span></small>
+</p>
+
+<h4><span data-i18n="frontpage.part_7_6_1_activist_thermodynamics">{{ _('frontpage.part_7_6_1_activist_thermodynamics') }}</span></h4>
+<p>The listener is the <b>energy source</b> — an energy converter: <em>Time → Attention → Economy</em>.</p>
+<table class="EquivaTable TriadTable">
+  <thead>
+    <tr><th colspan="2"><span data-i18n="frontpage.consumes_1_h_iron">{{ _('frontpage.consumes_1_h_iron') }}</span></th><th colspan="2"><span data-i18n="frontpage.generates_1_h_iron">{{ _('frontpage.generates_1_h_iron') }}</span></th></tr>
+    <tr><th><span data-i18n="frontpage.resource">{{ _('frontpage.resource') }}</span></th><th>Δ</th><th><span data-i18n="frontpage.resource">{{ _('frontpage.resource') }}</span></th><th>Δ</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fuel 🔥</td><td><code>−0.002520</code></td>
+      <td>McCC 💎</td><td><code>+0.001268</code></td>
+    </tr>
+    <tr>
+      <td><span data-i18n="frontpage.attention">{{ _('frontpage.attention') }}</span></td><td><code>1 hour</code></td>
+      <td>Gas 🛢️</td><td><code>+0.001080</code></td>
+    </tr>
+    <tr>
+      <td></td><td></td>
+      <td><span data-i18n="frontpage.creator_chain_value">{{ _('frontpage.creator_chain_value') }}</span></td><td><code>via triad legs</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4><span data-i18n="frontpage.part_7_6_2_creator_thermodynamics">{{ _('frontpage.part_7_6_2_creator_thermodynamics') }}</span></h4>
+<p>
+  Creators do not mint value by existing alone — output scales with <b>audience size</b>.
+  For <code>N</code> parallel listeners (Iron, 1 h each):
+</p>
+<p class="TriadFormula">Creator Output ≈ N × Creator Flow<sub>per listener-hour</sub></p>
+<table class="EquivaTable TriadTable">
+  <thead>
+    <tr><th><span data-i18n="frontpage.listeners">{{ _('frontpage.listeners') }}</span></th><th><span data-i18n="frontpage.scale">{{ _('frontpage.scale') }}</span></th><th><span data-i18n="frontpage.mccc_h">{{ _('frontpage.mccc_h') }}</span></th><th><span data-i18n="frontpage.fuel_h">{{ _('frontpage.fuel_h') }}</span></th><th><span data-i18n="frontpage.gas_h">{{ _('frontpage.gas_h') }}</span></th></tr>
+  </thead>
+  <tbody id="triad-creator-scale-rows">
+    <tr><td>1</td><td>1×</td><td><code>+0.0000130</code></td><td><code>+0.0000163</code></td><td><code>−0.0000472</code></td></tr>
+    <tr><td>10</td><td>10×</td><td colspan="3"><em>see live calculator below</em></td></tr>
+  </tbody>
+</table>
+<p class="EquivaNote">
+  🌊 <b>Creator Pressure</b> — large audiences increase pressure on McCC, Fuel, and Gas flows
+  (amplifier reactor fed by activist attention).
+</p>
+
+<h4><span data-i18n="frontpage.part_7_6_3_chain_thermodynamics">{{ _('frontpage.part_7_6_3_chain_thermodynamics') }}</span></h4>
+<p>MusicChain is neither pure consumer nor producer — it is the <b>regulator</b>.</p>
+<ul>
+  <li>Continuously <b>burns</b> Fuel &amp; Gas and <b>records</b><span data-i18n="frontpage.mccc_to_limit_inflation">{{ _('frontpage.mccc_to_limit_inflation') }}</span></li>
+  <li><span data-i18n="frontpage.high_activity_higher_burn_higher_stability_lower_inflati">{{ _('frontpage.high_activity_higher_burn_higher_stability_lower_inflati') }}</span></li>
+  <li>Analogous to <b>heat dissipation</b><span data-i18n="frontpage.in_a_closed_thermodynamic_system">{{ _('frontpage.in_a_closed_thermodynamic_system') }}</span></li>
+</ul>
+<table class="EquivaTable TriadTable">
+  <thead><tr><th><span data-i18n="frontpage.chain_leg_1_listener_1_h_iron">{{ _('frontpage.chain_leg_1_listener_1_h_iron') }}</span></th><th><span data-i18n="frontpage.mccc">{{ _('frontpage.mccc') }}</span></th><th><span data-i18n="frontpage.fuel">{{ _('frontpage.fuel') }}</span></th><th><span data-i18n="frontpage.gas">{{ _('frontpage.gas') }}</span></th></tr></thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.regulator_flow">{{ _('frontpage.regulator_flow') }}</span></td><td><code>+0.0000108</code></td><td><code>+0.0000986</code></td><td><code>+0.0001372</code></td></tr>
+  </tbody>
+</table>
+
+<h4><span data-i18n="frontpage.part_7_6_4_relative_thermodynamic_balance">{{ _('frontpage.part_7_6_4_relative_thermodynamic_balance') }}</span></h4>
+<p>McCC-equivalent gauges for <b>one Iron listener-hour</b><span data-i18n="frontpage.consumptive_vs_productive_legs">{{ _('frontpage.consumptive_vs_productive_legs') }}</span></p>
+
+<div class="TriadGaugeBoard" id="triad-gauge-board" aria-live="polite">
+  <div class="TriadGaugeCard" data-role="activist">
+    <div class="TriadGaugeTitle">🎧 Activist</div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.consumes">{{ _('frontpage.consumes') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill consumes"></span></div><span class="TriadGaugePct consumes-pct"></span></div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.generates">{{ _('frontpage.generates') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill generates"></span></div><span class="TriadGaugePct generates-pct"></span></div>
+  </div>
+  <div class="TriadGaugeCard" data-role="creator">
+    <div class="TriadGaugeTitle">🎨 Creator</div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.consumes">{{ _('frontpage.consumes') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill consumes"></span></div><span class="TriadGaugePct consumes-pct"></span></div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.generates">{{ _('frontpage.generates') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill generates"></span></div><span class="TriadGaugePct generates-pct"></span></div>
+  </div>
+  <div class="TriadGaugeCard" data-role="chain">
+    <div class="TriadGaugeTitle">⛓ Chain</div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.regulates_burns">{{ _('frontpage.regulates_burns') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill consumes"></span></div><span class="TriadGaugePct consumes-pct"></span></div>
+    <div class="TriadGaugeRow"><span><span data-i18n="frontpage.records_stabilizes">{{ _('frontpage.records_stabilizes') }}</span></span><div class="TriadGaugeBar"><span class="TriadGaugeFill generates"></span></div><span class="TriadGaugePct generates-pct"></span></div>
+  </div>
+</div>
+
+<h4><span data-i18n="frontpage.part_7_6_5_audience_scaling_reactor">{{ _('frontpage.part_7_6_5_audience_scaling_reactor') }}</span></h4>
+<p><span data-i18n="frontpage.drag_to_scale_parallel_listeners_creator_output_multipli">{{ _('frontpage.drag_to_scale_parallel_listeners_creator_output_multipli') }}</span></p>
+<div class="TriadReactorControl">
+  <label for="triad-listeners-range"><b>N listeners</b><span data-i18n="frontpage.1_h_each_iron">{{ _('frontpage.1_h_each_iron') }}</span></label>
+  <input type="range" id="triad-listeners-range" min="1" max="1000" value="1" step="1">
+  <output id="triad-listeners-output" for="triad-listeners-range">1</output>
+</div>
+<table class="EquivaTable TriadTable" id="triad-reactor-table">
+  <thead>
+    <tr>
+      <th><span data-i18n="frontpage.metric">{{ _('frontpage.metric') }}</span></th><th><span data-i18n="frontpage.activist_total">{{ _('frontpage.activist_total') }}</span></th><th><span data-i18n="frontpage.creator_total">{{ _('frontpage.creator_total') }}</span></th><th><span data-i18n="frontpage.chain_total">{{ _('frontpage.chain_total') }}</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span data-i18n="frontpage.mccc">{{ _('frontpage.mccc') }}</span></td><td id="triad-n-act-mccc"></td><td id="triad-n-cre-mccc"></td><td id="triad-n-ch-mccc"></td></tr>
+    <tr><td><span data-i18n="frontpage.fuel">{{ _('frontpage.fuel') }}</span></td><td id="triad-n-act-fuel"></td><td id="triad-n-cre-fuel"></td><td id="triad-n-ch-fuel"></td></tr>
+    <tr><td><span data-i18n="frontpage.gas">{{ _('frontpage.gas') }}</span></td><td id="triad-n-act-gas"></td><td id="triad-n-cre-gas"></td><td id="triad-n-ch-gas"></td></tr>
+    <tr><td><span data-i18n="frontpage.mccc_eq_net">{{ _('frontpage.mccc_eq_net') }}</span></td><td id="triad-n-act-eq"></td><td id="triad-n-cre-eq"></td><td id="triad-n-ch-eq"></td></tr>
+  </tbody>
+</table>
+
+<h4><span data-i18n="frontpage.part_7_6_6_energy_conservation">{{ _('frontpage.part_7_6_6_energy_conservation') }}</span></h4>
+<p class="TriadFormula">
+  ΔE<sub>Activists</sub> + ΔE<sub>Creators</sub> + ΔE<sub>Chain</sub> ≈ 0
+</p>
+<p><span data-i18n="frontpage.in_musicchain_notation_equiva_from_part_7_1">{{ _('frontpage.in_musicchain_notation_equiva_from_part_7_1') }}</span></p>
+<p class="TriadFormula">
+  ΔMcCC + ΔFuel<sub>(eq)</sub> + ΔGas<sub>(eq)</sub> ≈ Network Equilibrium
+</p>
+<p class="EquivaNote">
+  <code>Fuel<sub>(eq)</sub> = Fuel ÷ 3</code> · <code>Gas<sub>(eq)</sub> = Gas ÷ 12</code>
+  (1 McCC = 3 Fuel = 12 Gas)
+</p>
+<div class="TriadEquilibriumPanel" id="triad-equilibrium-panel">
+  <div class="TriadEqRow"><span><span data-i18n="frontpage.activist_eq">{{ _('frontpage.activist_eq') }}</span></span><code id="triad-eq-activist">—</code></div>
+  <div class="TriadEqRow"><span><span data-i18n="frontpage.creator_eq">{{ _('frontpage.creator_eq') }}</span></span><code id="triad-eq-creator">—</code></div>
+  <div class="TriadEqRow"><span><span data-i18n="frontpage.chain_eq">{{ _('frontpage.chain_eq') }}</span></span><code id="triad-eq-chain">—</code></div>
+  <div class="TriadEqRow TriadEqSum"><span><span data-i18n="frontpage.triad_eq">{{ _('frontpage.triad_eq') }}</span></span><code id="triad-eq-sum">—</code></div>
+</div>
+
+<h4><span data-i18n="frontpage.thermodynamic_efficiency">{{ _('frontpage.thermodynamic_efficiency') }}</span></h4>
+<p class="TriadFormula"><span data-i18n="frontpage.triadformula">{{ _('frontpage.triadformula') }}</span></p>
+<ul>
+  <li><b>η ≈ 1.00</b><span data-i18n="frontpage.near_perfect_conversion_listening_seconds_reach_the_cre">{{ _('frontpage.near_perfect_conversion_listening_seconds_reach_the_cre') }}</span></li>
+  <li><b>η &lt; 1</b><span data-i18n="frontpage.more_value_retained_by_burns_self_listens_or_inefficien">{{ _('frontpage.more_value_retained_by_burns_self_listens_or_inefficien') }}</span></li>
+  <li><b>η &gt; 1</b><span data-i18n="frontpage.interactions_likes_boosts_follows_amplify_beyond_raw_pl">{{ _('frontpage.interactions_likes_boosts_follows_amplify_beyond_raw_pl') }}</span></li>
+</ul>
+<p class="EquivaNote">
+  Differs from CCR (attention conversion): η expresses <b>energy conversion efficiency</b>, not only attention share.
+  Track analytics compute related metrics via <code>build_attention_conversion_insight</code> and settlement layers.
+</p>
+<div class="TriadEtaPanel">
+  <div>η (playtime only · 1 h · Iron): <code id="triad-eta-playtime">—</code></div>
+  <div>η (with +1 like each): <code id="triad-eta-interaction">—</code></div>
+</div>
+
+<hr class="EquivaDivider">
+
+<h3><span data-i18n="frontpage.part_7_7_closed_cycle_amp_treasury_settlement">{{ _('frontpage.part_7_7_closed_cycle_amp_treasury_settlement') }}</span></h3>
+<p>
+  <b>Daily Claims</b> and <b>3-day Generation Claims</b> (Part 7.5.1) are <em>not</em> magic drops from nowhere.
+  Under the First Law they are <b>redistribution</b> from accumulated network activity — burns, validation, and equilibrium in the chain treasury.
+</p>
+
+<pre class="TriadFlowAscii TriadFlowCycle" aria-label="Closed economic cycle">🎧 Activists
+      ↓
+🌌 Resonance Field
+      ↓
+🎨 Creators
+      ↓
+⛓ MusicChain Engine
+      ↓
+🏦 Treasury / Equilibrium Pool
+   (not a user — not a wallet)
+      │
+      ├──────────────┬──────────────┐
+      ▼              ▼              ▼
+ Daily Settlement   Generation     Burns &
+ (24 h claim)       Settlement       validation
+ (72 h claim)            │              │
+      └──────────────┴──────────────┘
+                     ▼
+              🎧🎨 Users
+                     │
+                     └──► back to listening</pre>
+
+<p class="EquivaNote">
+  <b>Why passive generation exists:</b> network activity → burn → settlement → treasury → redistribution → claims.
+  Like protocol emissions, but visually tied to the thermodynamic loop — <code>DAILY_*</code> / <code>*_PER_GEN</code> constants
+  define settlement <em>slices</em>, not ex nihilo minting (see Part 7.5.1 amounts).
+</p>
+
+<p class="TriadQuote">
+  Music isn’t free — it’s <b>fair redistribution</b> of energy the community already put into the field.
+</p>
+
+<script type="application/json" id="triad-baseline-json">
+{
+  "fuel_per_mccc": 3,
+  "gas_per_mccc": 12,
+  "per_hour": {
+    "listener": { "mccc": 0.001267674, "fuel": -0.00252, "gas": 0.00108 },
+    "creator": { "mccc": 0.000012996, "fuel": 0.000016313, "gas": -0.00004716 },
+    "chain": { "mccc": 0.000010836, "fuel": 0.00009864, "gas": 0.00013716 }
+  },
+  "per_like": {
+    "listener": { "mccc": 0.00023, "fuel": -0.0085, "gas": -0.0038 },
+    "creator": { "mccc": 0.00016, "fuel": 0.0062, "gas": 0.0022 },
+    "chain": { "mccc": 0.0000466, "fuel": 0.0012, "gas": 0.0012 }
+  }
+}
+</script>
+
+<p id="equiva-summary" class="EquivaSummary"></p>
+<button class="Button-FP" data-scroll="#Eight">Continue to I³LACKOUT.COM</button>
+</section>
+<br>
+<br>
+<!-- Section 8 — I3LACKOUT.COM In-Web-View -->
+<section id="Eight" class="FrontpageBox FrontpageBox-8 FrontpageI3lackout">
+  <h2>I³LACKOUT — Live Artist Hub (i3lackout.com)</h2>
+  <p class="FrontpageI3lackout-lead">
+    Explore the live artist universe of <strong><span data-i18n="frontpage.michael_kowol">{{ _('frontpage.michael_kowol') }}</span></strong> — Artist, Informatician &amp; Musician — with main navigation, hero showcase, audio visualizer &amp; direct MusicChain links.
+  </p>
+
+  <div class="FrontpageI3lackout-viewport">
+    <iframe
+      id="frontpage-i3lackout-iframe"
+      src="https://i3lackout.com/"
+      title="I3LACKOUT.COM — Michael Kowol Artist &amp; Developer Universe"
+      class="FrontpageI3lackout-frame"
+      allow="autoplay; encrypted-media"
+      loading="eager"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+
+  <div class="FrontpageI3lackout-cta">
+    <a
+      href="https://i3lackout.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="Button-FP FrontpageI3lackout-btn"
+    >
+      Open i3lackout.com
+    </a>
+  </div>
+
+  <button class="Button-FP" data-scroll="#Zero"><span data-i18n="frontpage.button_fp_data_scroll_zero">{{ _('frontpage.button_fp_data_scroll_zero') }}</span></button>
+</section>
+
+<!-- Scripts -->
+<script src="{{ url_for('static', filename='js/frontpage.js') }}?v=20261120i3lackout"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/frontpage.css') }}?v=20261120i3lackout">
+{% endblock %}

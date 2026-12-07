@@ -1,0 +1,197 @@
+{% extends 'me3r_base.html' %}
+
+{% block me3r_content %}
+  <section class="me3r-db-view">
+    <header class="me3r-panel-view__header">
+      <h2><span data-i18n="me3r_db_view.safety_user_snapshot">{{ _('me3r_db_view.safety_user_snapshot') }}</span></h2>
+      <p><span data-i18n="me3r_db_view.live_mysql_preserve_rules_continuity_vault_who_survives">{{ _('me3r_db_view.live_mysql_preserve_rules_continuity_vault_who_survives') }}</span></p>
+    </header>
+
+    <div class="me3r-db-view__tiles">
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.live_active_users">{{ _('me3r_db_view.live_active_users') }}</span></span>
+        <strong>{{ live.total_active }}</strong>
+      </article>
+      <article class="me3r-db-view__tile me3r-db-view__tile--ok">
+        <span><span data-i18n="me3r_db_view.would_preserve">{{ _('me3r_db_view.would_preserve') }}</span></span>
+        <strong>{{ live.preserved_count }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.skipped_junk">{{ _('me3r_db_view.skipped_junk') }}</span></span>
+        <strong>{{ live.junk_count }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.skipped_unverified">{{ _('me3r_db_view.skipped_unverified') }}</span></span>
+        <strong>{{ live.unverified_count }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.vault_rows">{{ _('me3r_db_view.vault_rows') }}</span></span>
+        <strong>{{ vault.rows|length }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.mccc_preserve">{{ _('me3r_db_view.mccc_preserve') }}</span></span>
+        <strong>{{ '%.2f'|format(live.totals.mccc) }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.fuel_preserve">{{ _('me3r_db_view.fuel_preserve') }}</span></span>
+        <strong>{{ '%.2f'|format(live.totals.fuel) }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.gas_preserve">{{ _('me3r_db_view.gas_preserve') }}</span></span>
+        <strong>{{ '%.2f'|format(live.totals.gas) }}</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.given_playtime">{{ _('me3r_db_view.given_playtime') }}</span></span>
+        <strong>{{ live.totals.given_playtime|int }}s</strong>
+      </article>
+      <article class="me3r-db-view__tile">
+        <span><span data-i18n="me3r_db_view.received_playtime">{{ _('me3r_db_view.received_playtime') }}</span></span>
+        <strong>{{ live.totals.received_playtime|int }}s</strong>
+      </article>
+    </div>
+
+    <div class="me3r-db-view__actions">
+      <button type="button" class="me3r-db-view__btn" id="me3r-db-export-btn"><span data-i18n="me3r_db_view.export_snapshot">{{ _('me3r_db_view.export_snapshot') }}</span></button>
+      <span class="me3r-db-view__status" id="me3r-db-export-status" hidden></span>
+    </div>
+
+    <div class="me3r-db-view__section">
+      <h3><span data-i18n="me3r_db_view.mysql_would_preserve_verified_members">{{ _('me3r_db_view.mysql_would_preserve_verified_members') }}</span></h3>
+      {% if live.preserved %}
+      <div class="me3r-db-view__table-wrap">
+        <table class="me3r-db-view__table">
+          <thead>
+            <tr>
+              <th><span data-i18n="me3r_db_view.username">{{ _('me3r_db_view.username') }}</span></th>
+              <th><span data-i18n="me3r_db_view.email">{{ _('me3r_db_view.email') }}</span></th>
+              <th><span data-i18n="me3r_db_view.mccc">{{ _('me3r_db_view.mccc') }}</span></th>
+              <th><span data-i18n="me3r_db_view.fuel">{{ _('me3r_db_view.fuel') }}</span></th>
+              <th><span data-i18n="me3r_db_view.gas">{{ _('me3r_db_view.gas') }}</span></th>
+              <th><span data-i18n="me3r_db_view.pia">{{ _('me3r_db_view.pia') }}</span></th>
+              <th><span data-i18n="me3r_db_view.tia">{{ _('me3r_db_view.tia') }}</span></th>
+              <th><span data-i18n="me3r_db_view.given_pt">{{ _('me3r_db_view.given_pt') }}</span></th>
+              <th><span data-i18n="me3r_db_view.recv_pt">{{ _('me3r_db_view.recv_pt') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in live.preserved[:50] %}
+            <tr>
+              <td>{{ row.username }}</td>
+              <td>{{ row.email }}</td>
+              <td>{{ '%.4f'|format(row.mccc) }}</td>
+              <td>{{ '%.2f'|format(row.fuel) }}</td>
+              <td>{{ '%.2f'|format(row.gas) }}</td>
+              <td>{{ row.pia }}</td>
+              <td>{{ row.tia }}</td>
+              <td>{{ row.given_playtime|int }}s</td>
+              <td>{{ row.received_playtime|int }}s</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if live.preserved|length > 50 %}
+      <p class="me3r-db-view__hint"><span data-i18n="me3r_db_view.me3r_db_view_hint">{{ _('me3r_db_view.me3r_db_view_hint') }}</span></p>
+      {% endif %}
+      {% else %}
+      <p class="me3r-db-view__empty"><span data-i18n="me3r_db_view.me3r_db_view_empty">{{ _('me3r_db_view.me3r_db_view_empty') }}</span></p>
+      {% endif %}
+    </div>
+
+    <div class="me3r-db-view__section">
+      <h3>Continuity vault — {{ vault.store_path }}</h3>
+      {% if vault.active_reset %}
+      <p class="me3r-db-view__meta"><span data-i18n="me3r_db_view.me3r_db_view_meta">{{ _('me3r_db_view.me3r_db_view_meta') }}</span></p>
+      {% if vault.rows %}
+      <div class="me3r-db-view__table-wrap">
+        <table class="me3r-db-view__table">
+          <thead>
+            <tr>
+              <th><span data-i18n="me3r_db_view.username">{{ _('me3r_db_view.username') }}</span></th>
+              <th><span data-i18n="me3r_db_view.email">{{ _('me3r_db_view.email') }}</span></th>
+              <th><span data-i18n="me3r_db_view.mccc">{{ _('me3r_db_view.mccc') }}</span></th>
+              <th><span data-i18n="me3r_db_view.fuel">{{ _('me3r_db_view.fuel') }}</span></th>
+              <th><span data-i18n="me3r_db_view.gas">{{ _('me3r_db_view.gas') }}</span></th>
+              <th><span data-i18n="me3r_db_view.pia">{{ _('me3r_db_view.pia') }}</span></th>
+              <th><span data-i18n="me3r_db_view.tia">{{ _('me3r_db_view.tia') }}</span></th>
+              <th><span data-i18n="me3r_db_view.given_pt">{{ _('me3r_db_view.given_pt') }}</span></th>
+              <th><span data-i18n="me3r_db_view.recv_pt">{{ _('me3r_db_view.recv_pt') }}</span></th>
+              <th><span data-i18n="me3r_db_view.restored">{{ _('me3r_db_view.restored') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in vault.rows %}
+            <tr>
+              <td>{{ row.username }}</td>
+              <td>{{ row.email }}</td>
+              <td>{{ '%.4f'|format(row.mccc) }}</td>
+              <td>{{ '%.2f'|format(row.fuel) }}</td>
+              <td>{{ '%.2f'|format(row.gas) }}</td>
+              <td>{{ row.pia }}</td>
+              <td>{{ row.tia }}</td>
+              <td>{{ row.given_playtime|int }}s</td>
+              <td>{{ row.received_playtime|int }}s</td>
+              <td>{{ 'yes' if row.restored else 'no' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="me3r-db-view__empty"><span data-i18n="me3r_db_view.me3r_db_view_empty">{{ _('me3r_db_view.me3r_db_view_empty') }}</span></p>
+      {% endif %}
+      {% else %}
+      <p class="me3r-db-view__empty"><span data-i18n="me3r_db_view.me3r_db_view_empty">{{ _('me3r_db_view.me3r_db_view_empty') }}</span></p>
+      {% endif %}
+    </div>
+
+    {% if live.junk_count %}
+    <div class="me3r-db-view__section me3r-db-view__section--muted">
+      <h3><span data-i18n="me3r_db_view.junk_excluded_sample">{{ _('me3r_db_view.junk_excluded_sample') }}</span></h3>
+      <ul class="me3r-db-view__junk-list">
+        {% for row in live.junk_sample %}
+        <li>{{ row.username }} — {{ row.email }}</li>
+        {% endfor %}
+      </ul>
+      {% if live.junk_has_hbws %}
+      <p class="me3r-db-view__ok"><span data-i18n="me3r_db_view.me3r_db_view_ok">{{ _('me3r_db_view.me3r_db_view_ok') }}</span></p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block me3r_extra_scripts %}
+  <script>
+    (function () {
+      var btn = document.getElementById('me3r-db-export-btn');
+      var statusEl = document.getElementById('me3r-db-export-status');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        statusEl.hidden = false;
+        statusEl.textContent = 'Exporting…';
+        fetch('{{ url_for("me3r.me3r_db_export_api") }}', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('meta[name="csrf-token"]')?.content || ''
+          },
+          body: '{}'
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.j.success) {
+              throw new Error((res.j && res.j.error) || 'Export failed');
+            }
+            statusEl.textContent = 'Exported reset #' + res.j.reset_id + ' (' + res.j.exported_users + ' users). Reloading…';
+            window.setTimeout(function () { window.location.reload(); }, 900);
+          })
+          .catch(function (err) {
+            statusEl.textContent = err.message || 'Export failed';
+            btn.disabled = false;
+          });
+      });
+    })();
+  </script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}start{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+    <nav id="SecondaryNavigation2" style="position: relative; top:-23px;">
+        <div id="AnalyticsProfile-Buttons">
+            <!-- Uploaded Tracks Analytics -->
+            <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track_info['track'].id) }}" id="Analytics-UploadedTracks-Icon" width="30px" height="28px">
+                <img src="{{ url_for('static', filename='img/analyticsUploadedTracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+            </a>
+    
+            <!-- Followed_Tracks Analytics -->
+            <a href="{{ url_for('followed_tracks', username=user.username, track_id=track.id) }}" id="Followeds-Tracks-Icon" width="30px" height="28px">
+                <img src="{{ url_for('static', filename='img/followeds_track.png') }}" class="Followeds-Tracks" alt="Analytics-Followeds_Tracks" title="Analytics-Followeds_Tracks" width="30px" height="25px">
+            </a>
+    
+            <!-- Following_Tracks Analytics-->
+            <a href="{{ url_for('following_tracks', username=user.username, track_id=track.id) }}" id="Followings-Tracks-Icon" width="30px" height="28px">
+                <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Followings-Tracks" alt="Analytics-Followings_Tracks" title="Analytics-Followings_Tracks" width="30px" height="25px">
+            </a>
+    
+            <!-- Profile_Follows Analytics-->
+            <a href="{{ url_for('profile_follows', username=user.username, track_id=track.id) }}" id="Profile-Follows-Icon" width="30px" height="28px">
+                <img src="{{ url_for('static', filename='img/profile_follows.png') }}" class="Profile-Follows" alt="Analytics-Profile_Follows" title="Analytics-Profile_Follows" width="30px" height="28px">
+            </a>
+        </div>
+    </nav>
+    </br>
+    <h1></h1>
+        </br>
+        </br>
+        </br>
+        <div class="user-analytics">
+            <li>
+                <ul style="border: 3.1px solid red">
+                    <h2></h2>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('uploaded_tracks', username=user.username, track_id=track_info['track'].id) }}" class="HoverUnderlineLink1">Total uploaded tracks: <span style="color: red; text-decoration: underline">{{ uploaded_tracks_count }}</span></a></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('followed_tracks', username=user.username, track_id=track_info['track'].id) }}" class="HoverUnderlineLink1">Track-Followings: <span style="color: red; text-decoration: underline">{{ track_following_count }}</span></a></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('following_tracks', username=user.username, track_id=track_info['track'].id) }}" class="HoverUnderlineLink1">Track-Followeds: <span style="color: red; text-decoration: underline">{{ track_follow_count }}</span></a></p>
+                </ul>
+                <ul style="border: 3.1px solid red; position: relative; right: 20px;">
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('user_listenings', username=user.username) }}" class="HoverUnderlineLink1">Received Listenings: <span style="color: red; text-decoration: underline">{{ total_received_listenings }}</span></p></a>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('user_listeneds', username=user.username) }}" class="HoverUnderlineLink1">Given Listenings: <span style="color: red; text-decoration: underline">{{ user.user_total_given_listenings }}</span></p></a> <!-- Fixed IDs -->
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('user_listenings', username=user.username) }}" class="HoverUnderlineLink1">Received Playtime: <span style="color: red; text-decoration: underline">{{ total_received_playtime | format_time }}</span></p></a>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('user_listeneds', username=user.username) }}" class="HoverUnderlineLink1">Given Playtime: <span style="color: red; text-decoration: underline">{{ user.user_total_given_playtime | format_time }}</span></p></a>
+                </ul>
+            </li>
+            <li>
+                <ul style="border: 3.1px solid yellow; position: relative; right: 20px;">
+                    <h2></h2>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('profile_follows', username=user.username, track_id=track.id) }}" class="HoverUnderlineLink2">Profile-Followers: <span style="color: yellow; text-decoration: underline">{{ num_followers }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('profile_follows', username=user.username, track_id=track.id) }}" class="HoverUnderlineLink2">Profile-Followeds: <span style="color: yellow; text-decoration: underline">{{ num_followings }}</a></span></p>
+                </ul>
+            </li>
+            <li>
+                <ul style="border: 3.1px solid rgb(0, 255, 0); position: relative; right: 20px;">
+                    <h2></h2>    
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('tracklikenings', username=user.username) }}" class="HoverUnderlineLink3">Likenings: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ likening_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('likedtracks', username=user.username) }}" class="HoverUnderlineLink3">Likeds: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ like_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('repostings', username=user.username) }}" class="HoverUnderlineLink3">Repostings: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ repostening_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('reposted', username=user.username) }}" class="HoverUnderlineLink3">Reposteds: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ repost_count }}</a></span></p>
+                </ul>
+                <ul style="border: 3.1px solid rgb(0, 255, 0); position: relative; right: 40px;">
+                    </br>
+                    </br>
+                    </br>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('downloadings', username=user.username) }}" class="HoverUnderlineLink3">Downloadings: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ downloading_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('downloaded', username=user.username) }}" class="HoverUnderlineLink3">Downloadeds: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ download_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('commentings', username=user.username) }}" class="HoverUnderlineLink3">Commentings: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ commenting_count }}</a></span></p>
+                    <p style="color: white; font-size: 15px !important;"><a href="{{ url_for('commented', username=user.username) }}" class="HoverUnderlineLink3">Commenteds: <span style="color: rgb(0, 255, 0); text-decoration: underline">{{ comment_count }}</a></span></p>
+                </br>
+                </br>
+                </ul>
+            </li>
+        </div>
+{% endblock %}

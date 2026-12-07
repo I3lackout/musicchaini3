@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}welcome{% endblock %}
+
+{% block additional_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/welcome_panel_clean_new.css') }}?v=20260703">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="mc-welcome-clean" id="mc-welcome-clean">
+  <div class="mc-welcome-clean-inner">
+    <div class="mc-welcome-clean-logo" aria-hidden="true">♫</div>
+    <h1 class="mc-welcome-clean-title"><span data-i18n="welcome_panel_clean_new.mc_welcome_clean_title">{{ _('welcome_panel_clean_new.mc_welcome_clean_title') }}</span></h1>
+    <p class="mc-welcome-clean-lead"><span data-i18n="welcome_panel_clean_new.mc_welcome_clean_lead">{{ _('welcome_panel_clean_new.mc_welcome_clean_lead') }}</span></p>
+
+    <div class="mc-welcome-clean-cards">
+      <a href="{{ url_for('musicchain') }}" class="mc-welcome-clean-card">
+        <span class="mc-welcome-clean-card-icon">🎧</span>
+        <span class="mc-welcome-clean-card-label"><span data-i18n="welcome_panel_clean_new.musicchain">{{ _('welcome_panel_clean_new.musicchain') }}</span></span>
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="mc-welcome-clean-card">
+        <span class="mc-welcome-clean-card-icon">📊</span>
+        <span class="mc-welcome-clean-card-label"><span data-i18n="welcome_panel_clean_new.dash_i3">{{ _('welcome_panel_clean_new.dash_i3') }}</span></span>
+      </a>
+      <a href="{{ url_for('stream') }}" class="mc-welcome-clean-card">
+        <span class="mc-welcome-clean-card-icon">🌊</span>
+        <span class="mc-welcome-clean-card-label"><span data-i18n="welcome_panel_clean_new.stream">{{ _('welcome_panel_clean_new.stream') }}</span></span>
+      </a>
+    </div>
+
+    <div class="mc-welcome-clean-actions">
+      <a href="{{ url_for('musicchain') }}" class="mc-welcome-clean-btn mc-welcome-clean-btn-primary"><span data-i18n="welcome_panel_clean_new.start_listening">{{ _('welcome_panel_clean_new.start_listening') }}</span></a>
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}" class="mc-welcome-clean-btn"><span data-i18n="welcome_panel_clean_new.open_dashboard">{{ _('welcome_panel_clean_new.open_dashboard') }}</span></a>
+      {% else %}
+      <a href="{{ url_for('login') }}" class="mc-welcome-clean-btn"><span data-i18n="welcome_panel_clean_new.log_in">{{ _('welcome_panel_clean_new.log_in') }}</span></a>
+      <a href="{{ url_for('signup') }}" class="mc-welcome-clean-btn mc-welcome-clean-btn-ghost"><span data-i18n="welcome_panel_clean_new.sign_up">{{ _('welcome_panel_clean_new.sign_up') }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

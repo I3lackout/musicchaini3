@@ -1,0 +1,98 @@
+{# Shared Track Intelligence V1 body used by Spotlight and Feed-Spot cards.
+   Expected context variables:
+     - ti_title (str)
+     - ti_creator (str)
+     - ti_image_url (str)
+     - ti_intel (dict, optional)
+     - ti_mccc_fallback (float, optional)
+     - ti_playtime_fallback (float, optional)
+     - ti_interactions_fallback (int, optional)
+     - ti_video_clip_url (str, optional, for spotlight reel peek)
+     - ti_uploader (str, optional)
+     - ti_show_play_hint (bool, optional)
+     - ti_subline (str, optional)
+#}
+{% set _intel = ti_intel if ti_intel is defined and ti_intel else {} %}
+{% set _level = (_intel.thermal_level if _intel.thermal_level is defined else 0) | int %}
+{% set _level_signed = _intel.thermal_level_signed if _intel.thermal_level_signed is defined else (('%+d'|format(_level)) if _level != 0 else '0') %}
+{% set _thermal_icon = _intel.thermal_icon if _intel.thermal_icon is defined else '⚖️' %}
+{% set _thermal_name = _intel.thermal_name if _intel.thermal_name is defined else 'Balanced' %}
+{% set _thermal_tone = 'hot' if _level >= 2 else ('rising' if _level == 1 else ('neutral' if _level == 0 else ('cooling' if _level == -1 else 'cold'))) %}
+{% set _mccc_raw = (_intel.mccc_earned if _intel.mccc_earned is defined else (ti_mccc_fallback | default(0))) | float %}
+{% set _mccc_fmt = _intel.mccc_earned_fmt if _intel.mccc_earned_fmt is defined else ('%.4f' | format(_mccc_raw)) %}
+{% set _sec_fallback = (ti_playtime_fallback | default(0)) | float %}
+{% if _intel.listening_display is defined %}
+  {% set _listening_fmt = _intel.listening_display %}
+{% elif _sec_fallback >= 3600 or _sec_fallback <= 0 %}
+  {% set _listening_fmt = '%.1f h' | format(_sec_fallback / 3600.0) %}
+{% elif _sec_fallback >= 60 %}
+  {% set _listening_fmt = '%.1f m' | format(_sec_fallback / 60.0) %}
+{% else %}
+  {% set _listening_fmt = '%.0f s' | format(_sec_fallback) %}
+{% endif %}
+{% set _interactions_total = (_intel.interactions_total if _intel.interactions_total is defined else (ti_interactions_fallback | default(0))) | int %}
+{% set _bd = _intel.interactions_breakdown if _intel.interactions_breakdown is defined else {} %}
+{% set _segments = _intel.lifecycle_segments if _intel.lifecycle_segments is defined else [
+  {'key': 'cold', 'label': 'Cold', 'active': _level <= -2, 'tone': 'cold'},
+  {'key': 'cooling', 'label': 'Cooling', 'active': _level <= -1, 'tone': 'cooling'},
+  {'key': 'neutral', 'label': 'Neutral', 'active': _level == 0, 'tone': 'neutral'},
+  {'key': 'rising', 'label': 'Rising', 'active': _level >= 1, 'tone': 'rising'},
+  {'key': 'hot', 'label': 'Hot', 'active': _level >= 2, 'tone': 'hot'}
+] %}
+
+<div class="ti-card-identity">
+  <div class="ti-card-art-wrap {% if ti_video_clip_url %}i3-spotlight-cover{% endif %}">
+    <img src="{{ ti_image_url }}"
+         class="ti-card-art"
+         alt="{{ ti_title }}"
+         onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/default_cover.jpg') }}';"
+         loading="lazy">
+    {% if ti_video_clip_url %}
+    <video class="i3-spotlight-peek" src="{{ ti_video_clip_url }}" muted loop playsinline preload="none"
+           onerror="this.remove()"></video>
+    {% elif ti_show_play_hint | default(true) %}
+    <span class="ti-card-play-hint">▶</span>
+    {% endif %}
+  </div>
+  <div class="ti-card-meta">
+    <div class="ti-card-title">{{ ti_title }}</div>
+    <div class="ti-card-creator">
+      Creator · <strong>{{ ti_creator or 'Unknown Artist' }}</strong>{% if ti_uploader %} · <span>@{{ ti_uploader }}</span>{% endif %}
+    </div>
+    <div class="ti-card-thermal is-{{ _thermal_tone }}" title="{{ _intel.thermal_badge | default(_thermal_icon ~ ' ' ~ _level_signed ~ ' ' ~ _thermal_name) }}">
+      <span>{{ _thermal_icon }}</span>
+      <span>{{ _thermal_name }} {{ _level_signed }}</span>
+    </div>
+    {% if ti_subline %}
+    <div class="ti-card-creator">{{ ti_subline }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="ti-card-kpis">
+  <div class="ti-kpi-box" title="{{ '%.10f' | format(_mccc_raw) }} McCC">
+    <span class="ti-kpi-label">McCC earned</span>
+    <span class="ti-kpi-value">{{ _mccc_fmt }}</span>
+  </div>
+  <div class="ti-kpi-box" title="{{ _sec_fallback | int }}s total listening">
+    <span class="ti-kpi-label">Listening</span>
+    <span class="ti-kpi-value">{{ _listening_fmt }}</span>
+  </div>
+  <div class="ti-kpi-box"
+       title="Likes {{ _bd.likes | default(0) }} · Boosts {{ _bd.boosts | default(0) }} · Comments {{ _bd.comments | default(0) }} · Downloads {{ _bd.downloads | default(0) }} · Followers {{ _bd.follows | default(0) }}">
+    <span class="ti-kpi-label">Interactions</span>
+    <span class="ti-kpi-value">{{ _interactions_total }}</span>
+  </div>
+</div>
+
+<div class="ti-lifecycle" aria-label="Track Lifecycle, level {{ _level_signed }}">
+  <div class="ti-lifecycle-title">Track Lifecycle</div>
+  <div class="ti-lifecycle-track">
+    {% for seg in _segments %}
+    <div class="ti-lifecycle-step{% if seg.active %} is-active{% endif %}">
+      <span class="ti-lifecycle-bar tone-{{ seg.tone }}"></span>
+      <span class="ti-lifecycle-label">{{ seg.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>

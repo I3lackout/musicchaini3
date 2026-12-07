@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}exchange_hub{% endblock %}
+
+{% block title %}Exchange & Trade Hub | MusicChain-i3{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/personalized.css') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon" alt="Feed" title="Feed" width="30" height="28">
+        </a>
+        <a href="{{ url_for('recommendation') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon" alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+        <a href="{{ url_for('highest_valuable_tracks') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon" alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+        <a href="{{ url_for('most_wanted') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon" alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+        <a href="{{ url_for('top_chainers') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon" alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon" alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon" alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+<br>
+
+<div class="hub-container" style="max-width: 1100px; margin: 30px auto; padding: 20px; color: #fff;">
+  <header class="hub-header" style="text-align: center; margin-bottom: 30px;">
+    <h1 style="color: #ffd166; font-size: 2.4rem;">💱 Exchange &amp; Trade Hub</h1>
+    <p style="color: rgba(255, 255, 255, 0.75);">Manage token trade proposals, resource barter, and creator exchanges initiated via Profile PIAs</p>
+    <div style="margin-top: 10px;">
+      <a href="{{ url_for('personalized') }}" style="color: #ff9f1c; text-decoration: underline; font-weight: bold;">← Back to Personalized Hub</a>
+    </div>
+  </header>
+
+  <!-- User Balances Quick Bar -->
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 30px;">
+    <div style="background: rgba(255,255,255,0.06); padding: 10px 18px; border-radius: 8px; border-left: 3px solid #00ff66;">
+      <span style="font-size: 0.85rem; color: #aaa;">💎 McCC Balance:</span>
+      <strong style="color: #00ff66; margin-left: 6px;">{{ current_user.mccc_balance|default(0.0)|round(4) }}</strong>
+    </div>
+    <div style="background: rgba(255,255,255,0.06); padding: 10px 18px; border-radius: 8px; border-left: 3px solid #ffaa00;">
+      <span style="font-size: 0.85rem; color: #aaa;">⛽ FUEL:</span>
+      <strong style="color: #ffaa00; margin-left: 6px;">{{ current_user.fuel_balance|default(0.0)|round(4) }}</strong>
+    </div>
+    <div style="background: rgba(255,255,255,0.06); padding: 10px 18px; border-radius: 8px; border-left: 3px solid #00ccff;">
+      <span style="font-size: 0.85rem; color: #aaa;">🛢️ GAS:</span>
+      <strong style="color: #00ccff; margin-left: 6px;">{{ current_user.gas_balance|default(0.0)|round(4) }}</strong>
+    </div>
+    <div style="background: rgba(255,255,255,0.06); padding: 10px 18px; border-radius: 8px; border-left: 3px solid #ffd700;">
+      <span style="font-size: 0.85rem; color: #aaa;">⚡ PIAs:</span>
+      <strong style="color: #ffd700; margin-left: 6px;">{{ current_user.pinteraction_balance|default(0) }}</strong>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+    <!-- Incoming Trades -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(255, 209, 102, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #ffd166; font-size: 1.4rem; margin-top: 0;">📥 Incoming Trade Offers ({{ incoming_trades|length }})</h2>
+      {% if incoming_trades %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+          {% for item in incoming_trades %}
+            {% set sender = users_by_id.get(item.user_id) %}
+            <li style="padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="color: #ffd166; font-weight: bold; text-decoration: none;">
+                  @{{ sender.username if sender else 'User #' ~ item.user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">Proposed on {{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=sender.username) if sender else '#' }}" style="padding: 6px 14px; background: #ffd166; color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Negotiate on Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.95rem; margin-top: 15px;">No active incoming trade offers.</p>
+      {% endif %}
+    </article>
+
+    <!-- Outgoing Trades -->
+    <article style="background: rgba(15, 15, 15, 0.9); border: 2px solid rgba(0, 204, 255, 0.4); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+      <h2 style="color: #00ccff; font-size: 1.4rem; margin-top: 0;">📤 Your Sent Trade Proposals ({{ outgoing_trades|length }})</h2>
+      {% if outgoing_trades %}
+        <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+          {% for item in outgoing_trades %}
+            {% set target = users_by_id.get(item.target_user_id) %}
+            <li style="padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="color: #00ccff; font-weight: bold; text-decoration: none;">
+                  @{{ target.username if target else 'User #' ~ item.target_user_id }}
+                </a>
+                <div style="font-size: 0.8rem; color: #aaa;">Sent on {{ item.timestamp.strftime('%Y-%m-%d %H:%M') if item.timestamp else '' }}</div>
+              </div>
+              <a href="{{ url_for('user', username=target.username) if target else '#' }}" style="padding: 6px 14px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">View Profile</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color: #888; font-size: 0.95rem; margin-top: 15px;">You haven't proposed any trades yet. Visit a creator profile and select 'Propose Trade' PIA!</p>
+      {% endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}

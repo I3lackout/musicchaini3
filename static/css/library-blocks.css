@@ -1,0 +1,117 @@
+/**
+ * Shared library / PMC track block sizing (library, tracks, favourites, user).
+ * Loaded via @import from library.css
+ */
+:root {
+  --mc-block-width: 1230px;
+  --mc-track-block-min-height: 0px;
+  --mc-player-bottom-audio: 120px;
+  --mc-player-bottom-video: 180px;
+  --mc-player-bottom-both: 240px;
+}
+
+/* Uniform PMC track card width */
+#library-container.PMC,
+.PMC#library-container,
+.Tracks .PMC,
+.page-library .PMC {
+  width: 100%;
+  max-width: var(--mc-block-width);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.PMC > .track,
+#library-container > .track {
+  width: 100%;
+  max-width: var(--mc-block-width);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.PMC-Body {
+  --mc-active-player-bottom: var(--mc-player-bottom-audio);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.PMC-Body.playback-video {
+  --mc-active-player-bottom: var(--mc-player-bottom-video);
+}
+
+.PMC-Body.playback-both {
+  --mc-active-player-bottom: var(--mc-player-bottom-both);
+}
+
+/* Player / media bottom zone */
+.PMC-Body .mc-player-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--mc-active-player-bottom);
+  margin-top: 0.35rem;
+  padding-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+
+.PMC-Body .video-container {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.PMC-Body .video-container video {
+  width: 100% !important;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.PMC-Body.playback-audio .waveform-container {
+  min-height: calc(var(--mc-player-bottom-audio) - 1.25rem);
+}
+
+.PMC-Body.playback-video .video-container {
+  min-height: calc(var(--mc-player-bottom-video) - 2.5rem);
+}
+
+.PMC-Body.playback-video .video-container video {
+  min-height: 9.5rem;
+}
+
+.PMC-Body.playback-both .video-container {
+  min-height: calc(var(--mc-player-bottom-both) * 0.42);
+}
+
+.PMC-Body.playback-both .video-container video {
+  min-height: 7.5rem;
+}
+
+.PMC-Body.playback-both .waveform-container {
+  min-height: calc(var(--mc-player-bottom-both) * 0.32);
+}
+
+.PMC-Body.playback-both .mc-player-bottom {
+  min-height: var(--mc-player-bottom-both);
+}
+
+.PMC-Body.playback-video .mc-player-bottom {
+  min-height: var(--mc-player-bottom-video);
+}
+
+.PMC-Body.playback-audio .mc-player-bottom {
+  min-height: var(--mc-player-bottom-audio);
+}
+
+.PMC-Body .playback-switcher {
+  flex-shrink: 0;
+}
+
+.PMC-Body .playtime-container,
+.PMC-Body .player-controls {
+  flex-shrink: 0;
+}

@@ -1,0 +1,26 @@
+{# Creator Identity — verification init from profile links (website, Instagram, …) #}
+<section
+  id="creator-identity-panel"
+  class="creator-identity-panel section-pulsed-zoom-in{% if not is_identity_owner %} creator-identity-panel--compact{% endif %}"
+  data-username="{{ user.username }}"
+  data-owner="{{ '1' if is_identity_owner else '0' }}"
+  data-api-base="/api/identity"
+  aria-label="Creator identity verification"
+>
+  <div class="cid-header">
+    <span class="cid-badge" aria-hidden="true">⚪</span>
+    <div>
+      <h2 class="cid-title">Creator Identity</h2>
+      <p class="cid-sub cid-loading">Loading verification state…</p>
+    </div>
+  </div>
+  <div class="cid-summary" aria-live="polite"></div>
+  <div class="cid-authenticity" hidden aria-label="Creator authenticity field"></div>
+  {% if is_identity_owner %}
+  <div class="cid-token" hidden></div>
+  <div class="cid-hosted-option" hidden></div>
+  <p class="cid-sub">Verify ownership: add your challenge token to each linked profile or site, then press Verify.</p>
+  {% endif %}
+  <ul class="cid-slots"></ul>
+  <p class="cid-msg" aria-live="polite"></p>
+</section>

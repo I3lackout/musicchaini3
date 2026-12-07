@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}genre{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Genre-Navigation">
+    <a href="{{ url_for('genre', username=user.username) }}" class="Profile-Link"><span data-i18n="genre.genres">{{ _('genre.genres') }}</span></a>
+</div>    
+<center>
+<h1>{{ title }}</h1>
+<table border="2" cellspacing="5" cellpadding="5" style="border-collapse: separate; border-spacing: 10px;" class="ArtistClass">
+    <thead>
+        <tr>
+            <th><span data-i18n="genre.user_id">{{ _('genre.user_id') }}</span></th>
+            <th><span data-i18n="genre.user">{{ _('genre.user') }}</span></th>
+            <th><span data-i18n="genre.track_name">{{ _('genre.track_name') }}</span></th>
+            <th><span data-i18n="genre.genre">{{ _('genre.genre') }}</span></th>
+            <th><span data-i18n="genre.listenings">{{ _('genre.listenings') }}</span></th>
+            <th><span data-i18n="genre.playtime">{{ _('genre.playtime') }}</span></th>
+            <th><span data-i18n="genre.likes">{{ _('genre.likes') }}</span></th>
+            <th><span data-i18n="genre.reposts">{{ _('genre.reposts') }}</span></th>
+            <th><span data-i18n="genre.track_followers">{{ _('genre.track_followers') }}</span></th>
+            <th><span data-i18n="genre.downloads">{{ _('genre.downloads') }}</span></th>
+            <th><span data-i18n="genre.comments">{{ _('genre.comments') }}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <!-- First Row: User Info and First Track -->
+        {% for track in user.tracks %}
+        <tr>
+            {% if loop.first %}
+            <td rowspan="{{ user.tracks|length }}" style="vertical-align: top; text-align: center;">{{ user.id }}</td>
+            <td rowspan="{{ user.tracks|length }}" style="vertical-align: top; text-align: center;">
+                <a href="{{ url_for('user', username=user.username) }}" style="color: red;">
+                    {{ user.username }}
+                </a>
+            </td>
+            {% endif %}
+            <td>{{ track.trackname }}</td>
+            <p class="Genre" style="text-align: center; color: rgb(255, 0, 0)">
+                <a href="{{ url_for('tracks_by_genre',  track_id=track.id, track_genre=track.genre|urlencode) }}" style="color: rgb(255, 0, 0)">
+                    {{ track.genre }}
+                </a>
+            </p>
+            <td style="text-align: center;">{{ track.listenings }}</td>
+            <td style="text-align: center;">{{ track.playtime | float / 60 | round(2) }} minutes</td> <!-- Playtime column -->
+            <td style="text-align: center;">{{ track.like_count }}</td>
+            <td style="text-align: center;">{{ track.boost_count }}</td>
+            <td style="text-align: center;">{{ track.track_followers_count }}</td>
+            <td style="text-align: center;">{{ track.downloads_count }}</td>
+            <td style="text-align: center;">{{ track.comment_count }}</td>
+        </tr>
+        {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+</center>
+{% endblock %}

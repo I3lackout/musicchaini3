@@ -1,0 +1,16 @@
+{% macro render_token_balance(balance) %}
+    {% for token, amount in balance.items() %}
+        <span class="{% if token == 'mccc' %}
+                        mccc-c
+                    {% elif token == 'fuel' %}
+                        fuel-c
+                    {% elif token == 'gas' %}
+                        gas-c
+                    {% else %}
+                        unknown-token
+                    {% endif %}">
+            {{ '%.9f' | format(amount) }} {{ token.upper() }}
+        </span>
+        {% if not loop.last %}&nbsp;&nbsp;•&nbsp;&nbsp;{% endif %}
+    {% endfor %}
+{% endmacro %}

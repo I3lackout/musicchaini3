@@ -1,0 +1,63 @@
+<section id="panel-motorx" data-me3r-panel class="admin-section motorx-panel">
+  <h2><span data-i18n="me3r_panel_motorx.motorx_diagnostics">{{ _('me3r_panel_motorx.motorx_diagnostics') }}</span></h2>
+  <header class="motorx-panel__header">
+    <div class="motorx-panel__filters">
+      <label>
+        <span><span data-i18n="me3r_panel_motorx.level">{{ _('me3r_panel_motorx.level') }}</span></span>
+        <select id="level-filter" class="motorx-select">
+          <option value=""><span data-i18n="me3r_panel_motorx.all">{{ _('me3r_panel_motorx.all') }}</span></option>
+          <option value="green"><span data-i18n="me3r_panel_motorx.green">{{ _('me3r_panel_motorx.green') }}</span></option>
+          <option value="yellow"><span data-i18n="me3r_panel_motorx.yellow">{{ _('me3r_panel_motorx.yellow') }}</span></option>
+          <option value="orange"><span data-i18n="me3r_panel_motorx.orange">{{ _('me3r_panel_motorx.orange') }}</span></option>
+          <option value="red"><span data-i18n="me3r_panel_motorx.red">{{ _('me3r_panel_motorx.red') }}</span></option>
+        </select>
+      </label>
+      <label>
+        <span><span data-i18n="me3r_panel_motorx.anchor">{{ _('me3r_panel_motorx.anchor') }}</span></span>
+        <input type="text" id="anchor-filter" class="motorx-input" placeholder="e.g. playtime_route">
+      </label>
+    </div>
+  </header>
+
+  <div class="motorx-card">
+    <div class="motorx-card__title">MotorX Messages</div>
+    <div class="motorx-messages-legend">
+      <span class="motorx-legend motorx-legend--green"><span data-i18n="me3r_panel_motorx.green">{{ _('me3r_panel_motorx.green') }}</span></span>
+      <span class="motorx-legend motorx-legend--yellow"><span data-i18n="me3r_panel_motorx.yellow">{{ _('me3r_panel_motorx.yellow') }}</span></span>
+      <span class="motorx-legend motorx-legend--orange"><span data-i18n="me3r_panel_motorx.orange">{{ _('me3r_panel_motorx.orange') }}</span></span>
+      <span class="motorx-legend motorx-legend--red"><span data-i18n="me3r_panel_motorx.red">{{ _('me3r_panel_motorx.red') }}</span></span>
+      <span class="motorx-legend motorx-legend--info"><span data-i18n="me3r_panel_motorx.info">{{ _('me3r_panel_motorx.info') }}</span></span>
+    </div>
+    <div class="motorx-controls">
+      <div class="motorx-controls__actions">
+        <button id="refresh-btn" class="motorx-btn motorx-btn--ghost">
+          Refresh Messages
+        </button>
+        <button id="run-solver" class="motorx-btn motorx-btn--accent">
+          Run MotorX Solver
+        </button>
+        <button id="run-me3r-update" class="motorx-btn motorx-btn--accent">
+          Run M³R Update 🔁
+        </button>
+      </div>
+    </div>
+    <ul id="messages-list" class="motorx-messages"></ul>
+  </div>
+
+  <div class="motorx-grid">
+    <div class="motorx-card">
+      <div class="motorx-card__title">Unified Logs</div>
+      <div id="all-logs" class="motorx-console" data-title="MotorX &amp; Server"></div>
+    </div>
+
+    <div class="motorx-card">
+      <div class="motorx-card__title">Server Console</div>
+      <div id="server-logs" class="motorx-console" data-title="Server"></div>
+    </div>
+
+    <div class="motorx-card">
+      <div class="motorx-card__title">MotorX Console</div>
+      <div id="motorx-logs" class="motorx-console" data-title="MotorX"></div>
+    </div>
+  </div>
+</section>

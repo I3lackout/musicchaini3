@@ -1,0 +1,681 @@
+/* MusicChaini3 Live Session View - Consistent with other live-temp.css */
+
+/* CSS Variables - Match existing live session styling */
+.live-session-container {
+    --live-bg: #080808;
+    --live-panel: rgba(18, 18, 18, 0.92);
+    --live-border: rgba(255, 140, 0, 0.8);
+    --live-border-soft: rgba(255, 140, 0, 0.35);
+    --live-glow: rgba(255, 120, 0, 0.45);
+    --live-glow-strong: rgba(255, 180, 0, 0.8);
+    --live-text-primary: #ffd9a3;
+    --live-text-secondary: #ffa94d;
+    --live-accent: #ff7a18;
+    --live-success: #00ffa0;
+    --live-warning: #ffcd3c;
+    --live-danger: #ff4d4f;
+    
+    /* Container styles */
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Live Session Attraction Section Styles */
+.live-session-attraction {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+    width: 73%;
+    height: auto;
+    border-radius: 8px;
+    border: 19px inset #a3f9f9;
+}
+
+.attraction-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.attraction-header {
+    margin-bottom: 40px;
+    border-radius: 15px;
+    width: 68%;
+}
+
+.attraction-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.attraction-header p {
+    font-size: 18px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Attraction Stats Grid */
+.attraction-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 3rem 0;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--live-border);
+    border-radius: 15px;
+    padding: 2rem;
+    min-width: 120px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+}
+
+.stat-item h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--live-text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.stat-item p {
+    font-size: 14px;
+    color: var(--live-text-secondary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Attraction Features Grid */
+.attraction-features {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 3rem 0;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.feature {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--live-border-soft);
+    border-radius: 15px;
+    padding: 2rem;
+    min-width: 150px;
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-3px);
+    border-color: var(--live-border);
+}
+
+.feature .icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.feature h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--live-text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.feature p {
+    font-size: 14px;
+    color: var(--live-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+/* Animated Background - Consistent with live theme */
+.live-session-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--live-glow) 0%, var(--live-glow-strong) 100%);
+    opacity: 0.1;
+    animation: backgroundPulse 10s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.2; }
+}
+
+/* Header - Consistent with live session styling */
+.live-session-container .live-header {
+    background: var(--live-panel);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--live-border);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 30px var(--live-glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.live-session-container .live-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: headerSlide 8s linear infinite;
+}
+
+@keyframes headerSlide {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Session Title - Consistent with live theme */
+.live-session-container .session-info h1.session-title {
+    margin: 0 0 1rem 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--live-text-primary), var(--live-text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px var(--live-glow);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+/* Session Meta - Consistent styling */
+.live-session-container .session-meta {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.live-session-container .session-meta .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--live-panel);
+    border: 1px solid var(--live-border-soft);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--live-text-secondary);
+}
+
+.live-session-container .session-meta .meta-item .icon {
+    font-size: 1.2rem;
+    color: var(--live-accent);
+}
+
+/* Live Indicator - Consistent with live theme */
+.live-session-container .live-indicator {
+    background: var(--live-danger) !important;
+    animation: livePulse 2s infinite;
+    position: relative;
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--live-border);
+    box-shadow: 0 0 20px var(--live-glow);
+}
+
+.live-session-container .live-indicator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: var(--mc-danger);
+    border-radius: 2rem;
+    animation: liveRipple 2s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes liveRipple {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Buttons - Use base.css styles, only add live session specific overrides */
+.live-session-container .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Main Layout */
+.live-session-container .live-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Video Section - Consistent with live theme */
+.live-session-container .video-section {
+    background: var(--live-panel);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--live-border);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 0 30px var(--live-glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.live-session-container .video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--live-bg);
+    border: 2px solid var(--live-border-soft);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.live-session-container .video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.live-session-container .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.7) 0%, transparent 20%, transparent 80%, rgba(8,8,8,0.7) 100%);
+    pointer-events: none;
+    border-radius: 13px;
+}
+
+/* Control Buttons - Consistent with live theme */
+.live-session-container .control-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--live-border-soft);
+    background: var(--live-panel);
+    backdrop-filter: blur(10px);
+    color: var(--live-text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    position: relative;
+}
+
+.live-session-container .control-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--live-accent);
+    box-shadow: 0 0 20px var(--live-glow);
+}
+
+.live-session-container .control-btn.active {
+    background: var(--live-accent);
+    border-color: var(--live-accent);
+    color: var(--live-bg);
+}
+
+.live-session-container .control-btn.danger {
+    background: var(--live-danger);
+    border-color: var(--live-danger);
+    color: white;
+}
+
+/* Broadcast Controls */
+.live-session-container .broadcast-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.live-session-container .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--mc-glass-border);
+}
+
+.live-session-container .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 1rem;
+    min-height: 300px;
+}
+
+.live-session-container .chat-message {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--mc-glass);
+    border-radius: 1rem;
+    border: 1px solid var(--mc-glass-border);
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.live-session-container .chat-message .username {
+    font-weight: 700;
+    color: var(--mc-accent);
+    margin-bottom: 0.25rem;
+}
+
+.live-session-container .chat-message .content {
+    color: var(--mc-light);
+    line-height: 1.4;
+}
+
+.live-session-container .chat-input-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.live-session-container .chat-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--mc-glass-border);
+    border-radius: 1rem;
+    background: var(--mc-glass);
+    color: var(--mc-light);
+    font-size: 0.9rem;
+}
+
+.live-session-container .chat-input:focus {
+    outline: none;
+    border-color: var(--mc-accent);
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+/* Participants */
+.live-session-container .participants-container {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--mc-glass-border);
+}
+
+.live-session-container .participants-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.live-session-container .participants-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.live-session-container .participant-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--mc-glass);
+    border-radius: 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--mc-glass-border);
+}
+
+.live-session-container .participant-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--mc-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+}
+
+.live-session-container .participant-info {
+    flex: 1;
+}
+
+.live-session-container .participant-name {
+    font-weight: 600;
+    color: var(--mc-light);
+}
+
+.live-session-container .participant-status {
+    font-size: 0.8rem;
+    color: var(--mc-accent);
+}
+
+/* Session Info Bar */
+.live-session-container .session-info-bar {
+    background: var(--mc-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--mc-glass-border);
+    border-radius: 2rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    box-shadow: var(--mc-shadow);
+}
+
+.live-session-container .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.live-session-container .info-item .label {
+    font-size: 0.9rem;
+    color: var(--mc-accent);
+    font-weight: 600;
+}
+
+.live-session-container .info-item .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--mc-light);
+}
+
+/* Track Player Section */
+.live-session-container .track-player-section {
+    background: var(--mc-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--mc-glass-border);
+    border-radius: 2rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--mc-shadow);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.live-session-container .track-info {
+    text-align: center;
+}
+
+.live-session-container .track-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--mc-light);
+    margin-bottom: 0.5rem;
+}
+
+.live-session-container .track-artist {
+    font-size: 1.1rem;
+    color: var(--mc-accent);
+    margin-bottom: 1rem;
+}
+
+.live-session-container .track-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Track Buttons - Live session specific */
+.live-session-container .track-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--mc-glass-border);
+    background: var(--mc-glass);
+    backdrop-filter: blur(10px);
+    color: var(--mc-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.live-session-container .track-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--mc-accent);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+}
+
+.live-session-container .track-btn.play-pause {
+    width: 60px;
+    height: 60px;
+    background: var(--mc-gradient);
+    border-color: var(--mc-accent);
+    color: white;
+}
+
+.live-session-container .progress-container {
+    margin-top: 1.5rem;
+}
+
+.live-session-container .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--mc-glass-border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.live-session-container .progress-fill {
+    height: 100%;
+    background: var(--mc-gradient);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+
+.live-session-container .time-display {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--mc-accent);
+}
+
+/* Volume Control */
+.live-session-container .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.live-session-container .volume-slider {
+    width: 100px;
+    height: 6px;
+    background: var(--mc-glass-border);
+    border-radius: 3px;
+    appearance: none;
+    outline: none;
+}
+
+.live-session-container .volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--mc-accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.live-session-container .volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+
+/* Custom Scrollbar - Scoped */
+.live-session-container ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.live-session-container ::-webkit-scrollbar-track {
+    background: var(--mc-glass);
+    border-radius: 4px;
+}
+
+.live-session-container ::-webkit-scrollbar-thumb {
+    background: var(--mc-accent);
+    border-radius: 4px;
+}
+
+.live-session-container ::-webkit-scrollbar-thumb:hover {
+    background: var(--mc-primary);
+}

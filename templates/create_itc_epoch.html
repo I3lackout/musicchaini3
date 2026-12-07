@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/itc_epoch.css') }}">
+</head>
+<body>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="container">
+        <div class="header">
+            <h1><span data-i18n="create_itc_epoch.create_new_itc_epoch">{{ _('create_itc_epoch.create_new_itc_epoch') }}</span></h1>
+            <p><span data-i18n="create_itc_epoch.initialize_a_new_governance_epoch_for_itc_tracking_and_a">{{ _('create_itc_epoch.initialize_a_new_governance_epoch_for_itc_tracking_and_a') }}</span></p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="card">
+            <h2><span data-i18n="create_itc_epoch.epoch_configuration">{{ _('create_itc_epoch.epoch_configuration') }}</span></h2>
+            
+            <!-- Current Treasury Status -->
+            <div class="current-treasury">
+                <h3><span data-i18n="create_itc_epoch.current_treasury_balance">{{ _('create_itc_epoch.current_treasury_balance') }}</span></h3>
+                <div class="amount">{{ "%.2f"|format(treasury_balance) }} ITC</div>
+                <p class="treasury-note">
+                    This will be the "before" balance for the new epoch
+                </p>
+            </div>
+            
+            <!-- Info Box -->
+            <div class="info-box">
+                <h4><span data-i18n="create_itc_epoch.about_itc_epochs">{{ _('create_itc_epoch.about_itc_epochs') }}</span></h4>
+                <ul>
+                    <li><strong><span data-i18n="create_itc_epoch.open_status">{{ _('create_itc_epoch.open_status') }}</span></strong><span data-i18n="create_itc_epoch.collects_itc_from_pentablocks_and_sources">{{ _('create_itc_epoch.collects_itc_from_pentablocks_and_sources') }}</span></li>
+                    <li><strong><span data-i18n="create_itc_epoch.closed_status">{{ _('create_itc_epoch.closed_status') }}</span></strong><span data-i18n="create_itc_epoch.freezes_inflow_enables_governance_allocations">{{ _('create_itc_epoch.freezes_inflow_enables_governance_allocations') }}</span></li>
+                    <li><strong><span data-i18n="create_itc_epoch.finalized_status">{{ _('create_itc_epoch.finalized_status') }}</span></strong><span data-i18n="create_itc_epoch.updates_treasury_balance_and_becomes_immutable">{{ _('create_itc_epoch.updates_treasury_balance_and_becomes_immutable') }}</span></li>
+                    <li><strong><span data-i18n="create_itc_epoch.dual_ledger">{{ _('create_itc_epoch.dual_ledger') }}</span></strong><span data-i18n="create_itc_epoch.separate_tracking_for_inflow_and_outflow">{{ _('create_itc_epoch.separate_tracking_for_inflow_and_outflow') }}</span></li>
+                    <li><strong><span data-i18n="create_itc_epoch.audit_trail">{{ _('create_itc_epoch.audit_trail') }}</span></strong><span data-i18n="create_itc_epoch.complete_traceability_of_all_itc_movements">{{ _('create_itc_epoch.complete_traceability_of_all_itc_movements') }}</span></li>
+                </ul>
+            </div>
+            
+            <!-- Success/Error Messages -->
+            {% if success_message %}
+            <div class="alert alert-success">
+                ✅ {{ success_message }}
+            </div>
+            {% endif %}
+            
+            {% if error_message %}
+            <div class="alert alert-error">
+                ❌ {{ error_message }}
+            </div>
+            {% endif %}
+            
+            <!-- Create Epoch Form -->
+            <form method="POST" id="createEpochForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="time_start"><span data-i18n="create_itc_epoch.start_time">{{ _('create_itc_epoch.start_time') }}</span></label>
+                        <input type="datetime-local" id="time_start" name="time_start" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time_end"><span data-i18n="create_itc_epoch.end_time">{{ _('create_itc_epoch.end_time') }}</span></label>
+                        <input type="datetime-local" id="time_end" name="time_end" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes"><span data-i18n="create_itc_epoch.notes_optional">{{ _('create_itc_epoch.notes_optional') }}</span></label>
+                    <textarea id="notes" name="notes" placeholder="Add any notes about this epoch..."></textarea>
+                </div>
+                
+                <div class="actions">
+                    <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                        ❌ Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        🆕 Create Epoch
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card quick-actions-card">
+            <h3><span data-i18n="create_itc_epoch.quick_actions">{{ _('create_itc_epoch.quick_actions') }}</span></h3>
+            <div class="actions actions-left">
+                <a href="{{ url_for('itc_epoch.dashboard') }}" class="btn btn-secondary">
+                    📊 Dashboard
+                </a>
+                <a href="{{ url_for('itc_epoch.epochs') }}" class="btn btn-secondary">
+                    📋 View Epochs
+                </a>
+                <a href="{{ url_for('itc_epoch.visual_dashboard') }}" class="btn btn-secondary">
+                    🎨 Visual View
+                </a>
+                <a href="{{ url_for('itc_epoch.create_allocation') }}" class="btn btn-secondary">
+                    ➕ Create Allocation
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/itc_create_epoch.js') }}"></script>
+</body>
+</html>

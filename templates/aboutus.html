@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}aboutus{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+    <h1 class="aboutus">🧑‍🎤 {{ title | default('MusicChain - About Us', true) }} 🧑‍🎤</h1>
+    </br>
+    <p><span data-i18n="aboutus.welcome_to_the_about_us_page_of_musicchain_we_are_a_team">{{ _('aboutus.welcome_to_the_about_us_page_of_musicchain_we_are_a_team') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_mission">{{ _('aboutus.heading_mission') }}</span></h3>
+    <p><span data-i18n="aboutus.body_mission">{{ _('aboutus.body_mission') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_what_is">{{ _('aboutus.heading_what_is') }}</span></h3>
+    <p><span data-i18n="aboutus.body_what_is">{{ _('aboutus.body_what_is') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_why_blockchain">{{ _('aboutus.heading_why_blockchain') }}</span></h3>
+    <p><span data-i18n="aboutus.blockchain_technology_ensures_that_musicchain_is_a_decen">{{ _('aboutus.blockchain_technology_ensures_that_musicchain_is_a_decen') }}</span></p>
+    <ul>
+        <li><strong><span data-i18n="aboutus.ownership_control">{{ _('aboutus.ownership_control') }}</span></strong><span data-i18n="aboutus.creators_maintain_full_control_over_their_intellectual_p">{{ _('aboutus.creators_maintain_full_control_over_their_intellectual_p') }}</span></li>
+        <li><strong><span data-i18n="aboutus.transparency">{{ _('aboutus.transparency') }}</span></strong><span data-i18n="aboutus.blockchain_allows_for_transparent_tracking_of_music_owne">{{ _('aboutus.blockchain_allows_for_transparent_tracking_of_music_owne') }}</span></li>
+        <li><strong><span data-i18n="aboutus.decentralization">{{ _('aboutus.decentralization') }}</span></strong><span data-i18n="aboutus.there_s_no_central_authority_or_middleman_controlling_th">{{ _('aboutus.there_s_no_central_authority_or_middleman_controlling_th') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_vision">{{ _('aboutus.heading_vision') }}</span></h3>
+    <p><span data-i18n="aboutus.body_vision">{{ _('aboutus.body_vision') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_values">{{ _('aboutus.heading_values') }}</span></h3>
+    <ul>
+        <li><strong><span data-i18n="aboutus.empowerment">{{ _('aboutus.empowerment') }}</span></strong><span data-i18n="aboutus.we_empower_creators_to_take_control_of_their_work_and_co">{{ _('aboutus.we_empower_creators_to_take_control_of_their_work_and_co') }}</span></li>
+        <li><strong><span data-i18n="aboutus.innovation">{{ _('aboutus.innovation') }}</span></strong><span data-i18n="aboutus.we_embrace_technological_innovation_to_continually_impro">{{ _('aboutus.we_embrace_technological_innovation_to_continually_impro') }}</span></li>
+        <li><strong><span data-i18n="aboutus.community">{{ _('aboutus.community') }}</span></strong><span data-i18n="aboutus.musicchain_fosters_a_community_of_creators_fans_and_supp">{{ _('aboutus.musicchain_fosters_a_community_of_creators_fans_and_supp') }}</span></li>
+        <li><strong><span data-i18n="aboutus.transparency">{{ _('aboutus.transparency') }}</span></strong><span data-i18n="aboutus.we_are_committed_to_providing_a_platform_that_is_open_tr">{{ _('aboutus.we_are_committed_to_providing_a_platform_that_is_open_tr') }}</span></li>
+    </ul>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_team">{{ _('aboutus.heading_team') }}</span></h3>
+    <p><span data-i18n="aboutus.body_team">{{ _('aboutus.body_team') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_join_us">{{ _('aboutus.heading_join_us') }}</span></h3>
+    <p><span data-i18n="aboutus.body_join_us">{{ _('aboutus.body_join_us') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_github">{{ _('aboutus.heading_github') }}</span></h3>
+    <p><span data-i18n="aboutus.musicchain_documentation_specifications_and_tokenomics_a">{{ _('aboutus.musicchain_documentation_specifications_and_tokenomics_a') }}</span> <a href="https://github.com/I3lackout/musicchaini3" target="_blank" rel="noopener noreferrer"><span data-i18n="aboutus.github">{{ _('aboutus.github') }}</span></a><span data-i18n="aboutus.explore_the_code_contribute_and_help_shape_the_ecosyste">{{ _('aboutus.explore_the_code_contribute_and_help_shape_the_ecosyste') }}</span></p>
+    </br>
+
+    <h3 class="Footer-Heading"><span data-i18n="aboutus.heading_contact">{{ _('aboutus.heading_contact') }}</span></h3>
+    <p><span data-i18n="aboutus.if_you_have_any_questions_or_want_to_learn_more_about_mu">{{ _('aboutus.if_you_have_any_questions_or_want_to_learn_more_about_mu') }}</span></p>
+    {% include 'partials/legal_email_addresses.html' %}
+    </br>
+
+</div>
+{% endblock %}

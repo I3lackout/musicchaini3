@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}feature_request{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal-premium.css') }}?v=20261116">
+<div class="legal-premium">
+{% from "macros/i18n.html" import ti %}
+<div class="feature-request-page">
+    <h1 class="feature-request">📢💡 <span data-i18n="feature_request.feature_request">{{ _('feature_request.feature_request') }}</span> 💡📢</h1>
+
+    <div id="response-message"></div>
+    <br>
+    <p><span data-i18n="feature_request.have_an_idea_to_make_musicchain_even_better_share_it_wit">{{ _('feature_request.have_an_idea_to_make_musicchain_even_better_share_it_wit') }}</span></p>
+    <br>
+
+    <form id="feature-request-form">
+        <input type="hidden" id="csrf_token" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" id="title" name="title" placeholder="{{ _('feature_request.placeholder_title') }}" required class="border-13-px">
+        <textarea id="description" name="description" placeholder="{{ _('feature_request.placeholder_description') }}" required class="border-13-px"></textarea>
+        <input type="text" id="submitted-by" name="submitted_by" placeholder="{{ _('feature_request.placeholder_submitted_by') }}" class="border-13-px">
+        <button class="btnbtn-success" type="submit" id="submitfeaturerequest"><span data-i18n="feature_request.submit_feature_request">{{ _('feature_request.submit_feature_request') }}</span></button>
+    </form>
+</div>
+
+<script>
+document.getElementById('feature-request-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const data = {
+        title: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        submitted_by: document.getElementById('submitted-by').value
+    };
+
+    const csrfToken = document.getElementById('csrf_token').value;
+
+    const response = await fetch('/feature_request', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    const responseMessage = document.getElementById('response-message');
+    responseMessage.style.display = 'block';
+
+    responseMessage.textContent = '';
+    const msgP = document.createElement('p');
+    msgP.textContent = String(result && result.message ? result.message : '');
+    responseMessage.appendChild(msgP);
+    if (response.ok) {
+        document.getElementById('feature-request-form').reset();
+    }
+});
+</script>
+</div>
+{% endblock %}

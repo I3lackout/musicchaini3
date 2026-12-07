@@ -1,0 +1,52 @@
+{% extends "proof_explorer/layout.html" %}
+
+{% block pe_content %}
+<div class="pe-container" id="cfcm-root">
+  <header class="pe-hero pe-hero-compact">
+    <div class="pe-hero-badge">BYZANTINE FAULT SPECIFICATION · CFCM</div>
+    <h1>🛡️ <span data-i18n="cfcm.consensus_failure_classification_matrix">{{ _('cfcm.consensus_failure_classification_matrix') }}</span></h1>
+    <p class="pe-subtitle">Formal fault-to-detection mapping: every Byzantine attack mode, responsible verification layer, consensus outcome, severity, and protected protocol invariant.</p>
+    <div class="pe-hero-actions">
+      <a href="{{ url_for('proof_explorer.index') }}" class="pe-btn pe-btn-ghost"><span data-i18n="cfcm.epochs">{{ _('cfcm.epochs') }}</span></a>
+    </div>
+  </header>
+
+  <section class="pe-panel">
+    <div class="pe-cfcm-toolbar">
+      <div class="pe-filter-pills" id="cfcm-outcome-filters" role="group" aria-label="Filter by outcome">
+        <button type="button" class="pe-filter-pill is-active" data-outcome="ALL">All Modes</button>
+        <button type="button" class="pe-filter-pill" data-outcome="SAFE_MODE">SAFE_MODE</button>
+        <button type="button" class="pe-filter-pill" data-outcome="SLASH">SLASH</button>
+        <button type="button" class="pe-filter-pill" data-outcome="RECONCILE">RECONCILE</button>
+        <button type="button" class="pe-filter-pill" data-outcome="SOFT_REJECT">SOFT_REJECT</button>
+      </div>
+      <div class="pe-search-wrap">
+        <label class="pe-sr-only" for="cfcm-search-input">Filter fault modes</label>
+        <input type="search" id="cfcm-search-input" class="pe-input pe-mono" placeholder="Filter mode, layer, or invariant…" />
+      </div>
+    </div>
+
+    <div class="pe-table-wrap" id="cfcm-table-wrap">
+      <table class="pe-table" id="cfcm-table">
+        <thead>
+          <tr>
+            <th><span data-i18n="cfcm.mode">{{ _('cfcm.mode') }}</span></th>
+            <th><span data-i18n="cfcm.detection_layer">{{ _('cfcm.detection_layer') }}</span></th>
+            <th><span data-i18n="cfcm.mechanism">{{ _('cfcm.mechanism') }}</span></th>
+            <th><span data-i18n="cfcm.outcome">{{ _('cfcm.outcome') }}</span></th>
+            <th><span data-i18n="cfcm.severity">{{ _('cfcm.severity') }}</span></th>
+            <th><span data-i18n="cfcm.invariants">{{ _('cfcm.invariants') }}</span></th>
+          </tr>
+        </thead>
+        <tbody id="cfcm-body">
+          <tr><td colspan="6" class="pe-muted"><span data-i18n="cfcm.loading">{{ _('cfcm.loading') }}</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/proof_explorer/cfcm.js') }}?v=20261115a" defer></script>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base3.html" %}
+{% block title %}Smart Contracts | iX3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set rule = ruleset or {} %}
+  {% set metric = metrics or {} %}
+  {% set pool = resource_pool or {} %}
+  {% set contracts = contracts or [] %}
+  {% set validators = validators or [] %}
+  {% set exchanges = exchanges or [] %}
+  {% set recent_transactions = recent_transactions or [] %}
+  {% set main_block_progress = main_block_progress or {'available': 0, 'required': 13, 'percent': 0} %}
+
+  <input type="hidden" id="ix3-current-user-id" value="{{ current_user_id }}">
+
+  <section id="contracts-overview" class="ix3-section ix3-section-card">
+    <div class="section-header">
+      <div>
+        <h2><span data-i18n="ix3_contracts.smart_contracts_control">{{ _('ix3_contracts.smart_contracts_control') }}</span></h2>
+        <p><span data-i18n="ix3_contracts.deploy_tunnels_feed_the_oracle_rail_and_push_pow_pos_act">{{ _('ix3_contracts.deploy_tunnels_feed_the_oracle_rail_and_push_pow_pos_act') }}</span></p>
+        <small class="section-tagline">Live fuel: α={{ rule.alpha or "0" }} • β={{ rule.beta or "0" }} • γ={{ rule.gamma or "0" }}</small>
+      </div>
+      <div class="section-stats">
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_contracts.contracts">{{ _('ix3_contracts.contracts') }}</span></span>
+          <span class="value" id="contracts-count-total">{{ contracts|length }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_contracts.active">{{ _('ix3_contracts.active') }}</span></span>
+          <span class="value" id="contracts-count-active">{{ contracts|selectattr('status','equalto','active')|list|length }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_contracts.tunnel">{{ _('ix3_contracts.tunnel') }}</span></span>
+          <span class="value" id="contracts-count-tunnel">{{ contracts|selectattr('contract_type','equalto','tunnel')|list|length }}</span>
+        </div>
+        <div class="stat small">
+          <span class="label"><span data-i18n="ix3_contracts.nodes_online">{{ _('ix3_contracts.nodes_online') }}</span></span>
+          <span class="value" id="flow-nodes-online">{{ validators|length }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <div id="ix3-console-status" class="status-info">Awaiting action…</div>
+
+  <div class="ix3-form-grid ix3-contract-forms">
+    <form id="contract-form" class="ix3-panel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3><span data-i18n="ix3_contracts.deploy_smart_contract">{{ _('ix3_contracts.deploy_smart_contract') }}</span></h3>
+      <label><span data-i18n="ix3_contracts.label">{{ _('ix3_contracts.label') }}</span></label>
+      <input type="text" name="label" value="Tunnel Contract" required>
+      <label><span data-i18n="ix3_contracts.type">{{ _('ix3_contracts.type') }}</span></label>
+      <select name="contract_type">
+        <option value="tunnel"><span data-i18n="ix3_contracts.tunnel">{{ _('ix3_contracts.tunnel') }}</span></option>
+        <option value="amm"><span data-i18n="ix3_contracts.amm">{{ _('ix3_contracts.amm') }}</span></option>
+        <option value="oracle"><span data-i18n="ix3_contracts.oracle">{{ _('ix3_contracts.oracle') }}</span></option>
+      </select>
+      <label><span data-i18n="ix3_contracts.pow_difficulty">{{ _('ix3_contracts.pow_difficulty') }}</span></label>
+      <input type="number" name="pow_difficulty" value="2" min="1">
+      <label><span data-i18n="ix3_contracts.pos_requirement_itc">{{ _('ix3_contracts.pos_requirement_itc') }}</span></label>
+      <input type="number" step="0.01" name="pos_requirement" value="10">
+      <button type="submit" class="ix3-btn"><span data-i18n="ix3_contracts.deploy">{{ _('ix3_contracts.deploy') }}</span></button>
+    </form>
+
+    <form id="pow-form" class="ix3-panel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3><span data-i18n="ix3_contracts.submit_pow_work">{{ _('ix3_contracts.submit_pow_work') }}</span></h3>
+      <label><span data-i18n="ix3_contracts.contract_id">{{ _('ix3_contracts.contract_id') }}</span></label>
+      <input type="number" name="contract_id" placeholder="{{ _('ix3_contracts.id') }}" required>
+      <label><span data-i18n="ix3_contracts.cycles">{{ _('ix3_contracts.cycles') }}</span></label>
+      <input type="number" name="cycles" value="5" min="1">
+      <button type="submit" class="ix3-btn"><span data-i18n="ix3_contracts.submit_hashes">{{ _('ix3_contracts.submit_hashes') }}</span></button>
+    </form>
+
+    <form id="pos-form" class="ix3-panel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3><span data-i18n="ix3_contracts.delegate_pos_stake">{{ _('ix3_contracts.delegate_pos_stake') }}</span></h3>
+      <label><span data-i18n="ix3_contracts.contract_id">{{ _('ix3_contracts.contract_id') }}</span></label>
+      <input type="number" name="contract_id" placeholder="{{ _('ix3_contracts.id') }}" required>
+      <label><span data-i18n="ix3_contracts.stake_itc">{{ _('ix3_contracts.stake_itc') }}</span></label>
+      <input type="number" step="0.01" name="stake_amount" value="5">
+      <button type="submit" class="ix3-btn"><span data-i18n="ix3_contracts.delegate">{{ _('ix3_contracts.delegate') }}</span></button>
+    </form>
+
+    <form id="reward-form" class="ix3-panel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3><span data-i18n="ix3_contracts.distribute_rewards">{{ _('ix3_contracts.distribute_rewards') }}</span></h3>
+      <label><span data-i18n="ix3_contracts.contract_id">{{ _('ix3_contracts.contract_id') }}</span></label>
+      <input type="number" name="contract_id" placeholder="{{ _('ix3_contracts.id') }}" required>
+      <label><span data-i18n="ix3_contracts.reward_pool_itc_optional">{{ _('ix3_contracts.reward_pool_itc_optional') }}</span></label>
+      <input type="number" step="0.0001" name="reward_pool" placeholder="Defaults to contract requirement">
+      <button type="submit" class="ix3-btn"><span data-i18n="ix3_contracts.distribute">{{ _('ix3_contracts.distribute') }}</span></button>
+    </form>
+  </div>
+
+  <section id="smart-contracts" class="ix3-section ix3-section-card">
+    <div class="contract-grid">
+      <div class="ix3-data-panel contract-table">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th><span data-i18n="ix3_contracts.id">{{ _('ix3_contracts.id') }}</span></th>
+              <th><span data-i18n="ix3_contracts.type">{{ _('ix3_contracts.type') }}</span></th>
+              <th><span data-i18n="ix3_contracts.difficulty">{{ _('ix3_contracts.difficulty') }}</span></th>
+              <th><span data-i18n="ix3_contracts.status">{{ _('ix3_contracts.status') }}</span></th>
+              <th><span data-i18n="ix3_contracts.owner">{{ _('ix3_contracts.owner') }}</span></th>
+              <th><span data-i18n="ix3_contracts.actions">{{ _('ix3_contracts.actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody id="ix3-contracts-advanced">
+            {% for c in contracts %}
+              <tr data-contract='{{ c.contract_json|default(c|tojson)|safe }}'>
+                <td class="contract-icon" data-type="{{ c.contract_type }}"></td>
+                <td>{{ c.id }}</td>
+                <td>{{ c.contract_type }}</td>
+                <td>{{ c.pow_difficulty }}</td>
+                <td><span class="status-pill status-{{ c.status }}">{{ c.status }}</span></td>
+                <td>{{ c.owner_username or "n/a" }}</td>
+                <td>
+                  {% set cancellable = c.owner_id == current_user_id and c.status not in ["cancelled","executed","failed","passed"] %}
+                  {% if cancellable %}
+                    <button type="button" class="contract-cancel" data-id="{{ c.id }}"><span data-i18n="ix3_contracts.cancel">{{ _('ix3_contracts.cancel') }}</span></button>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="ix3-data-panel contract-detail" id="contract-detail-panel">
+        <h3><span data-i18n="ix3_contracts.contract_detail">{{ _('ix3_contracts.contract_detail') }}</span></h3>
+        <p><span data-i18n="ix3_contracts.select_a_contract_from_the_table_to_inspect_its_metadata">{{ _('ix3_contracts.select_a_contract_from_the_table_to_inspect_its_metadata') }}</span></p>
+        <dl>
+          <div><dt><span data-i18n="ix3_contracts.id">{{ _('ix3_contracts.id') }}</span></dt><dd id="contract-detail-id">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.owner">{{ _('ix3_contracts.owner') }}</span></dt><dd id="contract-detail-owner">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.type">{{ _('ix3_contracts.type') }}</span></dt><dd id="contract-detail-type">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.difficulty">{{ _('ix3_contracts.difficulty') }}</span></dt><dd id="contract-detail-difficulty">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.pos_requirement">{{ _('ix3_contracts.pos_requirement') }}</span></dt><dd id="contract-detail-pos">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.status">{{ _('ix3_contracts.status') }}</span></dt><dd id="contract-detail-status">—</dd></div>
+          <div><dt><span data-i18n="ix3_contracts.metadata">{{ _('ix3_contracts.metadata') }}</span></dt><dd id="contract-detail-meta">—</dd></div>
+        </dl>
+        <div class="detail-actions">
+          <button class="ix3-btn ghost" id="detail-pow-btn"><span data-i18n="ix3_contracts.ix3_btn_ghost_id_detail_pow_btn">{{ _('ix3_contracts.ix3_btn_ghost_id_detail_pow_btn') }}</span></button>
+          <button class="ix3-btn ghost" id="detail-pos-btn"><span data-i18n="ix3_contracts.ix3_btn_ghost_id_detail_pos_btn">{{ _('ix3_contracts.ix3_btn_ghost_id_detail_pos_btn') }}</span></button>
+          <button class="ix3-btn ghost" id="detail-reward-btn"><span data-i18n="ix3_contracts.ix3_btn_ghost_id_detail_reward_btn">{{ _('ix3_contracts.ix3_btn_ghost_id_detail_reward_btn') }}</span></button>
+        </div>
+      </div>
+      <div class="ix3-data-panel contract-events">
+        <h3><span data-i18n="ix3_contracts.consensus_nodes">{{ _('ix3_contracts.consensus_nodes') }}</span></h3>
+        <ul id="ix3-validators-advanced">
+          {% for v in validators %}
+            <li>
+              <strong>#{{ v.id }}</strong> • {{ v.mode|upper }} • work={{ v.work_submitted }} • stake={{ v.stake_amount }}
+            </li>
+          {% endfor %}
+        </ul>
+        <h4><span data-i18n="ix3_contracts.recent_exchanges">{{ _('ix3_contracts.recent_exchanges') }}</span></h4>
+        <ul id="ix3-exchanges-advanced">
+          {% for e in exchanges %}
+            <li>
+              {{ e.direction }} • {{ e.user or e.user_id or "user" }} • {{ e.amount_itc }} ITC • {{ e.asset or "" }} • {{ e.status }} • {{ e.proof_ref }}
+              {% if e.user_id == current_user_id and e.status in ["pending","requested"] %}
+                <button class="exchange-cancel" data-id="{{ e.id }}"><span data-i18n="ix3_contracts.cancel">{{ _('ix3_contracts.cancel') }}</span></button>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <h4><span data-i18n="ix3_contracts.bridge_transactions">{{ _('ix3_contracts.bridge_transactions') }}</span></h4>
+        <ul id="ix3-transactions-advanced">
+          {% for tx in recent_transactions %}
+            <li>
+              {{ tx.direction }} • {{ tx.user }} • {{ tx.mccc_used }} McCC → {{ tx.itc_generated }} ITC • {{ tx.created_at }}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+{% endblock %}

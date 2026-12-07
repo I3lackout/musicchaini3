@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebRTC Class Test</title>
+</head>
+<body>
+    <h1>WebRTC Class Loading Test</h1>
+    <div id="results"></div>
+    
+    <script src="/static/js/webrtc_screen_share.js"></script>
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message) {
+            console.log(message);
+            results.innerHTML += `<p>${message}</p>`;
+        }
+        
+        log('Testing WebRTC class loading...');
+        
+        if (typeof WebRTCScreenShare !== 'undefined') {
+            log('✅ WebRTCScreenShare class is loaded');
+            log(`Class definition: ${WebRTCScreenShare}`);
+            
+            // Test instantiation
+            try {
+                const mockView = {
+                    getCurrentUserId: () => 'test',
+                    sessionId: 'test',
+                    socket: null,
+                    showNotification: () => {}
+                };
+                
+                const instance = new WebRTCScreenShare(mockView);
+                log('✅ WebRTCScreenShare instance created successfully');
+                log(`Instance: ${instance}`);
+                
+            } catch (error) {
+                log(`❌ Error creating instance: ${error.message}`);
+            }
+        } else {
+            log('❌ WebRTCScreenShare class is NOT loaded');
+            log('Available window properties:');
+            for (let prop in window) {
+                if (prop.toLowerCase().includes('webrtc') || prop.toLowerCase().includes('screen')) {
+                    log(`- ${prop}: ${typeof window[prop]}`);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

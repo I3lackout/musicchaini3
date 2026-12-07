@@ -1,0 +1,15 @@
+/**
+ * Mobile overrides for index
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .frontpage-hero,
+body.mc-mobile-web .welcome-section {
+  width: 100% !important;
+  padding: 16px var(--mc-mobile-gutter, 12px);
+}
+
+body.mc-mobile-web .frontpage-grid {
+  grid-template-columns: 1fr !important;
+}

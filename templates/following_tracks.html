@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}following_tracks{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<nav id="SecondaryNavigation2" style="position: relative; top:-23px;">
+    <div id="AnalyticsProfile-Buttons">
+        {% set default_track = interactions_data[0].track if interactions_data|length > 0 else None %}
+        <!-- User Interactions Analytics -->
+        <a href="{{ url_for('user_interactions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UserInteractions-Icon">
+            <img src="{{ url_for('static', filename='img/AnalyticsUserInterarctions.png') }}" class="Analytics-UserInteractions" alt="Analytics-User_Interactions" title="Analytics-User_Interactions" width="30px" height="25px">
+        </a>
+
+        <!-- Uploaded Tracks Analytics -->
+        <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Analytics-UploadedTracks-Icon">
+            <img src="{{ url_for('static', filename='img/analyticsUploadedTracks.png') }}" class="Analytics-UploadedTracks" alt="Uploaded Tracks" title="Uploaded Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Followed Tracks -->
+        <a href="{{ url_for('followed_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Followeds-Tracks-Icon">
+            <img src="{{ url_for('static', filename='img/followeds_track.png') }}" class="Followeds-Tracks" alt="Analytics-Followeds_Tracks" title="Analytics-Followeds_Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Following Tracks -->
+        <a href="{{ url_for('following_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Followings-Tracks-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Followings-Tracks" alt="Analytics-Followings_Tracks" title="Analytics-Followings_Tracks" width="30px" height="25px">
+        </a>
+
+        <!-- Profile Follows -->
+        <a href="{{ url_for('profile_follows', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Follows-Icon">
+            <img src="{{ url_for('static', filename='img/profile_follows.png') }}" class="Profile-Follows" alt="Analytics-Profile_Follows" title="Analytics-Profile_Follows" width="30px" height="28px">
+        </a>
+    </div>
+</nav>
+<h1></h1>
+
+<div class="following-tracks-list">
+    {% if following_tracks %}
+    <div class="row">
+        {% for track_info in following_tracks %}
+        <div class="track-card">
+            <h3>{{ track_info.track.trackname }}</h3>
+            <p><strong><span data-i18n="following_tracks.creator">{{ _('following_tracks.creator') }}</span></strong> {{ track_info.artistname }}</p>
+            <p><strong><span data-i18n="following_tracks.genre">{{ _('following_tracks.genre') }}</span></strong> {{ track_info.genre }}</p>
+            <p><strong><span data-i18n="following_tracks.listenings">{{ _('following_tracks.listenings') }}</span></strong> {{ track_info.listenings }}</p>
+            <p><strong><span data-i18n="following_tracks.playtime">{{ _('following_tracks.playtime') }}</span></strong> {{ track_info.playtime }} minutes</p>
+            <p><strong><span data-i18n="following_tracks.description">{{ _('following_tracks.description') }}</span></strong> {{ track_info.description }}</p>
+            <p><strong><span data-i18n="following_tracks.downloads">{{ _('following_tracks.downloads') }}</span></strong> {{ track_info.downloads_count }}</p>
+            <p><strong><span data-i18n="following_tracks.likes">{{ _('following_tracks.likes') }}</span></strong> {{ track_info.like_count }}</p>
+            <p><strong><span data-i18n="following_tracks.reposts">{{ _('following_tracks.reposts') }}</span></strong> {{ track_info.boost_count }}</p>
+            <p><strong><span data-i18n="following_tracks.followers">{{ _('following_tracks.followers') }}</span></strong> {{ track_info.track_followers_count }}</p>
+            <p><strong><span data-i18n="following_tracks.comments">{{ _('following_tracks.comments') }}</span></strong> {{ track_info.comment_count }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p><span data-i18n="following_tracks.no_followed_tracks_found">{{ _('following_tracks.no_followed_tracks_found') }}</span></p>
+    {% endif %}
+</div>
+
+{% endblock %}

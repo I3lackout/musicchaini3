@@ -1,0 +1,1690 @@
+/* Live Session View Styles - Scoped to prevent conflicts */
+.live-session-view {
+    --live-primary: #FF6B35;
+    --live-primary-dark: #E55A2B;
+    --live-secondary: #F7931E;
+    --live-accent: #FFC107;
+    --live-success: #10B981;
+    --live-danger: #EF4444;
+    --live-warning: #F59E0B;
+    --live-info: #3B82F6;
+    --live-dark: #1F2937;
+    --live-darker: #ff7b00a7;
+    --live-light: #F3F4F6;
+    --live-white: #FFFFFF;
+    --live-glass: rgba(255, 255, 255, 0.1);
+    --live-glass-border: rgba(255, 255, 255, 0.2);
+    --live-gradient: linear-gradient(135deg, var(--live-primary), var(--live-secondary), var(--live-accent));
+    --live-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Camera & Microphone Stream Styles */
+.camera-streams-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--live-glass);
+    border-radius: 8px;
+    border: 1px solid var(--live-glass-border);
+}
+
+.camera-stream {
+    position: relative;
+    background: var(--live-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+}
+
+.camera-stream .video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+.camera-stream .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.7) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.camera-stream:hover .video-overlay {
+    opacity: 1;
+}
+
+.camera-stream .video-label {
+    color: var(--live-white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.camera-stream .video-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.camera-stream .control-btn {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: var(--live-white);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.camera-stream .control-btn:hover {
+    background: var(--live-primary);
+    transform: translateY(-1px);
+}
+
+/* Camera & Microphone Status Display */
+#cameraMicStatus {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: var(--live-glass);
+    border-radius: 6px;
+    border: 1px solid var(--live-glass-border);
+    margin-top: 0.5rem;
+}
+
+#cameraMicStatus .camera-status,
+#cameraMicStatus .mic-status {
+    font-size: 0.9rem;
+    color: var(--live-white);
+    font-weight: 500;
+}
+
+#cameraMicStatus .camera-status.active {
+    color: var(--live-success);
+}
+
+#cameraMicStatus .mic-status.active {
+    color: var(--live-success);
+}
+
+/* Control Window Button Styling */
+#openCameraControl {
+    background: var(--live-primary);
+    border: none;
+    color: var(--live-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#openCameraControl:hover {
+    background: var(--live-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+#openCameraControl:active {
+    transform: translateY(0);
+}
+
+/* Device Status Indicators */
+.device-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--live-light);
+    margin-top: 0.25rem;
+}
+
+.device-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live-danger);
+}
+
+.device-indicator.active {
+    background: var(--live-success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Audio Mixer Styles */
+.audio-mixer-controls {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.audio-mixer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.audio-mixer-header h4 {
+    color: var(--live-white);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.audio-status {
+    color: var(--live-light);
+    font-size: 0.9rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.audio-source-selector {
+    margin-bottom: 1rem;
+}
+
+.audio-source-selector label {
+    color: var(--live-white);
+    font-weight: 500;
+    margin-right: 0.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.audio-selector {
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--live-dark);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 4px;
+    color: var(--live-white);
+    font-size: 0.9rem;
+}
+
+.audio-selector:focus {
+    outline: none;
+    border-color: var(--live-primary);
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 200px;
+}
+
+.volume-control label {
+    color: var(--live-white);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.volume-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: var(--live-glass-border);
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--live-primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.volume-control input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--live-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+#volumeValue {
+    color: var(--live-light);
+    font-size: 0.8rem;
+    min-width: 40px;
+    text-align: right;
+}
+
+.audio-level-indicator {
+    margin-top: 0.5rem;
+}
+
+.audio-level-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--live-glass-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.audio-level-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--live-success);
+    transition: width 0.1s ease;
+    border-radius: 4px;
+}
+
+/* MusicChain Style Interceptor compatibility */
+.mc-hidden {
+    display: none !important;
+}
+
+.mc-visible {
+    display: block !important;
+}
+
+/* Main container - only affects live session view */
+.live-session-view {
+    min-height: calc(100vh - 200px); /* Account for header/footer */
+    background: linear-gradient(135deg, var(--live-darker) 0%, var(--live-dark) 50%, #ca510a 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 0;
+    border-radius: 3.31px;
+    width: 91%;
+}
+
+/* Animated background - contained within live session */
+.live-session-view::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--live-gradient);
+    opacity: 0.1;
+    animation: livePulse 10s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.2; }
+}
+
+/* Header section */
+.live-session-view .live-header {
+    background: var(--live-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--live-shadow);
+    position: relative;
+    z-index: 10;
+}
+
+.live-session-view .live-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: headerSlide 8s linear infinite;
+}
+
+@keyframes headerSlide {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.live-session-view .session-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--live-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.live-session-view .session-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.live-session-view .meta-item {
+    background: var(--live-glass);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.live-session-view .meta-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+}
+
+.live-session-view .live-indicator {
+    background: var(--live-danger);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: livePulse 2s infinite;
+}
+
+/* Buttons */
+.live-session-view .btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.live-session-view .btn-primary {
+    background: var(--live-gradient);
+    color: white;
+}
+
+.live-session-view .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+.live-session-view .btn-secondary {
+    background: rgba(156, 163, 175, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.live-session-view .btn-secondary:hover {
+    background: rgba(156, 163, 175, 0.3);
+}
+
+.live-session-view .btn-danger {
+    background: var(--live-danger);
+    color: white;
+}
+
+.live-session-view .btn-danger:hover {
+    background: #DC2626;
+}
+
+/* Main content layout */
+.live-session-view .live-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin: 0 2rem 2rem 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Video section */
+.live-session-view .video-section,
+.live-session-view .track-player-section {
+    background: var(--live-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Viewer screen container - proper aspect ratio handling */
+.live-session-view #viewerScreenContainer {
+    position: relative;
+    width: 100%;
+    max-height: 70vh;
+    aspect-ratio: 16/9;
+    background: var(--live-darker);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.live-session-view #viewerScreenVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Changed from cover to contain to prevent stretching */
+    border-radius: 1rem;
+    background: #000;
+}
+
+/* Ensure viewer remote video controls are visible and clickable - ONLY for viewer */
+.live-session-view #viewerRemoteVideo {
+    controls: true !important;
+    position: relative !important;
+    z-index: 20 !important; /* Highest z-index for control interaction */
+    pointer-events: auto !important;
+}
+
+/* Force controls to always be visible with maximum specificity - ONLY for viewer */
+.live-session-view #viewerRemoteVideo[controls] {
+    controls: true !important;
+    z-index: 20 !important;
+}
+
+/* Prevent any overlay from covering the controls area - ONLY for viewer container */
+.live-session-view #viewerRemoteContainer {
+    position: relative;
+    padding-bottom: 50px !important; /* Reserve space for controls */
+}
+
+/* Adjust overlay for viewer remote video to not cover controls - ONLY for viewer */
+.live-session-view #viewerRemoteContainer .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100% - 50px) !important; /* Leave bottom 50px for controls */
+    background: linear-gradient(to bottom, rgba(31, 41, 55, 0.9), transparent) !important;
+    z-index: 5 !important;
+    pointer-events: auto !important; /* Allow interaction with overlay */
+    bottom: auto !important;
+}
+
+/* Create a transparent area for controls - ONLY for viewer */
+.live-session-view #viewerRemoteContainer::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 15 !important; /* Above overlay */
+    pointer-events: none !important; /* Allow clicks to pass through to video controls */
+}
+
+/* Force browser controls to be visible with maximum specificity */
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-panel {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-play-button,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-timeline,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-current-time-display,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-time-remaining-display,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-mute-button,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-toggle-closed-captions-button,
+.live-session-view #viewerRemoteVideo::-webkit-media-controls-volume-slider {
+    display: initial !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Firefox controls */
+.live-session-view #viewerRemoteVideo::-moz-media-controls {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Prevent any script from hiding controls */
+.live-session-view #viewerRemoteVideo[controls] {
+    -webkit-appearance: media-controls !important;
+}
+
+/* Ensure video container doesn't hide controls */
+.live-session-view #viewerRemoteContainer:hover #viewerRemoteVideo {
+    controls: true !important;
+}
+
+/* Ensure host video works normally - NOT affected by viewer changes */
+.live-session-view #hostVideo {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* Ensure host video container works normally */
+.live-session-view .video-container:not(#viewerRemoteContainer) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure host video overlay works normally */
+.live-session-view .video-container:not(#viewerRemoteContainer) .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+.live-session-view .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(to bottom, rgba(31, 41, 55, 0.9), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+
+/* Video element should be above overlay when playing */
+.live-session-view #viewerScreenVideo {
+    position: relative;
+    z-index: 10;
+}
+
+/* Hidden state for overlay */
+.live-session-view .video-overlay.is-hidden,
+.live-session-view .video-overlay.mc-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.live-session-view .video-label {
+    background: var(--live-gradient);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.live-session-view .video-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.live-session-view .control-btn {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.live-session-view .control-btn:hover {
+    background: var(--live-primary);
+    transform: translateY(-2px);
+}
+
+.live-session-view .control-btn.muted {
+    background: var(--live-danger);
+}
+
+/* Chat section */
+.live-session-view .chat-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.live-session-view .chat-container {
+    background: var(--live-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.live-session-view .chat-header {
+    padding: 1.5rem;
+    background: rgba(31, 41, 55, 0.8);
+    border-bottom: 1px solid var(--live-glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.live-session-view .chat-header h3 {
+    color: var(--live-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.live-session-view .chat-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: 400px;
+    min-height: 300px;
+}
+
+.live-session-view .chat-message {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    border: 1px solid var(--live-glass-border);
+    animation: messageSlideIn 0.3s ease;
+}
+
+@keyframes messageSlideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.live-session-view .chat-message.system {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 3px solid var(--live-accent);
+    font-style: italic;
+}
+
+.live-session-view .chat-message.host {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 3px solid var(--live-success);
+}
+
+.live-session-view .username {
+    font-weight: 700;
+    color: var(--live-primary);
+    margin-right: 0.5rem;
+}
+
+.live-session-view .timestamp {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-left: 0.5rem;
+}
+
+.live-session-view .chat-input-container {
+    padding: 1.5rem;
+    background: rgba(31, 41, 55, 0.8);
+    border-top: 1px solid var(--live-glass-border);
+}
+
+.live-session-view .input-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.live-session-view .chat-input {
+    flex: 1;
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.live-session-view .chat-input:focus {
+    outline: none;
+    border-color: var(--live-accent);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+}
+
+/* SIA Tools */
+.live-session-view .sia-tools {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.live-session-view .sia-btn {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.live-session-view .sia-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+}
+
+.live-session-view .sia-btn.like-btn:hover {
+    background: linear-gradient(135deg, #ff6b6b, #ff4757);
+    border-color: #ff4757;
+}
+
+.live-session-view .sia-btn.boost-btn:hover {
+    background: linear-gradient(135deg, #ff9800, #ff6b35);
+    border-color: #ff6b35;
+}
+
+.live-session-view .sia-btn.tip-btn:hover {
+    background: linear-gradient(135deg, #4caf50, #8bc34a);
+    border-color: #4caf50;
+}
+
+/* Participants */
+.live-session-view .participants-container {
+    background: var(--live-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.live-session-view .participants-header {
+    padding: 1.5rem;
+    background: rgba(31, 41, 55, 0.8);
+    border-bottom: 1px solid var(--live-glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.live-session-view .participants-header h4 {
+    color: var(--live-accent);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.live-session-view .participants-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.live-session-view .participant {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--live-glass-border);
+    transition: all 0.3s ease;
+}
+
+.live-session-view .participant:hover {
+    background: rgba(255, 193, 7, 0.05);
+}
+
+.live-session-view .participant-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--live-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-weight: 700;
+    color: white;
+    font-size: 0.875rem;
+}
+
+.live-session-view .participant-name {
+    flex: 1;
+    font-weight: 600;
+    color: var(--live-light);
+}
+
+.live-session-view .status-indicator {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+}
+
+.live-session-view .status-online {
+    background: var(--live-success);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.live-session-view .status-away {
+    background: var(--live-warning);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+/* Session info */
+.live-session-view .session-info-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 2rem;
+    background: var(--live-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 1.5rem;
+    margin: 0 2rem 2rem 2rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.live-session-view .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.live-session-view .info-item .label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+.live-session-view .info-item .value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--live-accent);
+}
+
+/* Modals */
+.live-session-view .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+/* Specific loading modal styling */
+.live-session-view .modal.viewer-loading-modal,
+.live-session-view .viewer-loading-modal,
+.live-session-view .stream-loading-modal {
+    z-index: 999;
+}
+
+/* Hidden state for modals */
+.live-session-view .modal.mc-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.live-session-view .modal-content {
+    background: var(--live-dark);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid var(--live-glass-border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    margin: 5% auto;
+}
+
+.live-session-view .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--live-glass-border);
+}
+
+.live-session-view .modal-header h4 {
+    color: var(--live-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.live-session-view .close-btn {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.live-session-view .close-btn:hover {
+    background: var(--live-danger);
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .live-session-view .live-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .live-session-view .live-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .live-session-view .session-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .live-session-view {
+        padding: 1rem 0;
+    }
+    
+    .live-session-view .live-header {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .live-session-view .session-title {
+        font-size: 1.75rem;
+    }
+    
+    .live-session-view .session-meta {
+        gap: 0.5rem;
+    }
+    
+    .live-session-view .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .live-session-view .live-main {
+        margin: 0 1rem 1rem 1rem;
+    }
+    
+    .live-session-view .video-container {
+        aspect-ratio: 9/16;
+    }
+}
+
+/* Scrollbar styling - scoped */
+.live-session-view ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.live-session-view ::-webkit-scrollbar-track {
+    background: var(--live-glass);
+    border-radius: 4px;
+}
+
+.live-session-view ::-webkit-scrollbar-thumb {
+    background: var(--live-accent);
+    border-radius: 4px;
+}
+
+.live-session-view ::-webkit-scrollbar-thumb:hover {
+    background: var(--live-primary);
+}
+
+/* SIA Animations */
+.live-session-view .sia-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.live-session-view .sia-animation.boost {
+    animation: boostFloat 2s ease-out forwards;
+}
+
+.live-session-view .sia-animation.like {
+    animation: likeFloat 2s ease-out forwards;
+}
+
+@keyframes boostFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes likeFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%) scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* Gift Animation */
+.live-session-view .gift-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    z-index: 1000;
+    pointer-events: none;
+    animation: giftFloat 3s ease-out forwards;
+}
+
+@keyframes giftFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -200%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Notifications */
+.live-session-view .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    z-index: 1000;
+    animation: notificationSlideIn 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.live-session-view .notification.success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.live-session-view .notification.error {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.live-session-view .notification.info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+@keyframes notificationSlideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes notificationSlideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* End Broadcast Button */
+.live-session-view #endBroadcastBtn {
+    background: var(--live-danger) !important;
+}
+
+/* Screen Share Container */
+.live-session-view #screenShareContainer {
+    display: none;
+}
+
+/* CRITICAL FIX: Force screen share visibility when active */
+.live-session-view #viewerScreenContainer.screen-share-active,
+.live-session-view #viewerScreenVideo.screen-share-active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* ✅ CRITICAL FIX: Force host local screen share visibility when active */
+.live-session-view #localScreenShareContainer.host-sharing,
+.live-session-view #localScreenShareVideo.host-sharing {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Override any hidden classes when screen share is active */
+.live-session-view #viewerScreenContainer.screen-share-active.mc-hidden,
+.live-session-view #viewerScreenContainer.screen-share-active.hidden,
+.live-session-view #viewerScreenContainer.screen-share-active.empty,
+.live-session-view #viewerScreenVideo.screen-share-active.mc-hidden,
+.live-session-view #viewerScreenVideo.screen-share-active.hidden,
+.live-session-view #viewerScreenVideo.screen-share-active.empty {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* ✅ Override any hidden classes for host local screen share */
+.live-session-view #localScreenShareContainer.host-sharing.mc-hidden,
+.live-session-view #localScreenShareContainer.host-sharing.hidden,
+.live-session-view #localScreenShareContainer.host-sharing.empty,
+.live-session-view #localScreenShareVideo.host-sharing.mc-hidden,
+.live-session-view #localScreenShareVideo.host-sharing.hidden,
+.live-session-view #localScreenShareVideo.host-sharing.empty {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Ensure video element is visible when container is active */
+.live-session-view #viewerScreenContainer.screen-share-active #viewerScreenVideo {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #000 !important;
+}
+
+/* ✅ Ensure host local video element is visible when container is active */
+.live-session-view #localScreenShareContainer.host-sharing #localScreenShareVideo {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #000 !important;
+    border-radius: 0.5rem !important;
+}
+
+/* Broadcast Controls */
+.live-session-view .broadcast-controls {
+    padding: 1.5rem;
+    background: rgba(31, 41, 55, 0.8);
+}
+
+.live-session-view .control-group {
+    margin-bottom: 1rem;
+}
+
+.live-session-view .control-group label {
+    color: var(--live-light);
+    margin-right: 1rem;
+}
+
+.live-session-view .form-select {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    color: white;
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    min-width: 200px;
+    font-size: 0.9rem;
+}
+
+.live-session-view .form-select:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--live-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.live-session-view .form-select:focus {
+    outline: none;
+    border-color: var(--live-primary);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}
+
+.live-session-view .form-select option {
+    background: var(--live-dark);
+    color: white;
+    padding: 0.5rem;
+}
+
+/* Device selection specific styles */
+.live-session-view .device-select-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.live-session-view .device-select-group label {
+    color: var(--live-light);
+    font-weight: 500;
+    min-width: 100px;
+}
+
+.live-session-view .device-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live-success);
+    margin-left: 0.5rem;
+    animation: devicePulse 2s infinite;
+}
+
+@keyframes devicePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.live-session-view .device-status {
+    font-size: 0.8rem;
+    color: var(--live-accent);
+    margin-left: 0.5rem;
+}
+
+/* Notification System */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    color: white;
+    font-weight: 500;
+    z-index: 10000;
+    animation: slideIn 0.3s ease-out;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 300px;
+}
+
+.notification-success {
+    background: linear-gradient(135deg, var(--live-success), #059669);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+}
+
+.notification-error {
+    background: linear-gradient(135deg, var(--live-danger), #dc2626);
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+}
+
+.notification-warning {
+    background: linear-gradient(135deg, var(--live-warning), #d97706);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+
+.notification-info {
+    background: linear-gradient(135deg, var(--live-info), #1e40af);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Live Session Join Button */
+.join-live-btn {
+    background: linear-gradient(135deg, var(--live-primary), var(--live-secondary));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.join-live-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, var(--live-secondary), var(--live-accent));
+}
+
+.join-live-btn:active {
+    transform: translateY(0);
+}
+
+/* Enhanced Live Indicator */
+.live-indicator {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    animation: livePulse 2s infinite;
+    box-shadow: 0 2px 10px rgba(255, 118, 118, 0.3);
+}
+
+/* Viewer Count Enhancement */
+.viewer-count {
+    background: var(--live-glass);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--live-glass-border);
+    font-weight: 600;
+}
+
+/* Enhanced Tip Menu Styles */
+.tip-menu-container {
+    background: var(--live-glass);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--live-glass-border);
+}
+
+.tip-menu-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.tip-menu-header h4 {
+    color: var(--live-white);
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.tip-action-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tip-action-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tip-action-icon {
+    font-size: 1.5rem;
+}
+
+.tip-action-title {
+    color: var(--live-white);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tip-resource-selector {
+    margin-bottom: 1rem;
+}
+
+.tip-resource-selector label {
+    color: var(--live-white);
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+.resource-select {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    color: var(--live-white);
+    min-width: 100px;
+}
+
+.tip-amount-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tip-amount-btn {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    color: var(--live-white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.tip-amount-btn:hover {
+    background: var(--live-primary);
+    transform: translateY(-1px);
+}
+
+.tip-amount-btn.selected {
+    background: var(--live-primary);
+    border-color: var(--live-accent);
+}
+
+.custom-tip-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.custom-tip-row input {
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    color: var(--live-white);
+    flex: 1;
+}
+
+.custom-tip-row input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-love {
+    background: linear-gradient(135deg, #e91e63, #f06292);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-boost {
+    background: linear-gradient(135deg, #9c27b0, #ba68c8);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-tip {
+    background: linear-gradient(135deg, #4caf50, #81c784);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-love:hover, .btn-boost:hover, .btn-tip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.tip-message-section {
+    margin-top: 1rem;
+}
+
+.tip-message-section textarea {
+    width: 100%;
+    background: var(--live-glass);
+    border: 1px solid var(--live-glass-border);
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    color: var(--live-white);
+    resize: vertical;
+    min-height: 60px;
+}
+
+.tip-message-section textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive design for enhanced tip menu */
+@media (max-width: 768px) {
+    .tip-amount-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .custom-tip-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .custom-tip-row input,
+    .custom-tip-row button {
+        width: 100%;
+    }
+}
+
+/* Tip Animation Styles */
+.tip-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    pointer-events: none;
+    animation: tipFloat 3s ease-out forwards;
+}
+
+.tip-animation-content {
+    background: linear-gradient(135deg, var(--live-primary), var(--live-secondary));
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 40px rgba(255, 107, 53, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.tip-emoji {
+    font-size: 3rem;
+    animation: tipPulse 1s ease-in-out infinite;
+}
+
+.tip-message {
+    color: var(--live-white);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes tipFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%) scale(0.8);
+        opacity: 0;
+    }
+}

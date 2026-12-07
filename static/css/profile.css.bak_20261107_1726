@@ -1,0 +1,2813 @@
+@media (min-width: 769px) {
+
+
+    body, main {
+        height: 73%;
+    }
+/* Separator Lines */
+.lg {
+    height: 31px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        #ff9429 13%, 
+        #00ffff 20%,  /* Cyan */
+        #ff6b35 40%,  /* Fuel orange */
+        #00bfff 60%,
+        #ff9429 80%,  /* Gas blue */
+        transparent 100%
+    );
+    padding: 9px;
+    margin: 0px 0;
+    border-radius: 100px;
+    opacity: 0.7;
+    width: 97%;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(0, 255, 255, 0.9);
+    border: none !important;
+}
+
+#Profile-Navigation {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: rgb(255, 72, 0);
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 15px;
+}
+
+#Profile-Navigation2 {
+    position: relative;
+    top: 15px;
+    right: 213px;
+    margin-bottom: 3.95%;
+    color: #ffa500;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#Profile-Navigation3 {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.60%;
+    color: #ffa500 !important;
+    width: 105%;
+    top: -28px !important;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: 35px;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 9px;
+}
+
+#Profile-Navigation4 {
+    display: flex;
+    position: relative;
+    top: -1500px;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: rgb(255, 72, 0);
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#Profile-Navigation5 {
+    position: relative;
+    top: -1459px;
+    right: 463px;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: #ffa500;
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+#Profile-Navigation-Analytics {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    margin-bottom: 0.95%;
+    color: rgb(255, 72, 0);
+    width: 105%;
+    padding-top: 0%;
+    padding-right: 2px;
+    padding-left: 12.5%;
+    padding-bottom: 2px;
+    margin-top: -2%;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+    top: 5%;
+}
+
+#Profile-Navigation-Analytics2 {
+    margin-bottom: 3.95%;
+    color: #ffa500;
+    background-color: rgb(0, 0, 0);
+    width: 105%;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 0.01%;
+    padding-bottom: 3px;
+    letter-spacing: 0.5px;
+    word-spacing: 8px;
+    font-family: monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+
+.Profile-Link {
+    z-index: 10;
+    color: rgb(255, 72, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    border-top: none;
+    border-right: 5px ridge rgb(255, 72, 0);
+    border-bottom: 5px ridge rgb(255, 72, 0);
+    border-left: 5px ridge rgb(255, 72, 0);
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile2-Link {
+    color: #ffa500 !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge #ffa500;
+    border-right: 5px ridge #ffa500;
+    border-left: 5px ridge #ffa500;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link2 {
+    color: rgb(0, 0, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    border-bottom: 3.5px ridge rgb(43, 255, 0);
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile-Link:hover {
+    color: cyan !important;
+    font-weight: bolder;
+    border-top: 5px ridge cyan;
+    border-right: 5px ridge cyan;
+    border-bottom: none;
+    border-left: 5px ridge cyan;
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link:focus {
+    color: red !important;
+    font-weight: bolder;
+    border-top: none;
+    border-right: 5px ridge red;
+    border-bottom: 5px ridge red;
+    border-left: 5px ridge red;
+    padding: 0.75%;
+    font-size: 18px;
+}
+
+.Profile-Link2 {
+    color: rgb(255, 255, 255) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0px 4px;
+    font-size: 18px;
+}
+
+.Profile-Link2:hover {
+    color: cyan !important;
+    font-weight: bolder;
+    border-bottom: 5px solid cyan;
+    font-size: 18px;
+}
+
+.Profile3-Link {
+    color: rgb(0, 255, 255) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge rgb(0, 255, 255);
+    border-right: 5px ridge rgb(0, 255, 255);
+    border-left: 5px ridge rgb(0, 255, 255);
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:hover {
+    color: cyan !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge cyan;
+    border-bottom: 5px ridge cyan;
+    border-left: 5px ridge cyan;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile3-Link:focus {
+    color: red !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge red;
+    border-right: 5px ridge red;
+    border-bottom: none;
+    border-left: 5px ridge red;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link:hover {
+    color: cyan !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: none;
+    border-right: 5px ridge cyan;
+    border-bottom: 5px ridge cyan;
+    border-left: 5px ridge cyan;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+.Profile2-Link:focus {
+    color: red !important;
+    font-weight: bolder;
+    font-size: 21px;
+    padding: 0.75%;
+    border-top: 5px ridge red;
+    border-right: 5px ridge red;
+    border-bottom: none;
+    border-left: 5px ridge red;
+    word-spacing: 8px;
+    letter-spacing: 2.25px;
+    font-size: 18px;
+}
+
+
+.Profile2-Link {
+word-spacing: 3px;
+letter-spacing: 2.25px;
+}
+
+.Profile3-Link {
+    word-spacing: 3px;
+    letter-spacing: 2.25px;
+    }
+/* Settings */
+
+.Settings2 {
+  position: absolute;
+  bottom: 130px;
+  left: 5px;
+  width: 30px;
+  height:28px;
+}
+
+#ProfileSettings {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgb(255, 255, 255);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:hover {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 0, 0);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+}
+
+#ProfileSettings:focus {
+    position: absolute;
+    z-index: 10;
+    width: 5%;
+    top: 380px;
+    right: 1375px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 5px solid rgb(255, 0, 0);
+    border-radius: 13px;
+}
+
+div#ProfileSettings-Buttons {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 100%;
+    background-color: rgba(255, 102, 0, 1);
+    color: red;
+    z-index: 10;
+    border-radius: 13px;
+}
+
+#ProfileSettings-Buttons {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 100%;
+    background-color: rgba(255, 102, 0, 1);
+    color: red;
+    z-index: 10;
+}
+
+
+#ProfileSettings-Buttons:hover {
+    position: relative;
+    top: 1px; /* Moves it up */
+    left: -10px;
+    width: 100%;
+    background-color: rgba(255, 102, 0, 1);
+    color: red;
+    z-index: 10;
+}
+
+.Settings {
+}
+
+.Settings:hover {
+    z-index: 10;
+    border-right: 5px solid rgb(255, 158, 1) !important;
+    border-left: 5px solid rgb(255, 158, 1)  !important;
+}
+
+.Profile-Background-Picture {
+    position: relative;
+    top: 173px;
+    width: 97%;
+    height: calc(100vh * 1.25);
+    max-height: 720px;
+    margin-left: -23px;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgb(255, 137, 47),
+                0 0 20px rgba(0, 255, 255, 0.738);
+}
+
+.Profile-Background-Picture .BackgroundPicture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: inherit;
+}
+
+.Profile-Background-Overlay {
+    position: absolute; /* Overlay positioning */
+    top: 0;
+    left: 25px;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0); /* Semi-transparent overlay for better text visibility */
+}
+
+.Default-Background-Image {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 86px; /* Adjust top position as needed */
+    left: 5px; /* Adjust left position as needed */
+    width: 500px; /* Set width for the profile picture */
+    height: 550px; /* Set height for the profile picture */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 5px solid rgb(255, 255, 255);
+}
+
+.ProfilePicture {
+    position: absolute; /* Absolute positioning for the profile picture */
+    top: 160px; /* Adjust top position as needed */
+    left: 1600px; /* Adjust left position as needed */
+    width: 205px; /* Set initial width */
+    height: 205px; /* Set initial height */
+    border-radius: 50%; /* Circular profile picture */
+    overflow: hidden; /* Ensure the picture stays within the circular bounds */
+    border: 10px solid rgba(0, 255, 255, 0.9); /* Border for the profile picture */
+    background-color: rgba(255, 255, 255, 0.99); /* Background color */
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(0, 255, 255, 0.9);
+    transition: transform 0.3s ease; /* Smooth transition for zoom effect */
+}
+
+.ProfilePicture:hover {
+    transform: scale(1.08); /* Zoom-in effect by scaling the image to 1.2x its size */
+    border: 13px solid rgba(0, 255, 255, 0.6);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.9),
+                0 0 50px rgba(0, 255, 255, 0.999);
+    cursor: pointer;  
+}
+
+.ProfilePicture:focus {
+    transform: scale(1.11); /* Zoom-in effect by scaling the image to 1.2x its size */
+    border: 5px solid rgba(0, 255, 255, 0.3);
+    cursor: pointer;  
+}
+
+.ProfilePicture img {
+    width: 100%; /* Make the image fill the container */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.Headline-Div {
+    position: relative;
+    top: 75px;
+    left: -190px;
+    width: auto;
+    padding: 5px -150px 5px 15px;
+    margin-left: 31px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 136, 0) !important;
+    border-bottom: 13px solid rgb(255, 136, 0) !important;
+    border-left: 13px solid rgb(255, 136, 0) !important;
+    border-radius: 13px;
+    text-decoration: overline;
+    background: rgba(41, 108, 108, 0.641);
+    width: 73%;
+
+}
+
+.Headline {
+    position: relative;
+    left: -283px;
+    border-bottom: 13px solid rgb(255, 80, 0) !important;
+    background-color: rgba(0, 255, 255, 0.1333) !important;
+}
+
+.Headline:hover {
+    position: relative;
+    left: -283px;
+    border-bottom: 13px solid rgb(255, 80, 0) !important;
+    color: rgba(255, 187, 0, 0.849);
+    background-color: rgba(0, 255, 255, 0.09) !important;
+}
+
+#follow-button {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 5px solid rgb(255, 255, 255);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:hover {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 0, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#follow-button:focus {
+    position: absolute;
+    z-index: 10;
+    left: 60px;
+    bottom: 160px;
+    height: 52px;
+    width: auto;
+    color:  rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+#User-Stats {
+    font-family: monospace;
+    position: absolute;
+    z-index: 10;
+    left: 545px;
+    top: 975px;
+    color: rgba(242, 255, 0, 0.9);
+    font-size: 25px !important;
+    background-color: rgba(0, 0, 0, 0.6);/* Black background with 50% transparency */
+    padding-left: 20px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    box-shadow: 0 0 20px rgba(255, 166, 0, 0.695),
+                0 0 50px rgba(255, 166, 0, 0.999);
+    width: 32.25%;
+    min-height: 60px;
+    display: block;
+    visibility: visible;
+}
+
+#User-Follower {
+font-size: 15px;
+color: rgb(0, 255, 0) !important;
+font-weight: bolder;
+text-decoration: underline;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Follower {
+    font-size: 15px;
+}
+
+#User-Following {
+    font-size: 25px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Following {
+    font-size: 25px;
+}
+
+#User-Received-Playtime {
+    font-size: 25px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Playtime {
+    font-size: 25px;
+}
+
+#User-Received-Listenings {
+    font-size: 25px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Received-Listenings {
+    font-size: 25px;
+}
+
+#User-Total-Playtime {
+    font-size: 25px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Playtime {
+    font-size: 25px;
+}
+
+.user-economic-fingerprint {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(125, 249, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.User-Economic-Identity {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    color: #c9b3ff;
+}
+
+.uef-row {
+    display: grid;
+    grid-template-columns: 7rem 1fr 3rem;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+}
+
+.uef-bar {
+    font-family: ui-monospace, monospace;
+    color: #7df9ff;
+    letter-spacing: 0.5px;
+}
+
+#User-Total-Listenings {
+    font-size: 25px;
+    color: rgb(0, 255, 0) !important;
+    font-weight: bolder;
+    text-decoration: underline;
+}
+
+.User-Total-Listenings {
+    font-size: 25px;
+}
+
+.Followers {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followings {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.Followers:hover {
+    position: absolute;
+    z-index: 10;
+    left: 845px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Followings:hover {
+    position: absolute;
+    z-index: 10;
+    left: 950px;
+    bottom: 400px;
+    font-weight: bolder;
+    color: rgb(0, 255, 0);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.Track-Count {
+    font-size: 25px;
+}
+
+.Counts1 {
+    position: relative;
+    bottom: 1340px;
+    left: 80px;
+    font-family: monospace;
+    font-size: 22px;
+}
+
+.Counts2 {
+    position: relative;
+    bottom: 590px;
+    left: 220px;
+    font-family: monospace;
+    font-size: 20px !important;
+}
+
+
+.Track-Count-Wrapper1 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    border: 11px solid rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.599);
+    opacity: 0.488;
+    border-radius: 13px;
+    font-size: 25px !important;
+    font-weight: bolder;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(0, 255, 255, 0.9);
+}
+
+.Track-Count-Wrapper2 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    border-right: 5px solid black;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+    z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    border: 11px solid rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.599);
+    opacity: 0.588;
+    border-radius: 13px;
+    font-size: 25px !important;
+    font-weight: bolder;
+            box-shadow: 0 0 20px rgba(255, 166, 0, 0.3),
+                0 0 50px rgba(255, 128, 0, 0.9);
+}
+
+.Track-Count-Wrapper3 {
+    position: relative;
+    bottom: 580px;
+    left: -120px;
+    width: 200px;
+    padding-left: 13px;
+    padding-right: 0px;
+    font-weight: bolder;
+        z-index: 10;
+    top: 84px;
+    left: -4.33px;
+    color: rgb(0, 0, 0);
+    border: 11px solid rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+    opacity: 0.688;
+    border-radius: 13px;
+    font-size: 25px !important;
+    font-weight: bolder;
+            box-shadow: 0 0 20px rgba(255, 166, 0, 0.695),
+                0 0 50px rgba(255, 166, 0, 0.999);
+}
+
+#Track-Count-Xtra {
+    text-decoration: underline;
+}
+
+#Track-Count1 {
+    color: rgb(255, 0, 0);
+    text-decoration: underline;
+}
+
+.Track-Count {
+    color: rgb(255, 255, 255);
+}
+
+#Track-Count2 {
+    color: #d95ddc !important; /* Likenings - matching library color */
+    text-decoration: underline;
+}
+
+#Track-Count3 {
+    color: #d95ddc !important; /* Liked - matching library color */
+    text-decoration: underline;
+}
+
+/* Track Count Colors - Unique for each category */
+
+/* Counts1 Section */
+.Track-Count-Wrapper1 #Track-Count1 {
+    color: #00ffff !important; /* Cyan for Total Tracks */
+    text-decoration: underline;
+}
+
+.Track-Count-Wrapper1 .Track-Count {
+    color: #00ffff !important; /* Cyan for Total Tracks text */
+}
+
+.Track-Count-Wrapper2 #Track-Count2 {
+    color: red !important; /* Orange for T-Followings */
+    text-decoration: underline;
+}
+
+.Track-Count-Wrapper2 .Track-Count {
+    color: red !important; /* Orange for T-Followings text */
+}
+
+.Track-Count-Wrapper2 #Track-Count3 {
+    color: red !important; /* Red-Orange for T-Followed */
+    text-decoration: underline;
+}
+
+.Track-Count-Wrapper3 #Track-Count2 {
+    color: #d95ddc !important; /* Pink for Likenings */
+    text-decoration: underline;
+}
+
+.Track-Count-Wrapper3 .Track-Count {
+    color: #d95ddc !important; /* Pink for Likenings/Liked text */
+}
+
+.Track-Count-Wrapper3 #Track-Count3 {
+    color: #d95ddc !important; /* Pink for Liked */
+    text-decoration: underline;
+}
+
+/* Counts2 Section */
+.Counts2 .Track-Count-Wrapper1 #Track-Count2 {
+    color: #00ff00 !important; /* Green for Boostings */
+    text-decoration: underline;
+}
+
+.Counts2 .Track-Count-Wrapper1 .Track-Count {
+    color: #00ff00 !important; /* Green for Boostings/Boosted text */
+}
+
+.Counts2 .Track-Count-Wrapper1 #Track-Count3 {
+    color: #00cc00 !important; /* Dark Green for Boosted */
+    text-decoration: underline;
+}
+
+.Counts2 .Track-Count-Wrapper2 #Track-Count2 {
+    color: #0099ff !important; /* Blue for Downloadings */
+    text-decoration: underline;
+}
+
+.Counts2 .Track-Count-Wrapper2 .Track-Count {
+    color: #0099ff !important; /* Blue for Downloadings/Downloaded text */
+}
+
+.Counts2 .Track-Count-Wrapper2 #Track-Count3 {
+    color: #0066cc !important; /* Dark Blue for Downloaded */
+    text-decoration: underline;
+}
+
+.Counts2 .Track-Count-Wrapper3 #Track-Count2 {
+    color: #ff00ff !important; /* Purple for Commentings */
+    text-decoration: underline;
+}
+
+.Counts2 .Track-Count-Wrapper3 .Track-Count {
+    color: #ff00ff !important; /* Purple for Commentings/Commented text */
+}
+
+.Counts2 .Track-Count-Wrapper3 #Track-Count3 {
+    color: #cc00ff !important; /* Dark Purple for Commented */
+    text-decoration: underline;
+}
+
+/* Fallback for any unspecified Track-Count elements */
+.Track-Count {
+    color: rgb(255, 255, 255);
+}
+
+.Profile-Information {
+    padding: 0px 66px;
+    position: absolute;
+    bottom: -250px;
+    left: 300px;
+    overflow: hidden;
+    z-index: 10; /* Ensure it's higher than the background */
+    color: rgb(255, 255, 255, 0.6);
+    background-color: rgba(0, 0, 0, 0.5);/* Black background with 50% transparency */
+    border-radius: 13%;
+}
+
+.Social-Icons-Wrapper {
+    position: relative;
+    z-index: 10;
+    left: 330px;
+    bottom: 1644px;
+    opacity: 0.673;
+    background-color: rgb(0, 0, 0) !important;
+}
+
+.Social-Icons-Wrapper a {
+    display: block;
+    border-radius: 50px;
+    text-decoration: none;
+}
+
+.Social-Icons-Wrapper a:focus {
+    outline: none;
+}
+
+.Social-Icons-Wrapper a:focus-visible {
+    outline: 3px solid rgb(255, 255, 0);
+    outline-offset: 4px;
+    border-radius: 50px;
+}
+
+.Social-Icons1,
+.Social-Icons2,
+.Social-Icons3,
+.Social-Icons4,
+.Social-Icons5,
+.Social-Icons6,
+.Social-Icons7,
+.Social-Icons8,
+.Social-Icons9,
+.Social-Icons10,
+.Social-Icons11,
+.Social-Icons12,
+.Social-Icons13 {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 5px;
+    overflow: hidden;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 1);
+    border-radius: 50px;
+    border: 5px solid rgb(255, 255, 255);
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.3), 0 0 50px rgba(255, 255, 0, 0.9);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, z-index 0s;
+}
+
+.Social-Icons1 { left: 5px; }
+.Social-Icons2 { left: 55px; }
+.Social-Icons3 { left: 105px; }
+.Social-Icons4 { left: 155px; }
+.Social-Icons5 { left: 205px; }
+.Social-Icons6 { left: 255px; }
+.Social-Icons7 { left: 305px; }
+.Social-Icons8 { left: 355px; }
+.Social-Icons9 { left: 405px; }
+.Social-Icons10 { left: 455px; }
+.Social-Icons11 { left: 505px; }
+.Social-Icons12 { left: 555px; }
+.Social-Icons13 { left: 605px; }
+
+.Social-Icons-Wrapper a:hover .Social-Icons1,
+.Social-Icons-Wrapper a:hover .Social-Icons2,
+.Social-Icons-Wrapper a:hover .Social-Icons3,
+.Social-Icons-Wrapper a:hover .Social-Icons4,
+.Social-Icons-Wrapper a:hover .Social-Icons5,
+.Social-Icons-Wrapper a:hover .Social-Icons6,
+.Social-Icons-Wrapper a:hover .Social-Icons7,
+.Social-Icons-Wrapper a:hover .Social-Icons8,
+.Social-Icons-Wrapper a:hover .Social-Icons9,
+.Social-Icons-Wrapper a:hover .Social-Icons10,
+.Social-Icons-Wrapper a:hover .Social-Icons11,
+.Social-Icons-Wrapper a:hover .Social-Icons12,
+.Social-Icons-Wrapper a:hover .Social-Icons13,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons1,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons2,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons3,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons4,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons5,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons6,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons7,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons8,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons9,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons10,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons11,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons12,
+.Social-Icons-Wrapper a:focus-visible .Social-Icons13,
+.Social-Icons1:hover,
+.Social-Icons1:focus,
+.Social-Icons1:focus-visible,
+.Social-Icons2:hover,
+.Social-Icons2:focus,
+.Social-Icons2:focus-visible,
+.Social-Icons3:hover,
+.Social-Icons3:focus,
+.Social-Icons3:focus-visible,
+.Social-Icons4:hover,
+.Social-Icons4:focus,
+.Social-Icons4:focus-visible,
+.Social-Icons5:hover,
+.Social-Icons5:focus,
+.Social-Icons5:focus-visible,
+.Social-Icons6:hover,
+.Social-Icons6:focus,
+.Social-Icons6:focus-visible,
+.Social-Icons7:hover,
+.Social-Icons7:focus,
+.Social-Icons7:focus-visible,
+.Social-Icons8:hover,
+.Social-Icons8:focus,
+.Social-Icons8:focus-visible,
+.Social-Icons9:hover,
+.Social-Icons9:focus,
+.Social-Icons9:focus-visible,
+.Social-Icons10:hover,
+.Social-Icons10:focus,
+.Social-Icons10:focus-visible,
+.Social-Icons11:hover,
+.Social-Icons11:focus,
+.Social-Icons11:focus-visible,
+.Social-Icons12:hover,
+.Social-Icons12:focus,
+.Social-Icons12:focus-visible,
+.Social-Icons13:hover,
+.Social-Icons13:focus,
+.Social-Icons13:focus-visible {
+    transform: scale(1.07);
+    border-color: rgb(255, 255, 0);
+    box-shadow: 0 0 28px rgba(255, 255, 0, 0.55), 0 0 72px rgba(255, 255, 0, 1);
+    z-index: 20;
+    outline: none;
+}
+
+.biography {
+    position: relative;
+    top: -1650px;
+    z-index: 10;
+    border: 23px solid orangered;
+    box-shadow: 5px #00ff00;
+    border-radius: 24px;
+    background-color: rgb(49, 70, 72);
+    overflow: hidden;
+    width: 70%;
+    height: auto;
+    color: rgba(255, 109, 0, 0.9);
+    font-size: 25px !important;
+    margin-bottom: 3.95%;
+    font-weight: bolder;
+
+    animation: biographySnakeBorder 3s cubic-bezier(0.075, 0.82, 0.165, 1) infinite;
+}
+
+@keyframes biographySnakeBorder {
+  0% { border-color: rgba(0, 255, 255, 0.726); box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.85); }
+  12.5% { border-color: rgba(255, 190, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 190, 0, 1.0); }
+  25% { border-color: rgba(255, 174, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 174, 0, 1.0); }
+  37.5% { border-color: rgba(255, 213, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 213, 0, 1.0); }
+  50% { border-color: rgba(0, 255, 255, 0.927); box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.825); }
+  58% { border-color: rgba(0, 255, 255, 0.816); box-shadow: inset 0 0 60px rgba(0, 255, 255, 0.725); }
+  66% { border-color: rgba(0, 255, 255, 0.9); box-shadow: inset 0 0 20px rgba(0, 255, 255, 1.0); }
+  88% { border-color: rgba(255, 174, 0, 1.0); box-shadow: inset 0 0 30px rgba(255, 174, 0, 1.0); }
+  100% { border-color: rgba(0, 255, 255, 0.728); box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.95); }
+  
+}
+
+/* Smooth Jump Navigation */
+.smooth-jump-nav {
+    background: linear-gradient(135deg, rgba(255, 217, 0, 0.3), rgba(0, 213, 255, 0.286));
+    border: 19px solid rgba(255, 215, 0, 0.437);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(0, 255, 255, 0.9);
+    position: relative;
+    top: -1392.5px;
+    left: 130px;
+    width: 80%;
+    animation: JumpSnakeBorder 31s cubic-bezier(0.075, 0.82, 0.165, 1) infinite;
+}
+
+@keyframes JumpSnakeBorder {
+  0% { border-color: rgba(0, 255, 255, 0.726); box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.85); }
+  12.5% { border-color: rgba(255, 190, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 190, 0, 1.0); }
+  25% { border-color: rgba(255, 174, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 174, 0, 1.0); }
+  37.5% { border-color: rgba(255, 213, 0, 1.0); box-shadow: inset 0 0 35px rgba(255, 213, 0, 1.0); }
+  50% { border-color: rgba(0, 255, 255, 0.927); box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.825); }
+  58% { border-color: rgba(0, 255, 255, 0.816); box-shadow: inset 0 0 60px rgba(0, 255, 255, 0.725); }
+  66% { border-color: rgba(0, 255, 255, 0.9); box-shadow: inset 0 0 20px rgba(0, 255, 255, 1.0); }
+  88% { border-color: rgba(255, 174, 0, 1.0); box-shadow: inset 0 0 30px rgba(255, 174, 0, 1.0); }
+  100% { border-color: rgba(0, 255, 255, 0.728); box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.95); }
+  
+}
+
+.smooth-jump-nav h3 {
+    color: #FFD700;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.jump-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.jump-btn {
+    background: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.jump-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.jump-btn:hover::before {
+    left: 100%;
+}
+
+.jump-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+    background: linear-gradient(135deg, #ff7300 0%, #00D4FF 100%);
+}
+
+.jump-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+#Jump-One {
+    background-color: rgba(255, 109, 0, 0.9) !important;
+    background: rgba(255, 109, 0, 0.9) !important;
+    position: relative;
+    top: -1625px;
+}
+
+#Jump-Two {
+    background-color: goldenrod !important;
+    background: goldenrod !important;
+    position: relative;
+    top: -1475px;
+}
+
+#Jump-Three {
+    background-color: yellow !important;
+    background: yellow !important;
+    position: relative;
+    top: -1100px;
+    color: black !important;
+}
+
+/* Followers Section */
+.followers-section {
+    background: rgba(20, 20, 20, 0.95);
+    border: 13px solid rgba(255, 166, 0, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 40px 0;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    top: -1125px;
+    width: 83%;
+}
+
+.followers-title {
+    color: #FFD700;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 80px rgba(255, 215, 0, 0.75);
+
+}
+
+.followers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 80px rgba(255, 215, 0, 0.75);
+    border-radius: 31px;
+}
+
+.follower-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 215, 0, 0.05));
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    backdrop-filter: blur(10px);
+}
+
+.follower-card:hover {
+    transform: translateY(-5px);
+    border-color: #FFD700;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.follower-avatar {
+    flex-shrink: 0;
+}
+
+.follower-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.follower-info {
+    flex: 1;
+}
+
+.follower-name {
+    margin: 0 0 5px 0;
+}
+
+.follower-link {
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: 'Orbitron', monospace;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.follower-link:hover {
+    color: #00D4FF;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.follower-role {
+    color: #B0B0B0;
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.follower-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.follower-actions {
+    flex-shrink: 0;
+}
+
+.follow-back-btn {
+    background: linear-gradient(135deg, #00D4FF 0%, #FF6B35 100%);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.follow-back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.no-followers {
+    text-align: center;
+    padding: 60px 20px;
+    color: #B0B0B0;
+}
+
+.no-followers h3 {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-family: 'Orbitron', monospace;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .jump-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .jump-btn {
+        width: 200px;
+    }
+    
+    .followers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .follower-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .follower-stats {
+        justify-content: center;
+    }
+}
+
+p.biography-I {
+    font-size: 25px !important;
+    font-family: monospace !important;
+    padding: 5px;
+}
+
+#Track-Edit:hover {
+    margin-bottom: 13px;
+    border-bottom: 13px solid rgba(0, 255, 255, 0.9);
+}
+
+#Track-Edit:focus {
+    margin-bottom: 13px;
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+#Upload-Background-Picture:hover {
+    margin-bottom: 13px;
+    border-bottom: 13px solid rgba(0, 255, 255, 0.9);
+}
+
+#Upload-Background-Picture:focus {
+    margin-bottom: 13px;
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+
+#Profile-Information-Icon:hover {
+    border-bottom: 13px solid rgba(0, 255, 255, 0.9);
+}
+
+#Profile-Information-Icon:focus {
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+#Biography:hover {
+    border-bottom: 13px solid rgba(0, 255, 255, 0.9);
+}
+
+#Biography:focus {
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+#Creator-Identity:hover {
+    border-bottom: 13px solid rgba(0, 255, 255, 0.9);
+}
+
+#Creator-Identity:focus {
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+#Membership:hover {
+    border-bottom: 13px solid rgba(255, 109, 0, 0.9);
+}
+
+
+
+#Upload-ProfilePicture {
+    color: rgb(0, 255, 255);
+    background-color: rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 230%;
+}
+
+#Upload-ProfilePicture:hover {
+    color: rgba(0, 255, 255, 0.6);
+    width: 100%;
+    height: 180%;
+    text-decoration: underline;
+    border-bottom: 13px solid rgba(0, 255, 255, 0.6);
+    box-shadow: 13px 13px solid rgba(0, 255, 255, 0.6);
+}
+
+#Upload-ProfilePicture:focus {
+    color: rgba(0, 255, 255, 0.3);
+    width: 100%;
+    height: 180%;
+    text-decoration: underline;
+    border-bottom: 13px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 13px 13px solid rgba(0, 255, 255, 0.3);
+}
+
+/* upload_track */
+/* General form styling */
+#form {
+    padding: 5%;
+    margin: 3%;
+    height: 850px;
+}
+
+#form {
+    padding-left: 31px;
+    padding-right: 31px;
+    background-color:rgb(0, 0, 0);
+    border-top: none;
+    border-right: 10px ridge rgb(255, 0, 0);
+    border-bottom: 10px ridge rgb(255, 0, 0);
+    border-left: 10px ridge rgb(255, 0, 0);
+    width: 75%;
+    height: 130%;
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row {
+    padding: 2% 1.3%;
+    margin-top: -7%;
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row2 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row3 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row4 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row5 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row6 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+div.form-row7 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+
+.form-row7 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row8 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row9 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row10 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row11 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+.form-row12 {
+    padding: 2% 1.3%;
+    background-color: rgb(0, 0, 0);
+    font-size: 21px !important;
+    font-family: monospace !important;
+}
+
+
+#audio {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid red;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+.audio-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.audio-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.audio-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+#video {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.video-file {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.video-file:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+.video-file:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    text-decoration: underline;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#background-image {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+label.background-image:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 3.5px solid orangered;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#artist:focus {
+    color: red;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid gb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.artist {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.artist:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#artistname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-top: 2px solid yellow;
+    border-right: 2px solid yellow;
+    border-bottom: 2px solid yellow;
+    border-left: 2px solid yellow;
+    text-decoration: underline;
+    padding: 10px;
+}
+
+#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding: -10px;
+}
+
+input#trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding: 10px;
+}
+
+
+.trackname {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 7% 0%;
+}
+
+.trackname:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.trackname:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+#type {
+    color: rgb(0, 255, 0);
+    background-color: rgb(0, 0, 0);
+    border-top: 3.5px solid yellow;
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+.type {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.type:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.type:focus {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 17px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.title {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 6% 0%;
+}
+
+.title:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.title:focus{
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+input#genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    font-size: 15px;
+    text-align: center;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    padding: 10px;
+}
+
+
+.genre {
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid yellow;
+    border-bottom: 3.5px solid yellow;
+    border-left: 3.5px solid yellow;
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.genre:hover {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+.genre:focus {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border-right: 3.5px solid rgb(0, 255, 0);
+    border-bottom: 3.5px solid rgb(0, 255, 0);
+    border-left: 3.5px solid rgb(0, 255, 0);
+    text-decoration: underline;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+
+label {
+    font-family: monospace;
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    font-size: 17px;
+    text-decoration: underline;
+}
+
+
+#description {
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+}
+
+input#description {
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-align: center;
+}
+
+.description {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin-top: 2.4%;
+    color: orangered;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid yellow;
+    text-decoration: underline;
+    
+}
+
+.description:hover {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 3%;
+    color: yellow;
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+
+.description:focus {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+    margin: 3%;
+    color: rgb(255, 0, 0);
+    background-color: rgb(0, 0, 0);
+    border: 4px solid rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+textarea#description {
+    padding-top: 3.5%;
+    padding-bottom: 3%;
+}
+
+button.upload {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: rgb(0, 255, 0);
+    border: 6px solid rgb(0, 255, 0);;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:hover {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: yellow;
+    border: 6px solid yellow;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+button.upload:focus {
+    display: block;
+    width: 240px;
+    height: 79px;
+    padding: 5px;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 0, 0);
+    border: 6px solid rgb(255, 0, 0);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: nderline;
+}
+
+input#audio {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#video:focus{
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+/* Optional: Hide default file input appearance */
+input#audio::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#audio::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#audio::-moz-file-upload:focus {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#track-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#background-image {
+    background-color: black;
+    color: yellow;
+    border: 2px solid yellow;
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:hover {
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#background-image:focus {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    box-sizing: border-box;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button {
+    background: black;
+    color: yellow;
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:hover {
+    background: black;
+    color: rgb(0, 255, 0);
+    border: 2px solid rgb(0, 255, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+/* Optional: Hide default file input appearance */
+input#track-image::-webkit-file-upload-button:focus {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 0, 0);
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+
+input#artist {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#artist:-moz-file-upload {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#artist::-webkit-file-upload-button {
+    background: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 3%;
+    padding-bottom: 3%;
+}
+
+input#trackname {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+}
+
+input#title {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding-top: 4%;
+    padding-bottom: 4%;
+}
+
+input#genre {
+    background-color: black;
+    color: rgb(255, 0, 0);
+    border: 2px solid yellow;
+    padding: 10px;
+}
+
+.Track-List {
+    color: rgb(255, 80, 0) !important;
+}
+
+.Genre {
+    text-align: center; 
+    color: yellow !important;
+    position: relative;
+    bottom: 31px;
+}
+
+.Artist {
+    color: red !important;
+}
+
+.Title {
+    color: red !important;
+}
+
+.user-analytics {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    text-align: center;
+    justify-content: center; /* Center content horizontally */
+    align-items: flex-start; /* Align to top */
+    font-family: monospace;
+    font-size: 13px;
+    list-style: none;
+    padding: 10px;
+}
+
+.user-analytics li {
+    display: flex;
+    flex-wrap: wrap; /* Allow ul elements to wrap if needed */
+    gap: 20px; /* Space between ul elements */
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.user-analytics ul {
+    display: flex;
+    flex-direction: column; /* Stack p elements inside ul */
+    align-items: center;
+    list-style: none;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.HoverUnderlineLink1:hover {
+    color: red;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink2:hover {
+    color: yellow;
+    text-decoration: underline !important;
+}
+
+.HoverUnderlineLink3:hover {
+    color: rgb(0, 255, 0);
+    text-decoration: underline !important;
+}
+
+#pinteraction-container {
+    cursor: pointer;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+#pinteraction-type {
+    font-family: monospace;
+    position: relative;
+    bottom: -255px;
+    left: 1010px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-button {
+    font-family: monospace;
+    position: relative;
+    top: 135px;
+    left: 987px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(0, 255, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+}
+
+#pinteraction-type:hover {
+    font-family: monospace;
+    position: relative;
+    bottom: -255px;
+    left: 1010px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-button:hover {
+    font-family: monospace;
+    position: relative;
+    top: 135px;
+    left: 987px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(255, 106, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-type:focus {
+    font-family: monospace;
+    position: relative;
+    bottom: -255px;
+    left: 1010px;
+    text-align: center;
+    z-index: 1003;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-button:focus {
+    font-family: monospace;
+    position: relative;
+    top: 135px;
+    left: 987px;
+    text-align: center;
+    z-index: 1003;
+    padding: 8px;
+    margin-right: 10px;
+    background-color: black;
+    color: rgb(0, 255, 0);
+    border: 5px solid rgb(255, 106, 0);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+#pinteraction-history {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: absolute;
+    z-index: 10;
+    left: 540px;
+    bottom: 9450px;
+    font-size: 25px !important;
+    background-color: rgba(0, 0, 0, 0.6);/* Black background with 50% transparency */
+    width: 250px;
+    padding: 13px 5px 13px 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+                box-shadow: 0 0 20px rgba(255, 166, 0, 0.695),
+                0 0 50px rgba(255, 166, 0, 0.999);
+                width: 33%;
+}
+
+#pinteraction-feedback {
+    position: relative;
+    top: -2450px;
+    left: 575px;    
+        border: 11px solid rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+    opacity: 0.688;
+    border-radius: 13px;
+    font-size: 25px !important;
+    font-weight: bolder;
+            box-shadow: 0 0 20px rgba(255, 166, 0, 0.695),
+                0 0 50px rgba(255, 166, 0, 0.999);
+                width: 33%;
+}
+
+#pinteraction-feedback:hover {
+    position: relative;
+    top: -2450px;
+    left: 575px;      
+}
+
+#pinteraction-feedback:focus {
+    position: relative;
+    top: -2450px;
+    left: 575px;       
+}
+
+#pinteraction-feedback::after {
+    position: relative;
+    top: -2450px;
+    left: 575px;        
+}
+
+.Generations {
+    font-family: monospace;
+    color: rgb(0, 255, 0);
+    position: relative;
+    z-index: 10;
+    left: 750px;
+    bottom: 930px;
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 0.289);/* Black background with 50% transparency */
+    width: 780px;
+    height: 270px;
+    padding: 5px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    font-weight: bolder;
+    text-align: center;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(0, 255, 255, 0.9);
+}
+
+}
+
+.b-b-yellow {
+    white-space: pre-wrap;
+    border-bottom: 8px solid yellow !important;
+}
+
+.font-size-21-px {
+    font-size: 21px;
+}
+
+.Tracks {
+    position: relative;
+    top: -1675px;
+}
+
+.gas-c, label {
+    color: rgb(255, 80, 0);
+}
+
+#trackblocks-section {
+position: relative;
+top: -1475px;
+}
+
+.user-track-block {
+background: #715714 !important;
+border: 52px ridge goldenrod !important;
+width: 73%;
+font-size: 24px;
+box-shadow: 0 0 70px rgba(0, 255, 255, 0.3),
+0 0 95px rgba(255, 113, 0, 0.9);
+}
+
+.pia-summary {
+margin-top: 8px;
+padding: 6px 10px;
+background: rgba(0, 0, 0, 0.3);
+border-radius: 8px;
+border: 1px solid rgba(255, 109, 0, 0.3);
+}
+
+.pia-text {
+font-size: 12px;
+color: #ffa500;
+font-weight: 600;
+display: block;
+text-align: center;
+}
+
+.pia-extra {
+font-size: 11px;
+color: #ff6b35;
+font-weight: 500;
+display: block;
+text-align: center;
+margin-top: 3px;
+}
+
+/* Track Blockchain Code Classes */
+.font-size-23-px-mono {
+  font-family: monospace !important;
+  font-size: 23px !important;
+}
+
+/* Darker background for hash codes */
+.code-tb {
+  background-color: #1a1a1a !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  color: #f9f871 !important;
+  font-size: 40px !important;
+}
+
+.code-tb-1 {
+  background-color: #1a1a1a !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  font-size: 23px !important;
+  color: #f9f871 !important;
+}
+
+.code-tb-2 {
+  background-color: #1a1a1a !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  font-size: 23px !important;
+}
+
+.code-tb-3 {
+  background-color: #1a1a1a !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  font-size: 23px !important;
+}
+
+code.code-tb {
+    background-color: rgb(73, 73, 73);
+    font-size: 40px !important;
+    font-family: monospace !important;
+}
+
+code.code-tb2 {
+    background-color: rgb(173, 173, 173);
+    font-size: 23px !important;
+    font-family: monospace !important;
+}
+
+/* Track Links */
+.track-links {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.TB-Link {
+    display: inline-block;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.TB-Link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #f7931e, #ffc107);
+}

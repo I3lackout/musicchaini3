@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}musicchainitc{% endblock %}
+{% block page_body_class %}page-itc mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium_progression.css', v=1) }}">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<article class="premium-resource premium-resource--itc">
+    <header class="premium-resource-hero">
+        <h1 class="premium-heading"><span data-i18n="musicchainitc.mccitc">{{ _('musicchainitc.mccitc') }}</span></h1>
+        <img src="{{ url_for('static', filename='img/ITC.png') }}" alt="MusicChain iThreeCoin (McCITC)" title="MusicChain iThreeCoin (McCITC)">
+
+        <p><strong><span data-i18n="musicchainitc.body_intro">{{ _('musicchainitc.body_intro') }}</span></strong></p>
+
+    </header>
+    <div class="premium-resource-sections">
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainitc.heading_what_is">{{ _('musicchainitc.heading_what_is') }}</span></h2>
+            <p>
+                <strong><span data-i18n="musicchainitc.ithreecoin_is_the_crystallized_form_of_musicchain_s_ener">{{ _('musicchainitc.ithreecoin_is_the_crystallized_form_of_musicchain_s_ener') }}</span></strong>
+                <span data-i18n="musicchainitc.body_forged_harmony">{{ _('musicchainitc.body_forged_harmony') }}</span>
+                <strong><span data-i18n="musicchainitc.mccc_creative_credit_fuel_active_drive_and_gas_passive_f">{{ _('musicchainitc.mccc_creative_credit_fuel_active_drive_and_gas_passive_f') }}</span></strong>
+                <span data-i18n="musicchainitc.body_equilibrium">{{ _('musicchainitc.body_equilibrium') }}</span>
+                <span data-i18n="musicchainitc.body_materialization">{{ _('musicchainitc.body_materialization') }}</span>
+            </p>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainitc.heading_forged">{{ _('musicchainitc.heading_forged') }}</span></h2>
+            <p><strong><span data-i18n="musicchainitc.every_action_you_perform_on_musicchain_contributes_to_th">{{ _('musicchainitc.every_action_you_perform_on_musicchain_contributes_to_th') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchainitc.listening_sessions">{{ _('musicchainitc.listening_sessions') }}</span></strong><span data-i18n="musicchainitc.generate_mccc_and_fuel_the_creative_and_active_sparks_th">{{ _('musicchainitc.generate_mccc_and_fuel_the_creative_and_active_sparks_th') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.interactions">{{ _('musicchainitc.interactions') }}</span></strong><span data-i18n="musicchainitc.comments_follows_and_boosts_circulate_both_fuel_and_gas">{{ _('musicchainitc.comments_follows_and_boosts_circulate_both_fuel_and_gas') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.cash_claims_generation">{{ _('musicchainitc.cash_claims_generation') }}</span></strong><span data-i18n="musicchainitc.each_claim_redistributes_resources_stabilizing_the_gas_f">{{ _('musicchainitc.each_claim_redistributes_resources_stabilizing_the_gas_f') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.trades">{{ _('musicchainitc.trades') }}</span></strong><span data-i18n="musicchainitc.market_exchanges_synchronize_mccc_fuel_and_gas_in_measur">{{ _('musicchainitc.market_exchanges_synchronize_mccc_fuel_and_gas_in_measur') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.shop_platform_actions">{{ _('musicchainitc.shop_platform_actions') }}</span></strong><span data-i18n="musicchainitc.merch_track_purchases_and_creative_utilities_recycle_the">{{ _('musicchainitc.merch_track_purchases_and_creative_utilities_recycle_the') }}</span></li>
+            </ul>
+            <p><strong><span data-i18n="musicchainitc.when_all_three_energies_converge_through_your_activity_i">{{ _('musicchainitc.when_all_three_energies_converge_through_your_activity_i') }}</span></strong></p>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainitc.heading_role">{{ _('musicchainitc.heading_role') }}</span></h2>
+            <p><strong><span data-i18n="musicchainitc.itc_acts_as_both_the_currency_of_exchange_and_the_proof">{{ _('musicchainitc.itc_acts_as_both_the_currency_of_exchange_and_the_proof') }}</span></strong></p>
+            <ul>
+                <li><strong><span data-i18n="musicchainitc.exchange_core">{{ _('musicchainitc.exchange_core') }}</span></strong><span data-i18n="musicchainitc.itc_enables_seamless_swaps_between_mccc_fuel_and_gas_for">{{ _('musicchainitc.itc_enables_seamless_swaps_between_mccc_fuel_and_gas_for') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.governance_layer">{{ _('musicchainitc.governance_layer') }}</span></strong><span data-i18n="musicchainitc.holders_of_itc_influence_the_direction_of_the_ecosystem">{{ _('musicchainitc.holders_of_itc_influence_the_direction_of_the_ecosystem') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.balance_coin">{{ _('musicchainitc.balance_coin') }}</span></strong><span data-i18n="musicchainitc.itc_reflects_the_collective_equilibrium_of_the_network_s">{{ _('musicchainitc.itc_reflects_the_collective_equilibrium_of_the_network_s') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.instant_credit">{{ _('musicchainitc.instant_credit') }}</span></strong> <span data-i18n="musicchainitc.functions_as_instant_track_credit">{{ _('musicchainitc.functions_as_instant_track_credit') }}</span><span data-i18n="musicchainitc.a_live_metric_of_your_personal_and_global_economic_cont">{{ _('musicchainitc.a_live_metric_of_your_personal_and_global_economic_cont') }}</span></li>
+            </ul>
+        </section>
+
+        <section class="premium-resource-card">
+            <h2><span data-i18n="musicchainitc.heading_why_matters">{{ _('musicchainitc.heading_why_matters') }}</span></h2>
+            <ul>
+                <li><strong><span data-i18n="musicchainitc.unified_economy">{{ _('musicchainitc.unified_economy') }}</span></strong><span data-i18n="musicchainitc.connects_every_musicchain_process_creation_activity_trad">{{ _('musicchainitc.connects_every_musicchain_process_creation_activity_trad') }}</span></li>
+                <li><strong><span data-i18n="musicchainitc.true_value_reflection">{{ _('musicchainitc.true_value_reflection') }}</span></strong><span data-i18n="musicchainitc.itc_mirrors_the_real_economy_of_musicchain_how_much_ener">{{ _('musicchainitc.itc_mirrors_the_real_economy_of_musicchain_how_much_ener') }}</span></li>
+            </ul>
+        </section>
+
+    </div>
+</article>
+{% endblock %}

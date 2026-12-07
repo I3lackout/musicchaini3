@@ -1,0 +1,37 @@
+{% if thermal_status and thermal_status.history %}
+<details open class="track-thermal-history" data-thermal-history>
+    <summary>Daily thermal changes</summary>
+    {% set has_activity = thermal_status.history | selectattr('1.pressure') | list or thermal_status.history | selectattr('1.velocity') | list %}
+    {% if not has_activity %}
+    <p>No qualifying activity in the displayed history.</p>
+    {% endif %}
+    <div class="thermal-history-controls">
+        <label>
+            Metric
+            <select data-thermal-metric>
+                <option value="pressure">Pressure</option>
+                <option value="velocity">Velocity</option>
+                <option value="level">Thermal status</option>
+                <option value="change" selected>Level change</option>
+            </select>
+        </label>
+        <output data-thermal-reading aria-live="polite"></output>
+    </div>
+    <div class="thermal-history-plot" role="group" aria-label="Daily thermal readings">
+        {% for day, reading in thermal_status.history %}
+        {% set change = reading.level - loop.previtem[1].level if not loop.first else none %}
+        {% set icon, name, pressure_name, _, _ = reading.badge %}
+        <button type="button" class="thermal-history-point"
+                data-day="{{ day.isoformat() }}" data-pressure="{{ reading.pressure }}"
+                data-velocity="{{ reading.velocity }}" data-level="{{ reading.level }}"
+                data-change="{{ change if change is not none else '' }}"
+                data-status="{{ icon }} {{ name }} · 🔊 {{ pressure_name }}"
+                aria-pressed="{{ 'true' if loop.last else 'false' }}">
+            <span aria-hidden="true"></span>
+            <span class="thermal-history-day">{{ day.strftime('%d') }}</span>
+        </button>
+        {% endfor %}
+    </div>
+    <small>UTC · Pressure uses a 7-day window. Level change compares each day with the preceding reading.</small>
+</details>
+{% endif %}

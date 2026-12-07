@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}live_313_terminal{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live_313_terminal.css') }}?v=20260622-hour"/>
+
+<div class="live313-page" id="live313Root" data-refresh-sec="{{ refresh_sec }}">
+  <pre class="live313-banner" aria-hidden="true">╔══════════════════════════════════════════════════════════════╗
+║ MUSICCHAIN LIVE-313 RESOURCE TERMINAL v1.0                  ║
+║ Refresh: {{ refresh_sec }} sec · Cache rebuild: 5 sec                          ║
+╚══════════════════════════════════════════════════════════════╝</pre>
+
+  <div class="live313-grid">
+    <section class="live313-panel live313-rankings" aria-label="Top 313 rankings">
+      <div class="live313-rankings-table">
+        <div class="live313-rankings-inner">
+        <div class="live313-panel-head">
+          <span class="live313-col-rank"><span data-i18n="live_313_terminal.rank">{{ _('live_313_terminal.rank') }}</span></span>
+          <span class="live313-col-thermo"><span data-i18n="live_313_terminal.thermo">{{ _('live_313_terminal.thermo') }}</span></span>
+          <span class="live313-col-track"><span data-i18n="live_313_terminal.track">{{ _('live_313_terminal.track') }}</span></span>
+          <span class="live313-col-glow"><span data-i18n="live_313_terminal.glow">{{ _('live_313_terminal.glow') }}</span></span>
+          <span class="live313-col-state"><span data-i18n="live_313_terminal.state">{{ _('live_313_terminal.state') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.mccc_s">{{ _('live_313_terminal.mccc_s') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.fuel_s">{{ _('live_313_terminal.fuel_s') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.gas_s">{{ _('live_313_terminal.gas_s') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.mccc_m">{{ _('live_313_terminal.mccc_m') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.fuel_m">{{ _('live_313_terminal.fuel_m') }}</span></span>
+          <span class="live313-col-rate"><span data-i18n="live_313_terminal.gas_m">{{ _('live_313_terminal.gas_m') }}</span></span>
+          <span class="live313-col-rate live313-hour-head" title="MCCC per hour">MCCC<span class="live313-rate-unit">/hr</span></span>
+          <span class="live313-col-rate live313-hour-head" title="FUEL per hour">FUEL<span class="live313-rate-unit">/hr</span></span>
+          <span class="live313-col-rate live313-hour-head" title="GAS per hour">GAS<span class="live313-rate-unit">/hr</span></span>
+        </div>
+        <div class="live313-divider"></div>
+        <div id="live313TrackList" class="live313-track-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="live313-panel live313-my-follows" aria-label="Your followed tracks">
+      <h2 class="live313-section-title"><span data-i18n="live_313_terminal.live313_section_title">{{ _('live_313_terminal.live313_section_title') }}</span></h2>
+      <p id="live313MyFollowsMeta" class="live313-hint"><span data-i18n="live_313_terminal.log_in_to_see_your_followed_tracks_here">{{ _('live_313_terminal.log_in_to_see_your_followed_tracks_here') }}</span></p>
+      <div class="live313-my-head">
+        <span><span data-i18n="live_313_terminal.rank">{{ _('live_313_terminal.rank') }}</span></span>
+        <span><span data-i18n="live_313_terminal.track">{{ _('live_313_terminal.track') }}</span></span>
+        <span><span data-i18n="live_313_terminal.glow">{{ _('live_313_terminal.glow') }}</span></span>
+        <span><span data-i18n="live_313_terminal.hunter">{{ _('live_313_terminal.hunter') }}</span></span>
+        <span><span data-i18n="live_313_terminal.mccc_s">{{ _('live_313_terminal.mccc_s') }}</span></span>
+      </div>
+      <div class="live313-divider"></div>
+      <div id="live313MyFollowsList" class="live313-my-follows-list"></div>
+    </section>
+
+    <aside class="live313-side">
+      <section class="live313-panel live313-network" aria-label="Network summary">
+        <h2 class="live313-section-title"><span data-i18n="live_313_terminal.live313_section_title">{{ _('live_313_terminal.live313_section_title') }}</span></h2>
+        <div class="live313-divider"></div>
+        <ul id="live313Network" class="live313-kv"></ul>
+      </section>
+
+      <section class="live313-panel live313-follow" aria-label="Track follow mode">
+        <h2 class="live313-section-title"><span data-i18n="live_313_terminal.live313_section_title">{{ _('live_313_terminal.live313_section_title') }}</span></h2>
+        <p class="live313-hint"><span data-i18n="live_313_terminal.live313_hint">{{ _('live_313_terminal.live313_hint') }}</span></p>
+        <div id="live313FollowSlots" class="live313-follow-slots"></div>
+        <div class="live313-divider"></div>
+        <div id="live313FollowDetail" class="live313-follow-detail">
+          <p class="live313-muted"><span data-i18n="live_313_terminal.live313_muted">{{ _('live_313_terminal.live313_muted') }}</span></p>
+        </div>
+      </section>
+
+      <section class="live313-panel live313-keys" aria-label="Keyboard shortcuts">
+        <h2 class="live313-section-title"><span data-i18n="live_313_terminal.live313_section_title">{{ _('live_313_terminal.live313_section_title') }}</span></h2>
+        <ul class="live313-key-list">
+          <li><kbd>F</kbd><span data-i18n="live_313_terminal.toggle_follow_slot_for_focused_track">{{ _('live_313_terminal.toggle_follow_slot_for_focused_track') }}</span></li>
+          <li><kbd>V</kbd><span data-i18n="live_313_terminal.view_resource_detail">{{ _('live_313_terminal.view_resource_detail') }}</span></li>
+          <li><kbd>H</kbd><span data-i18n="live_313_terminal.hunter_position_info">{{ _('live_313_terminal.hunter_position_info') }}</span></li>
+          <li><kbd>1</kbd>–<kbd>5</kbd><span data-i18n="live_313_terminal.focus_follow_slot">{{ _('live_313_terminal.focus_follow_slot') }}</span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <p class="live313-footer">
+    <a href="{{ url_for('live_313.live_313_matrix') }}"><span data-i18n="live_313_terminal.matrix_flow_terminal_v2_0">{{ _('live_313_terminal.matrix_flow_terminal_v2_0') }}</span></a>
+    · <a href="{{ url_for('neural_economy.neural_economy_page') }}"><span data-i18n="live_313_terminal.neural_economy_layer">{{ _('live_313_terminal.neural_economy_layer') }}</span></a>
+    · <a href="{{ url_for('trackblockchain.track_blockchain') }}"><span data-i18n="live_313_terminal.track_blockchain">{{ _('live_313_terminal.track_blockchain') }}</span></a>
+    · Velocity beats totals — watch what is accelerating now.
+  </p>
+</div>
+
+<script src="{{ url_for('static', filename='js/boom_pressure_glow.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/live_313_terminal.js') }}?v=20260622-hour"></script>
+{% endblock %}

@@ -1,0 +1,615 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}radio{% endblock %}
+
+{% block additional_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/radio.css') }}">
+{% endblock %}
+
+{% block additional_scripts %}
+<script src="{{ url_for('static', filename='js/radio.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<!-- CSRF Token for external JavaScript -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<h1><span data-i18n="radio.musicchain_radio">{{ _('radio.musicchain_radio') }}</span></h1>
+<br>
+<img src="{{ url_for('static', filename='img/radio.png') }}" class="radio-logo">
+<h2 class="MusicChain-Radio">📻 {{ title }} 📻</h2>
+<br>
+<div class="PMC-Body">
+            <!-- Audio Player -->
+            <audio id="audio-{{ track.id }}" controlsList="nodownload" data-audio-id="{{ track.id }}" class="audio-margin-fix">
+                <source src="{{ url_for('serve_file', filename=track.audio_filename) }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <video id="audio-{{ track.id }}-video" width="0px" height="0px" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback noplaybackrate">
+                <source src="{{ url_for('static', filename='uploads/' ~ track.video_filename) }}" type="video/mp4">
+            </video>
+            <!-- Volume Control -->
+            <label for="volume-{{ track.id }}" class="volume-label"><span data-i18n="radio.volume">{{ _('radio.volume') }}</span></label>
+            <input type="range" id="volume-{{ track.id }}" min="0" max="1" step="0.01" value="0.6" class="volume-control">
+
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <button class="play-button" data-track-id="{{ track.id }}" style="margin-top: -3%;"><span data-i18n="radio.play">{{ _('radio.play') }}</span></button>
+                <button class="pause-button" data-track-id="{{ track.id }}" style="margin-top: -3%;"><span data-i18n="radio.pause">{{ _('radio.pause') }}</span></button>
+            </div>
+    
+            <!-- Next Track Button -->
+            <button class="next-track-button" id="next-track-button-{{ track.id }}"  style="margin-bottom: -5%;">
+                <span class="next-track-button-text" style="margin-bottom: +5%;"><span data-i18n="radio.next_track">{{ _('radio.next_track') }}</span></span>
+            </button>
+</div>
+<br><br>
+<h2></h2>
+</br>
+<div class="tracklist" style="background-color: rgb(255, 0, 0); margin-top: 1%;">
+    {% for track in top_tracks %}
+        <div class="track" 
+            data-audio-url="{{ url_for('static', filename='uploads/' ~ (track.audio_filename or track.video_filename)) }}"
+            data-video-url="{{ url_for('static', filename='uploads/' ~ (track.video_filename or track.audio_filename)) }}"        
+            data-track-id="{{ track.id }}">
+            <ol class="Radio-List">
+                <li style="color: yellow !important;">
+                    <h3 style="color: yellow !important;"> 
+                        <a href="{{ url_for('user', username=track.artistname) }}" target=_blank style="color: yellow">
+                            {{ track.artistname }}
+                        </a> - <a href="{{ url_for('creators') }}" target=_blank style="color: yellow">{{ track.title }}</a>
+                    </h3>
+                </li>
+            </ol>
+        </div>
+    {% endfor %}
+    <div id="radio_background" style="width: 1300px; width: 100%; height: 780px; text-align: center; background-image: url('{{ url_for('static', filename='img/radio2.png') }}'); background-size: cover; background-position: center; border-bottom: 3px solid rgb(0, 255, 0); border-top: 5px solid rgb(255, 255, 0);"></div>
+</div>
+<div style="margin-top: -13%"></div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Select all audio and video elements with unique IDs
+        const audioElements = document.querySelectorAll('[id^="audio-"][id$="-audio"]');
+        const videoElements = document.querySelectorAll('[id^="audio-"][id$="-video"]');
+
+        // Function to handle video/audio control
+        function handleMediaControls(mediaElement, mediaType) {
+            const trackId = mediaElement.id.split('-')[1]; // Extract track ID
+
+            // Add event listeners for play, pause, and time update
+            mediaElement.addEventListener('play', function() {
+                console.log(`${mediaType} ${trackId} started playing`);
+            });
+
+            mediaElement.addEventListener('pause', function() {
+                console.log(`${mediaType} ${trackId} paused`);
+            });
+
+            mediaElement.addEventListener('timeupdate', function() {
+                const currentTime = mediaElement.currentTime;
+                const duration = mediaElement.duration;
+
+                const playPercentage = (currentTime / duration) * 100;
+                console.log(`${mediaType} ${trackId} current playtime: ${currentTime}s / ${duration}s (${playPercentage.toFixed(2)}%)`);
+
+                // Example: You can send AJAX requests to track playtime here
+                // fetch(`/track/${trackId}/update_playtime`, { method: 'POST', body: JSON.stringify({ playtime: currentTime }) });
+            });
+        }
+
+        // Add event listeners for each audio and video element
+        audioElements.forEach((audioElement) => handleMediaControls(audioElement, 'Audio'));
+        videoElements.forEach((videoElement) => handleMediaControls(videoElement, 'Video'));
+
+        // Handle play button for audio/video
+        document.querySelectorAll('.play-button').forEach((button) => {
+            button.addEventListener('click', function() {
+                const trackId = button.getAttribute('data-track-id');
+                const audioElement = document.getElementById(`audio-${trackId}-audio`);
+                const videoElement = document.getElementById(`audio-${trackId}-video`);
+
+                // Play audio or video
+                if (audioElement) audioElement.play();
+                if (videoElement) videoElement.play();
+            });
+        });
+
+        // Handle pause button for audio/video
+        document.querySelectorAll('.pause-button').forEach((button) => {
+            button.addEventListener('click', function() {
+                const trackId = button.getAttribute('data-track-id');
+                const audioElement = document.getElementById(`audio-${trackId}-audio`);
+                const videoElement = document.getElementById(`audio-${trackId}-video`);
+
+                // Pause audio or video
+                if (audioElement) audioElement.pause();
+                if (videoElement) videoElement.pause();
+            });
+        });
+    });
+
+
+document.querySelectorAll('video').forEach(videoElement => {
+    videoElement.addEventListener('play', () => {
+        const newTrackId = videoElement.getAttribute('data-track-id');
+        if (currentTrackId && currentTrackId !== newTrackId) {
+            // Pause the currently playing video if a new video starts
+            const currentVideo = document.querySelector(`video[data-track-id="${currentTrackId}"]`);
+            if (currentVideo) currentVideo.pause();
+        }
+        currentTrackId = newTrackId;
+        console.log(`Playing Video Track ID: ${currentTrackId}`);
+    });
+
+    videoElement.addEventListener('pause', () => {
+        const pausedTrackId = videoElement.getAttribute('data-track-id');
+        if (pausedTrackId === currentTrackId) {
+            console.log(`Paused Video Track ID: ${currentTrackId}`);
+            sendPauseRequest(currentTrackId);
+        }
+    });
+
+    videoElement.addEventListener('ended', () => {
+        console.log(`Video Track ended: ${videoElement.getAttribute('data-track-id')}`);
+        currentTrackId = null;
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize track queue
+    const trackQueue = [];
+    let currentTrackIndex = 0;
+    let currentTrackId = null;
+
+document.querySelectorAll('audio').forEach(audioElement => {
+    audioElement.addEventListener('play', () => {
+        const newTrackId = audioElement.getAttribute('data-track-id');
+        if (currentTrackId && currentTrackId !== newTrackId) {
+            // Pause the currently playing track if a new track starts
+            const currentAudio = document.querySelector(`audio[data-track-id="${currentTrackId}"]`);
+            if (currentAudio) currentAudio.pause();
+        }
+        currentTrackId = newTrackId;
+        console.log(`Playing Track ID: ${currentTrackId}`);
+    });
+
+    audioElement.addEventListener('pause', () => {
+        const pausedTrackId = audioElement.getAttribute('data-track-id');
+        if (pausedTrackId === currentTrackId) {
+            console.log(`Paused Track ID: ${currentTrackId}`);
+            sendPauseRequest(currentTrackId); // Ensure this updates the correct track in the backend
+        }
+    });
+
+    audioElement.addEventListener('ended', () => {
+        console.log(`Track ended: ${audioElement.getAttribute('data-track-id')}`);
+        currentTrackId = null; // Reset active track when the track ends
+    });
+});
+
+function sendPauseRequest(trackId) {
+    fetch(`/track/${trackId}/pause`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentTime: Date.now() }) // Send additional details if needed
+    })
+    .then(response => response.json())
+    .then(data => console.log(`Track ${trackId} paused successfully.`))
+    .catch(error => console.error(`Error pausing track ${trackId}:`, error));
+}
+    function handleTrackPlay(trackId) {
+    if (currentTrackId && currentTrackId !== trackId) {
+        console.log(`Switching from Track ID: ${currentTrackId} to Track ID: ${trackId}`);
+        pauseTrack(currentTrackId); // Pause previous track logic
+    }
+    currentTrackId = trackId; // Update the current track ID
+    startTrack(trackId); // Logic for playing the track
+}
+    // Add tracks from the page to the queue
+    {% for track in top_tracks %}
+        trackQueue.push({
+            id: {{ track.id }},
+            audioUrl: "{{ url_for('static', filename='uploads/' ~ track.audio_filename) }}",
+            title: "{{ track.title }}",
+            artist: "{{ track.artistname }}"
+        });
+    {% endfor %}
+
+    // Initialize the audio player and next button for the first track
+    let audioPlayer = document.getElementById('audio-{{ track.id }}');
+    const nextTrackButton = document.getElementById('next-track-button-{{ track.id }}');
+    let trackStartTime = 0;
+
+    // Function to send playtime and listenings data to the backend
+    function trackPlayData(trackId, playtime) {
+        fetch('/track/' + trackId + '/increment_playtime', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                track_id: trackId,
+                playtime: playtime // send playtime in seconds
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                console.log('Playtime and listenings updated for track ID:', trackId);
+            } else {
+                console.error('Error updating playtime and listenings for track ID:', trackId);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    // Function to load the track and play it
+    function loadTrack(trackIndex) {
+        const track = trackQueue[trackIndex];
+        audioPlayer.src = track.audioUrl;
+        audioPlayer.load();
+        audioPlayer.play();
+        updateTrackInfo(track);
+        
+        // Start tracking playtime once the track starts playing
+        trackStartTime = Date.now(); // record when the track starts
+
+        // Attach event listeners for play and pause
+        audioPlayer.addEventListener('pause', function() {
+            const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+            trackPlayData(track.id, playtime); // send the data to backend
+        });
+
+        audioPlayer.addEventListener('ended', function() {
+            const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+            trackPlayData(track.id, playtime); // send the data to backend
+            currentTrackIndex = (currentTrackIndex + 1) % trackQueue.length; // Loop back to the first track
+            loadTrack(currentTrackIndex);
+        });
+    }
+
+  function updateTrackInfo(track) {
+        const trackInfo = document.querySelector('.MusicChain-Radio');
+        if (!trackInfo) return;
+        trackInfo.textContent = '';
+        const heading = document.createElement('h1');
+        heading.className = 'MusicChain-Radio';
+        heading.textContent = `${track.artist || ''} - ${track.title || ''}`;
+        trackInfo.appendChild(heading);
+    }
+
+    // "Next Track" button functionality
+    nextTrackButton.addEventListener('click', function() {
+        const track = trackQueue[currentTrackIndex];
+        const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+        trackPlayData(track.id, playtime); // send the data to backend
+
+        currentTrackIndex = (currentTrackIndex + 1) % trackQueue.length; // Update to the next track
+        loadTrack(currentTrackIndex); // Load the next track
+    });
+
+    // Load the first track on page load
+    if (trackQueue.length > 0) {
+        loadTrack(currentTrackIndex);
+    }
+});
+</script>
+<script>
+// Function to send playtime and listenings data to the backend
+function trackPlayData(trackId, playtime) {
+    fetch('/track/' + trackId + '/update_playtime', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            track_id: trackId,
+            playtime: playtime // send playtime in seconds
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            console.log('Playtime and listenings updated for track ID:', trackId);
+        } else {
+            console.error('Error updating playtime and listenings for track ID:', trackId);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+// Function to handle the next track button click
+function handleNextTrackButtonClick(trackId) {
+    const audioElement = document.getElementById('audio-' + trackId);
+    if (audioElement) {
+        // Get the current playtime (you may need to adjust this depending on your app's logic)
+        const playtime = audioElement.currentTime;
+
+        // Send the current playtime to the server for the current track
+        trackPlayData(trackId, playtime);
+
+        // Stop the current track
+        audioElement.pause();
+
+        // Find the next track element (assuming tracks are listed in order, you can adjust this)
+        const nextTrackElement = document.getElementById('audio-' + (trackId + 1));  // Adjust logic if track ID is not sequential
+
+        if (nextTrackElement) {
+            // Start playing the next track
+            nextTrackElement.play();
+
+            // You may also want to send a request to start tracking the next track's playtime
+            trackPlayData(nextTrackElement.dataset.audioId, 0);  // Send initial playtime of 0
+        } else {
+            console.log('No next track available');
+        }
+    }
+}
+
+// Add event listener to the "Next Track" button
+document.querySelectorAll('.next-track-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const trackId = button.id.split('-').pop();  // Get track ID from button ID
+        handleNextTrackButtonClick(trackId);
+    });
+});
+
+// Volume control logic for each audio element
+document.querySelectorAll('input[type="range"]').forEach(input => {
+    input.addEventListener('input', (event) => {
+        const trackId = input.id.split('-').pop();  // Get track ID from input ID
+        const audioElement = document.getElementById('audio-' + trackId);
+        if (audioElement) {
+            audioElement.volume = input.value;  // Set the audio volume based on the slider value
+        }
+    });
+});
+
+// Play/Pause functionality
+document.querySelectorAll('.play-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const trackId = button.getAttribute('data-track-id');
+        const audioElement = document.getElementById('audio-' + trackId);
+        if (audioElement) {
+            audioElement.play();
+        }
+    });
+});
+
+document.querySelectorAll('.pause-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const trackId = button.getAttribute('data-track-id');
+        const audioElement = document.getElementById('audio-' + trackId);
+        if (audioElement) {
+            audioElement.pause();
+        }
+    });
+});
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize track queue for videos
+        const trackQueue = [];
+        let currentTrackIndex = 0;
+        let currentTrackId = null;
+    
+        document.querySelectorAll('video').forEach(videoElement => {
+            videoElement.addEventListener('play', () => {
+                const newTrackId = videoElement.getAttribute('data-track-id');
+                if (currentTrackId && currentTrackId !== newTrackId) {
+                    // Pause the currently playing video if a new video starts
+                    const currentVideo = document.querySelector(`video[data-track-id="${currentTrackId}"]`);
+                    if (currentVideo) currentVideo.pause();
+                }
+                currentTrackId = newTrackId;
+                console.log(`Playing Track ID: ${currentTrackId}`);
+            });
+    
+            videoElement.addEventListener('pause', () => {
+                const pausedTrackId = videoElement.getAttribute('data-track-id');
+                if (pausedTrackId === currentTrackId) {
+                    console.log(`Paused Track ID: ${currentTrackId}`);
+                    sendPauseRequest(currentTrackId); // Ensure this updates the correct track in the backend
+                }
+            });
+    
+            videoElement.addEventListener('ended', () => {
+                console.log(`Track ended: ${videoElement.getAttribute('data-track-id')}`);
+                currentTrackId = null; // Reset active track when the track ends
+            });
+        });
+    
+        function sendPauseRequest(trackId) {
+            fetch(`/track/${trackId}/pause`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentTime: Date.now() }) // Send additional details if needed
+            })
+            .then(response => response.json())
+            .then(data => console.log(`Track ${trackId} paused successfully.`))
+            .catch(error => console.error(`Error pausing track ${trackId}:`, error));
+        }
+    
+        function handleTrackPlay(trackId) {
+            if (currentTrackId && currentTrackId !== trackId) {
+                console.log(`Switching from Track ID: ${currentTrackId} to Track ID: ${trackId}`);
+                pauseTrack(currentTrackId); // Pause previous track logic
+            }
+            currentTrackId = trackId; // Update the current track ID
+            startTrack(trackId); // Logic for playing the track
+        }
+    
+        // Add tracks from the page to the queue
+        {% for track in top_tracks %}
+            trackQueue.push({
+                id: {{ track.id }},
+                videoUrl: "{{ url_for('static', filename='uploads/' ~ track.video_filename) }}",
+                title: "{{ track.title }}",
+                artist: "{{ track.artistname }}"
+            });
+        {% endfor %}
+    
+        // Initialize the video player and next button for the first track
+        let videoPlayer = document.getElementById('video-{{ track.id }}');
+        const nextTrackButton = document.getElementById('next-track-button-{{ track.id }}');
+        let trackStartTime = 0;
+    
+        // Function to send playtime and listenings data to the backend
+        function trackPlayData(trackId, playtime) {
+            fetch('/track/' + trackId + '/increment_playtime', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    track_id: trackId,
+                    playtime: playtime // send playtime in seconds
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Playtime and listenings updated for track ID:', trackId);
+                } else {
+                    console.error('Error updating playtime and listenings for track ID:', trackId);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    
+        // Function to load the track and play it
+        function loadTrack(trackIndex) {
+            const track = trackQueue[trackIndex];
+            videoPlayer.src = track.videoUrl;
+            videoPlayer.load();
+            videoPlayer.play();
+            updateTrackInfo(track);
+            
+            // Start tracking playtime once the track starts playing
+            trackStartTime = Date.now(); // record when the track starts
+    
+            // Attach event listeners for play and pause
+            videoPlayer.addEventListener('pause', function() {
+                const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+                trackPlayData(track.id, playtime); // send the data to backend
+            });
+    
+            videoPlayer.addEventListener('ended', function() {
+                const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+                trackPlayData(track.id, playtime); // send the data to backend
+                currentTrackIndex = (currentTrackIndex + 1) % trackQueue.length; // Loop back to the first track
+                loadTrack(currentTrackIndex);
+            });
+        }
+    
+        function updateTrackInfo(track) {
+            const trackInfo = document.querySelector('.MusicChain-Radio');
+            if (!trackInfo) return;
+            trackInfo.textContent = '';
+            const heading = document.createElement('h1');
+            heading.className = 'MusicChain-Radio';
+            heading.textContent = `${track.artist || ''} - ${track.title || ''}`;
+            trackInfo.appendChild(heading);
+        }
+    
+        // "Next Track" button functionality
+        nextTrackButton.addEventListener('click', function() {
+            const track = trackQueue[currentTrackIndex];
+            const playtime = (Date.now() - trackStartTime) / 1000; // calculate playtime in seconds
+            trackPlayData(track.id, playtime); // send the data to backend
+    
+            currentTrackIndex = (currentTrackIndex + 1) % trackQueue.length; // Update to the next track
+            loadTrack(currentTrackIndex); // Load the next track
+        });
+    
+        // Load the first track on page load
+        if (trackQueue.length > 0) {
+            loadTrack(currentTrackIndex);
+        }
+    });
+    </script>
+    <script>
+        function updateSortOrder() {
+            const sortOrder = document.getElementById('sort-order').value;
+            console.log(`Selected sort order: ${sortOrder}`); // Debugging
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set('sort_order', sortOrder);
+            console.log(`Updated URL: ${currentUrl}`); // Debugging
+            window.location.href = currentUrl;
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const audioElements = document.querySelectorAll('audio');
+    
+    audioElements.forEach((audio) => {
+        audio.addEventListener('ended', function() {
+            const nextTrackId = getNextTrackId(audio.dataset.trackId);
+            if (nextTrackId) {
+                playNextTrack(nextTrackId);
+            }
+        });
+    });
+});
+
+function getNextTrackId(currentTrackId) {
+    // Example logic to fetch the next track ID (this could be dynamic or based on a predefined order)
+    const allTrackIds = [...document.querySelectorAll('audio')].map(a => a.dataset.trackId);
+    const currentIndex = allTrackIds.indexOf(currentTrackId);
+    return allTrackIds[currentIndex + 1] || null; // Return the next ID, or null if no next track exists
+}
+
+function playNextTrack(trackId) {
+    const nextAudio = document.querySelector(`audio[data-track-id="${trackId}"]`);
+    if (nextAudio) {
+        nextAudio.play();
+        // Optional: Notify the server of the track change
+        fetch(`/track/${trackId}/action`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'play' }),
+        }).then(response => response.json()).then(data => {
+            console.log('Next track started:', data);
+        });
+    }
+}
+fetch(`/track/${trackId}/log_transition`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_id: currentUserId, previous_track_id: previousTrackId }),
+});
+    </script>
+         <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const trackElements = document.querySelectorAll(".track");
+
+    trackElements.forEach(track => {
+        track.addEventListener("click", () => {
+            const trackId = track.getAttribute("data-track-id");
+
+            // Hide and pause all players first
+            document.querySelectorAll(".track-media").forEach(el => {
+                el.pause && el.pause();
+                el.style.display = "none";
+            });
+
+            // Find the correct media element by ID
+            const media = document.getElementById(`audio-${trackId}`);
+            if (media) {
+                media.style.display = "block";
+                media.play();
+            } else {
+                console.warn("No media element found for track ID:", trackId);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

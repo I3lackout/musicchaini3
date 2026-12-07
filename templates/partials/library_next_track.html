@@ -1,0 +1,6 @@
+{% if next_track is defined and next_track %}
+<a href="{{ url_for('track', track_id=next_track.id, track_title=next_track.title) }}?play_next={{ next_playback_mode | default('audio') }}" class="library-next-track" data-track-id="{{ next_track.id }}" aria-label="Next track" title="Next track">⏭</a>
+{% else %}
+<button type="button" class="library-next-track" data-track-id="{{ track.id }}"
+        aria-label="Next track" title="Next track">⏭</button>
+{% endif %}

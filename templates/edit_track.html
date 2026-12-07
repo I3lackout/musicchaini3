@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}edit_track{% endblock %}
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261115settingsnav">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261115search1">
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+{% if not mobile_web_view %}
+{% include 'partials/settings_subnav.html' %}
+{% endif %}
+
+<h1>⚙️ {{ title }} ⚙️</h1>
+<br>
+
+<div id="edit_track_container" class="edit-track-container">
+    <h1><span data-i18n="edit_track.update_track_s">{{ _('edit_track.update_track_s') }}</span></h1>
+    <br>
+    <hr class="hr-dashed-yellow">
+    <br>
+    <!-- Track selection -->
+    {% if all_user_tracks %}
+        <select id="track_select" name="track_id" 
+            onchange="if(this.value) { window.location.href=this.value; }" 
+            style="color: orangered; font-weight: bolder; border-radius: 13px; background-color: black; padding:5px;">
+        <option value="" style="color: orangered; font-weight: bolder; border-radius: 13px; background-color: black;">
+            -- Select a Track --
+        </option>
+        {% for t in all_user_tracks %}
+        <option value="{{ url_for('edit_track', track_id=t.id) }}"
+            {% if track and t.id == track.id %}selected{% endif %}>
+            {{ t.title }} ({{ t.genre or 'Unknown Genre' }})
+        </option>
+        {% endfor %}
+    </select>
+    {% endif %}
+    <br>
+    <br>
+    {% if track %}
+    <!-- Edit Form -->
+    <form id="editTrackForm" action="{{ url_for('edit_track', track_id=track.id) }}" method="post" enctype="multipart/form-data" class="form-input" data-status-url-template="{{ url_for('edit_track_video_status', track_id=track.id, job_id='__JOB_ID__') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <br>
+        <label><span data-i18n="edit_track.creator_name">{{ _('edit_track.creator_name') }}</span></label>
+        <input type="text" name="artistname" value="{{ track.artistname }}" required style="width:31%; text-align: center; font-size: 18px;">
+        <br>
+        <br>
+        <label><span data-i18n="edit_track.track_name">{{ _('edit_track.track_name') }}</span></label>
+        <input type="text" name="trackname" value="{{ track.trackname }}" required style="width:31%; text-align: center; font-size: 18px;">
+        <br>
+        <br>
+        <label><span data-i18n="edit_track.title">{{ _('edit_track.title') }}</span></label>
+        <input type="text" name="title" value="{{ track.title }}" required style="width:31%; text-align: center; font-size: 18px;">
+        <br>
+        <br>
+        <label><span data-i18n="edit_track.genre">{{ _('edit_track.genre') }}</span></label>
+        <input type="text" name="genre" value="{{ track.genre }}" style="width:31%; text-align: center; font-size: 18px;">
+        {% include 'partials/track_classification_fields.html' %}
+        <br>
+        <br>
+        <label><span data-i18n="edit_track.description">{{ _('edit_track.description') }}</span></label>
+        <textarea name="description" rows="5" style="width:31%; text-align: center; font-size: 18px;">{{ track.description }}</textarea>
+        <br>
+        <br>
+        <br>
+            <hr class="hr-dashed-yellow">
+        <br>
+        <br>
+        <br>
+        <h3><span data-i18n="edit_track.images">{{ _('edit_track.images') }}</span></h3>
+        <input type="file" name="track_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+        {% if track.track_image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + track.track_image_filename) }}" width="150" loading="lazy" decoding="async" alt="{{ track.title }} cover">
+        {% endif %}
+        <br>
+        <input type="file" name="background_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+        {% if track.background_image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + track.background_image_filename) }}" width="150" loading="lazy" decoding="async" alt="{{ track.title }} background">
+        {% endif %}
+        <br>
+        <br>
+        <br>
+        <h3><span data-i18n="edit_track.media">{{ _('edit_track.media') }}</span></h3>
+        <label><span data-i18n="edit_track.upload_new_audio">{{ _('edit_track.upload_new_audio') }}</span></label>
+        <input type="file" name="audio" accept=".mp3,.wav,.flac,.m4a,.ogg,.opus">
+
+        <label><span data-i18n="edit_track.upload_new_video">{{ _('edit_track.upload_new_video') }}</span></label>
+        <input type="file" name="video" accept=".mp4,.mov,.avi">
+        <small>Adding a video keeps the existing audio. Listeners can choose which to play.</small>
+        <br>
+        <br>
+        <label>Upload Waveform Image (optional)</label>
+        <input type="file" name="waveform_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+        {% if track.waveform_image_filename %}
+        <div style="margin:8px 0;">
+          <img src="{{ url_for('static', filename='uploads/' + track.waveform_image_filename) }}" width="260" loading="lazy" decoding="async" alt="{{ track.title }} waveform" style="border-radius:6px; border:1px solid rgba(255,140,0,0.35);">
+        </div>
+        {% endif %}
+        <label style="display:inline-flex; align-items:center; gap:8px; margin-top:6px; cursor:pointer;">
+          <input type="checkbox" name="regenerate_waveform" value="1">
+          <span>Auto-generate fresh waveform from audio/video</span>
+        </label>
+        <br>
+        <br>
+        <br>
+        <hr class="hr-dashed-yellow">
+        <br>
+        <br>
+        <br>
+        <h3><span data-i18n="edit_track.resource_costs_18_burned">{{ _('edit_track.resource_costs_18_burned') }}</span></h3>
+        <br>
+        {% set burn_fee = 0.18 %}
+        ⛽ Fuel: {{ (0.13 * (1 + burn_fee)) | round(2) }}<br>
+        🛢️ Gas: {{ (0.31 * (1 + burn_fee)) | round(2) }}<br>
+        💥⚡ PIA's: -4<br>
+        💥📼 TIA's: -7
+
+        <div id="editTrackUploadProgress" style="display:none; max-width:420px; margin:18px auto 0; text-align:left; background:rgba(0,0,0,0.6); border:1px solid rgba(255,140,0,0.45); border-radius:10px; padding:10px 12px;">
+          <div style="height:10px; width:100%; background:rgba(255,255,255,0.12); border-radius:6px; overflow:hidden; margin-bottom:6px;">
+            <div id="editTrackProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #ff7b00, #fbbf24); transition:width 0.15s ease;"></div>
+          </div>
+          <div id="editTrackProgressText" style="font-size:13px; font-weight:600; color:#fde68a;">Preparing...</div>
+        </div>
+
+        <br><br><br>
+        <button id="editTrackSubmitBtn" type="submit" class="btnbtn-success"><span data-i18n="edit_track.update_track">{{ _('edit_track.update_track') }}</span></button>
+        <br><br><br>
+            <hr class="hr-dashed-yellow">
+        <br><br>
+    </form>
+    <script defer src="{{ url_for('static', filename='js/edit_track.js') }}?v=20261115fastedit"></script>
+    {% endif %}
+</div>
+
+{% endblock %}

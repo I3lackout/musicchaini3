@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('settings') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/setting.png') }}" class="Profile-Information-Icon"
+                 alt="Settings" title="Settings" width="30" height="28">
+        </a>
+        <a href="{{ url_for('change_email') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/change_email.png') }}" class="Biography"
+                 alt="Change-Email" title="Change-Email" width="30" height="28">
+        </a>
+        <a href="{{ url_for('change_password') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/refreshpw.png') }}" class="Biography"
+                 alt="Change-Password" title="Change-Password" width="30" height="28">
+        </a>
+        <a href="{{ url_for('enable_2fa') }}" id="Biography">
+            <img src="{{ url_for('static', filename='img/2fa.png') }}" class="Biography"
+                 alt="2FA" title="2FA" width="30" height="28">
+        </a>
+        <br>
+    </div>
+</nav>
+
+<div class="td-c-yellow border-radius13px" style="max-width: 760px; margin: 24px auto; padding: 24px;">
+    <h1>Telegram Verification</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p style="color: {% if category == 'success' %}#25d32b{% elif category == 'error' %}#ff4444{% else %}#ff9900{% endif %};">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if user.telegram_verified %}
+        <p style="color: #25d32b;">
+            Connected to Telegram{% if user.telegram_username %} as @{{ user.telegram_username }}{% endif %}.
+        </p>
+        {% if user.telegram_verified_at %}
+            <p>Verified on {{ user.telegram_verified_at.strftime('%Y-%m-%d %H:%M') }} UTC.</p>
+        {% endif %}
+        <form method="POST" action="{{ url_for('telegram_verification.unlink_telegram') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Disconnect Telegram</button>
+        </form>
+    {% else %}
+        <p>
+            Link your Telegram account for account verification. This confirms control of a Telegram account;
+            it does not verify a phone number.
+        </p>
+
+        {% if configured %}
+            <form method="POST" action="{{ url_for('telegram_verification.create_telegram_link') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Generate Telegram verification link</button>
+            </form>
+
+            {% if deep_link %}
+                <p style="margin-top: 20px;">Link created. It expires in {{ link_ttl_minutes }} minutes.</p>
+                <p>
+                    <a href="{{ deep_link }}" target="_blank" rel="noopener noreferrer"
+                       style="color: #33ccff; font-weight: bold;">
+                        Open @{{ bot_username }} in Telegram
+                    </a>
+                </p>
+                <p>If the button does not open Telegram, copy this link:</p>
+                <p><code style="word-break: break-all;">{{ deep_link }}</code></p>
+                <p>Press <strong>Start</strong> in the bot, then press the confirmation button it sends.</p>
+            {% endif %}
+        {% else %}
+            <p style="color: #ff9900;">
+                Telegram verification is not configured yet. The site administrator must set
+                TELEGRAM_BOT_TOKEN and TELEGRAM_BOT_USERNAME.
+            </p>
+        {% endif %}
+    {% endif %}
+
+    <p style="margin-top: 24px;">
+        <a href="{{ url_for('settings') }}" style="color: #33ccff;">Back to Settings</a>
+    </p>
+</div>
+
+{% endblock %}

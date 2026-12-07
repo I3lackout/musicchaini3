@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}stalker_creator_tracks{% endblock %}
+
+{% block title %}{{ target.username }} – Stalker Feed{% endblock %}
+
+{% block additional_css %}
+  {{ super() }}
+  <style>
+    .stalker-creator {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .stalker-creator header h1 {
+      font-size: 2.2rem;
+      color: #c27dff;
+    }
+    .stalker-creator header .stalk-status {
+      color: rgba(255, 255, 255, 0.75);
+      margin: 6px 0 0;
+    }
+    .track-card {
+      border-radius: 14px;
+      padding: 18px;
+      background: rgba(10, 10, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+    }
+    .track-card h3 {
+      color: #fff;
+    }
+    .track-card p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 8px 0;
+    }
+    .stalker-tracks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="stalker-creator">
+  <header>
+    <h1>{{ target.username }}</h1>
+    {% if is_stalking %}
+      <p class="stalk-status">Stalk Status</p>
+    {% else %}
+      <p class="stalk-status stalk-status--muted">Stalk Status Stalk Status Muted</p>
+    {% endif %}
+    <p>Uploads in the last 20 days</p>
+  </header>
+
+  {% if tracks %}
+    <div class="stalker-tracks">
+      {% for track in tracks %}
+        <article class="track-card">
+          <h3>{{ track.title }}</h3>
+          <p class="stalk-card__meta">Stalk Card Meta</p>
+          <p>{{ track.description or "No description." }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="stalk-hub__hint">Stalk Hub Hint</p>
+  {% endif %}
+</div>
+{% endblock %}

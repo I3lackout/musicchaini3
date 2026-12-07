@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}messages{% endblock %}
+
+{% block content %}
+<h1>Send Message</h1>
+    <form action="/send_message" method="post">
+        <label for="recipient"></label><br>
+        <input type="text" id="recipient" name="recipient"><br><br>
+        
+        <label for="message"></label><br>
+        <textarea id="message" name="message" rows="4" cols="50"></textarea><br><br>
+        
+        <input type="submit" value="Send Message">
+    </form>
+{% endblock %}

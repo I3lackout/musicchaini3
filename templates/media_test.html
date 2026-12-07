@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media Access Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { border: 2px solid #333; margin: 10px; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+        .error { background: #ffe6e6; }
+        .success { background: #e6ffe6; }
+        video { width: 320px; height: 240px; background: #000; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1><span data-i18n="media_test.media_access_diagnostic">{{ _('media_test.media_access_diagnostic') }}</span></h1>
+    
+    <div class="test-section">
+        <h3><span data-i18n="media_test.camera_test">{{ _('media_test.camera_test') }}</span></h3>
+        <button onclick="testCamera()"><span data-i18n="media_test.test_camera_access">{{ _('media_test.test_camera_access') }}</span></button>
+        <video id="cameraVideo" autoplay muted playsinline></video>
+        <div id="cameraResult" class="result">Not tested</div>
+    </div>
+    
+    <div class="test-section">
+        <h3><span data-i18n="media_test.screen_share_test">{{ _('media_test.screen_share_test') }}</span></h3>
+        <button onclick="testScreenShare()"><span data-i18n="media_test.test_screen_share_access">{{ _('media_test.test_screen_share_access') }}</span></button>
+        <video id="screenVideo" autoplay muted playsinline></video>
+        <div id="screenResult" class="result">Not tested</div>
+    </div>
+    
+    <div class="test-section">
+        <h3><span data-i18n="media_test.browser_info">{{ _('media_test.browser_info') }}</span></h3>
+        <div id="browserInfo"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3><span data-i18n="media_test.permissions_status">{{ _('media_test.permissions_status') }}</span></h3>
+        <div id="permissionsInfo"></div>
+    </div>
+    
+    <script>
+        function log(elementId, message, isError = false) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.className = 'result ' + (isError ? 'error' : 'success');
+            console.log(message);
+        }
+        
+        async function testCamera() {
+            log('cameraResult', 'Testing camera access...');
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: true, 
+                    audio: true 
+                });
+                
+                document.getElementById('cameraVideo').srcObject = stream;
+                log('cameraResult', `✅ Camera SUCCESS: ${stream.getTracks().length} tracks`);
+                
+                // Log track details
+                stream.getTracks().forEach(track => {
+                    console.log('Camera track:', {
+                        kind: track.kind,
+                        label: track.label,
+                        enabled: track.enabled,
+                        muted: track.muted,
+                        state: track.readyState
+                    });
+                });
+                
+            } catch (error) {
+                log('cameraResult', `❌ Camera FAILED: ${error.name} - ${error.message}`, true);
+            }
+        }
+        
+        async function testScreenShare() {
+            log('screenResult', 'Testing screen share access...');
+            try {
+                const stream = await navigator.mediaDevices.getDisplayMedia({ 
+                    video: true, 
+                    audio: true 
+                });
+                
+                document.getElementById('screenVideo').srcObject = stream;
+                log('screenResult', `✅ Screen Share SUCCESS: ${stream.getTracks().length} tracks`);
+                
+                // Log track details
+                stream.getTracks().forEach(track => {
+                    console.log('Screen track:', {
+                        kind: track.kind,
+                        label: track.label,
+                        enabled: track.enabled,
+                        muted: track.muted,
+                        state: track.readyState
+                    });
+                });
+                
+            } catch (error) {
+                log('screenResult', `❌ Screen Share FAILED: ${error.name} - ${error.message}`, true);
+            }
+        }
+        
+        function checkBrowserInfo() {
+            const info = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                secureContext: window.isSecureContext,
+                mediaDevices: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+                displayMedia: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
+                https: location.protocol === 'https:',
+                hostname: location.hostname
+            };
+            
+            document.getElementById('browserInfo').innerHTML = `
+                <strong><span data-i18n="media_test.browser">{{ _('media_test.browser') }}</span></strong> ${info.userAgent}<br>
+                <strong><span data-i18n="media_test.platform">{{ _('media_test.platform') }}</span></strong> ${info.platform}<br>
+                <strong><span data-i18n="media_test.secure_context">{{ _('media_test.secure_context') }}</span></strong> ${info.secureContext}<br>
+                <strong><span data-i18n="media_test.https">{{ _('media_test.https') }}</span></strong> ${info.https}<br>
+                <strong><span data-i18n="media_test.camera_support">{{ _('media_test.camera_support') }}</span></strong> ${info.mediaDevices}<br>
+                <strong><span data-i18n="media_test.screen_share_support">{{ _('media_test.screen_share_support') }}</span></strong> ${info.displayMedia}<br>
+                <strong><span data-i18n="media_test.hostname">{{ _('media_test.hostname') }}</span></strong> ${info.hostname}
+            `;
+        }
+        
+        async function checkPermissions() {
+            const permissions = {
+                camera: 'unknown',
+                microphone: 'unknown',
+                displayCapture: 'unknown'
+            };
+            
+            try {
+                permissions.camera = await navigator.permissions.query({ name: 'camera' });
+                permissions.microphone = await navigator.permissions.query({ name: 'microphone' });
+                permissions.displayCapture = await navigator.permissions.query({ name: 'display-capture' });
+            } catch (error) {
+                console.log('Permission check failed:', error);
+            }
+            
+            document.getElementById('permissionsInfo').innerHTML = `
+                <strong><span data-i18n="media_test.camera">{{ _('media_test.camera') }}</span></strong> ${permissions.camera.state}<br>
+                <strong><span data-i18n="media_test.microphone">{{ _('media_test.microphone') }}</span></strong> ${permissions.microphone.state}<br>
+                <strong><span data-i18n="media_test.display_capture">{{ _('media_test.display_capture') }}</span></strong> ${permissions.displayCapture.state}
+            `;
+        }
+        
+        // Auto-run on page load
+        window.onload = function() {
+            checkBrowserInfo();
+            checkPermissions();
+            
+            // Check if devices are available
+            if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+                navigator.mediaDevices.enumerateDevices().then(devices => {
+                    console.log('Available devices:', devices);
+                    const videoInputs = devices.filter(d => d.kind === 'videoinput');
+                    const audioInputs = devices.filter(d => d.kind === 'audioinput');
+                    
+                    console.log(`Found ${videoInputs.length} video inputs and ${audioInputs.length} audio inputs`);
+                });
+            }
+        };
+    </script>
+</body>
+</html>

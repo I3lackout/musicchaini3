@@ -1,0 +1,16 @@
+/* MusicChain — Economics Navigation Styling */
+#Shop-Link,
+.Shop-Nav a,
+.Economics-Nav a {
+    color: white !important;
+}
+
+#Analytics-Link,
+.Analytics2-Nav a {
+    color: rgba(255, 120, 0, 0.9) !important;
+}
+
+#Analytics-Link:hover,
+.Analytics2-Nav a:hover {
+    color: red !important;
+}

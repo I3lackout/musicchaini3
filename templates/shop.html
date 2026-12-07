@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}shop{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+
+<h1 class="Shop" id="Headline-Shop">🛒🛍️ {{ title | default('MusicChain - Shop', true) }} 🛍️🛒</h1>
+<br>
+<p class="p-c-red">
+  <strong class="p-c-red-span" id="font-size-24"><span data-i18n="shop.money_balance">{{ _('shop.money_balance') }}</span></strong>
+  <span class="p-c-red-span" id="font-size-24"> 💶 € = {{ '{:,.2f}'.format(user_data.balance or 0) }} 💶</span>
+</p>
+<br>
+
+<div class="Coins-Bundle1-Container">
+  <h2 class="mccc-c"><span data-i18n="shop.mccc_bundle">{{ _('shop.mccc_bundle') }}</span></h2>
+  <h2 class="fuel-c"><span data-i18n="shop.fuel_bundle">{{ _('shop.fuel_bundle') }}</span></h2>
+  <h2 class="gas-c"><span data-i18n="shop.gas_bundle">{{ _('shop.gas_bundle') }}</span></h2>
+</div>
+<br>
+
+<div class="Coins-Bundle1-Container">
+  {% for bundle in bundles %}
+    <div class="Coins-Bundle1">
+      <h3 class="p-c-red">{{ bundle.name }}</h3>
+
+      <p class="p-c-red">
+        <strong><span data-i18n="shop.price">{{ _('shop.price') }}</span></strong> 💶 € {{ '{:,.2f}'.format(decimal.Decimal(bundle.price)) }} 💶
+      </p>
+
+      {% if bundle.mccc_balance %}
+        <p class="mccc-c">
+          <strong><span data-i18n="shop.musicchain_coins">{{ _('shop.musicchain_coins') }}</span></strong> 💎🤑 +{{ bundle.mccc_balance }} 🤑💎
+        </p>
+      {% elif bundle.fuel_balance %}
+        <p class="fuel-c">
+          <strong><span data-i18n="shop.fuel">{{ _('shop.fuel') }}</span></strong> 💥⛽ +{{ bundle.fuel_balance }} ⛽💥
+        </p>
+      {% elif bundle.gas_balance %}
+        <p class="gas-c">
+          <strong><span data-i18n="shop.gas">{{ _('shop.gas') }}</span></strong> ⚡🛢️ +{{ bundle.gas_balance }} 🛢️⚡
+        </p>
+      {% endif %}
+
+      <p class="p-c-green">
+        <strong><span data-i18n="shop.bonus_tinteractions">{{ _('shop.bonus_tinteractions') }}</span></strong> 🚀🔥 +{{ bundle.tinteractions }} 🔥🚀
+      </p>
+      <p class="p-c-yellow">
+        <strong><span data-i18n="shop.bonus_pinteractions">{{ _('shop.bonus_pinteractions') }}</span></strong> 🚀🔥 +{{ bundle.pinteractions }} 🔥🚀
+      </p>
+
+      <button type="button" class="buy"
+        data-name="{{ bundle.name }}"
+        data-price="{{ bundle.price }}"
+        {% if bundle.price > (user_data.balance|default(0)) %}
+            disabled
+        {% endif %}>
+        Buy Now
+      </button>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- CSRF Token -->
+<input type="hidden" id="csrf_token" value="{{ csrf_token() }}">
+
+<script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+
+{% endblock %}

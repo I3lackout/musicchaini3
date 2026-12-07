@@ -1,0 +1,253 @@
+/* Premium Cookie Policy — musicchaini3 */
+
+.cookie-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  color: #e8e8f0;
+}
+
+.cookie-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  background:
+    radial-gradient(1200px 400px at 80% -10%, rgba(255, 32, 32, 0.14), transparent 60%),
+    radial-gradient(900px 400px at 10% 110%, rgba(0, 229, 255, 0.10), transparent 60%),
+    #0b0b10;
+  margin-bottom: 2rem;
+}
+
+.cookie-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.cookie-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+}
+
+.cookie-hero .mc-legal-effective-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9a9ab0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+.cookie-hero .mc-legal-effective-date strong {
+  color: #00e5ff;
+  font-weight: 600;
+}
+
+.cookie-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #101018;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cookie-card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cookie-card h2::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff2020, #ff6b7a);
+  box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+  flex-shrink: 0;
+}
+
+.cookie-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #b8b8cc;
+  margin: 0 0 0.75rem;
+}
+
+.cookie-card p:last-child {
+  margin-bottom: 0;
+}
+
+.cookie-card a {
+  color: #00e5ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cookie-card a:hover {
+  color: #7df3ff;
+  border-bottom-color: #00e5ff;
+}
+
+/* Cookie category grid */
+.cookie-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.cookie-category {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #12121c 0%, #0d0d14 100%);
+  padding: 1.1rem 1.15rem;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cookie-category:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 255, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 229, 255, 0.08);
+}
+
+.cookie-category h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cookie-category h3 .badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.12);
+  color: #00e5ff;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.cookie-category p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #9a9ab0;
+  margin: 0;
+}
+
+.cookie-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0b0b10;
+  background: linear-gradient(135deg, #00e5ff, #00b8d4);
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.cookie-settings-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Email / contact lists */
+.mc-legal-emails {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mc-legal-emails li {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #b8b8cc;
+}
+
+.mc-legal-emails li strong {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mc-legal-emails a {
+  color: #00e5ff;
+  text-decoration: none;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.mc-legal-emails a:hover {
+  text-decoration: underline;
+}
+
+.mc-legal-emails-heading {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7a7a92;
+}
+
+.mc-legal-emails--secondary li {
+  background: transparent;
+  border-style: dashed;
+}
+
+.mc-legal-emails-note {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #7a7a92;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cookie-hero {
+    padding: 1.75rem 1.25rem;
+  }
+  .cookie-card {
+    padding: 1.15rem 1.1rem;
+  }
+}

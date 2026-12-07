@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera & Microphone Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .video-preview {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: #000;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        .audio-level {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .audio-bar {
+            height: 100%;
+            width: 0%;
+            background: #28a745;
+            transition: width 0.1s;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span data-i18n="camera_mic_test.camera_microphone_test">{{ _('camera_mic_test.camera_microphone_test') }}</span></h1>
+        
+        <div class="status info">
+            <strong><span data-i18n="camera_mic_test.test_page">{{ _('camera_mic_test.test_page') }}</span></strong> This page tests the camera and microphone functionality independently of the live session.
+        </div>
+
+        <div class="test-section">
+            <h3><span data-i18n="camera_mic_test.camera_test">{{ _('camera_mic_test.camera_test') }}</span></h3>
+            <button class="btn btn-primary" onclick="testCameraAccess()"><span data-i18n="camera_mic_test.test_camera_access">{{ _('camera_mic_test.test_camera_access') }}</span></button>
+            <button class="btn btn-success" onclick="startCameraTest()"><span data-i18n="camera_mic_test.start_camera">{{ _('camera_mic_test.start_camera') }}</span></button>
+            <button class="btn btn-danger" onclick="stopCameraTest()"><span data-i18n="camera_mic_test.stop_camera">{{ _('camera_mic_test.stop_camera') }}</span></button>
+            <div id="cameraStatus"></div>
+            <video id="cameraPreview" class="video-preview" autoplay muted playsinline style="display: none;"></video>
+        </div>
+
+        <div class="test-section">
+            <h3><span data-i18n="camera_mic_test.microphone_test">{{ _('camera_mic_test.microphone_test') }}</span></h3>
+            <button class="btn btn-primary" onclick="testMicrophoneAccess()"><span data-i18n="camera_mic_test.test_microphone_access">{{ _('camera_mic_test.test_microphone_access') }}</span></button>
+            <button class="btn btn-success" onclick="startMicrophoneTest()"><span data-i18n="camera_mic_test.start_microphone">{{ _('camera_mic_test.start_microphone') }}</span></button>
+            <button class="btn btn-danger" onclick="stopMicrophoneTest()"><span data-i18n="camera_mic_test.stop_microphone">{{ _('camera_mic_test.stop_microphone') }}</span></button>
+            <div id="microphoneStatus"></div>
+            <div class="audio-level">
+                <div id="audioBar" class="audio-bar"></div>
+            </div>
+            <audio id="microphonePreview" autoplay style="display: none;"></audio>
+        </div>
+
+        <div class="test-section">
+            <h3><span data-i18n="camera_mic_test.combined_test">{{ _('camera_mic_test.combined_test') }}</span></h3>
+            <button class="btn btn-success" onclick="startCombinedTest()"><span data-i18n="camera_mic_test.start_both">{{ _('camera_mic_test.start_both') }}</span></button>
+            <button class="btn btn-danger" onclick="stopCombinedTest()"><span data-i18n="camera_mic_test.stop_both">{{ _('camera_mic_test.stop_both') }}</span></button>
+            <div id="combinedStatus"></div>
+        </div>
+
+        <div class="test-section">
+            <h3><span data-i18n="camera_mic_test.window_test">{{ _('camera_mic_test.window_test') }}</span></h3>
+            <button class="btn btn-primary" onclick="testControlWindow()"><span data-i18n="camera_mic_test.test_control_window">{{ _('camera_mic_test.test_control_window') }}</span></button>
+            <div id="windowStatus"></div>
+        </div>
+
+        <div id="testResults"></div>
+    </div>
+
+    <script>
+        let cameraStream = null;
+        let microphoneStream = null;
+        let audioContext = null;
+        let analyser = null;
+        let animationId = null;
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.className = `status ${type}`;
+                element.textContent = message;
+            }
+        }
+
+        function addTestResult(message, type = 'info') {
+            const results = document.getElementById('testResults');
+            const result = document.createElement('div');
+            result.className = `status ${type}`;
+            result.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            results.appendChild(result);
+            
+            // Auto-scroll to bottom
+            results.scrollTop = results.scrollHeight;
+            
+            // Remove old results after 10 entries
+            while (results.children.length > 10) {
+                results.removeChild(results.firstChild);
+            }
+        }
+
+        async function testCameraAccess() {
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const cameras = devices.filter(device => device.kind === 'videoinput');
+                
+                if (cameras.length === 0) {
+                    showStatus('cameraStatus', 'No cameras found', 'warning');
+                    addTestResult('❌ No cameras found on device', 'error');
+                    return;
+                }
+                
+                showStatus('cameraStatus', `Found ${cameras.length} camera(s)`, 'success');
+                addTestResult(`✅ Found ${cameras.length} camera(s)`, 'success');
+                
+                cameras.forEach((camera, index) => {
+                    addTestResult(`📹 Camera ${index + 1}: ${camera.label || 'Unknown'}`, 'info');
+                });
+            } catch (error) {
+                showStatus('cameraStatus', `Error: ${error.message}`, 'error');
+                addTestResult(`❌ Camera access test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function startCameraTest() {
+            try {
+                const constraints = {
+                    video: {
+                        width: { ideal: 1280, max: 1920 },
+                        height: { ideal: 720, max: 1080 },
+                        frameRate: { ideal: 30, max: 60 }
+                    },
+                    audio: false
+                };
+
+                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                const preview = document.getElementById('cameraPreview');
+                preview.srcObject = cameraStream;
+                preview.style.display = 'block';
+                
+                showStatus('cameraStatus', 'Camera started successfully', 'success');
+                addTestResult('✅ Camera started successfully', 'success');
+                
+            } catch (error) {
+                showStatus('cameraStatus', `Failed to start camera: ${error.message}`, 'error');
+                addTestResult(`❌ Camera start failed: ${error.message}`, 'error');
+            }
+        }
+
+        function stopCameraTest() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+                
+                const preview = document.getElementById('cameraPreview');
+                preview.srcObject = null;
+                preview.style.display = 'none';
+                
+                showStatus('cameraStatus', 'Camera stopped', 'info');
+                addTestResult('📹 Camera stopped', 'info');
+            }
+        }
+
+        async function testMicrophoneAccess() {
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const microphones = devices.filter(device => device.kind === 'audioinput');
+                
+                if (microphones.length === 0) {
+                    showStatus('microphoneStatus', 'No microphones found', 'warning');
+                    addTestResult('❌ No microphones found on device', 'error');
+                    return;
+                }
+                
+                showStatus('microphoneStatus', `Found ${microphones.length} microphone(s)`, 'success');
+                addTestResult(`✅ Found ${microphones.length} microphone(s)`, 'success');
+                
+                microphones.forEach((microphone, index) => {
+                    addTestResult(`🎤 Microphone ${index + 1}: ${microphone.label || 'Unknown'}`, 'info');
+                });
+            } catch (error) {
+                showStatus('microphoneStatus', `Error: ${error.message}`, 'error');
+                addTestResult(`❌ Microphone access test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function startMicrophoneTest() {
+            try {
+                const constraints = {
+                    video: false,
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        sampleRate: 48000
+                    }
+                };
+
+                microphoneStream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                // Setup audio level monitoring
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaStreamSource(microphoneStream);
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+                
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+                
+                const updateAudioLevel = () => {
+                    if (!microphoneStream) return;
+                    
+                    analyser.getByteFrequencyData(dataArray);
+                    const average = dataArray.reduce((a, b) => a + b) / bufferLength;
+                    const percentage = (average / 255) * 100;
+                    
+                    const bar = document.getElementById('audioBar');
+                    if (bar) {
+                        bar.style.width = `${percentage}%`;
+                        if (percentage > 70) {
+                            bar.style.background = '#dc3545'; // Red
+                        } else if (percentage > 40) {
+                            bar.style.background = '#ffc107'; // Yellow
+                        } else {
+                            bar.style.background = '#28a745'; // Green
+                        }
+                    }
+                    
+                    animationId = requestAnimationFrame(updateAudioLevel);
+                };
+                
+                updateAudioLevel();
+                
+                showStatus('microphoneStatus', 'Microphone started successfully', 'success');
+                addTestResult('✅ Microphone started successfully', 'success');
+                
+            } catch (error) {
+                showStatus('microphoneStatus', `Failed to start microphone: ${error.message}`, 'error');
+                addTestResult(`❌ Microphone start failed: ${error.message}`, 'error');
+            }
+        }
+
+        function stopMicrophoneTest() {
+            if (microphoneStream) {
+                microphoneStream.getTracks().forEach(track => track.stop());
+                microphoneStream = null;
+            }
+            
+            if (audioContext) {
+                audioContext.close();
+                audioContext = null;
+            }
+            
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            
+            const bar = document.getElementById('audioBar');
+            if (bar) {
+                bar.style.width = '0%';
+            }
+            
+            showStatus('microphoneStatus', 'Microphone stopped', 'info');
+            addTestResult('🎤 Microphone stopped', 'info');
+        }
+
+        async function startCombinedTest() {
+            addTestResult('🔄 Starting combined camera + microphone test', 'info');
+            await startCameraTest();
+            await startMicrophoneTest();
+            
+            if (cameraStream && microphoneStream) {
+                showStatus('combinedStatus', '✅ Both camera and microphone active!', 'success');
+                addTestResult('✅ Combined test successful - both streams active', 'success');
+            } else {
+                showStatus('combinedStatus', '⚠️ One or both streams failed to start', 'warning');
+                addTestResult('⚠️ Combined test partially successful', 'warning');
+            }
+        }
+
+        function stopCombinedTest() {
+            stopCameraTest();
+            stopMicrophoneTest();
+            showStatus('combinedStatus', 'Both streams stopped', 'info');
+            addTestResult('📹🎤 Combined test stopped', 'info');
+        }
+
+        function testControlWindow() {
+            try {
+                const testWindow = window.open(
+                    '',
+                    'camera_test_window',
+                    'width=400,height=300,scrollbars=yes,resizable=yes'
+                );
+                
+                if (testWindow) {
+                    testWindow.document.title = 'Camera Test Window';
+                    testWindow.document.body.innerHTML = `
+                        <div style="padding: 20px; font-family: Arial, sans-serif;">
+                            <h2><span data-i18n="camera_mic_test.test_window">{{ _('camera_mic_test.test_window') }}</span></h2>
+                            <p><span data-i18n="camera_mic_test.this_is_a_test_control_window_for_camera_microphone_func">{{ _('camera_mic_test.this_is_a_test_control_window_for_camera_microphone_func') }}</span></p>
+                            <p><span data-i18n="camera_mic_test.window_features">{{ _('camera_mic_test.window_features') }}</span></p>
+                            <ul>
+                                <li><span data-i18n="camera_mic_test.window_opened_successfully">{{ _('camera_mic_test.window_opened_successfully') }}</span></li>
+                                <li>✅ Resizable: ${testWindow.resizable ? 'Yes' : 'No'}</li>
+                                <li>✅ Scrollbars: ${testWindow.scrollbars.visible ? 'Yes' : 'No'}</li>
+                            </ul>
+                            <button onclick="window.close()" style="padding: 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;"><span data-i18n="camera_mic_test.close_window">{{ _('camera_mic_test.close_window') }}</span></button>
+                        </div>
+                    `;
+                    
+                    showStatus('windowStatus', 'Control window opened successfully', 'success');
+                    addTestResult('✅ Control window test successful', 'success');
+                    
+                    // Auto-close after 5 seconds
+                    setTimeout(() => {
+                        if (testWindow && !testWindow.closed) {
+                            testWindow.close();
+                        }
+                    }, 5000);
+                } else {
+                    showStatus('windowStatus', 'Failed to open control window - popup blocker may be active', 'error');
+                    addTestResult('❌ Control window failed - popup blocker detected', 'error');
+                }
+            } catch (error) {
+                showStatus('windowStatus', `Window test failed: ${error.message}`, 'error');
+                addTestResult(`❌ Window test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize test on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            addTestResult('📹 Camera & Microphone Test Page Loaded', 'info');
+            
+            // Check browser compatibility
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                addTestResult('❌ Browser does not support media devices API', 'error');
+                showStatus('cameraStatus', 'Browser not supported', 'error');
+                showStatus('microphoneStatus', 'Browser not supported', 'error');
+            } else {
+                addTestResult('✅ Browser supports media devices API', 'success');
+            }
+            
+            // Check for HTTPS
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                addTestResult('⚠️ Warning: Camera/microphone access requires HTTPS', 'warning');
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            stopCameraTest();
+            stopMicrophoneTest();
+        });
+    </script>
+</body>
+</html>

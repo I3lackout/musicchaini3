@@ -1,0 +1,14 @@
+/**
+ * Mobile overrides for charts
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .charts-container canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+body.mc-mobile-web .chart-row {
+  flex-direction: column;
+}

@@ -1,0 +1,16 @@
+{# First-login I³ Radio opt-in — shown until onboarding_completed is set. #}
+<div id="notif-onboard-overlay" class="notif-onboard-overlay" hidden
+     data-prefs-url="{{ safe_url_for('notifications.notification_preferences_api') }}"
+     data-save-url="{{ safe_url_for('notifications.notification_preferences_save') }}">
+  <div class="notif-onboard-card" role="dialog" aria-labelledby="notif-onboard-title">
+    <h2 id="notif-onboard-title"><span data-i18n="notification_onboarding.stay_informed">{{ _('notification_onboarding.stay_informed') }}</span></h2>
+    <p>Receive MusicChain updates? Inbox starts with <strong><span data-i18n="notification_onboarding.my_music">{{ _('notification_onboarding.my_music') }}</span></strong> + <strong><span data-i18n="notification_onboarding.economy">{{ _('notification_onboarding.economy') }}</span></strong><span data-i18n="notification_onboarding.tune_the_rest_anytime">{{ _('notification_onboarding.tune_the_rest_anytime') }}</span></p>
+    <label><input type="checkbox" id="notif-onboard-browser" checked><span data-i18n="notification_onboarding.browser_notifications">{{ _('notification_onboarding.browser_notifications') }}</span></label>
+    <label><input type="checkbox" id="notif-onboard-push" checked><span data-i18n="notification_onboarding.mobile_push_notifications">{{ _('notification_onboarding.mobile_push_notifications') }}</span></label>
+    <label><input type="checkbox" id="notif-onboard-email"><span data-i18n="notification_onboarding.email_newsletter">{{ _('notification_onboarding.email_newsletter') }}</span></label>
+    <button type="button" class="notif-onboard-enable" id="notif-onboard-enable"><span data-i18n="notification_onboarding.enable">{{ _('notification_onboarding.enable') }}</span></button>
+    <button type="button" class="notif-onboard-skip" id="notif-onboard-skip"><span data-i18n="notification_onboarding.skip_for_now">{{ _('notification_onboarding.skip_for_now') }}</span></button>
+  </div>
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/notification_settings.css') }}?v=20260630a">
+<script src="{{ url_for('static', filename='js/notification_onboarding.js') }}?v=20260630a" defer></script>

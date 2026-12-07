@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Society - MusicChain CLUB Network</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/club_graph_visualization.css') }}">
+    
+    <!-- Loading indicator -->
+    <style>
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main container -->
+    <div id="club-graph-container">
+        <!-- Loading overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <div style="color: white; margin-top: 20px; font-family: system-ui;">Loading High-Society Network...</div>
+        </div>
+        
+        <!-- WebGL Canvas -->
+        <canvas id="club-graph-canvas" class="gpu-accelerated"></canvas>
+        
+        <!-- SVG Overlay for edges -->
+        <svg id="club-svg-overlay"></svg>
+        
+        <!-- User Panel -->
+        <div id="user-panel" style="display: none;">
+            <!-- Panel content will be dynamically inserted -->
+        </div>
+        
+        <!-- Node Tooltip -->
+        <div id="node-tooltip" style="display: none;"></div>
+    </div>
+    
+    <!-- Controls -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000; background: rgba(10, 10, 30, 0.9); padding: 15px; border-radius: 8px; color: white;">
+        <div style="margin-bottom: 10px; font-weight: 600;">🎮 Controls</div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <button onclick="graphVisualization.resetCamera()" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; color: white; cursor: pointer;">
+                🎯 Reset View
+            </button>
+            <button onclick="graphVisualization.toggleMode()" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; color: white; cursor: pointer;">
+                🔗 Toggle Mode
+            </button>
+        </div>
+        
+        <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
+            <div>🖱️ Mouse: Move • Click: Select • Scroll: Zoom</div>
+            <div>⌨️ ESC: Deselect • R: Reset View</div>
+        </div>
+    </div>
+    
+    <!-- Legend -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(10, 10, 30, 0.9); padding: 15px; border-radius: 8px; color: white;">
+        <div style="margin-bottom: 10px; font-weight: 600;">🏆 Tiers</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 11px;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #808080; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.iron">{{ _('club_graph.iron') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #CD7F32; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.bronze">{{ _('club_graph.bronze') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #C0C0C0; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.silver">{{ _('club_graph.silver') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #FFD700; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.gold">{{ _('club_graph.gold') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #00CED1; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.platinum">{{ _('club_graph.platinum') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #50C878; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.emerald">{{ _('club_graph.emerald') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #B9F2FF; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.diamond">{{ _('club_graph.diamond') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: #4169E1; border-radius: 2px;"></div>
+                <span><span data-i18n="club_graph.saphir">{{ _('club_graph.saphir') }}</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <div style="width: 12px; height: 12px; background: linear-gradient(45deg, #FFFAF0 0%, #FFE4B5 100%); border-radius: 2px; box-shadow: 0 0 15px rgba(255, 250, 245, 0.5);"></div>
+                <span><span data-i18n="club_graph.pearl">{{ _('club_graph.pearl') }}</span></span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
+            <div>💎 Node Size = CLUB Score</div>
+            <div>✨ Glow = Activity Velocity</div>
+            <div>🎨 Color = Tier</div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/club_graph_visualization.js') }}"></script>
+    
+    <script>
+        // Initialize visualization when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            const graphVisualization = new ClubGraphVisualization('club-graph-container', '/api/club');
+            
+            try {
+                await graphVisualization.init();
+                
+                // Hide loading overlay
+                document.getElementById('loading-overlay').style.display = 'none';
+                
+                console.log('🏛️ High-Society Graph Visualization initialized');
+            } catch (error) {
+                console.error('Failed to initialize graph visualization:', error);
+                document.getElementById('loading-overlay').innerHTML = `
+                    <div style="color: white; text-align: center; font-family: system-ui;">
+                        <h3><span data-i18n="club_graph.failed_to_load">{{ _('club_graph.failed_to_load') }}</span></h3>
+                        <p><span data-i18n="club_graph.unable_to_initialize_the_high_society_network_visualizat">{{ _('club_graph.unable_to_initialize_the_high_society_network_visualizat') }}</span></p>
+                        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; color: white; cursor: pointer;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

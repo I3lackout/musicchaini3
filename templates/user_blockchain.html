@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user_blockchain{% endblock %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/user_blockchain.css') }}"/>
+
+<h1 class="userchain-headline">{{ title | default('MusicChain - 👤🔗 User-Chain 👤🔗', true) }}</h1>
+
+{% set chain_nav_active = 'userchain' %}
+{% set chain_nav_user = filter_user %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chain_explorer_nav.css') }}">
+<nav class="chain-explorer-nav" aria-label="Chain explorers">
+  <a href="/I3lockchain" class="chain-nav-link" data-i18n="user_blockchain.i3lockchain">{{ _('user_blockchain.i3lockchain') }}</a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/trackblockchain/" class="chain-nav-link" data-i18n="user_blockchain.track_blockchain">{{ _('user_blockchain.track_blockchain') }}</a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/economic-history/birth-certificates" class="chain-nav-link" data-i18n="user_blockchain.economics_history">{{ _('user_blockchain.economics_history') }}</a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  <a href="/userchain/" class="chain-nav-link is-active" data-i18n="user_blockchain.all_users">{{ _('user_blockchain.all_users') }}</a>
+  <span class="chain-nav-sep" aria-hidden="true">·</span>
+  {% if chain_nav_user %}
+  <a href="/i3/user/{{ chain_nav_user.id }}" class="chain-nav-link" data-i18n="user_blockchain.i3_identity_chain">{{ _('user_blockchain.i3_identity_chain') }}</a>
+  {% else %}
+  <a href="/i3/users" class="chain-nav-link" data-i18n="user_blockchain.i3_identity_chain">{{ _('user_blockchain.i3_identity_chain') }}</a>
+  {% endif %}
+</nav>
+
+{% if page_error %}
+<div class="userchain-filter-banner userchain-page-error">
+  <strong data-i18n="user_blockchain.user_chain_notice">{{ _('user_blockchain.user_chain_notice') }}</strong> {{ page_error }}
+</div>
+{% endif %}
+
+{% if filter_user %}
+<div class="userchain-filter-banner">
+  <span data-i18n="user_blockchain.showing_blocks_for" data-i18n-vars='{"username": "{{ filter_user.username }}", "id": "{{ filter_user.id }}"}'>Showing User-Chain blocks for <strong>{{ filter_user.username }}</strong> (ID {{ filter_user.id }})</span>
+</div>
+{% endif %}
+
+{% if filter_user %}
+{# Protocol Trust Ledger (UserTrustBlock / EligibilityEngine) #}
+{% if trust_ledger %}
+<div class="userchain-trust-section userchain-protocol-ledger">
+  <h2>Upload Eligibility · Trust Ledger</h2>
+  <div class="userchain-trust-grid">
+    <div class="userchain-trust-card">
+      <span class="label">Trust Score</span>
+      <span class="value trust-score">{{ "%.1f"|format(trust_ledger.trust_score) }} / {{ trust_ledger.trust_score_max|int }}</span>
+      <span class="sub">
+        Level {{ trust_ledger.level }} — {{ trust_ledger.level_label }}
+        {% if trust_ledger.verified_badge %} · ✓ Core Creator{% endif %}
+      </span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label">Risk</span>
+      <span class="value">{{ trust_ledger.risk_level }}</span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label">Upload Eligibility</span>
+      <span class="value">{{ trust_ledger.upload_eligibility }}</span>
+      <span class="sub">
+        {% if trust_ledger.livestream %}livestream{% endif %}
+        {% if trust_ledger.monetization %}{% if trust_ledger.livestream %} · {% endif %}monetization{% endif %}
+      </span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label">TrustBlocks</span>
+      <span class="value">{{ trust_ledger.trust_blocks }}</span>
+      <span class="sub">+{{ trust_ledger.positive_events }} / −{{ trust_ledger.negative_events }}</span>
+    </div>
+  </div>
+  {% if trust_ledger.category_scores %}
+  <div class="userchain-roles-row" style="margin-top:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+    {% for cat, val in trust_ledger.category_scores.items() %}
+    <span class="userchain-role-badge">{{ cat }} {{ "%.1f"|format(val) }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if trust_ledger.recent_blocks %}
+  <h3 class="userchain-trust-history-head">Recent TrustBlocks</h3>
+  <div class="userchain-trust-history">
+    {% for tb in trust_ledger.recent_blocks|reverse %}
+    <article class="userchain-trust-block">
+      <header>
+        <strong>#{{ tb.block_index }} · {{ tb.event_type }}</strong>
+        <span>{{ (tb.created_at or '')[:10] }}</span>
+      </header>
+      <p>
+        {{ "%+.2f"|format(tb.score_delta) }}
+        · {{ tb.category }}
+        {% if tb.reason %} — {{ tb.reason }}{% endif %}
+      </p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if trust_ledger.last_trust_update %}
+  <p class="muted" style="margin-top:0.5rem;">Last trust update: {{ trust_ledger.last_trust_update }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="userchain-trust-section">
+  <h2 data-i18n="user_blockchain.trustledger_overlay">{{ _('user_blockchain.trustledger_overlay') }}</h2>
+  {% if trust_build_error %}
+  <p class="userchain-trust-error muted">{{ trust_build_error }}</p>
+  {% elif trust_profile and trust_profile.trust %}
+  {% if trust_profile.persist_note %}
+  <p class="userchain-trust-error muted">{{ trust_profile.persist_note }}</p>
+  {% endif %}
+  <p class="userchain-trust-formula muted">{{ trust_profile.trust.formula }}</p>
+
+  <div class="userchain-roles-row">
+    <span class="userchain-roles-label" data-i18n="user_blockchain.triad_roles">{{ _('user_blockchain.triad_roles') }}</span>
+    {% for role in trust_profile.triad.roles %}
+    <span class="userchain-role-badge role-{{ role }}">
+      {{ trust_profile.triad.role_icons.get(role, '') }} {{ role|title }}
+    </span>
+    {% else %}
+    <span class="muted" data-i18n="user_blockchain.no_triad_role_detected_in_the_13_day_window">{{ _('user_blockchain.no_triad_role_detected_in_the_13_day_window') }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="userchain-trust-grid">
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.trust_score">{{ _('user_blockchain.trust_score') }}</span>
+      <span class="value trust-score">{{ "%.2f"|format(trust_profile.trust.trust_score) }}</span>
+      <span class="sub">
+        {{ trust_profile.trust.trust_tier_meta.badge }}
+        {{ trust_profile.trust.trust_tier_meta.label }}
+      </span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.trust_momentum">{{ _('user_blockchain.trust_momentum') }}</span>
+      <span class="value {% if trust_profile.trust.trust_momentum > 0 %}trust-up{% elif trust_profile.trust.trust_momentum < 0 %}trust-down{% endif %}">
+        {{ "%+.4f"|format(trust_profile.trust.trust_momentum) }}
+      </span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.es_engagement_stability">{{ _('user_blockchain.es_engagement_stability') }}</span>
+      <span class="value">{{ "%.2f"|format(trust_profile.trust.engagement_stability) }}</span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.ec_economic_coherence">{{ _('user_blockchain.ec_economic_coherence') }}</span>
+      <span class="value">{{ "%.2f"|format(trust_profile.trust.economic_coherence) }}</span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.cva_chain_alignment">{{ _('user_blockchain.cva_chain_alignment') }}</span>
+      <span class="value">{{ "%.2f"|format(trust_profile.trust.chain_alignment) }}</span>
+    </div>
+    <div class="userchain-trust-card">
+      <span class="label" data-i18n="user_blockchain.ir_reciprocity">{{ _('user_blockchain.ir_reciprocity') }}</span>
+      <span class="value">{{ "%.2f"|format(trust_profile.trust.interaction_reciprocity) }}</span>
+    </div>
+    <div class="userchain-trust-card verification">
+      <span class="label" data-i18n="user_blockchain.verification_score">{{ _('user_blockchain.verification_score') }}</span>
+      <span class="value">{{ "%.2f"|format(trust_profile.verification.score) }}</span>
+      <span class="sub">
+        {% if trust_profile.verification.email_verified %}email{% endif %}
+        {% if trust_profile.verification.identity_verified %} · identity{% endif %}
+        {% if trust_profile.verification.twofa_enabled %} · 2FA{% endif %}
+        {% if trust_profile.verification.i3_state == 'verified' %} · i3 verified{% endif %}
+      </span>
+    </div>
+  </div>
+
+  {% if trust_profile.ledger_history %}
+  <h3 class="userchain-trust-history-head" data-i18n="user_blockchain.trustledger_blocks">{{ _('user_blockchain.trustledger_blocks') }}</h3>
+  <div class="userchain-trust-history">
+    {% for tb in trust_profile.ledger_history[-6:] %}
+    <article class="userchain-trust-block">
+      <header>
+        <strong>TrustBlock #{{ tb.block_index }}</strong>
+        <span>{{ tb.timestamp_end[:10] if tb.timestamp_end else '' }}</span>
+      </header>
+      <p>
+        ⭐ {{ "%.3f"|format(tb.trust_score) }}
+        · ES {{ "%.2f"|format(tb.engagement_stability) }}
+        · EC {{ "%.2f"|format(tb.economic_coherence) }}
+        · CVA {{ "%.2f"|format(tb.chain_alignment) }}
+        · IR {{ "%.2f"|format(tb.interaction_reciprocity) }}
+        · Δ {{ "%+.3f"|format(tb.trust_momentum) }}
+      </p>
+      {% if tb.triad_roles %}
+      <p class="muted">{{ tb.triad_roles | join(', ') }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="muted" data-i18n="user_blockchain.trust_profile_is_loading_or_unavailable_for_this_user">{{ _('user_blockchain.trust_profile_is_loading_or_unavailable_for_this_user') }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Summary -->
+<div class="userchain-summary-grid">
+  <div class="userchain-stat-card">
+    <span class="label" data-i18n="user_blockchain.active_blocks">{{ _('user_blockchain.active_blocks') }}</span>
+    <span class="value">{{ total_active }}</span>
+  </div>
+  <div class="userchain-stat-card passive">
+    <span class="label" data-i18n="user_blockchain.passive_blocks">{{ _('user_blockchain.passive_blocks') }}</span>
+    <span class="value">{{ total_passive }}</span>
+  </div>
+  <div class="userchain-stat-card">
+    <span class="label" data-i18n="user_blockchain.total_events">{{ _('user_blockchain.total_events') }}</span>
+    <span class="value">{{ network_totals.events }}</span>
+  </div>
+  <div class="userchain-stat-card">
+    <span class="label" data-i18n="user_blockchain.mccc_fuel_gas">{{ _('user_blockchain.mccc_fuel_gas') }}</span>
+    <span class="value small">{{ network_totals.mccc }} / {{ network_totals.fuel }} / {{ network_totals.gas }}</span>
+  </div>
+</div>
+
+<!-- In-progress chunks -->
+<div class="userchain-progress-section">
+  <h2 data-i18n="user_blockchain.chunks_in_progress">{{ _('user_blockchain.chunks_in_progress') }}</h2>
+  <div class="userchain-progress-grid">
+    <div class="userchain-progress-card active-role">
+      <h3 data-i18n="user_blockchain.active_activist">{{ _('user_blockchain.active_activist') }}</h3>
+      {% for row in chunk_progress.activist[:8] %}
+      <div class="progress-row">
+        <span>{{ row.username or row.user_id }}</span>
+        <span>{{ row.current_count }} events · {{ row.chunks_completed }} chunks done</span>
+      </div>
+      {% else %}
+      <p class="muted" data-i18n="user_blockchain.no_active_chunk_trackers">{{ _('user_blockchain.no_active_chunk_trackers') }}</p>
+      {% endfor %}
+    </div>
+    <div class="userchain-progress-card passive-role">
+      <h3 data-i18n="user_blockchain.passive_creator_contributor">{{ _('user_blockchain.passive_creator_contributor') }}</h3>
+      {% for row in chunk_progress.artist[:8] %}
+      <div class="progress-row">
+        <span>{{ row.username or row.user_id }}</span>
+        <span>{{ row.current_count }} events · {{ row.chunks_completed }} chunks done</span>
+      </div>
+      {% else %}
+      <p class="muted" data-i18n="user_blockchain.no_passive_chunk_trackers">{{ _('user_blockchain.no_passive_chunk_trackers') }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Block list -->
+<h2><span data-i18n="user_blockchain.user_chain_blocks">{{ _('user_blockchain.user_chain_blocks') }}</span> <span class="muted">({{ total_blocks }} total)</span></h2>
+
+{% if unified_blocks %}
+<div class="userchain-blocks">
+  {% for block in unified_blocks %}
+  <article class="userchain-block {{ block.chain_role }}-block" data-block-type="{{ block.block_type }}">
+    <header class="userchain-block-header">
+      <span class="block-index">#{{ block.block_index }}</span>
+      <span class="block-type-badge {{ block.chain_role }}">
+        {% if block.chain_role == 'active' %}⚡ Active · 🎧 Activist{% else %}🎨 Passive · Creator{% endif %}
+      </span>
+      <span class="block-user">
+        <a href="{{ url_for('userchain.user_chain_for_user', user_id=block.user_id) }}">{{ block.username }}</a>
+      </span>
+      <time class="block-time">{% if block.timestamp and block.timestamp.strftime is defined %}{{ block.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}{% else %}{{ block.timestamp or '—' }}{% endif %}</time>
+    </header>
+    <div class="userchain-block-body">
+      <p><strong data-i18n="user_blockchain.events">{{ _('user_blockchain.events') }}</strong> {{ block.event_count }}</p>
+      <p><strong data-i18n="user_blockchain.totals">{{ _('user_blockchain.totals') }}</strong> {{ block.totals_mccc }} MCCC · {{ block.totals_fuel }} FUEL · {{ block.totals_gas }} GAS</p>
+      {% if block.event_types %}
+      <p><strong data-i18n="user_blockchain.event_types">{{ _('user_blockchain.event_types') }}</strong>
+        {% for etype, count in block.event_types.items() %}
+        <code>{{ etype }}×{{ count }}</code>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+      {% endif %}
+      {% if block.proof_ref %}
+      <p><strong data-i18n="user_blockchain.proof">{{ _('user_blockchain.proof') }}</strong> <code>{{ block.proof_ref }}</code></p>
+      {% endif %}
+    </div>
+    <footer class="userchain-block-footer">
+      <span><span data-i18n="user_blockchain.hash">{{ _('user_blockchain.hash') }}</span> <code>{{ (block.hash or '')[:24] }}…</code></span>
+      {% if block.previous_hash and block.previous_hash != '-' %}
+      <span><span data-i18n="user_blockchain.prev">{{ _('user_blockchain.prev') }}</span> <code>{{ block.previous_hash[:24] }}…</code></span>
+      {% endif %}
+      <span>Chunk record #{{ block.chunk_record_id }}</span>
+    </footer>
+  </article>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<nav class="userchain-pagination">
+  {% if filter_user_id %}
+    {% if has_prev %}
+    <a href="{{ url_for('userchain.user_chain_for_user_paged', user_id=filter_user_id, page=current_page - 1) }}" data-i18n="user_blockchain.newer">{{ _('user_blockchain.newer') }}</a>
+    {% endif %}
+    <span>Page {{ current_page }} / {{ total_pages }}</span>
+    {% if has_next %}
+    <a href="{{ url_for('userchain.user_chain_for_user_paged', user_id=filter_user_id, page=current_page + 1) }}" data-i18n="user_blockchain.older">{{ _('user_blockchain.older') }}</a>
+    {% endif %}
+  {% else %}
+    {% if has_prev %}
+    <a href="{{ url_for('userchain.user_chain_paged', page=current_page - 1) }}" data-i18n="user_blockchain.newer">{{ _('user_blockchain.newer') }}</a>
+    {% endif %}
+    <span>Page {{ current_page }} / {{ total_pages }}</span>
+    {% if has_next %}
+    <a href="{{ url_for('userchain.user_chain_paged', page=current_page + 1) }}" data-i18n="user_blockchain.older">{{ _('user_blockchain.older') }}</a>
+    {% endif %}
+  {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="userchain-empty">
+  <p data-i18n="user_blockchain.no_blocks_yet">{{ _('user_blockchain.no_blocks_yet') }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

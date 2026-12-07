@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick WebRTC Test</title>
+</head>
+<body>
+    <h1>Quick WebRTC Class Test</h1>
+    <button onclick="testClass()">Test WebRTC Class</button>
+    <div id="result"></div>
+    
+    <script src="/static/js/webrtc_screen_share.js"></script>
+    <script>
+        function testClass() {
+            const result = document.getElementById('result');
+            result.innerHTML = '';
+            
+            if (typeof WebRTCScreenShare !== 'undefined') {
+                result.innerHTML += '<p>✅ WebRTCScreenShare class is loaded</p>';
+                
+                try {
+                    const mockView = {
+                        getCurrentUserId: () => 'test',
+                        sessionId: 'test',
+                        socket: { on: () => {}, emit: () => {} },
+                        showNotification: () => {}
+                    };
+                    
+                    const instance = new WebRTCScreenShare(mockView);
+                    result.innerHTML += '<p>✅ WebRTCScreenShare instance created</p>';
+                    result.innerHTML += `<p>Instance methods: ${Object.getOwnPropertyNames(Object.getPrototypeOf(instance)).join(', ')}</p>`;
+                    
+                } catch (error) {
+                    result.innerHTML += `<p>❌ Error creating instance: ${error.message}</p>`;
+                }
+            } else {
+                result.innerHTML += '<p>❌ WebRTCScreenShare class is NOT loaded</p>';
+            }
+        }
+    </script>
+</body>
+</html>

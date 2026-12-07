@@ -1,0 +1,161 @@
+.itc-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  color: #fff7ec;
+  text-shadow: 0 0 6px rgba(255, 140, 0, 0.35);
+}
+
+.itc-exchange h1,
+.itc-exchange h2 {
+  color: #ffb347;
+  text-shadow:
+    0 0 12px rgba(255, 153, 0, 0.75),
+    0 0 24px rgba(255, 94, 0, 0.45);
+}
+
+.itc-exchange .lead {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #ffe3c1;
+}
+
+.itc-exchange strong {
+  color: #ffcc80;
+  text-shadow: 0 0 8px rgba(255, 153, 0, 0.6);
+}
+
+.conversion-preview {
+  background: linear-gradient(145deg, rgba(24, 13, 0, 0.92), rgba(34, 16, 0, 0.85));
+  border: 1px solid rgba(255, 145, 0, 0.75);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow:
+    0 0 10px rgba(255, 145, 0, 0.6),
+    0 0 26px rgba(255, 111, 0, 0.35),
+    inset 0 0 18px rgba(235, 111, 0, 0.2);
+}
+
+.conversion-preview h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.conversion-preview .hint {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 214, 170, 0.85);
+}
+
+.exchange-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 840px) {
+  .exchange-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.exchange-card {
+  background: linear-gradient(155deg, rgba(26, 11, 0, 0.95), rgba(17, 7, 0, 0.92));
+  border: 1px solid rgba(255, 149, 0, 0.7);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow:
+    0 0 12px rgba(255, 149, 0, 0.6),
+    0 0 32px rgba(255, 102, 0, 0.4),
+    inset 0 0 22px rgba(255, 128, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.exchange-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 189, 73, 0.9);
+  box-shadow:
+    0 0 18px rgba(255, 184, 77, 0.75),
+    0 0 36px rgba(255, 119, 0, 0.55),
+    inset 0 0 26px rgba(255, 136, 0, 0.25);
+}
+
+.exchange-card h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.exchange-card p {
+  margin: 0;
+  line-height: 1.5;
+  color: #ffe8c9;
+}
+
+.exchange-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.exchange-card label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffd39b;
+  letter-spacing: 0.03em;
+}
+
+.exchange-card input,
+.exchange-card select,
+.exchange-card textarea {
+  background: rgba(255, 166, 0, 0.08);
+  border: 1px solid rgba(255, 175, 64, 0.55);
+  border-radius: 9px;
+  padding: 0.65rem 0.75rem;
+  color: #fffaf2;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exchange-card input:focus,
+.exchange-card select:focus,
+.exchange-card textarea:focus {
+  outline: none;
+  border-color: rgba(255, 206, 116, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.25);
+}
+
+.exchange-card textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.exchange-card .btn {
+  align-self: flex-start;
+  padding: 0.7rem 1.55rem;
+  font-weight: 700;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ff9800, #ff6d00);
+  border: 1px solid rgba(255, 173, 0, 0.7);
+  box-shadow:
+    0 0 12px rgba(255, 145, 0, 0.6),
+    0 0 24px rgba(255, 111, 0, 0.45);
+  color: #1d0a00;
+  text-shadow: 0 0 6px rgba(255, 235, 204, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exchange-card .btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 16px rgba(255, 189, 73, 0.85),
+    0 0 32px rgba(255, 111, 0, 0.6);
+}
+
+.exchange-card .note {
+  font-size: 0.85rem;
+  color: rgba(255, 223, 186, 0.85);
+}

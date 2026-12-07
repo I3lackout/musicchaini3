@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}trackfollowings<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/trackfollowing.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+    <h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+
+<br>
+    <form method="get" action="{{ url_for('trackfollowings', username=user.username) }}" class="MusicChainSearch" id="trackFollowingsSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="trackfollowings.search">{{ _('trackfollowings.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+    </form>
+    <br>
+    {% if followings %}
+    <h3 class="mccc-c"><span data-i18n="trackfollowings.total_rewards_across_these_followings">{{ _('trackfollowings.total_rewards_across_these_followings') }}</span></h3>
+    <ul id="b-wbt-c-track-follow" class="style-d">
+        <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activists⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="trackfollowings.fuel">{{ _('trackfollowings.fuel') }}</span></span></li>
+        <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activists🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="trackfollowings.gas">{{ _('trackfollowings.gas') }}</span></span></li>
+        <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activists💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="trackfollowings.mccc">{{ _('trackfollowings.mccc') }}</span></span></li>
+        <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽You⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="trackfollowings.fuel">{{ _('trackfollowings.fuel') }}</span></span></li>
+        <li class="b-r-c-gas"><span class="gas-c underlined">🛢️You🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="trackfollowings.gas">{{ _('trackfollowings.gas') }}</span></span></li>
+        <li class="b-r-c-mccc"><span class="mccc-c underlined">💎You💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="trackfollowings.mccc">{{ _('trackfollowings.mccc') }}</span></span></li>
+        <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="trackfollowings.fuel">{{ _('trackfollowings.fuel') }}</span></span></li>
+        <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="trackfollowings.gas">{{ _('trackfollowings.gas') }}</span></span></li>
+        <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="trackfollowings.mccc">{{ _('trackfollowings.mccc') }}</span></span></li>
+    </ul>
+    <br>
+    {% endif %}
+    <br>
+    <div class="musicchain-table-scroll">
+    <table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+        <thead>
+            <tr>
+                <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="trackfollowings.ix_id">{{ _('trackfollowings.ix_id') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="trackfollowings.track_id">{{ _('trackfollowings.track_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="trackfollowings.follow_id">{{ _('trackfollowings.follow_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="trackfollowings.activist">{{ _('trackfollowings.activist') }}</span></th>
+                <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="trackfollowings.activist_balance">{{ _('trackfollowings.activist_balance') }}</span></th>
+                <th class="b-c-white"><span data-i18n="trackfollowings.follow_count">{{ _('trackfollowings.follow_count') }}</span></th>
+                <th class="b-c-white"><span data-i18n="trackfollowings.follow_time">{{ _('trackfollowings.follow_time') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="trackfollowings.creator">{{ _('trackfollowings.creator') }}</span></th>
+                <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="trackfollowings.creator_balance">{{ _('trackfollowings.creator_balance') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="trackfollowings.track_title">{{ _('trackfollowings.track_title') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if followings %}
+            {% for follow in followings %}
+            <tr class="ix-id-row searchable-row" data-genre="{{ follow.track_genre or '' }}" data-ts="{{ follow.follow_time|timestamp_to_unix if follow.follow_time else 0 }}"
+                data-listener-fuel="{{ follow.rewards.listener.fuel }}"
+                data-listener-gas="{{ follow.rewards.listener.gas }}"
+                data-listener-mccc="{{ follow.rewards.listener.mccc }}"
+                data-creator-fuel="{{ follow.rewards.creator.fuel }}"
+                data-creator-gas="{{ follow.rewards.creator.gas }}"
+                data-creator-mccc="{{ follow.rewards.creator.mccc }}"
+                data-musicchain-fuel="{{ follow.rewards.musicchain.fuel }}"
+                data-musicchain-gas="{{ follow.rewards.musicchain.gas }}"
+                data-musicchain-mccc="{{ follow.rewards.musicchain.mccc }}">
+                <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                <td class="td-c-gas track-title"><span class="gas-c underlined">{{ follow.track_id }}</span></td>
+                <td class="td-c-fuel"><span class="fuel-c underlined">{{ loop.index }}</span></td>
+                <td class="td-c-fuel">
+                    <a href="{{ url_for('user', username=follow.follower_username) }}" class="fuel-c underlined">
+                        {{ follow.follower_username }}
+                    </a>{{ render_user_badges(follow.follower_username) }}
+                </td>
+                <td class="b-c-cyan breakdown-element listener-breakdown">
+                    <span class="mccc-c underlined">💎{{ '%.10f' | format(follow.rewards.listener.mccc) }} McCC</span><br>
+                    <span class="gas-c underlined">🛢️+{{ '%.10f' | format(follow.rewards.listener.gas) }} GAS</span><br>
+                    <span class="fuel-c underlined">⛽{{ '%.10f' | format(follow.rewards.listener.fuel) }} FUEL 🤑</span>
+                </td>
+                <td class="b-c-green">
+                    <span class="p-c-green underlined">👣 {{ follow.follow_multiplier }} / {{ follow.track_followers_count }} 👣</span>
+                </td>
+                <td class="b-c-green"><span class="p-c-green underlined">📆 {{ follow.follow_time }} 📆</span></td>
+                <td class="td-c-gas">
+                    <a href="{{ url_for('user', username=follow.artist_username) }}" class="gas-c underlined">
+                        {{ follow.artist_username }}
+                    </a>{{ render_user_badges(follow.artist_username) }}
+                </td>
+                <td class="b-c-cyan breakdown-element artist-breakdown">
+                    <span class="mccc-c underlined">💎+{{ '%.10f' | format(follow.rewards.creator.mccc) }} McCC</span><br>
+                    <span class="gas-c underlined">🛢️{{ '%.10f' | format(follow.rewards.creator.gas) }} GAS</span><br>
+                    <span class="fuel-c underlined">⛽+{{ '%.10f' | format(follow.rewards.creator.fuel) }} FUEL</span>
+                </td>
+                <td class="td-c-gas">
+                    <a href="{{ url_for('track', track_id=follow.track_id, track_title=follow.track_title|urlencode) }}" class="gas-c underlined">
+                        {{ follow.track_title }}
+                    </a>
+                
+                {% if follow.track_genre %}
+                    <br><a href="{{ url_for('tracks_by_genre', track_genre=follow.track_genre|urlencode, track_id=follow.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ follow.track_genre }}</a>
+                {% endif %}
+            </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="9"><span data-i18n="trackfollowings.no_tracks_have_been_followed_by_others_yet">{{ _('trackfollowings.no_tracks_have_been_followed_by_others_yet') }}</span></td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    </div>
+{% endblock %}

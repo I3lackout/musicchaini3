@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}logout{% endblock %}
+
+{% block content %}
+    <h1>Log Out</h1>
+        <form method="post" action="{{ url_for('logout.logout') }}">
+            <button type="submit">Log Out</button>
+        </form>
+{% endblock %}

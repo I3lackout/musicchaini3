@@ -1,0 +1,61 @@
+{% set components = ithree_engine.components %}
+{% set progress = components.xp_engine.membership_progress %}
+{% set economy = components.economics_intelligence %}
+{% set pool = components.experience_pool.preference_cycle %}
+<section class="i3ank-panel i3ank-panel-wide" id="ithree-engine-summary" aria-labelledby="ithree-engine-title">
+  <h2 id="ithree-engine-title">ITHREE · Economics + Membership XP + I³ank</h2>
+  {% with xp_snapshot = dict(available=progress.available, activity_preview=progress.activity_preview|default(none), test_pilot_bonus=progress.test_pilot_bonus|default(none)) %}
+    {% include 'partials/membership_xp_preview.html' %}
+  {% endwith %}
+
+  <h3>Test Pilot activity</h3>
+  {% if not test_pilot_xp.available %}
+    <p>Test Pilot activity is temporarily unavailable.</p>
+  {% elif not test_pilot_xp.enrolled %}
+    <p>You are currently outside the Test Pilot program.</p>
+  {% endif %}
+  {% if test_pilot_xp.available and (test_pilot_xp.enrolled or test_pilot_xp.reputation_score is defined) %}
+    <ul class="i3ank-kv">
+      <li><span>Level and Test Pilot XP</span><strong>{{ test_pilot_xp.level }} · {{ test_pilot_xp.xp }} XP</strong></li>
+      <li><span>Reputation</span><strong>{{ test_pilot_xp.reputation_score|default(0) }}</strong></li>
+      <li><span>Accepted reports</span><strong>{{ test_pilot_xp.accepted_reports|default(0) }}</strong></li>
+      <li><span>Suggestions submitted</span><strong>{{ test_pilot_xp.suggestions_submitted|default(0) }}</strong></li>
+      <li><span>Suggestions implemented</span><strong>{{ test_pilot_xp.suggestions_implemented|default(0) }}</strong></li>
+    </ul>
+  {% endif %}
+  <p><a class="i3ank-btn i3ank-btn-ghost" href="{{ url_for('test_pilot.test_pilot_page') }}">Open Test Pilot</a></p>
+
+  <h3>Your economic events · last {{ ithree_engine.window_days }} days</h3>
+    {% if not economy.available %}
+      <p>Economic events are temporarily unavailable.</p>
+    {% elif economy.event_count == 0 %}
+      <p>There are no recorded economic events in this period.</p>
+    {% else %}
+      <p>{{ economy.event_count }} recorded events. Resource changes are totals from saved event rows.</p>
+      {% for layer, label in [('runtime_tfps', 'Runtime TFPS'), ('creation', 'Creation'), ('settlement', 'Settlement'), ('unclassified', 'Unclassified')] %}
+        {% set bucket = economy.layers[layer] %}
+        {% if bucket.event_count %}
+          <h3>{{ label }} · {{ bucket.event_count }} events</h3>
+          <ul class="i3ank-kv">
+            {% for key, resource in [('mccc', 'McCC'), ('fuel', 'FUEL'), ('gas', 'GAS'), ('itc', 'ITC')] %}
+              <li><span>{{ resource }} change</span><strong>{{ bucket.deltas[key] }}</strong></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endfor %}
+      <h3>Events by source</h3>
+      <ul class="i3ank-kv">
+        {% for source, count in economy.source_counts.items() %}
+          <li><span>{{ source|replace('_', ' ') }}</span><strong>{{ count }}</strong></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <p><a class="i3ank-btn i3ank-btn-ghost" href="{{ url_for('private_membership_evolution', username=current_user.username) }}">Open Membership Evolution</a></p>
+
+  <p class="i3ank-muted">
+    <a href="#i3ank-experience-panel">Experience Pool</a> ·
+    {{ pool.duration_days }} days across {{ pool.decision_count }} preference periods ·
+    <a href="{{ url_for('private_membership_evolution', username=current_user.username) }}#thermodynamicBoostLab">Thermodynamic Boost Lab</a>
+  </p>
+  <p class="i3ank-muted">The Cloud Run Economics Intelligence service runs separately from ITHREE. Member events stay within MusicChain.</p>
+</section>

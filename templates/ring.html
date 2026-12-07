@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}ring{% endblock %}
+
+{% block content %}
+
+<!-- Secondary Navigation - Following Insights Pattern -->
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+
+        <a href="{{ url_for('insights') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/insight.png') }}" class="Insights" alt="Insights" title="Insights" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('insights_diary') }}" id="Insights">
+            <img src="{{ url_for('static', filename='img/diary.png') }}" class="Insights" alt="Daily Diary" title="Daily Diary" width="30px" height="28px">
+        </a>
+
+        <a href="{{ url_for('effectificienty.effectificienty') }}" id="Effectificienty">
+            <img src="{{ url_for('static', filename='img/visionary_aspiration.png') }}" class="Effectificienty" alt="Effectificienty" title="Effectificienty" width="30px" height="28px">
+        </a>
+
+        <!-- New Theater Link - Temporarily Disabled -->
+        <!-- <a href="{{ url_for('ki_district.district_home') }}" id="Theater">
+            <img src="{{ url_for('static', filename='img/theater.png') }}" class="Theater" alt="Insights x Theater" title="Insights x Theater" width="30px" height="28px">
+        </a> -->
+    </div>
+</nav>
+
+<br>
+
+<div class="container">
+  <h2>{{ ring.name }}</h2>
+  <p>{{ ring.description }}</p>
+  
+  <div class="ring-info">
+    <div class="ring-depth">
+      <strong>Ring Depth:</strong> {{ ring.depth }}
+    </div>
+    <div class="ring-key">
+      <strong>Ring Key:</strong> {{ ring.key }}
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <!-- <a class="btn btn-outline-primary" href="{{ url_for('ki_district.district_home') }}">Back to District</a> -->
+    {% if ring.key == "theater" %}
+      <!-- <a class="btn btn-primary" href="{{ url_for('ki_district.theater') }}">Enter Theater</a> -->
+    {% endif %}
+  </div>
+</div>
+
+<!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}"> -->
+
+{% endblock %}

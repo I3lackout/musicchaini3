@@ -1,0 +1,164 @@
+{% extends "base2.html" %}
+{% block title %}On-Chain Exchanges | MusicChain-i3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set exchanges = tunnel_exchanges or [] %}
+  {% set converts = exchanges|selectattr('direction','equalto','convert')|list %}
+  {% set offramp = exchanges|selectattr('direction','equalto','offramp')|list %}
+  {% set crypto = exchanges|selectattr('direction','equalto','crypto')|list %}
+  {% set swap_logs = swap_logs or [] %}
+
+  <div class="onchain-card span-2">
+    <h2><span data-i18n="onchain_exchanges.tunnel_exchange_ledger">{{ _('onchain_exchanges.tunnel_exchange_ledger') }}</span></h2>
+    <p>Last {{ exchanges|length }} conversions between McCC, ITC, and crypto assets flowing into the high society.</p>
+    <div class="chunk-status-grid">
+      <div class="chunk-status-card ready">
+        <strong><span data-i18n="onchain_exchanges.total">{{ _('onchain_exchanges.total') }}</span></strong>
+        <p>{{ exchanges|length }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_exchanges.ascend">{{ _('onchain_exchanges.ascend') }}</span></strong>
+        <p>{{ converts|length }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_exchanges.off_ramp">{{ _('onchain_exchanges.off_ramp') }}</span></strong>
+        <p>{{ offramp|length }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_exchanges.crypto_desk">{{ _('onchain_exchanges.crypto_desk') }}</span></strong>
+        <p>{{ crypto|length }}</p>
+      </div>
+      <div class="chunk-status-card">
+        <strong><span data-i18n="onchain_exchanges.mc_swaps">{{ _('onchain_exchanges.mc_swaps') }}</span></strong>
+        <p>{{ swap_logs|length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_exchanges.detailed_transfers">{{ _('onchain_exchanges.detailed_transfers') }}</span></h3>
+    {% if exchanges %}
+      <div class="scroll-wrap" style="max-height: 540px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="onchain_exchanges.id">{{ _('onchain_exchanges.id') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.user">{{ _('onchain_exchanges.user') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.direction">{{ _('onchain_exchanges.direction') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.mccc">{{ _('onchain_exchanges.mccc') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.itc">{{ _('onchain_exchanges.itc') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.asset">{{ _('onchain_exchanges.asset') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.status">{{ _('onchain_exchanges.status') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.proof">{{ _('onchain_exchanges.proof') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for exchange in exchanges %}
+              <tr>
+                <td>{{ exchange.id }}</td>
+                <td>{{ exchange.username or exchange.user_id or "—" }}</td>
+                <td>{{ exchange.direction }}</td>
+                <td>{{ exchange.amount_mccc or exchange.mccc_used or "0" }}</td>
+                <td>{{ exchange.amount_itc or exchange.itc_generated or "0" }}</td>
+                <td>{{ exchange.asset or exchange.contact or "—" }}</td>
+                <td><span class="status-pill {{ exchange.status }}">{{ exchange.status }}</span></td>
+                <td class="text-truncate" style="max-width: 160px;">{{ exchange.proof_ref or "—" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_exchanges.no_tunnel_exchanges_recorded">{{ _('onchain_exchanges.no_tunnel_exchanges_recorded') }}</span></p>
+    {% endif %}
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_exchanges.musicchain_settlements">{{ _('onchain_exchanges.musicchain_settlements') }}</span></h3>
+    {% set summary = musicchain_trade_summary or [] %}
+    {% if summary %}
+      <div class="chunk-status-grid">
+        {% for row in summary %}
+          <div class="chunk-status-card">
+            <strong>{{ row.resource }}</strong>
+            <p>{{ row.total }} ({{ row.count }} trades)</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_exchanges.no_musicchain_settlements_yet">{{ _('onchain_exchanges.no_musicchain_settlements_yet') }}</span></p>
+    {% endif %}
+
+    {% set trades = musicchain_trades or [] %}
+    {% if trades %}
+      <div class="scroll-wrap" style="max-height: 360px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="onchain_exchanges.id">{{ _('onchain_exchanges.id') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.user_from">{{ _('onchain_exchanges.user_from') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.user_to">{{ _('onchain_exchanges.user_to') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.from">{{ _('onchain_exchanges.from') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.to">{{ _('onchain_exchanges.to') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.time">{{ _('onchain_exchanges.time') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for trade in trades[:6] %}
+              <tr>
+                <td>{{ trade.id }}</td>
+                <td>{{ trade.from_user }}</td>
+                <td>{{ trade.to_user }}</td>
+                <td>{{ trade.amount_from }} {{ trade.resource_from }}</td>
+                <td>{{ trade.amount_to }} {{ trade.resource_to }}</td>
+                <td>{{ trade.timestamp or "—" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <p class="musicchain-note">
+      <a href="{{ safe_url_for('on_chain_bp.on_chain_musicchain_trades') }}"><span data-i18n="onchain_exchanges.view_the_full_musicchain_trade_ledger">{{ _('onchain_exchanges.view_the_full_musicchain_trade_ledger') }}</span></a>
+    </p>
+  </div>
+
+  <div class="onchain-card span-2">
+    <h3><span data-i18n="onchain_exchanges.mc_swap_ledger">{{ _('onchain_exchanges.mc_swap_ledger') }}</span></h3>
+    {% if swap_logs %}
+      <div class="scroll-wrap" style="max-height: 360px;">
+        <table class="onchain-table">
+          <thead>
+            <tr>
+              <th><span data-i18n="onchain_exchanges.id">{{ _('onchain_exchanges.id') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.user">{{ _('onchain_exchanges.user') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.pair">{{ _('onchain_exchanges.pair') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.amount_in">{{ _('onchain_exchanges.amount_in') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.amount_out">{{ _('onchain_exchanges.amount_out') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.pool_itc">{{ _('onchain_exchanges.pool_itc') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.pool_mc">{{ _('onchain_exchanges.pool_mc') }}</span></th>
+              <th><span data-i18n="onchain_exchanges.timestamp">{{ _('onchain_exchanges.timestamp') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for swap in swap_logs %}
+              <tr>
+                <td>{{ swap.id }}</td>
+                <td>{{ swap.user }}</td>
+                <td>{{ swap.from }}/{{ swap.to }}</td>
+                <td>{{ swap.amount_in }}</td>
+                <td>{{ swap.amount_out }}</td>
+                <td>{{ swap.pool_itc }}</td>
+                <td>{{ swap.pool_mc }}</td>
+                <td>{{ swap.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p><span data-i18n="onchain_exchanges.no_mc_swaps_logged_yet">{{ _('onchain_exchanges.no_mc_swaps_logged_yet') }}</span></p>
+    {% endif %}
+  </div>
+{% endblock %}

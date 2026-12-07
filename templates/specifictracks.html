@@ -1,0 +1,674 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}specifictracks{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div id="Profile-Navigation">
+    <a href="{{ url_for('user_listenings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.listenings">{{ _('specifictracks.listenings') }}</span></a>
+    <a href="{{ url_for('trackfollowings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.followings">{{ _('specifictracks.followings') }}</span></a>
+    <a href="{{ url_for('tracklikenings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.likenings">{{ _('specifictracks.likenings') }}</span></a>
+    <a href="{{ url_for('boostings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.boostings">{{ _('specifictracks.boostings') }}</span></a>
+    <a href="{{ url_for('downloadings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.downloadings">{{ _('specifictracks.downloadings') }}</span></a>
+    <a href="{{ url_for('commentings', username=user.username) }}" class="Profile-Link"><span data-i18n="specifictracks.commentings">{{ _('specifictracks.commentings') }}</span></a>
+</div>
+<div id="Profile-Navigation2">
+    <a href="{{ url_for('user_listeneds', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="specifictracks.listened">{{ _('specifictracks.listened') }}</span></a>
+    <a href="{{ url_for('trackfollowed', username=user.username) }}" class="Profile2-Link" id="Nav2-Space2"><span data-i18n="specifictracks.followed">{{ _('specifictracks.followed') }}</span></a>
+    <a href="{{ url_for('likedtracks', username=user.username) }}" class="Profile2-Link" id="Nav2-Space3"><span data-i18n="specifictracks.liked">{{ _('specifictracks.liked') }}</span></a>
+    <a href="{{ url_for('boosted', username=user.username) }}" class="Profile2-Link" id="Nav2-Space4"><span data-i18n="specifictracks.boosted">{{ _('specifictracks.boosted') }}</span></a>
+    <a href="{{ url_for('downloaded', username=user.username) }}" class="Profile2-Link" id="Nav2-Space5"><span data-i18n="specifictracks.downloaded">{{ _('specifictracks.downloaded') }}</span></a>
+    <a href="{{ url_for('commented', username=user.username) }}" class="Profile2-Link" id="Nav2-Space6"><span data-i18n="specifictracks.commented">{{ _('specifictracks.commented') }}</span></a>
+</div>
+    <h1>{{ user.username }}'s Specific Tracks</h1>
+    <div class="Profile">
+
+    </div>
+    <div class="PMC">
+        {% for track in tracks_data %}
+        <div class="track">
+            <span>
+                <!-- Track Image -->
+                <img src="{{ url_for('static', filename='uploads/' ~ (track.track_image_filename or 'default_image.png')) }}" alt="Track Image">
+                <p class="Genre"><span data-i18n="specifictracks.genre">{{ _('specifictracks.genre') }}</span></p>
+            </span>
+            <div class="PMC-Header">
+                <p class="Artist">
+                    <a href="{{ url_for('user', username=track.artist) }}" style="color: red;">
+                        {{ track.artist }}
+                    </a>
+                </p>
+                <p class="Title"><span data-i18n="specifictracks.title">{{ _('specifictracks.title') }}</span></p>
+            </div>
+            <div class="PMC-Body">
+                <ul>
+                    <li>
+                        <!-- Audio Player (hidden) -->
+                        <audio id="audio-{{ track.id }}" controlsList="nodownload" data-audio-id="{{ track.id }}" style="display:none;">
+                            <source src="{{ url_for('serve_file', filename=track.audio_filename) }}">
+                            Your browser does not support the audio element.
+                        </audio>
+                        
+                        <!-- Waveform Container -->
+                        <div id="waveform-{{ track.id }}" class="waveform-container">
+                        </div>
+                        
+                        <!-- Playtime-->
+                        <div class="playtime-container">
+                            <span id="current-time-{{ track.id }}" class="playtime1">00:00</span> 
+                            <span id="duration-{{ track.id }}" class="playtime2">00:00</span>
+                        </div>
+    
+                        <!-- Volume Control -->
+                        <label for="volume-{{ track.id }}" style="font-style: bold;"><span data-i18n="specifictracks.volume">{{ _('specifictracks.volume') }}</span></label>
+                        <input type="range" id="volume-{{ track.id }}" min="0" max="1" step="0.01" value="0.6"> <!-- Volume starts at 60% -->
+    
+                        <!-- Player Controls -->
+                        <div class="player-controls">
+                            <button class="play-button" data-track-id="{{ track.id }}"><span data-i18n="specifictracks.play">{{ _('specifictracks.play') }}</span></button>
+                            <button class="pause-button" data-track-id="{{ track.id }}"><span data-i18n="specifictracks.pause">{{ _('specifictracks.pause') }}</span></button>
+                        </div>
+    
+                        <!-- Other Actions -->
+                        <button class="like-button" data-track-id="{{ track.id }}"><span data-i18n="specifictracks.like">{{ _('specifictracks.like') }}</span></button>
+                        <button class="boost-button" data-track-id="{{ track.id }}"><span data-i18n="specifictracks.boost">{{ _('specifictracks.boost') }}</span></button>
+                        <button class="follow-button" data-track-id="{{ track.id }}">
+                            {{ 'Follow' if not track.is_following else 'Unfollow' }}
+                        </button>
+                        <button class="download-button" data-filename="{{ track.audio_filename }}"><span data-i18n="specifictracks.download">{{ _('specifictracks.download') }}</span></button>
+                        <button class="comment-button" data-track-id="{{ track.id }}">Comment</button>
+                    </li>
+                    <!-- Popup for Comment Form -->
+                    <dialog id="commentPopup">
+                        <form method="dialog" id="commentForm">
+                            <textarea id="commentText" placeholder="_.~*'Add a comment..'" required></textarea>
+                            <button type="submit" id="submitButtonComment"><span data-i18n="specifictracks.comment">{{ _('specifictracks.comment') }}</span></button>
+                            <button type="button" id="cancelButton"><span data-i18n="specifictracks.cancel">{{ _('specifictracks.cancel') }}</span></button>
+                        </form>
+                    </dialog>
+                    <p class="Description">{{ track.description | nl2br }}</p>
+                </ul>
+            </div>
+            <center>
+                <div class="PMC-Footer">
+                    <a href="#"><p class="Footer-Button"><span data-i18n="specifictracks.footer_button">{{ _('specifictracks.footer_button') }}</span></p></a>
+                    <a href="#"><p class="Footer-Button"><span data-i18n="specifictracks.footer_button">{{ _('specifictracks.footer_button') }}</span></p></a>
+                    <a href="#"><p class="Footer-Button"><span data-i18n="specifictracks.footer_button">{{ _('specifictracks.footer_button') }}</span></p></a>
+                    <a href="#"><p class="Footer-Button"><span data-i18n="specifictracks.footer_button">{{ _('specifictracks.footer_button') }}</span></p></a>
+                    <a href="#"><p class="Footer-Button"><span data-i18n="specifictracks.footer_button">{{ _('specifictracks.footer_button') }}</span></p></a>
+                    <a href="user.username/track/{{ track.id }}/comments">
+                        <p class="Footer-Button comment-count" id="commentCount_{{ track.id }}">Comments: {{ track.comment_count }}</p>
+                    </a>
+                    <br><br>
+                    <button class="NextTrackButton" id="nextTrackButton" onclick="nextTrack()"><span data-i18n="specifictracks.nexttrackbutton_id_nexttrackbutton_onclick_nexttra">{{ _('specifictracks.nexttrackbutton_id_nexttrackbutton_onclick_nexttra') }}</span></button>
+                </div>
+            </center>
+        </div>
+        {% endfor %}
+    </div>
+    <script src="https://unpkg.com/wavesurfer.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Script 1 -->
+    <script>
+        $(document).ready(function () {
+            function updateTrackData(trackId, playtime, action) {
+                console.log('Updating track data:', { trackId, playtime, action });
+        
+                $.ajax({
+                    url: `/playtime`,
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        action: action,
+                        playtime: playtime,
+                        track_id: trackId
+                    }),
+                    success: function(response) {
+                        console.log('Playtime update response:', response);
+        
+                        // After updating playtime, update listenings
+                        $.ajax({
+                            url: '/listenings',
+                            method: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({
+                                track_id: trackId
+                            }),
+                            success: function(response) {
+                                console.log('Listenings update response:', response);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error updating listenings:', status, error);
+                            }
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error updating playtime:', status, error);
+                    }
+                });
+            }
+        
+            function sendListeningData(trackId) {
+                var wavesurferInstance = window['wavesurfer' + trackId];
+                if (!wavesurferInstance) {
+                    console.error('WaveSurfer instance not found for track ID:', trackId);
+                    return;
+                }
+                var playtime = wavesurferInstance.getCurrentTime();  // Get the current playtime in seconds
+                updateTrackData(trackId, playtime, 'increment'); // Use 'increment' for listenings
+            }
+        
+            // Initialize WaveSurfer instances for each track
+            {% for track in tracks_data %}
+            var wavesurfer{{ track.id }} = WaveSurfer.create({
+                container: '#waveform-{{ track.id }}',
+                waveColor: 'green',
+                progressColor: 'red',
+                height: 69,
+                barWidth: 2.5,
+                cursorColor: '#000',
+                responsive: true,
+                pixelRatio: 2,
+                normalize: true,
+                audioRate: 1.0
+            });
+        
+            wavesurfer{{ track.id }}.load('{{ url_for('serve_file', filename=track.audio_filename) }}');
+        
+            wavesurfer{{ track.id }}.on('ready', function () {
+                console.log('Waveform ready for track ID:', '{{ track.id }}');
+                $('#duration-{{ track.id }}').text(formatTime(wavesurfer{{ track.id }}.getDuration()));
+            });
+        
+            wavesurfer{{ track.id }}.on('audioprocess', function () {
+                $('#current-time-{{ track.id }}').text(formatTime(wavesurfer{{ track.id }}.getCurrentTime()));
+        
+                var currentTime = wavesurfer{{ track.id }}.getCurrentTime();
+                var duration = wavesurfer{{ track.id }}.getDuration();
+        
+                // Send listening data if more than 33% of the track has played
+                if (!hasListened{{ track.id }} && currentTime >= duration * 0.33) {
+                    sendListeningData('{{ track.id }}');
+                    hasListened{{ track.id }} = true;  // Update flag to prevent multiple updates
+                }
+            });
+        
+            wavesurfer{{ track.id }}.on('finish', function () {
+                if (!hasReported{{ track.id }}) {
+                    sendPlaybackData('{{ track.id }}');
+                    hasReported{{ track.id }} = true;  // Update flag to prevent multiple reports
+                }
+            });
+        
+            wavesurfer{{ track.id }}.on('error', function (e) {
+                console.error('WaveSurfer error for track ID:', '{{ track.id }}', e);
+            });
+        
+            // Initialize flags
+            var hasListened{{ track.id }} = false;
+            var hasReported{{ track.id }} = false;
+        
+            // Play button functionality
+            $(document).on('click', '.play-button[data-track-id="{{ track.id }}"]', function () {
+                pauseAllTracksExcept('{{ track.id }}');
+                wavesurfer{{ track.id }}.play();
+                hasListened{{ track.id }} = false; // Reset the listening flag
+                hasReported{{ track.id }} = false; // Reset the report flag
+            });
+        
+            // Pause button functionality
+            $(document).on('click', '.pause-button[data-track-id="{{ track.id }}"]', function () {
+                wavesurfer{{ track.id }}.pause();
+            });
+        
+            // Volume control
+            $('#volume-{{ track.id }}').on('input', function() {
+                wavesurfer{{ track.id }}.setVolume(parseFloat(this.value));
+            }).trigger('input');
+        
+            function formatTime(seconds) {
+                var minutes = Math.floor(seconds / 60);
+                var secs = Math.floor(seconds % 60);
+                return (minutes < 10 ? '0' : '') + minutes + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+        
+            function sendPlaybackData(trackId) {
+                var playtime = wavesurfer{{ trackId }}.getCurrentTime();  // Get the current playtime in seconds
+                updateTrackData(trackId, playtime, 'update'); // Use updateTrackData for sending playtime
+            }
+        
+            function pauseAllTracksExcept(trackId) {
+                {% for track in tracks_data %}
+                if (trackId !== '{{ track.id }}') {
+                    wavesurfer{{ track.id }}.pause();
+                }
+                {% endfor %}
+            }
+            {% endfor %}
+        
+            // Handle download button click
+            $(document).on('click', '.download-button', function() {
+                var filename = $(this).data('filename');
+                var url = '/download_file/' + encodeURIComponent(filename);
+        
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        
+            // Handle comment form submission
+            $('#submitButtonComment').on('click', function() {
+                var commentText = $('#commentText').val();
+                var trackId = $('.comment-button').data('track-id');  // Fix to get track ID from the button
+        
+                if (!commentText.trim()) {
+                    alert('Comment cannot be empty');
+                    return;
+                }
+        
+                $.ajax({
+                    url: '/add_comment',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        track_id: trackId,
+                        comment_text: commentText,
+                        user_id: {{ user.id | tojson }}
+                    }),
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            $('#commentText').val('');
+                            updateCommentsSection(response);
+                        } else {
+                            alert('Error adding comment: ' + response.message);
+                        }
+                    },
+                    error: function(error) {
+                        alert('Error adding comment: ' + error.responseJSON.message);
+                    }
+                });
+            });
+        
+            // Function to update the comments section with the new comment
+            function updateCommentsSection(response) {
+                var commentsList = $('#comments-list');
+                commentsList.append('<p><strong><span data-i18n="specifictracks.you">{{ _('specifictracks.you') }}</span></strong><span data-i18n="specifictracks.response_comment">{{ _('specifictracks.response_comment') }}</span></p>');
+                $('#comments-count').text(response.comments);
+            }
+        
+            // Define the nextTrack function globally
+            window.nextTrack = function() {
+                console.log('Next Track button clicked.');
+                const tracks = Array.from(document.querySelectorAll('.track'));
+                const visibleTrack = tracks.find(track => track.offsetTop <= window.scrollY + window.innerHeight && track.offsetTop + track.clientHeight >= window.scrollY);
+                const currentIndex = tracks.indexOf(visibleTrack);
+        
+                if (currentIndex === -1 || currentIndex >= tracks.length - 1) {
+                    console.log('Next track not found or no more tracks available.');
+                    return;
+                }
+        
+                const nextTrack = tracks[currentIndex + 1];
+                nextTrack.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+        
+            $('#nextTrackButton').on('click', function() {
+                nextTrack();
+            });
+        });
+    </script>    
+        
+    <!-- Script 2 -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Attach click event listener to each button
+        document.querySelectorAll('.like-button, .boost-button, .follow-button, .download-button, .comment-button').forEach(function(button) {
+            button.addEventListener('click', function() {
+                const buttonText = this.querySelector('.button-text');
+                if (!buttonText) {
+                    console.warn('No .button-text element found in the clicked button.');
+                    return;
+                }
+                
+                let currentText = buttonText.textContent.trim();
+                let buttonType = '';
+    
+                // Determine button type and handle accordingly
+                if (this.classList.contains('like-button')) {
+                    if (this.classList.contains('liked')) {
+                        this.classList.remove('liked');
+                        buttonText.textContent = 'Like';
+                    } else {
+                        this.classList.add('liked');
+                        buttonText.textContent = 'Liked';
+                    }
+                } else {
+                    buttonType = this.classList.contains('boost-button') ? 'boosted' :
+                                 this.classList.contains('follow-button') ? 'following' :
+                                 this.classList.contains('download-button') ? 'downloaded' :
+                                 this.classList.contains('comment-button') ? 'commented' : '';
+    
+                    if (buttonType) {
+                        if (this.classList.contains(buttonType)) {
+                            this.classList.remove(buttonType);
+                            buttonText.textContent = currentText.replace(/ed$/, ''); // Reverts "Reposted" to "Repost"
+                        } else {
+                            this.classList.add(buttonType);
+                            buttonText.textContent = currentText + 'ed'; // Changes "Repost" to "Reposted"
+                        }
+                    } else {
+                        console.warn('Unknown button type:', this);
+                    }
+                }
+            });
+        });
+    });
+    </script>
+    <!-- Script 3 -->
+    <script>
+        $(document).ready(function () {
+            // Handle opening the comment modal
+            $(document).on('click', '.comment-button', function() {
+                var trackId = $(this).data('track-id');
+                $('#comment-modal').fadeIn(); // Use fadeIn for a smoother effect
+                $('#comment-text').data('track-id', trackId); // Store track ID in the textarea
+            });
+    
+            // Handle closing the modal
+            $(document).on('click', '#close-modal', function() {
+                $('#comment-modal').fadeOut(); // Use fadeOut for a smoother effect
+            });
+    
+            // Handle comment form submission
+            $(document).on('click', '#submit-comment', function() {
+                var commentText = $('#comment-text').val();
+                var trackId = $('#comment-text').data('track-id'); // Get track ID from textarea data
+    
+                if (!commentText.trim()) {
+                    alert('Comment cannot be empty');
+                    return;
+                }
+    
+                $.ajax({
+                    url: '/add_comment',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        track_id: trackId,
+                        comment_text: commentText,
+                        user_id: {{ user.id | tojson }}
+                }),
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            $('#comment-text').val('');
+                            $('#comment-modal').fadeOut(); // Hide the modal after successful submission
+                            updateCommentsSection(response, trackId);
+                        } else {
+                            alert('Error adding comment: ' + response.message);
+                        }
+                    },
+                    error: function(error) {
+                        const message = error.responseJSON ? error.responseJSON.message : 'Unknown error occurred';
+                        alert('Error adding comment: ' + message);
+                    }
+                });
+            });
+    
+            // Function to update the comments section with the new comment
+            function updateCommentsSection(response, trackId) {
+                var commentsList = $('#comments-list-' + trackId);
+                commentsList.append('<p><strong><span data-i18n="specifictracks.you">{{ _('specifictracks.you') }}</span></strong><span data-i18n="specifictracks.response_comment">{{ _('specifictracks.response_comment') }}</span></p>');
+                $('#comments-count-' + trackId).text(response.comments);
+            }
+    
+            // Handle download button click
+            $(document).on('click', '.download-button', function() {
+                var filename = $(this).data('filename');
+                var url = '/download_file/' + encodeURIComponent(filename);
+    
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+    
+            // Next track function
+            window.nextTrack = function() {
+                console.log('Next Track button clicked.');
+                const tracks = Array.from(document.querySelectorAll('.track'));
+                const visibleTrack = tracks.find(track => track.offsetTop <= window.scrollY + window.innerHeight && track.offsetTop + track.clientHeight >= window.scrollY);
+                const currentIndex = tracks.indexOf(visibleTrack);
+    
+                if (currentIndex === -1 || currentIndex >= tracks.length - 1) {
+                    console.log('Next track not found or no more tracks available.');
+                    return;
+                }
+    
+                const nextTrack = tracks[currentIndex + 1];
+                nextTrack.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+    
+            $(document).on('click', '#nextTrackButton', function() {
+                nextTrack();
+            });
+        });
+    </script>
+    <!-- Script 4 -->
+    <script>
+        $(document).ready(function() {
+            // Event listener for boost buttons
+            $(document).on('click', '.boost-button', function() {
+                const trackId = $(this).data('track-id');
+                boostTrack(trackId);
+            });
+    
+            function boostTrack(trackId) {
+                $.ajax({
+                    url: `/boost/${trackId}`, // Endpoint to handle boosting
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ track_id: trackId }), // Send track ID in the request body
+                    success: function(response) {
+                        // Handle success
+                        const message = response.message || 'Track boosted successfully!';
+                        alert(message);
+    
+                        // Optionally update the boost count on the page
+                        const boostCountElem = $(`#boostCount_${trackId}`);
+                        if (boostCountElem.length) {
+                            const currentCount = parseInt(boostCountElem.text().replace('Boosts: ', ''), 10) || 0;
+                            boostCountElem.text(`Boosts: ${currentCount + 1}`);
+                        }
+                    },
+                    error: function(xhr) {
+                        // Handle error
+                        const errorMessage = xhr.responseJSON && xhr.responseJSON.error ? xhr.responseJSON.error : 'An error occurred!';
+                        alert(errorMessage);
+                    }
+                });
+            }
+        });
+    </script>
+    <!-- Script 5-->
+    <script>
+    $(document).ready(function() {
+        // Event delegation to handle dynamically added .follow-button elements
+        $(document).on('click', '.follow-button', function() {
+            var button = $(this);
+            var trackId = button.data('track-id');
+    
+            console.log('Track ID:', trackId); // Debugging
+    
+            if (!trackId) {
+                console.error('Track ID is missing');
+                button.prop('disabled', false);
+                return;
+            }
+    
+            button.prop('disabled', true); // Disable button to prevent multiple clicks
+    
+            $.ajax({
+                url: '/follow_track/' + encodeURIComponent(trackId),  // Ensure this matches your route and encode trackId
+                method: 'POST',
+                success: function(response) {
+                    if (response.status) {
+                        if (response.status === 'followed') {
+                            console.log('Response status:', response.status);
+                            // Optionally update the UI to reflect the follow status change
+                            button.text('Following'); // Example: change button text to indicate follow status
+                        } else {
+                            console.error('Unexpected status:', response.status);
+                            alert('Unexpected response status: ' + response.status);
+                            button.prop('disabled', false);
+                        }
+                    } else if (response.error) {
+                        console.error('Error: ' + response.error);
+                        alert('Error: ' + response.error); // Provide user feedback
+                        button.prop('disabled', false);
+                    } else {
+                        console.error('Unexpected response format:', response);
+                        alert('Unexpected response format');
+                        button.prop('disabled', false);
+                    }
+                },
+                error: function(xhr) {
+                    const errorMessage = xhr.responseJSON ? xhr.responseJSON.error : 'Error following track';
+                    console.error('Error: ' + errorMessage);
+                    alert('Error: ' + errorMessage); // Provide user feedback
+                    button.prop('disabled', false);
+                }
+            });
+        });
+    });
+    </script>
+    <!-- Script 6 -->    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fetch and display initial comments for all tracks
+        document.querySelectorAll('.track').forEach(track => {
+            const trackId = track.getAttribute('data-track-id');
+            loadComments(trackId); // Load comments when the page loads
+        });
+    
+        // Handle opening the comment modal
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('comment-button')) {
+                const trackId = event.target.getAttribute('data-track-id');
+                document.getElementById('commentForm').dataset.trackId = trackId;
+                document.getElementById('commentPopup').showModal(); // Show the popup
+                loadComments(trackId); // Load existing comments when opening modal
+            }
+        });
+    
+        // Handle closing the modal
+        document.getElementById('cancelButton').addEventListener('click', function() {
+            document.getElementById('commentPopup').close(); // Close the popup
+        });
+    
+        // Handle comment form submission
+        document.getElementById('commentForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+    
+            const trackId = this.dataset.trackId;
+            const commentText = document.getElementById('commentText').value.trim();
+            const userId = {{ user.id | tojson }}; // Assuming you have a user ID available
+    
+            if (!commentText) {
+                alert('Comment cannot be empty.');
+                return;
+            }
+    
+            fetch(`/track/${trackId}/comment`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ text: commentText, user_id: userId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Comment posted successfully!');
+                    document.getElementById('commentPopup').close();
+                    loadComments(trackId); // Refresh comments list
+                } else {
+                    alert('Failed to post comment: ' + (data.message || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while posting the comment.');
+            });
+        });
+    
+        // Function to load comments for a specific track
+        function loadComments(trackId) {
+            fetch(`/track/${trackId}/comment`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.comments) {
+                    const commentsList = document.getElementById('comments-list-' + trackId);
+                    if (commentsList) {
+                        commentsList.innerHTML = ''; // Clear existing comments
+                        const esc = window.escapeHtml || ((value) => String(value ?? ''));
+                        data.comments.forEach(comment => {
+                            commentsList.innerHTML += `<p><strong>${esc(comment.username)}:</strong> ${esc(comment.text)} <small>(${esc(new Date(comment.created_at).toLocaleString())})</small></p>`;
+                        });
+                    } else {
+                        console.error(`No element found with ID comments-list-${trackId}`);
+                    }
+                } else {
+                    console.error('Failed to load comments');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    });
+    </script>    
+    <!-- Script 7-->>
+    <script>
+    function updateListenings(trackId) {
+        console.log('Updating listenings for track ID:', trackId); // Debugging
+    
+        fetch('/listenings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ track_id: trackId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                console.log(`Listenings count updated to ${data.listenings}`);
+                // Update UI with new listenings count if needed
+            } else {
+                console.error(`Error: ${data.message}`);
+            }
+        })
+        .catch(error => {
+            console.error('Fetch error:', error);
+        });
+    }
+    </script>
+    <!-- script 8 -->
+    <script>
+    
+    </script>   
+    <!-- Script 9 -->
+    <script>
+    
+    </script>    
+{% endblock %}

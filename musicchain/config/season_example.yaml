@@ -1,0 +1,42 @@
+# MusicChain Season-Based Economy Example
+# Demonstrates how to version economic epochs
+
+season_1:
+  name: "Launch Season"
+  start_date: "2024-01-01"
+  end_date: "2024-03-31"
+  weights_file: "economic_weights.json"
+  rules_file: "economic_rules.yaml"
+  description: "Initial launch economy with balanced rewards"
+
+season_2:
+  name: "Growth Season" 
+  start_date: "2024-04-01"
+  end_date: "2024-06-30"
+  weights_file: "economic_weights_v2.json"
+  rules_file: "economic_rules_v2.yaml"
+  description: "Growth-focused economy with increased creator rewards"
+
+season_3:
+  name: "Community Season"
+  start_date: "2024-07-01" 
+  end_date: "2024-09-30"
+  weights_file: "economic_weights_v3.json"
+  rules_file: "economic_rules_v3.yaml"
+  description: "Community-focused economy with enhanced interaction rewards"
+
+# Example of A/B test configuration
+ab_tests:
+  test_high_mccc:
+    name: "High MCCC Rewards Test"
+    weights_override:
+      track_interactions:
+        like: {"mccc": 0.00046, "fuel": 0, "gas": 0, "itc": 0}  # 2x normal
+    user_percentage: 10  # 10% of users get this variant
+    
+  test_burn_reduction:
+    name: "Burn Rate Reduction Test"
+    rules_override:
+      advertising:
+        burn_rate: 0.15  # Reduced from 0.18
+    user_percentage: 25  # 25% of users get this variant

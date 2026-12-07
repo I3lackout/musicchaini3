@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIAS Analytics - MusicChain</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Analytics CSS -->
+    <link href="/analytics/static/css/analytics.css" rel="stylesheet">
+</head>
+<body data-page="pias">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-music"></i> MusicChain
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/analytics/">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid analytics-dashboard">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-analytics">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/analytics/">Analytics</a></li>
+                        <li class="breadcrumb-item active">PIAS</li>
+                    </ol>
+                </nav>
+                <div class="analytics-header">
+                    <h1><i class="fas fa-play"></i> Performance Interaction Analytics (PIAS)</h1>
+                    <p class="text-muted">Track performance metrics and user engagement patterns</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIAS Metrics -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>{{ total_listening or 0 }}</h4>
+                <p>Total Listening</p>
+                <small>All time listens</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ total_likes or 0 }}</h4>
+                <p>Total Likes</p>
+                <small>All time likes</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ total_downloads or 0 }}</h4>
+                <p>Total Downloads</p>
+                <small>All time downloads</small>
+            </div>
+            <div class="stat-item">
+                <h4>{{ total_comments or 0 }}</h4>
+                <p>Total Comments</p>
+                <small>All time comments</small>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Recent Activity (30 Days)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-primary">{{ listening_30d or 0 }}</h4>
+                                    <p class="mb-0">Listens</p>
+                                    <small class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i> Recent
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-success">{{ likes_30d or 0 }}</h4>
+                                    <p class="mb-0">Likes</p>
+                                    <small class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i> Recent
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-info">{{ downloads_30d or 0 }}</h4>
+                                    <p class="mb-0">Downloads</p>
+                                    <small class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i> Recent
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-card">
+                                    <h4 class="text-warning">{{ comments_30d or 0 }}</h4>
+                                    <p class="mb-0">Comments</p>
+                                    <small class="trend-indicator trend-up">
+                                        <i class="fas fa-arrow-up"></i> Recent
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-pie"></i> Performance Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Performing Tracks -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-trophy"></i> Top Performing Tracks</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if top_performing %}
+                        <div class="table-responsive">
+                            <table class="table analytics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Track Title</th>
+                                        <th>Artist</th>
+                                        <th class="text-end">Listens</th>
+                                        <th class="text-end">Likes</th>
+                                        <th class="text-end">Downloads</th>
+                                        <th class="text-center">Performance Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for track in top_performing %}
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-music text-primary"></i> {{ track.title }}
+                                        </td>
+                                        <td>{{ track.artist_name }}</td>
+                                        <td class="text-end">
+                                            <span class="badge bg-primary">{{ track.listens or 0 }}</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="badge bg-success">{{ track.likes or 0 }}</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="badge bg-info">{{ track.downloads or 0 }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            {% set max_score = (top_performing[0].listens or 0) + (top_performing[0].likes or 0) + (top_performing[0].downloads or 0) %}
+                                            {% set current_score = (track.listens or 0) + (track.likes or 0) + (track.downloads or 0) %}
+                                            {% set performance_score = (current_score / max_score * 100) if max_score > 0 else 0 %}
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-warning progress-bar-animated" style="width: {{ performance_score }}%">
+                                                    {{ performance_score|round(0) }}%
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="analytics-empty">No performance data available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Analytics JS -->
+    <script src="/analytics/static/js/analytics.js"></script>
+    <script>
+        // Initialize PIAS charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Performance distribution chart
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Listens', 'Likes', 'Downloads', 'Comments'],
+                    datasets: [{
+                        data: [
+                            {{ total_listening or 0 }},
+                            {{ total_likes or 0 }},
+                            {{ total_downloads or 0 }},
+                            {{ total_comments or 0 }}
+                        ],
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

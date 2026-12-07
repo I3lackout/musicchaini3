@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}advertising_analytics{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_analytics.css') }}">
+
+<nav id="SecondaryNavigation">
+  <div id="ProfileSettings-Buttons">
+    <a href="{{ url_for('start', username=user.username) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/donut_chart.png') }}" class="Profile-Information-Icon" alt="Analytics" title="Analytics" width="30" height="28">
+    </a>
+    <a href="{{ url_for('uploaded_tracks', username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/Analytics_Uploaded_Tracks.png') }}" class="Profile-Information-Icon" alt="Uploaded Tracks" title="Uploaded Tracks" width="30" height="28">
+    </a>
+    <a href="{{ url_for('TInteractions', user_id=user.id, username=user.username, track_id=default_track.id if default_track else 0) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/Analytics_TInteractions.png') }}" class="Profile-Information-Icon" alt="Track Interactions" title="Track Interactions" width="30" height="28">
+    </a>
+    <a href="{{ url_for('PInteractions', user_id=user.id, username=user.username) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/Analytics_PInteraction.png') }}" class="Profile-Information-Icon" alt="Profile Interactions" title="Profile Interactions" width="30" height="28">
+    </a>
+    <a href="{{ url_for('SInteractions', user_id=user.id) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/Analytics_SInteractions.png') }}" class="Profile-Information-Icon" alt="Session Interactions" title="Session Interactions" width="30" height="28">
+    </a>
+    <a href="{{ url_for('advertising_analytics', user_id=user.id, username=user.username) }}" id="Profile-Information-Icon">
+      <img src="{{ url_for('static', filename='img/advertising_analytics.png') }}" class="Profile-Information-Icon" alt="Advertising Analytics" title="Advertising Analytics" width="30" height="28">
+    </a>
+  </div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title-glow">{{ title }}</h1>
+</div>
+
+<div class="container my-4 glowing-container">
+  <h2 class="section-title"><span data-i18n="advertising_analytics.ad_analytics">{{ _('advertising_analytics.ad_analytics') }}</span></h2>
+
+  <!-- Filter Form -->
+  <form method="get" class="row g-2 align-items-end mb-4 glowing-form">
+    <div class="col-auto">
+      <label class="form-label"><span data-i18n="advertising_analytics.start">{{ _('advertising_analytics.start') }}</span></label>
+      <input type="date" class="form-control glowing-input" name="start" value="{{ start }}">
+    </div>
+    <div class="col-auto">
+      <label class="form-label"><span data-i18n="advertising_analytics.end">{{ _('advertising_analytics.end') }}</span></label>
+      <input type="date" class="form-control glowing-input" name="end" value="{{ end }}">
+    </div>
+    <div class="col-auto">
+      <label class="form-label"><span data-i18n="advertising_analytics.campaign_optional">{{ _('advertising_analytics.campaign_optional') }}</span></label>
+      <input type="number" class="form-control glowing-input" name="campaign_id" value="{{ campaign_id or '' }}" placeholder="ID">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-glow"><span data-i18n="advertising_analytics.apply">{{ _('advertising_analytics.apply') }}</span></button>
+    </div>
+  </form>
+
+  {% if exchange_summary %}
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-6">
+      <div class="card glow-card">
+        <div class="card-body">
+          <h6 class="card-title mb-2 text-glow"><span data-i18n="advertising_analytics.aia_exchange_viewer">{{ _('advertising_analytics.aia_exchange_viewer') }}</span></h6>
+          <div class="stat-row"><span><span data-i18n="advertising_analytics.used_aia">{{ _('advertising_analytics.used_aia') }}</span></span><strong>{{ '%.0f'|format(exchange_summary.viewer.used_aia) }}</strong></div>
+          <div class="small text-muted mt-2">Net: McCC {{ '%.8f'|format(exchange_summary.viewer.mccc) }}, Fuel {{ '%.8f'|format(exchange_summary.viewer.fuel) }}, Gas {{ '%.8f'|format(exchange_summary.viewer.gas) }}</div>
+          <div class="small text-muted">Burned: McCC {{ '%.8f'|format(exchange_summary.viewer.burn_mccc) }}, Fuel {{ '%.8f'|format(exchange_summary.viewer.burn_fuel) }}, Gas {{ '%.8f'|format(exchange_summary.viewer.burn_gas) }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card glow-card">
+        <div class="card-body">
+          <h6 class="card-title mb-2 text-glow"><span data-i18n="advertising_analytics.aia_exchange_creator">{{ _('advertising_analytics.aia_exchange_creator') }}</span></h6>
+          <div class="stat-row"><span><span data-i18n="advertising_analytics.used_aia">{{ _('advertising_analytics.used_aia') }}</span></span><strong>{{ '%.0f'|format(exchange_summary.creator.used_aia) }}</strong></div>
+          <div class="small text-muted mt-2">Net: McCC {{ '%.8f'|format(exchange_summary.creator.mccc) }}, Fuel {{ '%.8f'|format(exchange_summary.creator.fuel) }}, Gas {{ '%.8f'|format(exchange_summary.creator.gas) }}</div>
+          <div class="small text-muted">Burned: McCC {{ '%.8f'|format(exchange_summary.creator.burn_mccc) }}, Fuel {{ '%.8f'|format(exchange_summary.creator.burn_fuel) }}, Gas {{ '%.8f'|format(exchange_summary.creator.burn_gas) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs glowing-tabs" id="adTabs" role="tablist">
+    <li class="nav-item"><button class="nav-link active" id="creator-tab" data-bs-toggle="tab" data-bs-target="#creator" type="button"><span data-i18n="advertising_analytics.creator">{{ _('advertising_analytics.creator') }}</span></button></li>
+    <li class="nav-item"><button class="nav-link" id="viewer-tab" data-bs-toggle="tab" data-bs-target="#viewer" type="button"><span data-i18n="advertising_analytics.viewer">{{ _('advertising_analytics.viewer') }}</span></button></li>
+  </ul>
+
+  <div class="tab-content border border-top-0 p-3 rounded-bottom glowing-tab-content">
+
+    <!-- CREATOR -->
+    <div class="tab-pane fade show active" id="creator">
+      {% if creator_has_data %}
+      <div class="table-responsive">
+        <table class="table glowing-table">
+          <thead><tr><th><span data-i18n="advertising_analytics.campaign">{{ _('advertising_analytics.campaign') }}</span></th><th><span data-i18n="advertising_analytics.views">{{ _('advertising_analytics.views') }}</span></th><th><span data-i18n="advertising_analytics.seconds">{{ _('advertising_analytics.seconds') }}</span></th><th><span data-i18n="advertising_analytics.aias_spent">{{ _('advertising_analytics.aias_spent') }}</span></th><th><span data-i18n="advertising_analytics.mccc">{{ _('advertising_analytics.mccc') }}</span></th><th><span data-i18n="advertising_analytics.fuel">{{ _('advertising_analytics.fuel') }}</span></th><th><span data-i18n="advertising_analytics.gas">{{ _('advertising_analytics.gas') }}</span></th></tr></thead>
+          <tbody>
+            {% for row in creator_table %}
+            <tr>
+              <td>#{{ row.campaign_id }} — {{ row.name }}</td>
+              <td>{{ row.views }}</td>
+              <td>{{ '%.2f'|format(row.seconds) }}</td>
+              <td>{{ '%.6f'|format(row.aia_spent) }}</td>
+              <td>{{ '%.8f'|format(row.mccc) }}</td>
+              <td>{{ '%.8f'|format(row.fuel) }}</td>
+              <td>{{ '%.8f'|format(row.gas) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="row g-3 mt-3">
+        {% for cid, p in creator_progression.items() %}
+        <div class="col-12 col-lg-6">
+          <div class="card glow-card">
+            <div class="card-body">
+              <h6 class="card-title mb-2 text-glow">#{{ cid }} — {{ p.name }}</h6>
+              <canvas id="creatorChart-{{ cid }}"></canvas>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted text-center"><span data-i18n="advertising_analytics.no_creator_side_data_in_this_range">{{ _('advertising_analytics.no_creator_side_data_in_this_range') }}</span></p>
+      {% endif %}
+    </div>
+
+    <!-- VIEWER -->
+    <div class="tab-pane fade" id="viewer">
+      {% if viewer_has_data %}
+      <div class="table-responsive">
+        <table class="table glowing-table">
+          <thead><tr><th><span data-i18n="advertising_analytics.campaign">{{ _('advertising_analytics.campaign') }}</span></th><th><span data-i18n="advertising_analytics.views">{{ _('advertising_analytics.views') }}</span></th><th><span data-i18n="advertising_analytics.seconds">{{ _('advertising_analytics.seconds') }}</span></th><th><span data-i18n="advertising_analytics.aias_given">{{ _('advertising_analytics.aias_given') }}</span></th><th><span data-i18n="advertising_analytics.mccc">{{ _('advertising_analytics.mccc') }}</span></th><th><span data-i18n="advertising_analytics.fuel">{{ _('advertising_analytics.fuel') }}</span></th><th><span data-i18n="advertising_analytics.gas">{{ _('advertising_analytics.gas') }}</span></th></tr></thead>
+          <tbody>
+            {% for row in viewer_table %}
+            <tr>
+              <td>#{{ row.campaign_id }} — {{ row.name }}</td>
+              <td>{{ row.views }}</td>
+              <td>{{ '%.2f'|format(row.seconds) }}</td>
+              <td>{{ '%.6f'|format(row.aia_given_to_me) }}</td>
+              <td>{{ '%.8f'|format(row.mccc) }}</td>
+              <td>{{ '%.8f'|format(row.fuel) }}</td>
+              <td>{{ '%.8f'|format(row.gas) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="row g-3 mt-3">
+        {% for cid, p in viewer_progression.items() %}
+        <div class="col-12 col-lg-6">
+          <div class="card glow-card">
+            <div class="card-body">
+              <h6 class="card-title mb-2 text-glow">#{{ cid }} — {{ p.name }}</h6>
+              <canvas id="viewerChart-{{ cid }}"></canvas>
+            </div>
+          </div>
+        </div>
+        <br>
+        {% endfor %}
+        <br>
+      </div>
+      <br>
+      {% else %}
+      <p class="text-muted text-center"><span data-i18n="advertising_analytics.no_viewer_side_data_in_this_range">{{ _('advertising_analytics.no_viewer_side_data_in_this_range') }}</span></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div id="analytics-data"
+     data-creator="{{ creator_progression|tojson|forceescape }}"
+     data-viewer="{{ viewer_progression|tojson|forceescape }}">
+</div>
+
+<!-- Local Chart.js + analytics -->
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/advertising_analytics.js') }}"></script>
+
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{# TFPS display partial — expects `fp` dict from field_pressure enrichment #}
+{% if fp %}
+<li class="p-c-green"><code class="code-tb-3">{{ fp.get('heat_badge', '') }}</code></li>
+<li class="p-c-white"><code class="code-tb-3">Field State: {{ fp.get('field_state_label', '') }}</code></li>
+<li class="p-c-white"><code class="code-tb-3">P_current: {{ "%.6f"|format(fp.get('pressure_current', 0.0) or 0.0) }}</code></li>
+<li class="p-c-white"><code class="code-tb-3">P_resonance: {{ "%.6f"|format(fp.get('pressure_resonance', 0.0) or 0.0) }}</code></li>
+<li class="p-c-white"><code class="code-tb-3">P_final: {{ "%.6f"|format(fp.get('pressure_final', 0.0) or 0.0) }}</code></li>
+<li class="p-c-white"><code class="code-tb-3">Momentum: {{ fp.get('momentum_display', fp.get('momentum_label', '—')) }}</code></li>
+{% endif %}

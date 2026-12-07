@@ -1,0 +1,33 @@
+<section id="panel-stats" data-me3r-panel class="admin-section">
+  <h2><span data-i18n="me3r_panel_stats.me_r_overview_only_admins">{{ _('me3r_panel_stats.me_r_overview_only_admins') }}</span></h2>
+  <div class="admin-grid">
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_stats.total_users">{{ _('me3r_panel_stats.total_users') }}</span></strong>
+      <span>{{ stats.total_users }}</span>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_stats.total_tracks">{{ _('me3r_panel_stats.total_tracks') }}</span></strong>
+      <span>{{ stats.total_tracks }}</span>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_stats.active_sessions">{{ _('me3r_panel_stats.active_sessions') }}</span></strong>
+      <span>{{ stats.active_sessions }}</span>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_stats.trades_logged">{{ _('me3r_panel_stats.trades_logged') }}</span></strong>
+      <span>{{ stats.total_trades }}</span>
+    </div>
+    <div class="admin-tile">
+      <strong><span data-i18n="me3r_panel_stats.chunks_audited">{{ _('me3r_panel_stats.chunks_audited') }}</span></strong>
+      <span>{{ stats.chunk_logs }}</span>
+    </div>
+  </div>
+  <h3><span data-i18n="me3r_panel_stats.recent_server_logs">{{ _('me3r_panel_stats.recent_server_logs') }}</span></h3>
+  <ul class="log-list">
+    {% for log in recent_logs %}
+      <li><strong>{{ log.level }}</strong> {{ log.timestamp.strftime('%Y-%m-%d %H:%M') }} — {{ log.message }}</li>
+    {% else %}
+      <li><span data-i18n="me3r_panel_stats.no_log_entries_yet">{{ _('me3r_panel_stats.no_log_entries_yet') }}</span></li>
+    {% endfor %}
+  </ul>
+</section>

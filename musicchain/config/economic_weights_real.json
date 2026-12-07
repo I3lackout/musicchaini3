@@ -1,0 +1,73 @@
+{
+  "profile_interactions": {
+    "stalk": {"mccc": 0.25, "fuel": 0.031, "gas": 0.13, "itc": 0},
+    "hugg": {"mccc": 0, "fuel": 0.52, "gas": 1.03, "itc": 0},
+    "promote": {"mccc": 0.025, "fuel": 0, "gas": 2.13, "itc": 0},
+    "collab_request": {"mccc": 0.0013, "fuel": 2.13, "gas": 0, "itc": 0},
+    "inspire": {"mccc": 0.5, "fuel": 1.31, "gas": 0.013, "itc": 0},
+    "propose_trade": {"mccc": 0.075, "fuel": 0.075, "gas": 0.075, "itc": 0},
+    "favourite": {"mccc": 0.025, "fuel": 1.013, "gas": 1.75, "itc": 0},
+    "mentor": {"mccc": 2.13, "fuel": 1, "gas": 1, "itc": 0},
+    "send_gift": {"mccc": 1, "fuel": 1, "gas": 1, "itc": 0},
+    "remix_request": {"mccc": 0.031, "fuel": 0.025, "gas": 0.876, "itc": 0},
+    "mindblown": {"mccc": 1.25, "fuel": 2.31, "gas": 3.1, "itc": 0},
+    "peek": {"mccc": 0.049, "fuel": 0.021, "gas": 0.043, "itc": 0}
+  },
+  
+  "track_interactions": {
+    "like": {
+      "creator": {"mccc": 0.00016, "fuel": 0.00620, "gas": 0.00220, "itc": 0},
+      "activist": {"mccc": 0.00023, "fuel": -0.00850, "gas": -0.00380, "itc": 0},
+      "chain": {"mccc": 0.0000466, "fuel": 0.0012, "gas": 0.0012, "itc": 0}
+    },
+    "boost": {
+      "creator": {"mccc": 0.00016, "fuel": 0.00120, "gas": 0.00220, "itc": 0},
+      "activist": {"mccc": 0.00023, "fuel": -0.00350, "gas": -0.00380, "itc": 0},
+      "chain": {"mccc": 0.000046, "fuel": 0.0012, "gas": 0.0012, "itc": 0}
+    },
+    "follow": {
+      "creator": {"mccc": 0.025, "fuel": 0.00120, "gas": -0.00280, "itc": 0},
+      "activist": {"mccc": -0.025, "fuel": -0.00350, "gas": 0.00120, "itc": 0},
+      "chain": {"mccc": 0.000466, "fuel": 0.0012, "gas": 0.0012, "itc": 0}
+    },
+    "download": {
+      "creator": {"mccc": 0.231, "fuel": 0, "gas": 0, "itc": 0},
+      "activist": {"mccc": -0.231, "fuel": 0, "gas": 0, "itc": 0},
+      "chain": {"mccc": 0, "fuel": 0, "gas": 0, "itc": 0}
+    },
+    "comment": {
+      "creator": {"mccc": 0.00023, "fuel": 0, "gas": 0, "itc": 0},
+      "activist": {"mccc": -0.00023, "fuel": 0, "gas": 0, "itc": 0},
+      "chain": {"mccc": 0, "fuel": 0, "gas": 0, "itc": 0}
+    }
+  },
+  
+  "track_playtime": {
+    "creator": {"mccc": 0.00000000361, "fuel": 0.0000000045313, "gas": -0.0000000131, "itc": 0},
+    "activist": {"mccc": 0.0000003521316, "fuel": -0.0000007, "gas": 0.0000003, "itc": 0},
+    "chain": {"mccc": 0.00000000301, "fuel": 0.0000000274, "gas": 0.0000000381, "itc": 0}
+  },
+  
+  "sia_interactions": {
+    "love": {
+      "creator": {"mccc": 0.00000000361, "fuel": 0.0000000045313, "gas": -0.0000000131, "itc": 0},
+      "activist": {"mccc": 0.0000003521316, "fuel": -0.0000007, "gas": 0.0000003, "itc": 0},
+      "chain": {"mccc": 0.00000000301, "fuel": 0.0000000274, "gas": 0.0000000381, "itc": 0}
+    },
+    "boost": {
+      "creator": {"mccc": 0.00000000361, "fuel": 0.0000000045313, "gas": -0.0000000131, "itc": 0},
+      "activist": {"mccc": 0.0000003521316, "fuel": -0.0000007, "gas": 0.0000003, "itc": 0},
+      "chain": {"mccc": 0.00000000301, "fuel": 0.0000000274, "gas": 0.0000000381, "itc": 0}
+    },
+    "tip": {
+      "creator": {"mccc": 0.00000000361, "fuel": 0.0000000045313, "gas": -0.0000000131, "itc": 0},
+      "activist": {"mccc": 0.0000003521316, "fuel": -0.0000007, "gas": 0.0000003, "itc": 0},
+      "chain": {"mccc": 0.00000000301, "fuel": 0.0000000274, "gas": 0.0000000381, "itc": 0}
+    }
+  },
+  
+  "advertising": {
+    "base_rates": {"mccc": 0.0, "fuel": 0.0, "gas": 0.0, "itc": 0.0},
+    "burn_rate": 0.18
+  }
+}

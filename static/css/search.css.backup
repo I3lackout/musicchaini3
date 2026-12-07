@@ -1,0 +1,410 @@
+/* === General Layout === */
+
+/* === Titles & Header === */
+.SearchTitle {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-top: 40px;
+}
+
+.SearchResultsTitle {
+  text-align: center;
+  color: red;
+  margin-top: 20px;
+}
+
+/* === Search Bar === */
+#searchForm {
+  text-align: center;
+  margin: 20px auto 40px;
+}
+
+.SearchInput {
+  width: 65%;
+  padding: 12px 18px;
+  font-size: 1.1rem;
+  border: 1.5px solid #ff7b00;
+  border-radius: 10px;
+  background: #121212;
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 12px rgba(255, 120, 0, 0.25);
+}
+
+.SearchInput:focus {
+  border-color: #ffa500;
+  box-shadow: 0 0 20px #ff7b00;
+}
+
+/* === Portal (Quick Links) === */
+.PortalResultsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.PortalCard {
+  display: inline-block;
+  background: #1a1a1a;
+  border: 1.5px solid #ff7b00;
+  color: #ffae42;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.35);
+  transition: all 0.25s ease;
+}
+
+.PortalCard:hover {
+  background: linear-gradient(90deg, #ff7b00, #ff9c33);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px #ff9c33;
+}
+
+/* === Section Titles === */
+.SectionTitle {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #ff8c1a;
+  margin-top: 50px;
+  text-shadow: 0 0 10px #ff6600;
+}
+
+.SectionTitle--withMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.SectionTitle--withMeta.is-focused span:first-child {
+  color: #ffe99c;
+  text-shadow: 0 0 14px rgba(255, 200, 120, 0.7);
+}
+
+.ResultCount {
+  font-size: 0.9rem;
+  color: #ffdca3;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 128, 0, 0.14);
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.2);
+}
+
+/* === Tracks Section === */
+.SearchResultsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.SearchCard {
+  background: rgba(20, 20, 20, 0.95);
+  border: 1.5px solid #ff7b00;
+  border-radius: 15px;
+  width: 370px;
+  box-shadow: 0 0 15px rgba(255, 130, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.SearchCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(255, 160, 0, 0.6);
+}
+
+.SearchCardImage {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px 12px 0 0;
+}
+
+.SearchCardInfo {
+  padding: 12px 14px;
+  color: #f7f7f7;
+  text-align: left;
+}
+
+.SearchCardInfo .label {
+  color: #ff8c1a;
+  font-weight: bold;
+}
+
+.SearchCardInfo a {
+  color: #ff8c1a;
+  text-decoration: none;
+}
+.SearchCardInfo a:hover {
+  color: #ffa500;
+  text-decoration: underline;
+}
+
+.SearchStats {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #ff9c33;
+  margin-top: 8px;
+}
+
+/* === Users Section === */
+.UserResultsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.UserCard {
+  display: flex;
+  background: rgba(20, 20, 20, 0.95);
+  border: 1.5px solid #ff7b00;
+  border-radius: 15px;
+  padding: 10px;
+  width: 360px;
+  box-shadow: 0 0 15px rgba(255, 130, 0, 0.25);
+}
+
+.UserAvatar {
+  width: 80px;
+  height: 80px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  border: 2px solid #ff7b00;
+  margin-right: 15px;
+}
+
+.UserInfo {
+  color: #f3f3f3;
+}
+.UserLink {
+  color: #ff8c1a;
+  text-decoration: none;
+}
+.UserLink:hover {
+  text-decoration: underline;
+  color: #ffa500;
+}
+.UserBio {
+  font-size: 0.9rem;
+  color: #ddd;
+  margin: 5px 0;
+}
+.UserStats {
+  font-size: 0.85rem;
+  color: #ffb84d;
+}
+
+.MoreResults {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.MoreResultsLink {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 152, 0, 0.45);
+  background: rgba(255, 120, 0, 0.15);
+  color: #ffb347;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: all 0.25s ease;
+}
+
+.MoreResultsLink:hover {
+  background: linear-gradient(90deg, #ff8800, #ffb347);
+  color: #0b0b0b;
+  box-shadow: 0 0 22px rgba(255, 152, 0, 0.45);
+  transform: translateY(-1px);
+}
+
+/* === Ads Section === */
+.AdResultsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.AdCard {
+  background: rgba(20, 20, 20, 0.95);
+  border: 1.5px solid #ff7b00;
+  border-radius: 15px;
+  width: 360px;
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.25);
+}
+
+.AdImage {
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px 12px 0 0;
+}
+.AdInfo {
+  padding: 10px 14px;
+  color: #f8f8f8;
+}
+.AdTime {
+  color: #ff9c33;
+  font-size: 0.85rem;
+}
+
+/* === Empty State === */
+.no-results {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #ff9c33;
+  margin-top: 40px;
+  text-shadow: 0 0 8px #ff7b00;
+}
+
+
+/* ==========================================================
+   MusicChain Orange/Golden Theme Override
+   ========================================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #ff8c00;
+    --golden-orange: #ffa500;
+    --light-orange: #ffb347;
+    --focus-red: #ff0000;
+}
+
+/* ==========================================================
+   CRITICAL OVERRIDES (!important)
+   ========================================================== */
+
+/* Primary Elements - Orange/Golden */
+body {
+    background-color: #1a1a1a !important;
+    color: #ffa500 !important;
+}
+
+.header, .navbar, .nav-container {
+    background-color: #ff8c00 !important;
+}
+
+#Main-Nav, #Nav-1 {
+    background-color: #ff8c00 !important;
+    color: #fff !important;
+}
+
+.Nav-1, .Nav-2 {
+    background-color: #ffa500 !important;
+    color: #fff !important;
+}
+
+.button-primary, .btn-primary {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 2px solid #ff8c00 !important;
+}
+
+/* Focus Elements - Keep Red */
+a:link, a:visited, a:hover {
+    color: #ff0000 !important;
+}
+
+button:focus, input:focus, .focus-element {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffa500 !important;
+}
+
+/* Cards and Panels */
+.card, .panel, .well {
+    background-color: #404040 !important;
+    border: 1px solid #ff8c00 !important;
+}
+
+/* Upload Elements */
+.upload-area {
+    border: 2px dashed #ff8c00 !important;
+    background-color: #2d2d2d !important;
+}
+
+.upload-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a !important;
+    border-top: 3px solid #ff8c00 !important;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    background-color: #ff8c00 !important;
+}
+
+.mobile-menu a {
+    color: #ffa500 !important;
+}
+
+/* Status Indicators */
+.status-online { color: #ffa500 !important; }
+.status-success { color: #28a745 !important; }
+.status-error { color: #ff0000 !important; }
+
+/* Blockchain Elements */
+.block-new {
+    border-left: 5px solid #ffa500 !important;
+}
+
+.transaction-pending {
+    color: #ffb347 !important;
+}
+
+.transaction-confirmed {
+    color: #28a745 !important;
+}
+
+/* Player Controls */
+.play-button {
+    background-color: #ffa500 !important;
+    color: white !important;
+    border: 3px solid #ff8c00 !important;
+}
+
+/* Volume Slider */
+.volume-slider {
+    background: #ff8c00 !important;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    background: #ffa500 !important;
+}
+
+/* Utility Classes */
+.text-orange { color: #ffa500 !important; }
+.text-light-orange { color: #ffb347 !important; }
+.bg-orange { background-color: #ff8c00 !important; }
+.bg-light-orange { background-color: #ffb347 !important; }
+.border-orange { border-color: #ff8c00 !important; }
+.border-golden { border-color: #ffa500 !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-header {
+        background-color: #ff8c00 !important;
+    }
+}

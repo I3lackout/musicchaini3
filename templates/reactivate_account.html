@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block page_body_class %}page-settings mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114settings">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=20261114settings">
+{% endblock %}
+
+{% block content %}
+<section class="auth-panel" style="max-width: 480px; margin: 2rem auto; padding: 1.5rem;">
+  <h1>Reactivate your account</h1>
+  <p>Your account was temporarily disabled because it never entered the MusicChain economic system. Your data is preserved — sign in below to restore access.</p>
+  <form method="post" action="{{ url_for('auth.reactivate_account') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button type="submit">Reactivate account</button>
+  </form>
+  <p style="margin-top: 1rem;"><a href="{{ url_for('auth.login') }}">Back to login</a></p>
+</section>
+{% endblock %}

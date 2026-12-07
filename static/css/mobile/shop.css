@@ -1,0 +1,15 @@
+/**
+ * Mobile overrides for shop
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .shop-grid,
+body.mc-mobile-web .product-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body.mc-mobile-web .shop-item {
+  width: 100% !important;
+  max-width: 100% !important;
+}

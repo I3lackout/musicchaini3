@@ -1,0 +1,60 @@
+{# Shared horizontal feed category navigation used across all Feed pages #}
+{% set _feed_nav_active = feed_nav_active | default('', true) %}
+{% set _feed_items = [
+  ('feed', url_for('feed'), 'img/feed.png', 'Feed'),
+  ('spotlight', url_for('feed') ~ '#i3-spotlight', 'img/spotlight.png', 'Spotlight'),
+  ('feed_all', url_for('feed_all'), 'img/tracks.png', 'All Tracks'),
+  ('recommendation', url_for('recommendation'), 'img/recommendation.png', 'Recommendations'),
+  ('highest_valuable', url_for('highest_valuable_tracks'), 'img/highest_valuable.png', 'Most Valuable'),
+  ('top_tinteractions', url_for('top_tinteractions'), 'img/feed.png', 'Top TInteractions'),
+  ('most_wanted', url_for('most_wanted'), 'img/most_wanted.png', 'Most-Wanted'),
+  ('top_chainers', url_for('top_chainers'), 'img/top_chainers.png', 'Top-Chainers'),
+  ('following_hub', url_for('stalk_bp.following_hub'), 'img/followings_track.png', 'Following Hub'),
+  ('personalized', url_for('personalized'), 'img/personalized.png', 'Personalized'),
+] %}
+<nav id="SecondaryNavigation" class="mc-feed-secondary-nav" aria-label="Feed categories">
+  <div id="Feed-Buttons" class="mc-feed-nav-bar">
+    {% for key, raw_href, icon_path, label in _feed_items %}
+      {% set item_href = mc_mobile_url(raw_href) if mc_mobile_url is defined else raw_href %}
+      <a
+        href="{{ item_href }}"
+        data-feed-nav="{{ key }}"
+        class="feed-nav-icon{% if _feed_nav_active == key %} is-active{% endif %}"
+        title="{{ label }}"
+      >
+        <img
+          src="{{ url_for('static', filename=icon_path) }}"
+          class="Feed-Icon"
+          alt="{{ label }}"
+          width="24"
+          height="24"
+        />
+        <span class="feed-nav-label">{{ label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</nav>
+<script>
+(function () {
+  var bar = document.getElementById('Feed-Buttons');
+  if (!bar) return;
+  var active = bar.querySelector('.feed-nav-icon.is-active');
+  if (active && typeof active.scrollIntoView === 'function') {
+    try {
+      active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+    } catch (e) {}
+  }
+  bar.addEventListener('click', function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[data-feed-nav="spotlight"]') : null;
+    if (!link) return;
+    var target = document.getElementById('i3-spotlight');
+    if (!target) return;
+    ev.preventDefault();
+    bar.querySelectorAll('.feed-nav-icon.is-active').forEach(function (el) {
+      el.classList.remove('is-active');
+    });
+    link.classList.add('is-active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>

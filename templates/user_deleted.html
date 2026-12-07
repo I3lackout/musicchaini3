@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}user_deleted{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/user_deleted.css') }}">
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <h1 class="display-4 text-muted">Profile Unavailable</h1>
+                    </div>
+                    
+                    <h2 class="card-title mb-3"></h2>
+
+                    <img src="/static/img/user_deleted.png" alt="user-deleted" title="user-deleted" class="PNF"/>
+                    <p class="card-text text-muted mb-4">
+                        The user profile you're looking for has been deleted and is no longer available.
+                    
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-success">
+                                🏠 Visit Dashboard
+                            </a>
+                        </div>
+                    </p>
+                    <br>
+                    <p class="p-c-yellow">Your account or content was removed.</p>
+                    <hr class="my-4">
+                    
+                    <div class="text-muted small">
+                        <p>Looking for something else?</p>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <a href="{{ url_for('library') }}" class="text-decoration-none">📚 Library</a>
+                            <span class="text-muted">•</span>
+                            <a href="{{ url_for('tracks') }}" class="text-decoration-none">🎵 Tracks</a>
+                            <span class="text-muted">•</span>
+                            <a href="{{ url_for('creators') }}" class="text-decoration-none">🎭 Creators</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/user_deleted.js') }}"></script>
+
+{% endblock %}

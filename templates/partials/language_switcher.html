@@ -1,0 +1,15 @@
+{# Content language — cookie + session + account preference #}
+<div class="mc-lang-switcher{% if compact %} mc-lang-switcher-compact{% endif %}" id="mc-lang-switcher">
+  <label class="mc-lang-label" for="mc-lang-select" data-i18n="lang.label">{{ _('lang.label') }}</label>
+  <select
+    id="mc-lang-select"
+    class="mc-lang-select"
+    aria-label="{{ _('lang.label') }}"
+  >
+    {% for code, name in supported_languages.items() %}
+    <option value="{{ code }}" data-i18n="lang.{{ code }}"{% if (content_locale | default(site_locale | default('en'))) == code %} selected{% endif %}>
+      {{ _('lang.' ~ code) }}
+    </option>
+    {% endfor %}
+  </select>
+</div>

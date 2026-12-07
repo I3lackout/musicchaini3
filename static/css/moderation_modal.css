@@ -1,0 +1,305 @@
+/* Desktop Safety, Moderation, Report & Block Modal + Inline Triggers */
+
+.mc-report-trigger,
+.mc-comment-report-btn,
+.mc-chat-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 119, 119, 0.45);
+  background: rgba(255, 107, 107, 0.12);
+  color: #ff9c9c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mc-report-trigger:hover,
+.mc-comment-report-btn:hover,
+.mc-chat-report-btn:hover {
+  background: rgba(255, 107, 107, 0.25);
+  border-color: #ff7777;
+  color: #ffffff;
+}
+
+.mc-comment-report-btn,
+.mc-chat-report-btn {
+  padding: 2px 7px;
+  font-size: 11px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.mc-profile-safety-btn {
+  margin-left: 8px;
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mc-track-report-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.mc-track-report-row > .mc-report-trigger {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+dialog#mcModerationDialog.mc-mod-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  margin: auto !important;
+  width: min(580px, calc(100vw - 32px)) !important;
+  max-width: 94vw !important;
+  height: auto !important;
+  min-height: 340px !important;
+  max-height: min(88vh, 760px) !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  border: 1px solid #17495a !important;
+  border-radius: 16px !important;
+  padding: 0 !important;
+  background: #081c27 !important;
+  color: #effcff !important;
+  opacity: 1 !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(0, 255, 255, 0.12) !important;
+  z-index: 2147483640 !important;
+}
+
+dialog#mcModerationDialog.mc-mod-dialog::backdrop {
+  background: rgba(2, 10, 16, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.mc-mod-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.mc-mod-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mc-mod-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #00ffff;
+}
+
+.mc-mod-close-x {
+  background: transparent;
+  border: 1px solid #1b5365;
+  color: #9fc4cf;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mc-mod-close-x:hover {
+  border-color: #00ffff;
+  color: #ffffff;
+}
+
+.mc-mod-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #b9d5dd;
+  word-break: break-word;
+}
+
+.mc-mod-guardian-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(0, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.24);
+  color: #9beeff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mc-mod-categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  max-height: none;
+  overflow: visible;
+}
+
+@media (min-width: 540px) {
+  .mc-mod-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mc-mod-cat-btn:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.mc-mod-cat-btn {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid #1b5365;
+  background: #0c2531;
+  color: #d7f7ff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mc-mod-cat-btn:hover {
+  border-color: #36b5c7;
+}
+
+.mc-mod-cat-btn.is-selected {
+  border-color: #00ffff;
+  background: rgba(0, 255, 255, 0.15);
+  color: #00ffff;
+  font-weight: 700;
+}
+
+dialog#mcModerationDialog textarea.mc-mod-details,
+.mc-mod-details {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 76px !important;
+  margin-bottom: 0 !important;
+  resize: vertical !important;
+  background: #0c2531 !important;
+  border: 1px solid #1b5365 !important;
+  border-radius: 10px !important;
+  color: #effcff !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  font-family: inherit !important;
+}
+
+dialog#mcModerationDialog textarea.mc-mod-details::placeholder,
+.mc-mod-details::placeholder {
+  color: #7fa7b5 !important;
+  opacity: 1 !important;
+}
+
+dialog#mcModerationDialog textarea.mc-mod-details:focus,
+.mc-mod-details:focus {
+  outline: none !important;
+  border-color: #00ffff !important;
+}
+
+.mc-mod-status {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  min-height: 18px;
+}
+
+.mc-mod-status.is-success {
+  color: #46f07e;
+}
+
+.mc-mod-status.is-error {
+  color: #ff8080;
+}
+
+.mc-mod-status.is-info {
+  color: #9beeff;
+}
+
+.mc-mod-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mc-mod-submit-btn {
+  flex: 1 1 180px;
+  background: rgba(0, 255, 255, 0.18);
+  border: 1px solid #00ffff;
+  color: #effcff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mc-mod-submit-btn:hover:not(:disabled) {
+  background: rgba(0, 255, 255, 0.28);
+}
+
+.mc-mod-block-btn {
+  background: rgba(255, 107, 107, 0.18);
+  border: 1px solid #ff7777;
+  color: #ff9999;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mc-mod-block-btn:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.3);
+  color: #ffffff;
+}
+
+.mc-mod-submit-btn:disabled,
+.mc-mod-block-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mc-mod-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.mc-mod-safety-link {
+  color: #7eeeff;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.mc-mod-cancel-btn {
+  background: transparent;
+  border: none;
+  color: #9fc4cf;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 10px;
+}

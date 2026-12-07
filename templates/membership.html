@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}membership{% endblock %}
+{% block page_body_class %}page-membership mci3-premium{% endblock %}
+
+{% block additional_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261114">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/membership.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'membership/_core.html' %}
+{% include 'membership/_all_tiers.html' %}
+</div>
+{% endblock %}

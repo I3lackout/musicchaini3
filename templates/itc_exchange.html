@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}itc_exchange{% endblock %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/itc_exchange.css') }}">
+<section class="itc-exchange">
+  <h1><span data-i18n="itc_exchange.itc_exchange_desk">{{ _('itc_exchange.itc_exchange_desk') }}</span></h1>
+  <p class="lead">
+    1 ITC is forged from <strong>{{ valuations.mccc }}</strong> McCC,
+    <strong>{{ valuations.fuel }}</strong> FUEL, and <strong>{{ valuations.gas }}</strong> GAS.
+  </p>
+
+  <div class="conversion-preview">
+    <h2><span data-i18n="itc_exchange.minimum_lot_preview">{{ _('itc_exchange.minimum_lot_preview') }}</span></h2>
+    <p>
+      McCC lot: <strong>{{ min_lot }}</strong> McCC<br>
+      Burned McCC: <strong>{{ conversion_preview.burned_mccc }}</strong><br>
+      Net McCC staked: <strong>{{ conversion_preview.net_mccc }}</strong><br>
+      FUEL required: <strong>{{ conversion_preview.fuel }}</strong><br>
+      GAS required: <strong>{{ conversion_preview.gas }}</strong><br>
+      ITC minted: <strong>{{ conversion_preview.itc }}</strong>
+    </p>
+    <p class="hint">
+      Need a custom quote? Call <code>GET /exchange/mccc-to-itc/quote?amount=&lt;McCC&gt;</code>.
+    </p>
+  </div>
+
+  <div class="exchange-grid">
+    <div class="exchange-card">
+      <h2><span data-i18n="itc_exchange.convert_mccc_fuel_gas_itc">{{ _('itc_exchange.convert_mccc_fuel_gas_itc') }}</span></h2>
+      <p>
+        Enter the McCC you wish to forge. We'll burn {{ burn_rate_percent }}%,
+        consume the matching FUEL & GAS, and credit the resulting ITC instantly.
+      </p>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <input type="hidden" name="form_type" value="convert">
+        <label for="mc_amount"></label>
+        <input id="mc_amount" name="mc_amount" type="number" step="0.0001" min="{{ min_lot }}" required>
+        <button type="submit" class="btn btn-primary"><span data-i18n="itc_exchange.convert_resources_to_itc">{{ _('itc_exchange.convert_resources_to_itc') }}</span></button>
+      </form>
+      <p class="note"><span data-i18n="itc_exchange.note">{{ _('itc_exchange.note') }}</span></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

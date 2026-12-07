@@ -1,0 +1,4 @@
+{# Creator Identity — website proof meta tag (per-user challenge token) #}
+{% if identity_challenge_token %}
+<meta name="musicchain-proof" content="{{ identity_challenge_token }}">
+{% endif %}

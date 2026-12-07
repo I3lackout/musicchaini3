@@ -1,0 +1,169 @@
+<h1 class="membership">🌟 {{ title }} 🌟</h1>
+<br>
+<div class="membership-container" id="font-size-21px">
+
+    <p class="p-c-yellow">Your Current Membership Tier: 
+        <span class="badge {{ (display_tier or 'iron') | lower }}">
+            {{ display_tier or 'Iron' }} {{ TIER_ICONS.get(display_tier or 'Iron', '') }}
+        </span>
+    </p>
+
+    {% if current_user.is_authenticated %}
+      {% include 'partials/membership_xp_preview.html' %}
+    {% endif %}
+
+    <div class="tier-progress">
+      <h2><span data-i18n="_core.progress_overview">{{ _('_core.progress_overview') }}</span></h2>
+      <p><strong><span data-i18n="_core.total_interactions">{{ _('_core.total_interactions') }}</span></strong> <span class="p-c-green">{{ current_user.total_sent_interactions or 0 }}</span></p>
+      <p><strong>{{ get_unit_symbol_template('mccc') }} {{ get_unit_display_name_template('mccc') }} Delivered:</strong> <span class="p-c-green">{{ current_user.mccc_delivered or 0 }}</span> | Balance: <strong class="mccc-c">{{ format_unit_template(current_user.mccc_balance, 'mccc', show_symbol=False) }} {{ get_unit_symbol_template('mccc') }}</strong></p>
+      <p><strong>{{ get_unit_symbol_template('fuel') }} {{ get_unit_display_name_template('fuel') }} Delivered:</strong> <span class="p-c-green">{{ current_user.fuel_delivered or 0 }}</span> | Balance: <strong class="fuel-c">{{ format_unit_template(current_user.fuel_balance, 'fuel', show_symbol=False) }} {{ get_unit_symbol_template('fuel') }}</strong></p>
+      <p><strong>{{ get_unit_symbol_template('gas') }} {{ get_unit_display_name_template('gas') }} Delivered:</strong> <span class="p-c-green">{{ current_user.gas_delivered or 0 }}</span> | Balance: <strong class="gas-c">{{ format_unit_template(current_user.gas_balance, 'gas', show_symbol=False) }} {{ get_unit_symbol_template('gas') }}</strong></p>
+      <p><strong><span data-i18n="_core.money_delivered">{{ _('_core.money_delivered') }}</span></strong> <span class="p-c-green">{{ current_user.money_delivered or 0 }}</span> | Balance: <strong class="p-c-red">{{ current_user.money_balance or 0 }} € 💶</strong></p>
+      {% if vault_storage is defined and vault_storage %}
+      <p><strong>💾 Studio Vault Storage:</strong> <span class="p-c-blue">{{ vault_storage.total_gb }} GB</span> <span style="font-size: 0.8em; color: #94a3b8;">(Tier Base: {{ vault_storage.base_gb }} GB + Extra: {{ vault_storage.purchased_gb }} GB)</span></p>
+      {% endif %}
+    </div>
+
+    {% set combined_playtime = total_playtime_combined if total_playtime_combined is defined else (current_user._total_playtime_combined or 0) %}
+    {% if next_tier and next_playtime_goal %}
+      {% set progress = playtime_progress if playtime_progress is defined else ((combined_playtime / next_playtime_goal * 100) | round(1)) %}
+      <div class="playtime-progress">
+        <div class="progress-label">Progress to {{ next_tier }} (Playtime)</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: {{ progress if progress <= 100 else 100 }}%;"></div>
+        </div>
+        <p class="p-c-blue">⏳ {{ combined_playtime | format_time }} / {{ (next_playtime_goal // 3600) }} h ({{ progress }}%)</p>
+      </div>
+    {% endif %}
+
+    <p><strong><span data-i18n="_core.playtime_given">{{ _('_core.playtime_given') }}</span></strong> 
+      <span class="p-c-green">🎶 {{ (total_playtime_given if total_playtime_given is defined else current_user.total_playtime_given or 0) | format_time }}</span>
+    </p>
+    <p><strong><span data-i18n="_core.playtime_received">{{ _('_core.playtime_received') }}</span></strong> 
+      <span class="p-c-green">{{ (total_playtime_received if total_playtime_received is defined else current_user.total_playtime_received or 0) | format_time }}</span>
+    </p>
+    <p><strong><span data-i18n="_core.combined_playtime">{{ _('_core.combined_playtime') }}</span></strong> 
+      <span class="p-c-blue">{{ combined_playtime | format_time }}</span>
+    </p>
+  {% set fairplay = current_user.fairplay_ratio if current_user.fairplay_ratio is not none else 1.0 %}
+    <p><strong><span data-i18n="_core.fairplay_ratio">{{ _('_core.fairplay_ratio') }}</span></strong> 
+      {% if fairplay < 0.8 %}
+        <span class="p-c-red">{{ fairplay }}</span> 🔻 (Creator)
+      {% elif fairplay > 1.2 %}
+        <span class="p-c-yellow">{{ fairplay }}</span> ⚠️ (Fan)
+      {% else %}
+        <span class="p-c-green">{{ fairplay }}</span> ✅ (Contributor)
+      {% endif %}
+    </p>
+
+    <hr class="orange-c"><br>
+
+    <form action="{{ url_for('membership') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h2><span data-i18n="_core.deliver_resources_to_musicchain">{{ _('_core.deliver_resources_to_musicchain') }}</span></h2>
+        
+        <input type="hidden" name="action" value="deliver_resource">
+        
+        <label for="mccc" class="mccc-c"><span data-i18n="_core.mccc">{{ _('_core.mccc') }}</span></label>
+        <input type="number" id="mccc" name="mccc" min="0" placeholder="0">
+      
+        <label for="fuel" class="fuel-c"><span data-i18n="_core.fuel">{{ _('_core.fuel') }}</span></label>
+        <input type="number" id="fuel" name="fuel" min="0" placeholder="0">
+      
+        <label for="gas" class="gas-c"><span data-i18n="_core.gas">{{ _('_core.gas') }}</span></label>
+        <input type="number" id="gas" name="gas" min="0" placeholder="0">
+
+        <label for="money" class="p-c-red"><span data-i18n="_core.money">{{ _('_core.money') }}</span></label>
+        <input type="number" id="money" name="money" min="0" placeholder="0" class="p-c-red">
+        <br><br><br>
+        <button type="submit" class="membership-btn"><span data-i18n="_core.send">{{ _('_core.send') }}</span></button>
+      </form>
+      
+      <hr class="orange-c"><br>
+      
+      <form action="{{ url_for('membership') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="attempt_upgrade">
+        <button type="submit" class="membership-btn2"><span data-i18n="_core.try_to_upgrade_tier">{{ _('_core.try_to_upgrade_tier') }}</span></button>
+      </form>
+
+      {% if upgrade_check and upgrade_check.next_tier %}
+      <div class="upgrade-requirements">
+        <h3 class="p-c-orange">Upgrade to {{ upgrade_check.next_tier }} {{ TIER_ICONS.get(upgrade_check.next_tier, '') }}</h3>
+        {% if upgrade_check.eligible %}
+          <p class="p-c-green">✅ {{ upgrade_check.message }}</p>
+        {% else %}
+          <p class="p-c-yellow">⚠️ {{ upgrade_check.message }}</p>
+        {% endif %}
+        <p>Normal membership path: {{ 'Complete' if upgrade_check.normal_path_eligible else 'Pending' }}</p>
+        {% set xp = upgrade_check.xp_requirement %}
+        {% if xp and xp.target_xp %}
+          <p>Membership XP:
+            {% if xp.status in ('available', 'saved_tier_only') %}
+              {{ xp.total_xp | round(2) }} / {{ xp.target_xp }}
+              {% if xp.status == 'saved_tier_only' %}· activity with saved tier{% endif %}
+            {% else %}
+              Unavailable · target {{ xp.target_xp }}
+            {% endif %}
+            · {{ 'Complete' if xp.met else 'Pending' }}
+          </p>
+          {% if xp.listening_week_required %}
+            <p>Listening week: {{ 'Complete' if xp.listening_week_qualified else 'Pending' }}</p>
+          {% endif %}
+        {% endif %}
+        {% if upgrade_check.recommended_path %}
+        {% set rec = upgrade_check.recommended_path %}
+        <p class="upgrade-path-note p-c-white">
+          Your best path: <strong>Path {{ rec.index }}</strong>
+          (uploads reduce interaction targets).
+        </p>
+        {% else %}
+        <p class="upgrade-path-note p-c-white">Complete <strong><span data-i18n="_core.any_one">{{ _('_core.any_one') }}</span></strong> <span data-i18n="_core.of_the_paths_below">{{ _('_core.of_the_paths_below') }}</span></p>
+        {% endif %}
+        <div class="upgrade-paths-grid">
+        {% for path in upgrade_check.paths %}
+        <div class="upgrade-path {% if path.fully_eligible %}upgrade-path-ready{% elif upgrade_check.recommended_path and path.index == upgrade_check.recommended_path.index %}upgrade-path-recommended{% endif %}">
+          <h4 class="p-c-blue">Path {{ path.index }}{% if path.fully_eligible %} — ready{% elif upgrade_check.recommended_path and path.index == upgrade_check.recommended_path.index %} — recommended{% elif path.path_conditions_met and path.balances_met is sameas false %} — need resources{% endif %}</h4>
+          <ul class="requirement-list">
+            {% for req in path.conditions + path.balance_conditions %}
+            <li class="{% if req.met %}requirement-met{% else %}requirement-unmet{% endif %}">
+              {% if req.key == 'playtime' %}
+                <span class="req-label">{{ req.label }}:</span>
+                <span class="req-value">{{ req.current | format_time }} / {{ req.required | format_time }}</span>
+              {% elif req.key in ['uploads', 'interactions'] %}
+                <span class="req-label">{{ req.label }}:</span>
+                <span class="req-value">
+                  {{ req.current | int }} / {{ req.required | int }}
+                  {% if req.base_required is defined and req.base_required != req.required %}
+                    <span class="req-adjusted-note">(was {{ req.base_required | int }})</span>
+                  {% endif %}
+                  {% if not req.met and req.remaining is defined %}
+                    <span class="req-remaining">— {{ req.remaining | int }} more</span>
+                  {% endif %}
+                </span>
+              {% else %}
+                <span class="req-label">{{ req.label }}:</span>
+                <span class="req-value">{{ req.current }} / {{ req.required }}</span>
+              {% endif %}
+              {% if req.met %}<span class="req-status">✅</span>{% else %}<span class="req-status">❌</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      
+      <hr class="orange-c"><br>
+      
+    <div class="upload-info">
+      {% set upload_quota = upload_quota|default({}) %}
+      {% set upload_pass_cap = upload_quota.get('purchased_credits_cap', 0) %}
+      <p class="p-c-yellow">Membership: <strong>{{ display_tier or 'Iron' }} {{ TIER_ICONS.get(display_tier or 'Iron', '') }}</strong></p>
+      <p class="p-c-green">Uploads: <strong>{{ tracks|length }}</strong> / {{ upload_quota.get('total', UPLOAD_LIMITS.get((display_tier or 'iron').lower(), 5)) }}</p>
+      {% if upload_quota.get('purchased_credits') %}<p class="p-c-orange">Batch Upload Passes: +{{ upload_quota.get('purchased_credits') }}{% if upload_pass_cap %} / {{ upload_pass_cap }} max{% endif %} ({{ upload_quota.get('active_credits', 0) }} available)</p>{% endif %}
+      <p class="p-c-red">Remaining: <strong>{{ remaining_uploads if remaining_uploads is not none else 0 }}</strong></p>      
+    </div>
+
+    <hr class="orange-c">

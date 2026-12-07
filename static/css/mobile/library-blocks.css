@@ -1,0 +1,29 @@
+/**
+ * Mobile overrides for shared library PMC block sizing
+ */
+body.mc-mobile-web {
+  --mc-block-width: 100%;
+  --mc-player-bottom-audio: 108px;
+  --mc-player-bottom-video: 168px;
+  --mc-player-bottom-both: 220px;
+}
+
+body.mc-mobile-web .PMC-Body .mc-player-bottom {
+  min-height: var(--mc-active-player-bottom);
+  gap: 0.4rem;
+  padding-bottom: 0.35rem;
+}
+
+body.mc-mobile-web .PMC-Body.playback-video .video-container video {
+  min-height: 7.5rem;
+}
+
+body.mc-mobile-web .PMC-Body.playback-both .video-container video {
+  min-height: 6.5rem;
+}
+
+body.mc-mobile-web .PMC-Body .video-container,
+body.mc-mobile-web .PMC-Body .waveform-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}

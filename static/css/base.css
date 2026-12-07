@@ -1,0 +1,552 @@
+/* Global title case text transform */
+* {
+  text-transform: capitalize !important;
+}
+
+#kai-domino img {
+  position: relative;
+  left: 0.33px;
+  top: 0.33px;
+  padding: 6px;
+}
+
+#kai-domino img::before {
+  position: relative;
+  left: 0.33px;
+  top: 0.33px;
+  padding: 6px;
+}
+
+#kai-domino img::after {
+  position: relative;
+  left: 0.33px;
+  top: 0.33px;
+  padding: 6px;
+}
+
+/* Override for code, URLs, and elements that shouldn't be title-cased */
+code, pre, .track-duration, .stat-value, .current-time, .total-time, [data-track-id], [data-playlist-id], input, textarea, select, .kai-domino-toggle {
+  text-transform: none !important;
+}
+
+/* Hide mobile nav on desktop */
+@media (min-width: 768px) {
+  .mobile-nav { display: none; }
+  .footer-player { display: none; }
+}
+
+/* Mobile nav styling */
+.mobile-nav {
+  background-color: #000000;
+  color: white;
+  width: 100%;
+  left: 0;
+}
+
+/* Mobile header with logo + burger */
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+/* Burger button */
+.burger-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Mobile menu links (stacked) */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background-color: #000000;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid #000000;
+}
+
+.mobile-menu a:hover {
+  background-color: #ff0000;
+}
+
+.mobile-menu p {
+    color: red;
+}
+
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    width: 100%;
+  }
+
+  #unread_notif {
+    position: relative;
+    bottom: 16.25px;
+    right: -4px;
+    background-color: #ff0000;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #000;
+  }
+
+.unread_notif2 {
+  position: relative;
+  left: -19px;
+  top: -35px;
+  background-color: #ff0000;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+    align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  z-index: 1000;
+}
+
+#no_notif {
+  position: relative;
+  top: -1px;
+  right: 3px;
+  width: -1.3px;
+  height: -1px;
+  border-radius: 200px;
+  pointer-events: none;
+  display: inline-block;
+}
+
+      @media (max-width: 767px) {
+  .Backpage-Image {
+    width: 100%;
+    height: 100%;
+  }
+    h1, h2, h3, h4, h5, h6 {
+    font-size: 2.25rem !important;
+  }
+}
+
+/* === Notification Alert Glow === */
+.unread_notif2 {
+  position: relative;
+  left: -43.5px;
+  bottom: 28.5px;
+  background-color: #ff0000;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  z-index: 1000;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+  }
+}
+
+.unread_notif2.glow {
+  width: 13px !important;
+  height: 13px !important;
+  background-color: yellow !important;
+  animation: notifGlowCycle 2.8s ease-in-out infinite;
+  box-shadow: 0 0 9px 3px yellow;
+  border-radius: 50%;
+  border: 3.13px solid rgb(0, 0, 0);
+}
+
+@keyframes notifGlowCycle {
+  0%, 100% {
+    box-shadow: 0 0 9px 3px yellow;
+  }
+  50% {
+    box-shadow: 0 0 15px 5px yellow;
+  }
+}
+
+#more-scale {
+  position: relative;
+  left: -43.5px;
+}
+
+
+@keyframes borderPulse {
+  0% {
+    border-color: rgba(255, 255, 0, 0.3);
+    box-shadow:
+      0 0 2px rgba(255, 255, 0, 0.3),
+      inset 0 0 2px rgba(255, 255, 0, 0.1);
+  }
+
+  50% {
+    border-color: rgba(255, 255, 0, 0.9);
+    box-shadow:
+      0 0 8px rgba(255, 255, 0, 0.8),
+      inset 0 0 6px rgba(255, 255, 0, 0.4);
+  }
+
+  100% {
+    border-color: rgba(255, 255, 0, 0.3);
+    box-shadow:
+      0 0 2px rgba(255, 255, 0, 0.3),
+      inset 0 0 2px rgba(255, 255, 0, 0.1);
+  }
+}
+
+@keyframes passiveElectricPulse {
+  0% {
+    box-shadow:
+      0 0 3px rgba(255, 255, 0, 0.4),
+      0 0 6px rgba(255, 255, 0, 0.3),
+      0 0 9px rgba(255, 255, 0, 0.2),
+      inset 0 0 3px rgba(255, 255, 0, 0.1);
+    filter: brightness(0.8);
+  }
+
+  50% {
+    box-shadow:
+      0 0 18px rgba(255, 255, 0, 1),
+      0 0 36px rgba(255, 255, 0, 0.8),
+      0 0 54px rgba(255, 255, 0, 0.6),
+      inset 0 0 18px rgba(255, 255, 0, 0.4);
+    filter: brightness(1.2);
+  }
+
+  100% {
+    box-shadow:
+      0 0 3px rgba(255, 255, 0, 0.4),
+      0 0 6px rgba(255, 255, 0, 0.3),
+      0 0 9px rgba(255, 255, 0, 0.2),
+      inset 0 0 3px rgba(255, 255, 0, 0.1);
+    filter: brightness(0.8);
+  }
+}
+
+/* Make the scoreboard container positioned */
+.score-board {
+  position: relative !important;
+  border: 2px solid rgba(255, 255, 0, 0.3);
+  animation: borderPulse 3s ease-in-out infinite !important;
+}
+
+.scoreboard-passive-electric::before {
+  content: '';
+  animation: passiveElectricPulse 4.5s ease-in-out infinite !important;
+  border-radius: 10px !important;
+  width: 100%;
+  height: 100%;
+  box-shadow: 
+    0 0 20px rgba(255, 255, 0, 0.8),
+    0 0 40px rgba(255, 255, 0, 0.6),
+    0 0 60px rgba(255, 255, 0, 0.4),
+    inset 0 0 20px rgba(255, 255, 0, 0.2);
+  border: 2px solid rgba(255, 255, 0, 0.6);
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Also target the combined class structure */
+.score-board.scoreboard-passive-electric::before {
+  animation: passiveElectricPulse 4.5s ease-in-out infinite !important;
+  border-radius: 10px !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== KAI FIXED ASSISTANT ===== */
+.kai-fixed-assistant {
+  position: fixed;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50px;
+  padding: 12px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.3s ease;
+  animation: kai-pulse 2s infinite;
+}
+
+.kai-fixed-assistant:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
+}
+
+.kai-fixed-assistant.kai-hidden {
+  transform: translateX(-120%) translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kai-fixed-assistant a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.kai-fixed-assistant img {
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.kai-fixed-assistant:hover img {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.kai-assistant-label {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.kai-fixed-assistant:hover .kai-assistant-label {
+  opacity: 1;
+  max-width: 80px;
+}
+
+/* Hide button */
+.kai-hide-btn {
+  position: relative;
+  top: -2px;
+  right: -5px;
+  background: rgba(255, 107, 107, 0.9);
+  border: none;
+  color: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kai-fixed-assistant:hover .kai-hide-btn {
+  opacity: 1;
+}
+
+.kai-hide-btn:hover {
+  background: rgba(255, 107, 107, 1);
+  transform: scale(1.1);
+}
+
+@keyframes kai-pulse {
+  0% { box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37); }
+  50% { box-shadow: 0 8px 40px rgba(102, 126, 234, 0.5); }
+  100% { box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37); }
+}
+
+/* Mobile responsive for KAI Assistant */
+@media (max-width: 768px) {
+  .kai-fixed-assistant {
+    left: 10px;
+    padding: 8px;
+  }
+  
+  .kai-fixed-assistant img {
+    width: 45px !important;
+    height: 45px !important;
+  }
+  
+  .kai-assistant-label {
+    display: none;
+  }
+}
+
+/* ===== KAI ASSISTANT TOGGLE ===== */
+.kai-fixed-assistant.kai-hidden {
+  transform: translateX(-120%) translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kai-domino-toggle {
+  position: fixed;
+  left: 15px;
+  top: 55%;
+  transform: translateY(-50%);
+  z-index: 9998;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  border: 2px solid #333;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.kai-domino-toggle.kai-domino-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kai-domino-toggle:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  border-color: #667eea;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* Mobile responsive for domino */
+@media (max-width: 768px) {
+  .kai-domino-toggle {
+    left: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+  }
+}
+
+@keyframes big-hr {
+  0%   { background-position:   0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.big-hr {
+  border: none;
+  height: 7px;
+  border-radius: 6px;
+  position: relative;
+  left: -31px;
+
+  /* IMPORTANT: remove background-color so it doesn't override/fallback */
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #7a5cff,
+    #00c8ff,
+    #00ff85,
+    #ffffff,
+    #00c8ff,
+    #7a5cff,
+    #ffffff
+  );
+
+  background-size: 200% 100%;
+  animation: big-hr 13s linear infinite;
+  will-change: background-position;
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.45),
+    0 0 22px rgba(0,200,255,0.35);
+
+  margin: 14px 0;
+}
+
+
+.notifi3 {
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 0, 1) !important;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  right: -29px;
+  bottom: -18.5px;
+
+    /* fake border */
+  box-shadow: 0 0 0 2px black;
+}
+
+@keyframes notif-blink {
+  30%, 100% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.25;
+  }
+}
+
+
+@keyframes notif-glow {
+  0% {
+    box-shadow:
+      0 0 0 2px black,
+      0 0 4px rgba(255, 255, 0, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px black,
+      0 0 10px rgba(255, 255, 0, 0.9),
+      0 0 16px rgba(255, 255, 0, 0.5);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px black,
+      0 0 4px rgba(255, 255, 0, 0.6);
+  }
+}
+
+.notifi3 {
+  animation:
+    notif-blink 3.1s infinite ease-in-out,
+    notif-glow 3.1s infinite ease-in-out;
+}
+
+.Analytics2-Nav {
+  color: white !important;
+}

@@ -1,0 +1,140 @@
+{% extends "proof_explorer/layout.html" %}
+
+{% block pe_content %}
+<div class="pe-container" id="proof-explorer-root">
+  <header class="pe-hero">
+    <div class="pe-hero-badge">ECONOMIC VM · DETERMINISTIC CONSENSUS</div>
+    <h1>🔍 Economic VM Proof Explorer</h1>
+    <p class="pe-subtitle">Inspect sealed epochs, deterministic state transition proofs, account Merkle inclusion proofs, and Byzantine CFCM telemetry across the MusicChain-iThree ledger.</p>
+    <div class="pe-hero-actions">
+      <button type="button" class="pe-btn pe-btn-primary" id="btn-replay-audit">↻ Replay Audit</button>
+      <a href="{{ url_for('proof_explorer.cfcm_matrix') }}" class="pe-btn pe-btn-ghost">🛡️ Inspect CFCM Matrix</a>
+    </div>
+  </header>
+
+  <div id="audit-banner" class="pe-banner pe-banner-loading">
+    <span class="pe-status-dot" aria-hidden="true"></span>
+    <span class="pe-banner-text">Loading consensus audit status…</span>
+  </div>
+
+  <div class="pe-kpi-grid" id="pe-kpi-grid" aria-label="Proof Explorer Telemetry">
+    <div class="pe-kpi-card">
+      <span class="pe-kpi-label">Finalized Epochs</span>
+      <strong class="pe-kpi-value pe-mono" id="pe-kpi-epochs">—</strong>
+      <span class="pe-kpi-hint">Quorum-sealed roots</span>
+    </div>
+    <div class="pe-kpi-card">
+      <span class="pe-kpi-label">Transition Proofs</span>
+      <strong class="pe-kpi-value pe-mono" id="pe-kpi-proofs">—</strong>
+      <span class="pe-kpi-hint" id="pe-kpi-latest-edge">Latest edge: —</span>
+    </div>
+    <div class="pe-kpi-card">
+      <span class="pe-kpi-label">Active Validators</span>
+      <strong class="pe-kpi-value pe-mono" id="pe-kpi-validators">—</strong>
+      <span class="pe-kpi-hint" id="pe-kpi-qcs">Quorum certs: —</span>
+    </div>
+    <div class="pe-kpi-card">
+      <span class="pe-kpi-label">Latest Chain Root</span>
+      <strong class="pe-kpi-value pe-mono pe-kpi-hash" id="pe-kpi-chain-root">—</strong>
+      <span class="pe-kpi-hint" id="pe-kpi-checkpoints">Checkpoints: —</span>
+    </div>
+  </div>
+
+  <div class="pe-workbench-grid">
+    <section class="pe-panel pe-panel-cyan">
+      <div class="pe-panel-head">
+        <div>
+          <h2>⚡ Transition Proof &amp; Inclusion Lookup</h2>
+          <p class="pe-muted">Jump straight to any Economic VM transition edge or open a birth certificate / chunk inclusion proof.</p>
+        </div>
+      </div>
+
+      <form id="pe-transition-form" class="pe-form-row">
+        <label class="pe-sr-only" for="pe-transition-input">Edge sequence number</label>
+        <input type="number" min="1" step="1" id="pe-transition-input" class="pe-input pe-mono" placeholder="Transition edge sequence (e.g. 1)" required />
+        <button type="submit" class="pe-btn pe-btn-cyan">Inspect Edge →</button>
+      </form>
+
+      <form id="pe-inclusion-form" class="pe-form-row pe-form-row-spaced">
+        <label class="pe-sr-only" for="pe-inclusion-input">Birth certificate serial, interaction hash, or chunk proof ref</label>
+        <input type="text" id="pe-inclusion-input" class="pe-input pe-mono" placeholder="MC3-BC-000000284 or 64-char interaction hash…" />
+        <button type="submit" class="pe-btn pe-btn-ghost">Open Inclusion →</button>
+      </form>
+    </section>
+
+    <section class="pe-panel pe-panel-gold">
+      <div class="pe-panel-head">
+        <div>
+          <h2>🌳 Account Merkle Proof &amp; Verifier</h2>
+          <p class="pe-muted">Generate a live Merkle membership proof for an account leaf and verify it against the state root.</p>
+        </div>
+      </div>
+
+      <form id="pe-account-form" class="pe-form-row">
+        <label class="pe-sr-only" for="pe-account-input">Account ID</label>
+        <input type="text" id="pe-account-input" class="pe-input pe-mono" placeholder="Account ID (e.g. alice or account:1)" required />
+        <button type="submit" class="pe-btn pe-btn-gold" id="pe-btn-account-proof">Generate Proof</button>
+      </form>
+
+      <div id="pe-account-result" class="pe-account-result" hidden></div>
+    </section>
+  </div>
+
+  <section class="pe-panel">
+    <div class="pe-section-header">
+      <div>
+        <h2>🏛️ Finalized Epochs</h2>
+        <p class="pe-muted">Cryptographically sealed epochs with deterministic system roots and quorum verification.</p>
+      </div>
+      <span class="pe-pill pe-mono" id="epochs-count-pill">0 epochs</span>
+    </div>
+    <div class="pe-table-wrap" id="epochs-table-wrap">
+      <table class="pe-table" id="epochs-table">
+        <thead>
+          <tr>
+            <th>Epoch</th>
+            <th>System Root</th>
+            <th>Snapshot Root</th>
+            <th>Edge Seq</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="epochs-body">
+          <tr><td colspan="6" class="pe-muted">Loading finalized epochs…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pe-panel">
+    <div class="pe-section-header">
+      <div>
+        <h2>🔗 Recent State Transition Proofs</h2>
+        <p class="pe-muted">Latest persisted pre-state → post-state deterministic transitions ordered by edge sequence.</p>
+      </div>
+      <span class="pe-pill pe-mono" id="recent-proofs-count-pill">0 proofs</span>
+    </div>
+    <div class="pe-table-wrap" id="recent-proofs-wrap">
+      <table class="pe-table" id="recent-proofs-table">
+        <thead>
+          <tr>
+            <th>Edge #</th>
+            <th>Transition Hash</th>
+            <th>Pre-State</th>
+            <th>Post-State</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="recent-proofs-body">
+          <tr><td colspan="5" class="pe-muted">Loading recent transition proofs…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/proof_explorer/index.js') }}?v=20261115a" defer></script>
+{% endblock %}

@@ -1,0 +1,104 @@
+{# Mobile web app — More drawer (curated links, in-app search). #}
+  <button type="button" class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-label="{{ _chrome('drawer.close_menu') }}"></button>
+  <aside class="mobile-drawer-panel" id="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="{{ _chrome('nav.more') }}">
+    <div class="mobile-drawer-header">
+      <div class="mobile-user">
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('user', username=profile_username if profile_username else current_user.username, user_id=current_user.id) }}" class="mobile-user-link">
+            👋 {{ profile_username if profile_username else current_user.username }}
+          </a>
+        {% else %}
+          <div class="mobile-auth">
+            <a href="{{ url_for('signup') }}">{{ _chrome('nav.signup') }}</a>
+            <a href="{{ url_for('login') }}">{{ _chrome('nav.login') }}</a>
+          </div>
+        {% endif %}
+      </div>
+      <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="{{ _chrome('drawer.close_menu') }}">✕</button>
+    </div>
+
+    <div class="mobile-search mc-mobile-web-search" id="mc-mobile-web-search">
+      <label class="mc-mobile-web-search-label" for="mc-mobile-web-search-input">{{ _chrome('search.find') }}</label>
+      <div class="mc-mobile-web-search-row">
+        <input
+          type="search"
+          id="mc-mobile-web-search-input"
+          placeholder="{{ _chrome('search.placeholder') }}"
+          autocomplete="off"
+          aria-controls="mc-mobile-web-search-results"
+          aria-expanded="false"
+        />
+        <button type="button" id="mc-mobile-web-search-go" aria-label="{{ _chrome('search.go') }}">{{ _chrome('search.go') }}</button>
+      </div>
+      <ul class="mc-mobile-web-search-results" id="mc-mobile-web-search-results" hidden role="listbox"></ul>
+      <script type="application/json" id="mc-mobile-web-search-index">{{ mobile_web_search_index | tojson }}</script>
+    </div>
+
+    <nav class="mobile-drawer-section" aria-label="{{ _chrome('drawer.listen') }}">
+      <p class="mobile-drawer-heading">{{ _chrome('drawer.listen') }}</p>
+      <div class="mobile-drawer-links">
+        <a href="{{ url_for('stream') }}">🌊 {{ _chrome('nav.stream') }}</a>
+        <a href="{{ url_for('musicchain') }}">⛓️ {{ _chrome('nav.chain') }}</a>
+        <a href="{{ url_for('library') }}">📚 {{ _chrome('nav.library') }}</a>
+        <a href="{{ url_for('playlists') }}">📑 Playlists</a>
+      </div>
+    </nav>
+
+    <nav class="mobile-drawer-section" aria-label="{{ _chrome('drawer.explore') }}">
+      <p class="mobile-drawer-heading">{{ _chrome('drawer.explore') }}</p>
+      <div class="mobile-drawer-links">
+        <a href="{{ url_for('live_session') }}">🔴 {{ _chrome('nav.live') }}</a>
+        <a href="{{ url_for('advertising_discovery') }}">📢 {{ _chrome('nav.advertising') }}</a>
+        <a href="{{ url_for('feed') }}">📰 {{ _chrome('nav.feed') }}</a>
+        <a href="{{ url_for('feed') }}#i3-spotlight">✨ Spotlight</a>
+        <a href="{{ url_for('trading_market') }}">⚖️ {{ _chrome('nav.trading') }}</a>
+      </div>
+    </nav>
+
+    <nav class="mobile-drawer-section" aria-label="{{ _chrome('drawer.account') }}">
+      <p class="mobile-drawer-heading">{{ _chrome('drawer.account') }}</p>
+      <div class="mobile-drawer-links">
+        <a href="{{ url_for('dashboard') }}">📊 {{ _chrome('nav.dashboard') }}</a>
+        <a href="{{ url_for('membership') }}">🎫 {{ _chrome('nav.membership') }}</a>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('upload_profile_picture_page') }}">🖼️ {{ _chrome('drawer.profile_picture') }}</a>
+        <a href="{{ url_for('settings') }}">⚙️ {{ _chrome('nav.settings') }}</a>
+        {% endif %}
+        <a href="{{ url_for('cash') }}">💰 {{ _chrome('nav.cash') }}</a>
+        <a href="{{ url_for('economics_page') }}">🛒 {{ _chrome('nav.shop') }}</a>
+        {# Wallet temporarily disabled from Main-Nav #}
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('start', username=profile_username if profile_username else current_user.username) }}">📈 {{ _chrome('nav.analytics') }}</a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <nav class="mobile-drawer-section" aria-label="{{ _chrome('drawer.welcome') }}">
+      <p class="mobile-drawer-heading">{{ _chrome('drawer.welcome') }}</p>
+      <div class="mobile-drawer-links">
+        <a href="{{ url_for('frontpage') }}">🚀 {{ _chrome('drawer.frontpage') }}</a>
+        <a href="{{ url_for('welcome') }}">👋 {{ _chrome('drawer.welcome_link') }}</a>
+        <a href="{{ url_for('disclaimer') }}">⚠️ {{ _chrome('drawer.disclaimer') }}</a>
+      </div>
+    </nav>
+
+    <nav class="mobile-drawer-section" aria-label="{{ _chrome('drawer.tools') }}">
+      <p class="mobile-drawer-heading">{{ _chrome('drawer.tools') }}</p>
+      <div class="mobile-drawer-links">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('upload_track', username=user.username) }}">⬆️ {{ _chrome('nav.upload') }}</a>
+        {% endif %}
+        {# Discord temporarily disabled from Main-Nav #}
+      </div>
+    </nav>
+
+    <div class="mobile-drawer-section">
+      {% include 'partials/language_switcher.html' %}
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="mobile-actions">
+      <a href="{{ url_for('logout') }}">🚪 {{ _chrome('nav.logout') }}</a>
+    </div>
+    {% endif %}
+  </aside>

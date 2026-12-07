@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}analytics_dashboard{% endblock %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1><i class="fas fa-chart-line"></i><span data-i18n="analytics_dashboard.analytics_dashboard">{{ _('analytics_dashboard.analytics_dashboard') }}</span></h1>
+            <p class="text-muted"><span data-i18n="analytics_dashboard.text_muted">{{ _('analytics_dashboard.text_muted') }}</span></p>
+        </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="analytics_dashboard.total_users_label">{{ _('analytics_dashboard.total_users_label') }}</span></h5>
+                    <h2 id="total-users">—</h2>
+                    <small><span data-i18n="analytics_dashboard.loading">{{ _('analytics_dashboard.loading') }}</span></small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="analytics_dashboard.total_tracks_label">{{ _('analytics_dashboard.total_tracks_label') }}</span></h5>
+                    <h2 id="total-tracks">—</h2>
+                    <small><span data-i18n="analytics_dashboard.loading">{{ _('analytics_dashboard.loading') }}</span></small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="analytics_dashboard.total_interactions_label">{{ _('analytics_dashboard.total_interactions_label') }}</span></h5>
+                    <h2 id="total-interactions">—</h2>
+                    <small><span data-i18n="analytics_dashboard.loading">{{ _('analytics_dashboard.loading') }}</span></small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><span data-i18n="analytics_dashboard.new_users_30d_label">{{ _('analytics_dashboard.new_users_30d_label') }}</span></h5>
+                    <h2 id="new-users-30d">—</h2>
+                    <small><span data-i18n="analytics_dashboard.loading">{{ _('analytics_dashboard.loading') }}</span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Categories -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-bar"></i><span data-i18n="analytics_dashboard.core_analytics">{{ _('analytics_dashboard.core_analytics') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="{{ url_for('analytics.general_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-globe"></i> General Analytics
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.platform_overview">{{ _('analytics_dashboard.platform_overview') }}</span></small>
+                        </a>
+                        <a href="{{ url_for('analytics.uploaded_tracks_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-music"></i> Uploaded Tracks
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.track_statistics">{{ _('analytics_dashboard.track_statistics') }}</span></small>
+                        </a>
+                        <a href="{{ url_for('analytics.tias_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-hand-pointer"></i> TIAS
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.track_interactions">{{ _('analytics_dashboard.track_interactions') }}</span></small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-pie"></i><span data-i18n="analytics_dashboard.advanced_analytics">{{ _('analytics_dashboard.advanced_analytics') }}</span></h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="{{ url_for('analytics.pias_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-play"></i> PIAS
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.performance_interactions">{{ _('analytics_dashboard.performance_interactions') }}</span></small>
+                        </a>
+                        <a href="{{ url_for('analytics.sias_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-users"></i> SIAS
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.social_interactions">{{ _('analytics_dashboard.social_interactions') }}</span></small>
+                        </a>
+                        <a href="{{ url_for('analytics.aias_analytics') }}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-ad"></i> AIAS
+                            <small class="text-muted float-right"><span data-i18n="analytics_dashboard.advertising_interactions">{{ _('analytics_dashboard.advertising_interactions') }}</span></small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trends Chart -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5><i class="fas fa-chart-line"></i><span data-i18n="analytics_dashboard.platform_trends_30_days">{{ _('analytics_dashboard.platform_trends_30_days') }}</span></h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary" onclick="loadTrends(7)">7 Days</button>
+                        <button type="button" class="btn btn-outline-primary active" onclick="loadTrends(30)">30 Days</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="loadTrends(90)">90 Days</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="trendsChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script>
+// Load overview data
+async function loadOverviewData() {
+    try {
+        const response = await fetch('/analytics/api/overview');
+        const data = await response.json();
+        
+        if (data.error) {
+            console.error(data.error);
+            return;
+        }
+        
+        document.getElementById('total-users').textContent = data.users.toLocaleString();
+        document.getElementById('total-tracks').textContent = data.tracks.toLocaleString();
+        document.getElementById('total-interactions').textContent = data.interactions.toLocaleString();
+        document.getElementById('new-users-30d').textContent = '+' + data.new_users_30d.toLocaleString();
+    } catch (error) {
+        console.error('Error loading overview data:', error);
+    }
+}
+
+// Load trends data
+async function loadTrends(days = 30) {
+    try {
+        const response = await fetch(`/analytics/api/trends/${days}`);
+        const data = await response.json();
+        
+        if (data.error) {
+            console.error(data.error);
+            return;
+        }
+        
+        updateTrendsChart(data);
+        
+        // Update button states
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    } catch (error) {
+        console.error('Error loading trends data:', error);
+    }
+}
+
+// Update trends chart
+function updateTrendsChart(data) {
+    const ctx = document.getElementById('trendsChart').getContext('2d');
+    
+    // Destroy existing chart if it exists
+    if (window.trendsChart) {
+        window.trendsChart.destroy();
+    }
+    
+    window.trendsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.user_trends.map(item => item[0]),
+            datasets: [
+                {
+                    label: 'New Users',
+                    data: data.user_trends.map(item => item[1]),
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.1
+                },
+                {
+                    label: 'New Tracks',
+                    data: data.track_trends.map(item => item[1]),
+                    borderColor: 'rgb(54, 162, 235)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    tension: 0.1
+                },
+                {
+                    label: 'Interactions',
+                    data: data.interaction_trends.map(item => item[1]),
+                    borderColor: 'rgb(255, 99, 132)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    tension: 0.1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadOverviewData();
+    loadTrends(30);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div id="Profile-Navigation3">
+    <a href="{{ url_for('user_track_listenings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.listenings">{{ _('user.listenings') }}</a>
+    <a href="{{ url_for('user_track_likenings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.likenings">{{ _('user.likenings') }}</a>
+    <a href="{{ url_for('user_track_boostings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.boostings">{{ _('user.boostings') }}</a>
+    <a href="{{ url_for('user_track_followings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.track_followings">{{ _('user.track_followings') }}</a>
+    <a href="{{ url_for('user_track_downloadings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.downloadings">{{ _('user.downloadings') }}</a>
+    <a href="{{ url_for('user_track_commentings', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.commentings">{{ _('user.commentings') }}</a>
+    <a href="{{ url_for('track_resources_breakdown', username=user.username, track_id=track.id if track else 0) }}" class="Profile3-Link" id="Nav2-Space2" data-i18n="user.totals">{{ _('user.totals') }}</a>
+</div>

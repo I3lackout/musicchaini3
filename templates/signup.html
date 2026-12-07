@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <h2 id="headingSignUp">Signup</h2>
+
+    <form method="POST">
+        <input type="hidden" name="referral_code" value="{{ referral_code }}">
+        <input type="hidden" name="signup_role" value="{{ request.args.get('role', '') }}">
+        {{ form.hidden_tag() }} <!-- CSRF token automatically -->
+
+        <div id="username2">
+            {{ form.username.label }}<br>
+            {{ form.username(class="username2", size=32, placeholder="Username") }}
+            {% if form.username.errors %}
+                <span>{{ form.username.errors[0] }}</span>
+            {% endif %}
+        </div>
+
+        <div id="email2">
+            {{ form.email.label }}<br>
+            {{ form.email(size=32, placeholder="Email") }}
+            {% if form.email.errors %}
+                <span>{{ form.email.errors[0] }}</span>
+            {% endif %}
+        </div>
+
+        <div id="phone2">
+            <label for="phone_number">Phone Number (optional, with country code e.g., +1234567890)</label><br>
+            <input type="tel" id="phone_number" name="phone_number" size=32 placeholder="+1234567890" pattern="\+[0-9]{10,15}" title="Enter phone number with country code (e.g., +1234567890)">
+        </div>
+
+        <div id="password">
+            {{ form.password.label }}<br>
+            {{ form.password(size=32, placeholder="Password") }}
+            {% if form.password.errors %}
+                <span>{{ form.password.errors[0] }}</span>
+            {% endif %}
+        </div>
+
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</div>
+{% endblock %}

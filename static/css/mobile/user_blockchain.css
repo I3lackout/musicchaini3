@@ -1,0 +1,16 @@
+/**
+ * Mobile overrides for user_blockchain
+ * Scoped under body.mc-mobile-web — loaded after css/mobile.css
+ */
+
+
+body.mc-mobile-web .blockchain-container,
+body.mc-mobile-web .user-chain-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+}
+
+body.mc-mobile-web .chain-timeline {
+  padding-left: 12px;
+}

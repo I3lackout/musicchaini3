@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}seed_node{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seed_node.css') }}?v=20261028a">
+
+<section class="seed-node-page">
+  <header class="seed-header">
+    <h1>Discovery referrals</h1>
+    <p class="seed-tagline">Both sides are paid when the person you invited makes their first successful discovery, within 30 days of signup. Signing up alone does not pay.</p>
+  </header>
+
+  {% if referrals.error %}
+  <p class="seed-muted">{{ referrals.error }}</p>
+  {% endif %}
+
+  <div class="seed-grid">
+    <article class="seed-card seed-card-invite">
+      <h2>Your invite</h2>
+      {% if referrals.invite_code %}
+      <p class="seed-code">{{ referrals.invite_code }}</p>
+      {% endif %}
+      {% if share_url %}
+      <a class="seed-link" href="{{ share_url }}">{{ share_url }}</a>
+      {% endif %}
+      <ul class="seed-stats">
+        <li><strong>{{ referrals.qualified_count or 0 }}</strong> qualified</li>
+        <li><strong>{{ referrals.waiting_count or 0 }}</strong> waiting on a first discovery</li>
+      </ul>
+      <p class="seed-muted">
+        You receive {{ referrals.grant_inviter.mccc if referrals.grant_inviter is defined else "0.05" }} McCC
+        and {{ referrals.grant_inviter.fuel if referrals.grant_inviter is defined else "0.02" }} Fuel.
+        They receive {{ referrals.grant_invitee.mccc if referrals.grant_invitee is defined else "0.03" }} McCC
+        and {{ referrals.grant_invitee.fuel if referrals.grant_invitee is defined else "0.01" }} Fuel.
+      </p>
+      <p><a class="seed-link" href="{{ url_for('seed_node.seed_a_node_page') }}">Seed a Node</a></p>
+    </article>
+
+    <article class="seed-card">
+      <h2>Your own first discovery</h2>
+      {% if referrals.own_qualified %}
+      <p>Paid {{ referrals.own_awarded_at }}.</p>
+      <ul class="seed-reward-list">
+        {% if referrals.own_mccc %}<li><strong>{{ referrals.own_mccc }}</strong> McCC</li>{% endif %}
+        {% if referrals.own_fuel %}<li><strong>{{ referrals.own_fuel }}</strong> Fuel</li>{% endif %}
+      </ul>
+      {% else %}
+      <p class="seed-muted">If someone invited you, this grant appears after your first successful discovery inside the 30-day window.</p>
+      {% endif %}
+    </article>
+
+    <article class="seed-card seed-card-wide">
+      <h2>People you invited</h2>
+      {% if referrals.sent %}
+      <ul class="seed-reward-list">
+        {% for row in referrals.sent %}
+        <li>
+          <strong>{{ row.invitee_name }}</strong>
+          <span class="seed-muted">· {{ row.state }}</span>
+          {% if row.qualified %}
+          · qualified
+          {% if row.mccc %} · {{ row.mccc }} McCC{% endif %}
+          {% if row.fuel %} · {{ row.fuel }} Fuel{% endif %}
+          {% if row.awarded_at %}<span class="seed-muted"> · {{ row.awarded_at }}</span>{% endif %}
+          {% else %}
+          · waiting for their first discovery
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="seed-muted">No invites yet. Share your link. The grant waits until they discover an artist.</p>
+      {% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

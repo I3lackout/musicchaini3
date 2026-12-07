@@ -1,0 +1,107 @@
+{% extends "base3.html" %}
+{% block title %}Ascension Bridge | iX3{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+  {% set pool = resource_pool or {} %}
+  {% set user_chunks = user_chunks or {} %}
+  {% set user_chunk_act = user_chunks.activist or {'current_total':0,'buffer':0,'chunks_completed':0,'target':0,'percent':0} %}
+  {% set user_chunk_artist = user_chunks.artist or {'current_total':0,'buffer':0,'chunks_completed':0,'target':0,'percent':0} %}
+  {% set user_chunk_chain = user_chunks.musicchain or {'current_total':0,'buffer':0,'chunks_completed':0,'target':0,'percent':0} %}
+  {% set mb = main_block_progress or {'available':0,'required':13,'percent':0,'remaining':13} %}
+  {% set qualifies_activist = (user_chunk_act.percent or 0)|float >= 100 %}
+  {% set qualifies_artist = (user_chunk_artist.percent or 0)|float >= 100 %}
+  {% set qualifies_chain = (user_chunk_chain.percent or 0)|float >= 100 %}
+  {% set ready_for_ascend = qualifies_activist and qualifies_artist and qualifies_chain %}
+
+  <input type="hidden" id="ix3-current-user-id" value="{{ current_user_id }}">
+
+  <section class="ix3-section ix3-section-card">
+    <div class="section-header">
+      <div>
+        <h2><span data-i18n="ix3_ascend.ascension_bridge">{{ _('ix3_ascend.ascension_bridge') }}</span></h2>
+        <p><span data-i18n="ix3_ascend.stage_off_chain_reserves_and_push_them_into_the_on_chain">{{ _('ix3_ascend.stage_off_chain_reserves_and_push_them_into_the_on_chain') }}</span></p>
+        <small class="section-tagline"><span data-i18n="ix3_ascend.condition_100_completion_on_activist_creator_and_musicch">{{ _('ix3_ascend.condition_100_completion_on_activist_creator_and_musicch') }}</span></small>
+      </div>
+      <div class="section-stats">
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_ascend.main_blocks_ready">{{ _('ix3_ascend.main_blocks_ready') }}</span></span>
+          <span class="value">{{ mb.available }}/{{ mb.required }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_ascend.queue_progress">{{ _('ix3_ascend.queue_progress') }}</span></span>
+          <span class="value">{{ mb.percent or 0 }}%</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_ascend.pool_mccc">{{ _('ix3_ascend.pool_mccc') }}</span></span>
+          <span class="value">{{ pool.McCC or "0" }}</span>
+        </div>
+        <div class="stat">
+          <span class="label"><span data-i18n="ix3_ascend.ready">{{ _('ix3_ascend.ready') }}</span></span>
+          <span class="value">{{ "YES" if ready_for_ascend else "NOT YET" }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ix3-card-grid">
+    <div class="ix3-card">
+      <h3><span data-i18n="ix3_ascend.activist_chunk">{{ _('ix3_ascend.activist_chunk') }}</span></h3>
+      <p>Filled: {{ user_chunk_act.current_total }} / {{ user_chunk_act.target }}</p>
+      <p>Progress: {{ user_chunk_act.percent }}% • Buffer {{ user_chunk_act.buffer }}</p>
+      <p>Status: {{ "✅ Ready" if qualifies_activist else "⏳ Keep stacking" }}</p>
+    </div>
+    <div class="ix3-card">
+      <h3><span data-i18n="ix3_ascend.creator_chunk">{{ _('ix3_ascend.creator_chunk') }}</span></h3>
+      <p>Filled: {{ user_chunk_artist.current_total }} / {{ user_chunk_artist.target }}</p>
+      <p>Progress: {{ user_chunk_artist.percent }}% • Buffer {{ user_chunk_artist.buffer }}</p>
+      <p>Status: {{ "✅ Ready" if qualifies_artist else "⏳ Keep stacking" }}</p>
+    </div>
+    <div class="ix3-card">
+      <h3><span data-i18n="ix3_ascend.musicchain_passive">{{ _('ix3_ascend.musicchain_passive') }}</span></h3>
+      <p>Filled: {{ user_chunk_chain.current_total }} / {{ user_chunk_chain.target }}</p>
+      <p>Progress: {{ user_chunk_chain.percent }}% • Buffer {{ user_chunk_chain.buffer }}</p>
+      <p>Status: {{ "✅ Ready" if qualifies_chain else "⏳ Keep stacking" }}</p>
+    </div>
+    <div class="ix3-card">
+      <h3><span data-i18n="ix3_ascend.high_society_perks">{{ _('ix3_ascend.high_society_perks') }}</span></h3>
+      <p><span data-i18n="ix3_ascend.collab_ready_slots_for_artists_hitting_full_alignment">{{ _('ix3_ascend.collab_ready_slots_for_artists_hitting_full_alignment') }}</span></p>
+      <p><span data-i18n="ix3_ascend.early_access_to_sample_packs_industry_drops">{{ _('ix3_ascend.early_access_to_sample_packs_industry_drops') }}</span></p>
+      <p><span data-i18n="ix3_ascend.direct_tunnel_to_on_chain_distribution_once_eligible">{{ _('ix3_ascend.direct_tunnel_to_on_chain_distribution_once_eligible') }}</span></p>
+    </div>
+  </div>
+
+  <section class="ix3-section ix3-section-card">
+    <div class="section-header">
+      <div>
+        <h2><span data-i18n="ix3_ascend.submit_ascension_lot">{{ _('ix3_ascend.submit_ascension_lot') }}</span></h2>
+        <p><span data-i18n="ix3_ascend.select_the_resource_payload_you_want_to_beam_into_the_ma">{{ _('ix3_ascend.select_the_resource_payload_you_want_to_beam_into_the_ma') }}</span></p>
+      </div>
+    </div>
+    <form class="ix3-panel ix3-ascend-form">
+      <label><span data-i18n="ix3_ascend.resource">{{ _('ix3_ascend.resource') }}</span></label>
+      <select name="resource" disabled>
+        <option><span data-i18n="ix3_ascend.mccc">{{ _('ix3_ascend.mccc') }}</span></option>
+        <option><span data-i18n="ix3_ascend.fuel">{{ _('ix3_ascend.fuel') }}</span></option>
+        <option><span data-i18n="ix3_ascend.gas">{{ _('ix3_ascend.gas') }}</span></option>
+        <option><span data-i18n="ix3_ascend.itc">{{ _('ix3_ascend.itc') }}</span></option>
+      </select>
+      <label><span data-i18n="ix3_ascend.amount">{{ _('ix3_ascend.amount') }}</span></label>
+      <input type="number" step="0.001" name="amount" placeholder="0.00" disabled>
+      <label><span data-i18n="ix3_ascend.destination_main_block">{{ _('ix3_ascend.destination_main_block') }}</span></label>
+      <input type="text" name="target" placeholder="Auto-matched" disabled>
+      <p class="ix3-console-help"><span data-i18n="ix3_ascend.ix3_console_help">{{ _('ix3_ascend.ix3_console_help') }}</span></p>
+      
+    </form>
+  </section>
+
+  <section class="ix3-section ix3-section-card">
+    <h3><span data-i18n="ix3_ascend.how_to_unlock_ascension">{{ _('ix3_ascend.how_to_unlock_ascension') }}</span></h3>
+    <ul class="ix3-ascend-checklist">
+      <li><span data-i18n="ix3_ascend.activist_stream_listens_likes_lives_must_cap_its_curren">{{ _('ix3_ascend.activist_stream_listens_likes_lives_must_cap_its_curren') }}</span></li>
+      <li><span data-i18n="ix3_ascend.creator_passive_creator_earnings_needs_100_completion">{{ _('ix3_ascend.creator_passive_creator_earnings_needs_100_completion') }}</span></li>
+      <li><span data-i18n="ix3_ascend.musicchain_passive_cushion_must_refill_to_spec">{{ _('ix3_ascend.musicchain_passive_cushion_must_refill_to_spec') }}</span></li>
+      <li>🧾 Keep the daily queue under load – main blocks available: {{ mb.available }}.</li>
+      <li><span data-i18n="ix3_ascend.more_perks_unlock_after_the_first_successful_transfer_e">{{ _('ix3_ascend.more_perks_unlock_after_the_first_successful_transfer_e') }}</span></li>
+    </ul>
+  </section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{# Track Soul panel — raw `soul` + optional `soul_present` (presentation layer) #}
+{% if soul %}
+{% set p = soul_present or {} %}
+{% set use_present = p and p.get('schema') == 'soul_present_v1' %}
+<div class="track-soul-panel soul-field-glow"
+     data-soul-glow="{{ p.field.glow if use_present and p.get('field') else 'neutral' }}"
+     style="--soul-glow-intensity: {{ p.field.intensity if use_present and p.get('field') else 0.4 }};">
+  <h3 style="color: #c9b3ff !important; font-weight: bolder !important;">
+    {{ p.title if use_present else '🔺 Track Soul (Triad Binding)' }}
+  </h3>
+  <ul>
+    <li class="p-c-white">
+      <code class="code-tb-3">Evolution: {{ p.evolution if use_present else soul.get('evolution', 'Seed') }}</code>
+    </li>
+    <li class="p-c-white">
+      {% if use_present and p.get('triad_density') %}
+      <code class="code-tb-3">Triad density: {{ p.triad_density }}</code>
+      {% else %}
+      <code class="code-tb-3">Triad density: {{ soul.get('triad_density_pct', 0) }}%</code>
+      <span class="soul-density-bar" aria-hidden="true">
+        {% set pct = soul.get('triad_density_pct', 0) | int %}
+        {% set filled = (pct * 10 // 100) %}
+        {% for i in range(10) %}{% if i < filled %}█{% else %}░{% endif %}{% endfor %}
+      </span>
+      {% endif %}
+    </li>
+    {% set fp = soul.get('tfps') or {} %}
+    {% set unified = soul.get('unified_labels') or {} %}
+    {% set metrics = soul.get('triad_metrics') or {} %}
+  <li class="p-c-white">
+      <code class="code-tb-3">Field: {{ p.label if use_present else (unified.get('field') or fp.get('field_state_label', '—')) }}</code>
+      {% if use_present and p.get('field') and p.field.get('badge') %}
+      <span class="soul-field-badge">{{ p.field.badge }}</span>
+      {% endif %}
+    </li>
+    <li class="p-c-white">
+      <code class="code-tb-3">Heat: {{ p.heat if use_present else (unified.get('heat') or fp.get('heat_badge', '—')) }}</code>
+    </li>
+    <li class="p-c-white">
+      <code class="code-tb-3">Stabilizer (bridge): {{ p.stabilizer if use_present else ("%.2f"|format(unified.get('stabilizer', metrics.get('avg_stabilizer', 0)) or 0)) }}</code>
+    </li>
+    {% set fragments = soul.get('fragments') or [] %}
+    {% if use_present and p.get('fragments') %}
+    <li class="p-c-green">
+      <code class="code-tb-3">Fragments: {{ p.fragments | join(' · ') }}</code>
+    </li>
+    {% elif fragments %}
+    <li class="p-c-green">
+      <code class="code-tb-3">Fragments:
+        {% for frag in fragments %}
+          ✓ {{ frag.replace('_', ' ')|title }}{% if not loop.last %} · {% endif %}
+        {% endfor %}
+      </code>
+    </li>
+    {% endif %}
+    {% set genome = soul.get('genome') or {} %}
+    {% if use_present and p.get('genome') %}
+    <li class="p-c-white">
+      <code class="code-tb-3">Genome —
+        {% for k, v in p.genome.items() %}
+          {{ k }} {{ v }}{% if not loop.last %} · {% endif %}
+        {% endfor %}
+      </code>
+    </li>
+    {% elif genome %}
+    <li class="p-c-white">
+      <code class="code-tb-3">Genome — love {{ genome.get('love', 0) }} · energy {{ genome.get('energy', 0) }} · community {{ genome.get('community', 0) }} · flow {{ genome.get('flow', 0) }} · hype {{ genome.get('hype', 0) }}</code>
+    </li>
+    {% endif %}
+    {% if use_present and p.get('metrics_line') %}
+    <li class="p-c-white"><code class="code-tb-3">{{ p.metrics_line }}</code></li>
+    {% elif metrics %}
+    <li class="p-c-white">
+      <code class="code-tb-3">Triads {{ metrics.get('triad_count', 0) }} · listeners {{ metrics.get('unique_listeners', 0) }}</code>
+    </li>
+    {% endif %}
+    {% set recent = (soul.get('recent_triads') or [])[:1] %}
+    {% if recent %}
+    {% set last = recent[0] %}
+    <li class="p-c-orange">
+      <code class="code-tb-3">Last triad — 🎧 activist · 🎨 {{ last.get('creator', 'creator') }} · 🌉 stabilizer {{ "%.0f"|format((last.get('stabilizer', 0) or 0) * 100) }}%</code>
+    </li>
+    {% endif %}
+  </ul>
+  {% if energy_proof is defined and energy_proof %}
+  {% include 'partials/mc_energy_field.html' ignore missing %}
+  {% endif %}
+  <p class="p-c-white soul-panel-note">
+    <a href="/api/track/{{ soul.get('track_id') }}/state">state</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/identity">identity</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/view">view</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/soul/present">present</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/soul/bundle">bundle</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/energy/proof">energy</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/analytics">analytics</a> ·
+    <a href="/api/track/{{ soul.get('track_id') }}/charts">charts</a>
+  </p>
+</div>
+{% endif %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}view{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<h1><span data-i18n="view.motorx_server_diagnostics_console">{{ _('view.motorx_server_diagnostics_console') }}</span></h1>
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<!-- MotorX Controls -->
+<section>
+  <h2><span data-i18n="view.motorx_messages">{{ _('view.motorx_messages') }}</span></h2>
+  <div>
+    <label><span data-i18n="view.filter_by_level">{{ _('view.filter_by_level') }}</span></label>
+    <select id="level-filter">
+      <option value=""><span data-i18n="view.all">{{ _('view.all') }}</span></option>
+      <option value="green"><span data-i18n="view.green">{{ _('view.green') }}</span></option>
+      <option value="yellow"><span data-i18n="view.yellow">{{ _('view.yellow') }}</span></option>
+      <option value="orange"><span data-i18n="view.orange">{{ _('view.orange') }}</span></option>
+      <option value="red"><span data-i18n="view.red">{{ _('view.red') }}</span></option>
+    </select>
+
+    <label><span data-i18n="view.filter_by_anchor">{{ _('view.filter_by_anchor') }}</span></label>
+    <input type="text" id="anchor-filter" placeholder="e.g., playtime_route">
+
+    <button id="refresh-btn"><span data-i18n="view.refresh_messages">{{ _('view.refresh_messages') }}</span></button>
+    <button id="run-solver"><span data-i18n="view.run_motorx_solver">{{ _('view.run_motorx_solver') }}</span></button>
+  </div>
+
+  <ul id="messages-list"></ul>
+</section>
+
+<!-- Live Logs -->
+<section>
+  <h2><span data-i18n="view.unified_logs_server_motorx">{{ _('view.unified_logs_server_motorx') }}</span></h2>
+  <div id="all-logs" class="log-container"></div>
+
+  <h3><span data-i18n="view.server_only">{{ _('view.server_only') }}</span></h3>
+  <div id="server-logs" class="log-container"></div>
+
+  <h3><span data-i18n="view.motorx_only">{{ _('view.motorx_only') }}</span></h3>
+  <div id="motorx-logs" class="log-container"></div>
+</section>
+
+<!-- JS only for admins -->
+{% if current_user.is_admin %}
+<script src="{{ url_for('static', filename='js/motorx_diagnostics.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/motorx.css') }}">
+{% endif %}
+
+{% endblock %}

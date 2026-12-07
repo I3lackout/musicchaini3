@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebRTC Debug Test</title>
+    <meta name="user-id" content="test-user">
+    <meta name="csrf-token" content="test-token">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        #logs { background: #000; color: #0f0; padding: 10px; height: 400px; overflow-y: scroll; font-family: monospace; font-size: 12px; }
+        #remoteScreenShareContainer { background: #f8f9fa; padding: 10px; margin: 10px 0; border: 1px solid #dee2e6; border-radius: 5px; }
+        video { width: 100%; max-width: 400px; height: 300px; background: #000; border-radius: 5px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1><span data-i18n="webrtc_debug.webrtc_debug_test">{{ _('webrtc_debug.webrtc_debug_test') }}</span></h1>
+    
+    <div class="debug">
+        <h3><span data-i18n="webrtc_debug.connection_info">{{ _('webrtc_debug.connection_info') }}</span></h3>
+        <p><strong><span data-i18n="webrtc_debug.socket_status">{{ _('webrtc_debug.socket_status') }}</span></strong> <span id="socketStatus"><span data-i18n="webrtc_debug.disconnected">{{ _('webrtc_debug.disconnected') }}</span></span></p>
+        <p><strong><span data-i18n="webrtc_debug.user_id">{{ _('webrtc_debug.user_id') }}</span></strong> <span id="userId">test-user</span></p>
+        <p><strong><span data-i18n="webrtc_debug.session">{{ _('webrtc_debug.session') }}</span></strong> <span id="sessionId">31</span></p>
+        <p><strong><span data-i18n="webrtc_debug.webrtcscreenshare_class">{{ _('webrtc_debug.webrtcscreenshare_class') }}</span></strong> <span id="webrtcClass"><span data-i18n="webrtc_debug.not_loaded">{{ _('webrtc_debug.not_loaded') }}</span></span></p>
+    </div>
+
+    <div class="controls">
+        <button id="connectBtn" class="btn-primary"><span data-i18n="webrtc_debug.connect">{{ _('webrtc_debug.connect') }}</span></button>
+        <button id="shareBtn" class="btn-success" disabled><span data-i18n="webrtc_debug.share_screen">{{ _('webrtc_debug.share_screen') }}</span></button>
+        <button id="stopBtn" class="btn-danger" disabled><span data-i18n="webrtc_debug.stop">{{ _('webrtc_debug.stop') }}</span></button>
+        <button id="clearBtn" class="btn-primary"><span data-i18n="webrtc_debug.clear_logs">{{ _('webrtc_debug.clear_logs') }}</span></button>
+    </div>
+
+    <div class="debug">
+        <h3>Remote Screen Shares</h3>
+        <div id="remoteScreenShareContainer" style="display: none;">
+            <h4><span data-i18n="webrtc_debug.remote_screen_shares">{{ _('webrtc_debug.remote_screen_shares') }}</span></h4>
+            <div id="remoteScreenShareList">
+                <!-- Remote screen shares will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <div class="debug">
+        <h3><span data-i18n="webrtc_debug.event_logs">{{ _('webrtc_debug.event_logs') }}</span></h3>
+        <div id="logs"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/static/js/webrtc_screen_share.js"></script>
+    <script>
+        const socket = io('/live-session');
+        const logs = document.getElementById('logs');
+        let webrtcScreenShare = null;
+        let isSharing = false;
+
+        function log(message) {
+            const time = new Date().toLocaleTimeString();
+            logs.innerHTML += `[${time}] ${message}<br>`;
+            logs.scrollTop = logs.scrollHeight;
+            console.log(message);
+        }
+
+        function updateStatus(status) {
+            document.getElementById('socketStatus').textContent = status;
+        }
+
+        // Check if WebRTCScreenShare class is loaded
+        if (typeof WebRTCScreenShare !== 'undefined') {
+            document.getElementById('webrtcClass').textContent = '✅ Loaded';
+            log('✅ WebRTCScreenShare class loaded successfully');
+        } else {
+            document.getElementById('webrtcClass').textContent = '❌ Not loaded';
+            log('❌ WebRTCScreenShare class not loaded');
+        }
+
+        // Mock live session view for WebRTC class
+        const mockLiveSessionView = {
+            getCurrentUserId: () => 'test-user',
+            sessionId: '31',
+            socket: socket,
+            showNotification: (message, type) => {
+                log(`🔔 Notification: ${message} (${type})`);
+            }
+        };
+
+        // Initialize WebRTC Screen Share
+        if (typeof WebRTCScreenShare !== 'undefined') {
+            webrtcScreenShare = new WebRTCScreenShare(mockLiveSessionView);
+            log('🎥 WebRTC Screen Share initialized');
+        }
+
+        // Socket events
+        socket.on('connect', () => {
+            log('✅ Connected to server');
+            updateStatus('Connected');
+            document.getElementById('connectBtn').disabled = true;
+            document.getElementById('shareBtn').disabled = false;
+            
+            // Join session
+            socket.emit('join-session', {
+                session_id: '31',
+                user_id: 'test-user'
+            }, (response) => {
+                log(`📝 Join response: ${JSON.stringify(response)}`);
+            });
+        });
+
+        socket.on('disconnect', () => {
+            log('❌ Disconnected');
+            updateStatus('Disconnected');
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('shareBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = true;
+        });
+
+        // WebRTC events
+        socket.on('webrtc-screen-share-started', (data) => {
+            log(`📺 Screen share started: ${JSON.stringify(data)}`);
+            if (webrtcScreenShare) {
+                webrtcScreenShare.handleScreenShareStarted(data);
+            }
+        });
+
+        socket.on('webrtc-screen-share-stopped', (data) => {
+            log(`📺 Screen share stopped: ${JSON.stringify(data)}`);
+            if (webrtcScreenShare) {
+                webrtcScreenShare.handleScreenShareStopped(data);
+            }
+        });
+
+        socket.on('webrtc-offer', (data) => {
+            log(`📨 Received WebRTC offer: ${JSON.stringify(data)}`);
+            if (webrtcScreenShare) {
+                webrtcScreenShare.handleOffer(data);
+            }
+        });
+
+        socket.on('webrtc-answer', (data) => {
+            log(`📨 Received WebRTC answer: ${JSON.stringify(data)}`);
+            if (webrtcScreenShare) {
+                webrtcScreenShare.handleAnswer(data);
+            }
+        });
+
+        socket.on('webrtc-ice-candidate', (data) => {
+            log(`🧊 Received ICE candidate: ${JSON.stringify(data)}`);
+            if (webrtcScreenShare) {
+                webrtcScreenShare.handleIceCandidate(data);
+            }
+        });
+
+        // Button handlers
+        document.getElementById('connectBtn').onclick = () => {
+            log('🔌 Attempting to connect...');
+        };
+
+        document.getElementById('shareBtn').onclick = async () => {
+            try {
+                log('🖥️ Starting screen share...');
+                if (webrtcScreenShare) {
+                    webrtcScreenShare.toggleScreenShare();
+                } else {
+                    log('❌ WebRTC Screen Share not available');
+                }
+                
+            } catch (error) {
+                log(`❌ Error starting screen share: ${error.message}`);
+            }
+        };
+
+        document.getElementById('stopBtn').onclick = () => {
+            if (webrtcScreenShare && isSharing) {
+                webrtcScreenShare.toggleScreenShare();
+                isSharing = false;
+                document.getElementById('shareBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+                log('✅ Screen share stopped');
+            }
+        };
+
+        document.getElementById('clearBtn').onclick = () => {
+            logs.innerHTML = '';
+            log('📋 Logs cleared');
+        };
+
+        // Initial log
+        log('🚀 WebRTC Debug tool initialized');
+    </script>
+</body>
+</html>

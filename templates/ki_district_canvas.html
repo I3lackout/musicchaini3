@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block page_body_class %}mci3-premium page-ki-district page-ki-studio{% endblock %}
+{% block additional_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261124ki1">
+{% endblock %}
+{% block content %}
+{% include 'partials/insights_subnav.html' %}
+<br>
+<div class="container i3-studio">
+  <p><a href="{{ url_for('ki_district.district_home') }}">← KI District</a></p>
+  <div class="theater-banner">
+    <h2>🎨 I3 Canvas</h2>
+    <p>Cover, brand plate, and 9:16 story art painted from the track title, mood, BPM, and energy. The same inputs always paint the same frame. Upload applies a release cover when you did not bring your own.</p>
+  </div>
+
+  {% if tracks %}
+    <div class="i3-track-list">
+      {% for t in tracks %}
+        <article class="module-card i3-track-card">
+          <div>
+            <h4>{{ t.title or 'Untitled' }}</h4>
+            <p>{{ t.artistname or 'Unknown' }} · {{ t.mood_tag or 'mood pending' }}{% if t.energy is not none %} · {{ t.energy }}% energy{% endif %}</p>
+          </div>
+          <div class="i3-actions">
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="paintCanvas({{ t.id }}, 'release', false, this)">Release cover</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="paintCanvas({{ t.id }}, 'brand', false, this)">Brand plate</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="paintCanvas({{ t.id }}, 'story', false, this)">Story 9:16</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="paintCanvas({{ t.id }}, 'release', true, this)">Use as track cover</button>
+            <button type="button" class="btn btn-sm btn-outline-warning" onclick="runTrackCoach({{ t.id }}, 'canvas-coach-{{ t.id }}', this)">🧠 AI Coach</button>
+          </div>
+          <div class="i3-result" id="canvas-result-{{ t.id }}"></div>
+          <div class="mci3-coach-box" id="canvas-coach-{{ t.id }}" hidden></div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No tracks on this account yet. A cover is painted automatically the next time you upload audio without artwork.</p>
+  {% endif %}
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ki_district.css') }}?v=20261109i3">
+<script>
+function paintCanvas(trackId, style, apply, button) {
+  const box = document.getElementById('canvas-result-' + trackId);
+  const csrf = document.querySelector('input[name="csrf_token"]')?.value
+    || document.querySelector('meta[name="csrf-token"]')?.content
+    || '';
+  button.disabled = true;
+  box.textContent = 'Painting ' + style + '…';
+  fetch('/ki-musicchain-district/api/generate-canvas/' + trackId, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+    body: JSON.stringify({style: style, apply: apply})
+  }).then(r => r.json()).then(data => {
+    button.disabled = false;
+    if (!data || !data.success) {
+      box.textContent = data && data.error ? data.error : 'Canvas failed.';
+      return;
+    }
+    const safeUrl = (typeof data.canvas_url === 'string' && (/^https?:\/\/|^\//i.test(data.canvas_url))) ? data.canvas_url : '';
+    box.textContent = '';
+    if (safeUrl) {
+      const img = document.createElement('img');
+      img.alt = 'I3 Canvas ' + String(style || '');
+      img.src = safeUrl + '?t=' + Date.now();
+      box.appendChild(img);
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = safeUrl;
+      a.setAttribute('download', '');
+      a.textContent = 'Download artwork';
+      p.appendChild(a);
+      if (data.applied) {
+        p.appendChild(document.createTextNode(' Saved onto the track as ' + String(data.applied) + '.'));
+      }
+      box.appendChild(p);
+    }
+  }).catch(err => {
+    button.disabled = false;
+    box.textContent = 'Request failed.';
+    console.error(err);
+  });
+}
+
+function runTrackCoach(trackId, boxId, button) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  box.hidden = false;
+  box.textContent = 'Running KAI Track Coach...';
+  if (button) button.disabled = true;
+  fetch('/ki-musicchain-district/api/track-coach/' + String(trackId), { credentials: 'same-origin' })
+    .then(r => r.json())
+    .then(data => {
+      if (button) button.disabled = false;
+      box.textContent = '';
+      if (!data || !data.ok) {
+        box.textContent = (data && data.error) ? String(data.error) : 'Track Coach unavailable.';
+        return;
+      }
+      const header = document.createElement('div');
+      header.className = 'mci3-coach-head';
+      const score = document.createElement('strong');
+      score.textContent = 'Readiness: ' + String(data.readiness_score) + '/100 (' + String(data.readiness_tier) + ')';
+      header.appendChild(score);
+      box.appendChild(header);
+      if (Array.isArray(data.checks)) {
+        const ul = document.createElement('ul');
+        ul.className = 'mci3-coach-list';
+        data.checks.forEach(c => {
+          const li = document.createElement('li');
+          li.textContent = (c.ok ? '✅ ' : '⚠️ ') + String(c.label || '');
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      if (Array.isArray(data.actions) && data.actions.length) {
+        const nextRow = document.createElement('div');
+        nextRow.className = 'mci3-coach-actions';
+        data.actions.slice(0, 2).forEach(act => {
+          if (act.href && /^(\/|https?:\/\/)/i.test(act.href)) {
+            const a = document.createElement('a');
+            a.className = 'mci3-kai-card-cta';
+            a.href = act.href;
+            a.textContent = String(act.title || 'Action') + ' →';
+            nextRow.appendChild(a);
+          }
+        });
+        box.appendChild(nextRow);
+      }
+    })
+    .catch(() => {
+      if (button) button.disabled = false;
+      box.textContent = 'Track Coach request failed.';
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!-- Live Session Scripts - Proper Loading Order -->
+<!-- Core Socket.IO Library -->
+<script src="/socket.io/socket.io.js"></script>
+
+<!-- Core Socket Management -->
+<script src="/static/js/live_socket.js"></script>
+
+<!-- Unified Manager -->
+<script src="/static/js/unified_live_session_manager.js"></script>
+
+<!-- WebRTC Components -->
+<script src="/static/js/viewer_webrtc.js"></script>
+<script src="/static/js/host_screen_share_manager.js"></script>
+<script src="/static/js/live_session_webrtc.js"></script>
+
+<!-- Main Live Session View -->
+<script src="/static/js/live_session_view.js"></script>
+
+<!-- Additional Components -->
+<script src="/static/js/live_session.js"></script>
+<script src="/static/js/live_session_viewer_db.js"></script>
+
+<!-- Initialization Script -->
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log('🎵 [INIT] Starting live session initialization');
+    
+    // Wait for all scripts to load
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // Get session info
+    const sessionId = document.querySelector('meta[name="session-id"]')?.content;
+    const userRole = document.querySelector('meta[name="user-role"]')?.content || 
+                     (document.querySelector('#endBroadcastBtn') ? 'host' : 'viewer');
+    
+    if (sessionId) {
+        console.log(`🎵 [INIT] Initializing session ${sessionId} as ${userRole}`);
+        
+        // Use unified manager if available
+        if (window.unifiedLiveSessionManager) {
+            const success = await window.unifiedLiveSessionManager.initialize(sessionId, userRole);
+            
+            if (success) {
+                console.log('✅ [INIT] Live session initialized successfully');
+            } else {
+                console.error('❌ [INIT] Failed to initialize live session');
+            }
+        } else {
+            console.warn('⚠️ [INIT] Unified manager not available, falling back to legacy initialization');
+            
+            // Fallback to legacy initialization
+            if (window.LiveSessionView) {
+                window.liveSessionView = new window.LiveSessionView();
+                await window.liveSessionView.initialize();
+            }
+        }
+    } else {
+        console.log('ℹ️ [INIT] No session ID found, skipping live session initialization');
+    }
+});
+</script>

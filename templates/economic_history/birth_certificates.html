@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}economic_history{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/economic_history.css') }}">
+
+<section class="eh-hub">
+  {% set chain_nav_active = 'economics' %}
+  {% include 'partials/chain_explorer_nav.html' %}
+  <header class="eh-header">
+    <h1>{{ title }}</h1>
+    <p class="eh-subtitle"><span data-i18n="birth_certificates.eh_subtitle">{{ _('birth_certificates.eh_subtitle') }}</span></p>
+    <nav class="eh-nav">
+      <a href="{{ url_for('economic_history.protocol_twin_page') }}" class="eh-nav-link"><span data-i18n="birth_certificates.protocol_digital_twin">{{ _('birth_certificates.protocol_digital_twin') }}</span></a>
+      <a href="{{ url_for('economic_history.birth_certificates_gallery') }}" class="eh-nav-link is-active"><span data-i18n="birth_certificates.birth_certificates">{{ _('birth_certificates.birth_certificates') }}</span></a>
+      <a href="{{ url_for('economic_history.settlements_gallery') }}" class="eh-nav-link"><span data-i18n="birth_certificates.31_day_settlements">{{ _('birth_certificates.31_day_settlements') }}</span></a>
+      <a href="{{ url_for('economic_history.inclusion_proof_explorer_page') }}" class="eh-nav-link"><span data-i18n="birth_certificates.proof_explorer">{{ _('birth_certificates.proof_explorer') }}</span></a>
+    </nav>
+  </header>
+
+  {% if not certificates %}
+  <div class="eh-empty">
+    <p><span data-i18n="birth_certificates.no_birth_certificates_yet_they_are_issued_automatically">{{ _('birth_certificates.no_birth_certificates_yet_they_are_issued_automatically') }}</span></p>
+    <p class="eh-muted">Run <code>python scripts/ensure_economic_history_tables.py --backfill-main-blocks</code> <span data-i18n="birth_certificates.to_issue_certificates_for_existing_main_blocks">{{ _('birth_certificates.to_issue_certificates_for_existing_main_blocks') }}</span></p>
+  </div>
+  {% else %}
+  <div class="bc-gallery">
+    {% for cert in certificates %}
+    <a href="{{ url_for('economic_history.birth_certificate_detail', certificate_id=cert.id) }}" class="bc-card">
+      <div class="bc-card-badge">{{ cert.certificate_serial or ('ITC #' ~ cert.certificate_number) }}</div>
+      <div class="bc-card-born">Born {{ cert.born_at[:10] if cert.born_at else '—' }}</div>
+      <div class="bc-card-main">Main Block #{{ cert.main_index }}</div>
+      <ul class="bc-card-lineage">
+        <li><span>{{ cert.lineage.i3_blocks or 13 }}</span><span data-i18n="birth_certificates.i3_blocks">{{ _('birth_certificates.i3_blocks') }}</span></li>
+        <li><span>{{ cert.lineage.subblocks or '—' }}</span><span data-i18n="birth_certificates.subblocks">{{ _('birth_certificates.subblocks') }}</span></li>
+        <li><span>{{ cert.lineage.chunks or '—' }}</span><span data-i18n="birth_certificates.chunks">{{ _('birth_certificates.chunks') }}</span></li>
+        <li><span>{{ cert.lineage.interactions or '—' }}</span><span data-i18n="birth_certificates.interactions">{{ _('birth_certificates.interactions') }}</span></li>
+      </ul>
+      <div class="bc-card-triad">
+        <span class="triad activist" title="Activist">🎧 {{ cert.triad.activist or 0 }}%</span>
+        <span class="triad creator" title="Creator">🎨 {{ cert.triad.creator or 0 }}%</span>
+        <span class="triad chain" title="MusicChain">⛓️ {{ cert.triad.musicchain or 0 }}%</span>
+      </div>
+      <div class="bc-card-resources">
+        <span>✨ {{ '%.2f'|format(cert.resources.itc_minted or 0) }} ITC</span>
+        <span>💎 {{ '%.4f'|format(cert.resources.mccc or 0) }} McCC</span>
+      </div>
+      <div class="bc-card-hash" title="{{ cert.snapshot_hash }}">{{ (cert.snapshot_hash or '')[:16] }}…</div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if pagination.total > pagination.per_page %}
+  <div class="eh-pagination">
+    {% if pagination.page > 1 %}
+    <a href="?page={{ pagination.page - 1 }}"><span data-i18n="birth_certificates.newer">{{ _('birth_certificates.newer') }}</span></a>
+    {% endif %}
+    <span>Page {{ pagination.page }} · {{ pagination.total }} certificates</span>
+    {% if pagination.page * pagination.per_page < pagination.total %}
+    <a href="?page={{ pagination.page + 1 }}"><span data-i18n="birth_certificates.older">{{ _('birth_certificates.older') }}</span></a>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

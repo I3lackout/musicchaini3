@@ -1,0 +1,11 @@
+<!-- Global media player scripts (mini player + visualizer + resource tracker) -->
+<script src="{{ url_for('static', filename='js/resource_tracker_new.js') }}?v=20261124boost1"></script>
+<script src="{{ url_for('static', filename='js/mc_audio_normalizer.js') }}?v=20261125loud1"></script>
+{% if not skip_viz_assets %}
+<script src="{{ url_for('static', filename='js/wavesurfer.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mc_visualizer.js') }}?v=20261124norm1"></script>
+<script src="{{ url_for('static', filename='js/mc_viz_overlay.js') }}?v=20261113vizfix"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/mc_playback_clock.js') }}?v=20261112librarynav2"></script>
+<script src="{{ url_for('static', filename='js/mc_media_session.js') }}?v=20261125display1"></script>
+<script src="{{ url_for('static', filename='js/mc_global_player.js') }}?v=20261125minifs"></script>

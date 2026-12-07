@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}feed{% endblock %}
+{% block page_body_class %}page-feed mci3-premium{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/musicchaini3_premium.css') }}?v=20261107blacktop">
+
+<nav id="SecondaryNavigation">
+    <div id="Feed-Buttons">
+        <a href="{{ url_for('feed') }}#i3-spotlight" class="feed-nav-icon" id="Spotlight-Icon">
+            <img src="{{ url_for('static', filename='img/spotlight.png') }}" class="Feed-Icon"
+                 alt="Spotlight" title="Spotlight" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('feed') }}" class="feed-nav-icon is-active" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/feed.png') }}" class="Feed-Icon"
+                 alt="Feed" title="Feed" width="30" height="28">
+        </a>
+        
+        <a href="{{ url_for('recommendation') }}" class="feed-nav-icon" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/recommendation.png') }}" class="Feed-Icon"
+                 alt="Recommendation" title="Recommendation" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('highest_valuable_tracks') }}" class="feed-nav-icon" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/highest_valuable.png') }}" class="Feed-Icon"
+                 alt="Highest-Valuable" title="Highest-Valuable" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('most_wanted') }}" class="feed-nav-icon" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/most_wanted.png') }}" class="Feed-Icon"
+                 alt="Most-Wanted" title="Most-Wanted" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('top_chainers') }}" class="feed-nav-icon" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/top_chainers.png') }}" class="Feed-Icon"
+                 alt="Top-Chainers" title="Top-Chainers" width="30" height="25">
+        </a>
+        <a href="{{ url_for('stalk_bp.following_hub') }}" class="feed-nav-icon" id="Feed-Icon">
+            <img src="{{ url_for('static', filename='img/followings_track.png') }}" class="Feed-Icon"
+                 alt="Following Hub" title="Following Hub" width="30" height="25">
+        </a>
+        <a href="{{ url_for('personalized') }}" class="feed-nav-icon" id="Feed-Icon" style="margin-left:auto;">
+            <img src="{{ url_for('static', filename='img/personalized.png') }}" class="Feed-Icon"
+                 alt="Personalized" title="Personalized" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1 id="Headline-Feed">🔥 {{ title | default('MusicChain - Feed (Top Tracks)', true) }} 🔥</h1>
+
+{% set feed_index_active = 'feed' %}
+{% set feed_index_lead_key = 'feed_index.lead' %}
+{% set feed_index_jump_anchor = 'feed-content-start' %}
+{% include 'partials/feed_index_summary.html' %}
+
+<span id="feed-content-start" class="mc-viewpoint-index-target" aria-hidden="true"></span>
+
+<div class="mci3-feed-container">
+{% include 'partials/track_spotlight.html' %}
+
+{% if playlists_feed %}
+  <section class="mci3-feed-section mci3-feed-playlists" style="margin-top: 24px; margin-bottom: 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <h2 class="section-title" style="margin: 0;">📑 Community Playlists — New 2 Discover</h2>
+      <a href="{{ url_for('playlists') }}" class="btn btn-sm" style="color: #00f0ff; border: 1px solid #00f0ff; border-radius: 20px; padding: 4px 12px; text-decoration: none; font-size: 0.85rem;">All Playlists ➔</a>
+    </div>
+
+    <div class="playlists-feed-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+      {% for pl in playlists_feed %}
+      <div class="mci3-playlist-feed-card" onclick="window.location.href='/playlists/{{ pl.id }}'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/playlists/{{ pl.id }}';}" style="background: rgba(10, 16, 26, 0.88); border: 1px solid rgba(0, 240, 255, 0.35); border-radius: 14px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; background: rgba(0, 240, 255, 0.15); color: #00f0ff; font-weight: 700;">🎵 {{ pl.track_count }} Tracks</span>
+            <span style="font-size: 0.75rem; color: rgba(255,255,255,0.6);" title="Views · Likes · Favourites">👁️ {{ pl.hit_count }} · ❤️ {{ pl.like_count }} · ⭐ {{ pl.favourite_count|default(0) }}</span>
+          </div>
+          <h3 style="margin: 6px 0 2px 0; font-size: 1.05rem; font-weight: 800; color: #fff;">
+            <a href="/playlists/{{ pl.id }}" style="color: #fff; text-decoration: none;" onclick="event.stopPropagation();">{{ pl.name }}</a>
+          </h3>
+          <p style="font-size: 0.78rem; color: #ffaa55; margin: 0 0 8px 0;">
+            by <a href="{{ url_for('user', username=pl.creator_name, user_id=pl.creator_id) }}" onclick="event.stopPropagation();" style="color: #ffaa55; text-decoration: none;"><strong>@{{ pl.creator_name }}</strong></a>
+          </p>
+          <p style="font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); line-height: 1.4; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+            {{ pl.description }}
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 8px;" onclick="event.stopPropagation();">
+          <button type="button" class="btn btn-sm btn-primary" onclick="event.stopPropagation(); playFeedPlaylist({{ pl.id }})" style="flex: 1; background: linear-gradient(135deg, #00f0ff, #0088cc); color: #000; border: none; font-weight: 700; border-radius: 8px; padding: 6px 10px; cursor: pointer;">
+            ▶️ Stream
+          </button>
+          <a href="/playlists/{{ pl.id }}" class="btn btn-sm" onclick="event.stopPropagation();" style="background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.5); color: #00f0ff; font-weight: 700; border-radius: 8px; padding: 6px 10px; text-decoration: none; display: inline-flex; align-items: center;">
+            👁️ Open
+          </a>
+          <button type="button" class="btn btn-sm btn-outline-warning" onclick="event.stopPropagation(); copyPlaylistShareLink('{{ pl.share_url }}', '{{ pl.name|replace("'", "\\'") }}')" style="background: rgba(255, 170, 0, 0.15); border: 1px solid rgba(255, 170, 0, 0.6); color: #ffaa00; border-radius: 8px; padding: 6px 10px; cursor: pointer;" title="Copy shareable link">
+            🔗
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<script>
+function playFeedPlaylist(playlistId) {
+  if (window.MCGlobalPlayer) {
+    window.MCGlobalPlayer.playPlaylist(playlistId);
+  } else {
+    window.location.href = `/playlists/${playlistId}`;
+  }
+}
+
+function copyPlaylistShareLink(sharePath, playlistName) {
+  const fullUrl = window.location.origin + sharePath;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullUrl).then(() => {
+      alert(`🔗 Share link for "${playlistName}" copied to clipboard!\n${fullUrl}`);
+    }).catch(() => {
+      prompt('Copy playlist link:', fullUrl);
+    });
+  } else {
+    prompt('Copy playlist link:', fullUrl);
+  }
+}
+</script>
+
+{% for category, tracks in feed_data.items() %}
+  <section class="mci3-feed-section" style="margin-top: 40px; margin-bottom: 24px;">
+    <h2 class="section-title">{{ category }}</h2>
+    <div class="tracks-row" style="margin-top: 18px;">
+      {% for track in tracks %}
+      <a href="{{ url_for('track', track_id=track['id'], track_title=track['encoded_title']|replace(' ', '+')) }}">
+        <div class="track-container" id="track-{{ track['id'] }}" data-track-id="{{ track['id'] }}">
+          <div class="mci3-card-inner">
+            <div class="mci3-card-top">
+              <span class="mci3-rank-badge{% if loop.index == 1 %} rank-1{% elif loop.index == 2 %} rank-2{% elif loop.index == 3 %} rank-3{% endif %}">
+                {% if loop.index == 1 %}👑 #1{% elif loop.index == 2 %}🥈 #2{% elif loop.index == 3 %}🥉 #3{% else %}#{{ loop.index }}{% endif %}
+              </span>
+              <div class="mci3-badge-group">
+                {% if track['genre'] %}<span class="mci3-genre-pill">🏷️ {{ track['genre'] }}</span>{% endif %}
+                {% if track['uploaded_at'] %}<span class="mci3-date-pill">📅 {{ track['uploaded_at'].strftime('%Y-%m-%d') if track['uploaded_at'].strftime is defined else track['uploaded_at'] }}</span>{% endif %}
+              </div>
+            </div>
+
+            <div class="mci3-card-main">
+              <div class="mci3-card-art-wrap">
+                <img src="{% if track['track_image_filename'] and track['track_image_filename'] != 'default_cover.jpg' and not track['track_image_filename'].startswith('img/') %}{{ url_for('static', filename='uploads/' ~ track['track_image_filename']) }}{% else %}{{ url_for('static', filename='img/default_cover.jpg') }}{% endif %}"
+                     class="mci3-card-art" alt="{{ track['title'] }}"
+                     onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/default_cover.jpg') }}';" loading="lazy">
+                <span class="mci3-art-play-hint">▶</span>
+              </div>
+              <div class="mci3-card-info">
+                <div class="mci3-card-title">{{ track['title'] or track['trackname'] }}</div>
+                <div class="mci3-card-artist">🎤 {{ track['artistname'] or 'Unknown Artist' }}</div>
+                <div class="mci3-card-uploader">👤 Uploader: <strong>@{{ track['username'] }}</strong></div>
+              </div>
+            </div>
+
+            <div class="mci3-telemetry">
+              {% if track['playtime'] %}<span class="mci3-metric-chip" title="Playtime">🎶 <strong>{{ track['playtime'] | format_time }}</strong></span>{% endif %}
+              <span class="mci3-metric-chip" title="Downloads">📥 <strong>{{ track['download_count'] }}</strong></span>
+              <span class="mci3-metric-chip" title="Followers">👀 <strong>{{ track['follow_count'] }}</strong></span>
+              <span class="mci3-metric-chip" title="Likes">💖 <strong>{{ track['like_count'] }}</strong></span>
+              <span class="mci3-metric-chip" title="Boosts">🔋 <strong>{{ track['boost_count'] }}</strong></span>
+              <span class="mci3-metric-chip" title="Comments">💬 <strong>{{ track['comment_count'] }}</strong></span>
+            </div>
+
+            <div class="mci3-value-banner">
+              <div class="mci3-value-mccc">💰💎 <span>{{ track['total_mccc'] }} McCC</span></div>
+            </div>
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <p class="tp-muted feed-empty" style="grid-column: 1 / -1; text-align: center; color: var(--mci3-text-muted); padding: 24px;">No tracks in this category yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
+
+<br><br><br>
+{% endblock %}

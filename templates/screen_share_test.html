@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Share Permission Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .btn { padding: 10px 20px; margin: 10px; border: none; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        #logs { background: #000; color: #0f0; padding: 10px; height: 400px; overflow-y: scroll; font-family: monospace; font-size: 12px; }
+        video { width: 100%; max-width: 400px; height: 300px; background: #000; border-radius: 5px; margin: 10px 0; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .status.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <h1><span data-i18n="screen_share_test.screen_sharing_permission_test">{{ _('screen_share_test.screen_sharing_permission_test') }}</span></h1>
+    
+    <div class="status info">
+        <strong><span data-i18n="screen_share_test.testing">{{ _('screen_share_test.testing') }}</span></strong> Content Security Policy & Permissions Policy for screen sharing
+    </div>
+    
+    <div id="permissionStatus" class="status">
+        <strong><span data-i18n="screen_share_test.permission_status">{{ _('screen_share_test.permission_status') }}</span></strong> <span id="permissionResult"><span data-i18n="screen_share_test.checking">{{ _('screen_share_test.checking') }}</span></span>
+    </div>
+    
+    <div class="controls">
+        <button id="testPermissionsBtn" class="btn btn-primary"><span data-i18n="screen_share_test.test_permissions">{{ _('screen_share_test.test_permissions') }}</span></button>
+        <button id="shareScreenBtn" class="btn btn-success"><span data-i18n="screen_share_test.start_screen_share">{{ _('screen_share_test.start_screen_share') }}</span></button>
+        <button id="stopScreenBtn" class="btn btn-danger" disabled><span data-i18n="screen_share_test.stop_screen_share">{{ _('screen_share_test.stop_screen_share') }}</span></button>
+    </div>
+    
+    <div id="videoContainer" style="display: none;">
+        <h3><span data-i18n="screen_share_test.screen_share_preview">{{ _('screen_share_test.screen_share_preview') }}</span></h3>
+        <video id="screenVideo" autoplay playsinline muted></video>
+    </div>
+    
+    <div id="logs">
+        <h3><span data-i18n="screen_share_test.debug_logs">{{ _('screen_share_test.debug_logs') }}</span></h3>
+        <div id="logContent"></div>
+    </div>
+
+    <script>
+        const logs = document.getElementById('logContent');
+        let screenStream = null;
+
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+            console.log(message);
+        }
+
+        function updatePermissionStatus(status, type = 'info') {
+            const statusDiv = document.getElementById('permissionStatus');
+            const resultSpan = document.getElementById('permissionResult');
+            
+            statusDiv.className = `status ${type}`;
+            resultSpan.textContent = status;
+        }
+
+        // Test if permissions are available
+        async function testPermissions() {
+            log('🔍 Testing screen capture permissions...');
+            
+            try {
+                // Check if getDisplayMedia is available
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                    throw new Error('getDisplayMedia not supported in this browser');
+                }
+                
+                log('✅ getDisplayMedia is available');
+                
+                // Check permissions policy
+                const permissions = await navigator.permissions.query({ name: 'display-capture' });
+                log(`📋 Display capture permission state: ${permissions.state}`);
+                
+                if (permissions.state === 'denied') {
+                    updatePermissionStatus('Denied - Check browser settings', 'error');
+                    log('❌ Permission denied by browser or policy');
+                } else if (permissions.state === 'granted') {
+                    updatePermissionStatus('Granted - Ready to share', 'success');
+                    log('✅ Permission granted');
+                } else {
+                    updatePermissionStatus('Prompt - Will ask on first use', 'info');
+                    log('⚠️ Permission will be requested on first use');
+                }
+                
+                // Check for any policy restrictions
+                const policy = document.querySelector('meta[http-equiv="Permissions-Policy"]');
+                if (policy) {
+                    log(`📄 Found Permissions-Policy meta: ${policy.content}`);
+                }
+                
+                const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+                if (csp) {
+                    log(`📄 Found CSP meta: ${csp.content}`);
+                }
+                
+            } catch (error) {
+                log(`❌ Error testing permissions: ${error.message}`);
+                updatePermissionStatus(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Start screen sharing
+        async function startScreenShare() {
+            log('🖥️ Starting screen share...');
+            
+            try {
+                screenStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: {
+                        frameRate: { ideal: 30, max: 60 },
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: true
+                });
+                
+                log('✅ Screen share started successfully');
+                updatePermissionStatus('Screen sharing active', 'success');
+                
+                // Show video preview
+                const video = document.getElementById('screenVideo');
+                video.srcObject = screenStream;
+                document.getElementById('videoContainer').style.display = 'block';
+                
+                // Update buttons
+                document.getElementById('shareScreenBtn').disabled = true;
+                document.getElementById('stopScreenBtn').disabled = false;
+                
+                // Listen for stream end
+                screenStream.getVideoTracks()[0].addEventListener('ended', () => {
+                    log('📺 Screen share ended by user');
+                    stopScreenShare();
+                });
+                
+            } catch (error) {
+                log(`❌ Error starting screen share: ${error.message}`);
+                updatePermissionStatus(`Error: ${error.message}`, 'error');
+                
+                if (error.name === 'NotAllowedError') {
+                    log('🚫 Permission denied by user - check browser settings');
+                } else if (error.name === 'NotSupportedError') {
+                    log('⚠️ Screen sharing not supported in this browser');
+                }
+            }
+        }
+
+        // Stop screen sharing
+        function stopScreenShare() {
+            if (screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+                screenStream = null;
+                log('🛑 Screen share stopped');
+            }
+            
+            // Hide video preview
+            document.getElementById('videoContainer').style.display = 'none';
+            const video = document.getElementById('screenVideo');
+            video.srcObject = null;
+            
+            // Update buttons
+            document.getElementById('shareScreenBtn').disabled = false;
+            document.getElementById('stopScreenBtn').disabled = true;
+            updatePermissionStatus('Screen sharing stopped', 'info');
+        }
+
+        // Event listeners
+        document.getElementById('testPermissionsBtn').addEventListener('click', testPermissions);
+        document.getElementById('shareScreenBtn').addEventListener('click', startScreenShare);
+        document.getElementById('stopScreenBtn').addEventListener('click', stopScreenShare);
+
+        // Auto-test permissions on page load
+        window.addEventListener('load', () => {
+            log('🚀 Screen share test page loaded');
+            log(`🌐 User Agent: ${navigator.userAgent}`);
+            log(`🔗 Current URL: ${window.location.href}`);
+            testPermissions();
+        });
+    </script>
+</body>
+</html>

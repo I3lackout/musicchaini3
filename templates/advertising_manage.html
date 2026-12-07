@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block mobile_page_css %}advertising_manage{% endblock %}
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_create.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/advertising_manage.css', v='20261114') }}">
+
+<nav id="SecondaryNavigation">
+    <div id="ProfileSettings-Buttons">
+        <a href="{{ url_for('advertising_discovery') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/adwords.png') }}" class="Adwords-Icon" alt="Adwords" title="Adwords" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising" title="Advertising" width="30" height="28">
+        </a>
+
+        <span class="Profile-Information-Icon disabled" title="Open an ad to view it">
+            <img src="{{ url_for('static', filename='img/advertising_active.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising Active" width="30" height="28">
+        </span>
+
+        <a href="{{ url_for('advertising_manage') }}" id="Profile-Information-Icon">
+            <img src="{{ url_for('static', filename='img/advertising_manage.png') }}" class="Profile-Information-Icon"
+                 alt="Advertising-Manage" title="Advertising-Manage" width="30" height="28">
+        </a>
+
+        <a href="{{ url_for('advertising_create') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_create.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Create" title="Advertising-Create" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_settings') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_settings.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Settings" title="Advertising-Settings" width="30" height="25">
+        </a>
+
+        <a href="{{ url_for('advertising_exchange') }}" id="Upload-ProfilePicture">
+            <img src="{{ url_for('static', filename='img/advertising_exchange.png') }}" class="Upload-ProfilePicture"
+                 alt="Advertising-Exchange" title="Advertising-Exchange" width="30" height="25">
+        </a>
+    </div>
+</nav>
+
+<h1>{{ title }}</h1>
+<br>
+
+<div class="container mt-4">
+  <h2><span data-i18n="advertising_manage.manage_your_campaigns">{{ _('advertising_manage.manage_your_campaigns') }}</span></h2>
+  {% if campaigns %}
+    <table class="table mt-3 font-size-23-px-mono">
+      <thead class="table-light">
+        <tr>
+          <th><span data-i18n="advertising_manage.title">{{ _('advertising_manage.title') }}</span></th>
+          <th><span data-i18n="advertising_manage.artwork">{{ _('advertising_manage.artwork') }}</span></th>
+          <th><span data-i18n="advertising_manage.category">{{ _('advertising_manage.category') }}</span></th>
+          <th><span data-i18n="advertising_manage.description">{{ _('advertising_manage.description') }}</span></th>
+          <th><span data-i18n="advertising_manage.reward_mode">{{ _('advertising_manage.reward_mode') }}</span></th>
+          <th><span data-i18n="advertising_manage.rewards_sec">{{ _('advertising_manage.rewards_sec') }}</span></th>
+          <th><span data-i18n="advertising_manage.budgets">{{ _('advertising_manage.budgets') }}</span></th>
+          <th><span data-i18n="advertising_manage.views">{{ _('advertising_manage.views') }}</span></th>
+          <th><span data-i18n="advertising_manage.seconds_watched">{{ _('advertising_manage.seconds_watched') }}</span></th>
+          <th><span data-i18n="advertising_manage.aia_points">{{ _('advertising_manage.aia_points') }}</span></th>
+          <th><span data-i18n="advertising_manage.active">{{ _('advertising_manage.active') }}</span></th>
+          <th><span data-i18n="advertising_manage.created">{{ _('advertising_manage.created') }}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in campaigns %}
+        {% set mode_key = c.reward_mode or 'mccc' %}
+        {% set mode_meta = reward_modes.get(mode_key) %}
+        <tr>
+          <td>
+            <a href="{{ url_for('advertising_active', campaign_id=c.id) }}" class="text-decoration-none gas-c font-size-23-px-mono">
+              {{ c.title }}
+            </a>
+          </td>
+          <td class="text-center align-middle">
+            {% if c.poster_image_url %}
+              <img src="{{ c.poster_image_url }}" alt="{{ c.title }} cover" class="img-fluid rounded ad-image">
+            {% elif c.audio_background_url %}
+              <div class="ad-bg-img"></div>
+            {% else %}
+              <span class="text-muted small p-c-white">—</span>
+            {% endif %}
+          </td>
+          <td class="small text-muted p-c-red font-size-23-px-mono">
+            {% if c.ad_genre or c.ad_subgenre %}
+              {{ c.ad_genre or '—' }}{% if c.ad_subgenre %} / {{ c.ad_subgenre }}{% endif %}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="small text-muted font-size-23-px-mono">{{ (c.description or '—') | replace('\n', ' ') }}</td>
+          <td class="font-size-23-px-mono">{{ (mode_meta.label if mode_meta else mode_key)|replace('_', ' ')|title }}</td>
+          <td>
+            <div class="mccc-c font-size-23-px-mono">McCC: {{ '%.6f'|format(c.reward_mccc or 0) }}</div>
+            <div class="fuel-c font-size-23-px-mono">FUEL: {{ '%.6f'|format(c.reward_fuel or 0) }}</div>
+            <div class="gas-c font-size-23-px-mono">GAS: {{ '%.6f'|format(c.reward_gas or 0) }}</div>
+          </td>
+          <td>
+            <div class="mccc-c font-size-23-px-mono">McCC: {{ '%.3f'|format(c.budget_mccc or 0) }}</div>
+            <div class="fuel-c font-size-23-px-mono">FUEL: {{ '%.3f'|format(c.budget_fuel or 0) }}</div>
+            <div class="gas-c font-size-23-px-mono">GAS: {{ '%.3f'|format(c.budget_gas or 0) }}</div>
+          </td>
+          <td class="p-c-green font-size-23-px-mono">{{ c.total_views }}/{{ c.max_views }}</td>
+          <td class="p-c-green font-size-23-px-mono">{{ '%.2f'|format(c.total_seconds_viewed or 0) }}</td>
+          <td class="font-size-23-px-mono">{{ '%.2f'|format(c.total_aia_points or 0) }}</td>
+          <td class="font-size-23-px-mono">{{ "✅" if is_campaign_active(c) else "❌" }}</td>
+          <td class="p-c-green font-size-23-px-mono">{{ c.created_at.strftime("%Y-%m-%d") }}</td>
+        </tr>
+        <!-- 👇 separator row -->
+        <tr class="separator-row">
+          <td colspan="12">
+            <hr class="itc-c">
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  {% else %}
+    <p class="text-muted font-size-23-px-mono"><span data-i18n="advertising_manage.no_campaigns_yet">{{ _('advertising_manage.no_campaigns_yet') }}</span> <a href="{{ url_for('advertising_create') }}"><span data-i18n="advertising_manage.create_first_campaign">{{ _('advertising_manage.create_first_campaign') }}</span></a></p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}boostings<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/trackboostings.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+
+<br>
+<form method="get" action="{{ url_for('boostings', username=user.username) }}" class="MusicChainSearch" id="boostingsSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="boostings.search">{{ _('boostings.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+</form>
+<br>
+{% if boosted_tracks %}
+<h3 class="mccc-c"><span data-i18n="boostings.total_rewards_across_these_boostings">{{ _('boostings.total_rewards_across_these_boostings') }}</span></h3>
+<ul id="b-wbt-c-boost" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activists⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="boostings.fuel">{{ _('boostings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activists🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="boostings.gas">{{ _('boostings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activists💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="boostings.mccc">{{ _('boostings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽You⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="boostings.fuel">{{ _('boostings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️You🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="boostings.gas">{{ _('boostings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎You💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="boostings.mccc">{{ _('boostings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="boostings.fuel">{{ _('boostings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="boostings.gas">{{ _('boostings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="boostings.mccc">{{ _('boostings.mccc') }}</span></span></li>
+</ul>
+<br>
+{% endif %}
+    {% if boosted_tracks %}
+    <div class="musicchain-table-scroll">
+    <table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+        <thead>
+            <tr>
+                <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="boostings.ix_id">{{ _('boostings.ix_id') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="boostings.track_id">{{ _('boostings.track_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="boostings.boost_id">{{ _('boostings.boost_id') }}</span></th>
+                <th class="td-c-fuel"><span data-i18n="boostings.activist">{{ _('boostings.activist') }}</span></th>
+                <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="boostings.activist_balance">{{ _('boostings.activist_balance') }}</span></th>
+                <th class="b-c-white"><span data-i18n="boostings.boost_count">{{ _('boostings.boost_count') }}</span></th>
+                <th class="b-c-white"><span data-i18n="boostings.boost_time">{{ _('boostings.boost_time') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="boostings.original_poster">{{ _('boostings.original_poster') }}</span></th>
+                <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="boostings.creator_balance">{{ _('boostings.creator_balance') }}</span></th>
+                <th class="td-c-gas"><span data-i18n="boostings.track_title">{{ _('boostings.track_title') }}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for boost in boosted_tracks %}
+            <tr class="ix-id-row searchable-row" data-genre="{{ boost.track_genre or '' }}" data-ts="{{ boost.boost_timestamp|timestamp_to_unix if boost.boost_timestamp else 0 }}"
+                data-listener-fuel="{{ boost.rewards.listener.fuel }}"
+                data-listener-gas="{{ boost.rewards.listener.gas }}"
+                data-listener-mccc="{{ boost.rewards.listener.mccc }}"
+                data-creator-fuel="{{ boost.rewards.creator.fuel }}"
+                data-creator-gas="{{ boost.rewards.creator.gas }}"
+                data-creator-mccc="{{ boost.rewards.creator.mccc }}"
+                data-musicchain-fuel="{{ boost.rewards.musicchain.fuel }}"
+                data-musicchain-gas="{{ boost.rewards.musicchain.gas }}"
+                data-musicchain-mccc="{{ boost.rewards.musicchain.mccc }}">
+                <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+                <td class="td-c-gas track-title"><span class="gas-c">{{ boost.track_id }}</span></td>
+                <td class="td-c-fuel"><span class="fuel-c">{{ loop.index }}</span></td>
+                <td class="td-c-fuel">
+                    <a href="{{ url_for('user', username=boost.booster_username, user_id=user.id) }}" class="fuel-c underlined">
+                        {{ boost.booster_username }}
+                    </a>{{ render_user_badges(boost.booster_username) }}
+                </td>
+                <td class="b-c-cyan breakdown-element listener-breakdown">
+                    <span class="fuel-c">⛽{{ '%.10f' | format(boost.rewards.listener.fuel) }} FUEL</span><br>
+                    <span class="gas-c">🛢️{{ '%.10f' | format(boost.rewards.listener.gas) }} GAS</span><br>
+                    <span class="mccc-c">💎+{{ '%.10f' | format(boost.rewards.listener.mccc) }} McCC</span>
+                </td>
+                <td class="b-c-green"><span class="p-c-green underlined">🔋 {{ boost.listener_boost_count }} / {{ boost.boost_count }} 🔋</span></td>
+                <td class="b-c-green">
+                    <span class="p-c-green underlined">
+                        {% if boost.boost_timestamp %}
+                        📆 {{ boost.boost_timestamp.strftime('%Y-%m-%d %H:%M:%S') }} 📆
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </span>
+                </td>
+                <td class="td-c-gas">
+                    <a href="{{ url_for('user', username=boost.artist_username, user_id=user.id) }}" class="gas-c">
+                        {{ boost.artist_username }}
+                    </a>{{ render_user_badges(boost.artist_username) }}
+                </td>
+                <td class="b-c-cyan breakdown-element artist-breakdown">
+                    <span class="fuel-c">⛽{{ '%.10f' | format(boost.rewards.creator.fuel) }} FUEL</span><br>
+                    <span class="gas-c">🛢️{{ '%.10f' | format(boost.rewards.creator.gas) }} GAS</span><br>
+                    <span class="mccc-c">💎{{ '%.10f' | format(boost.rewards.creator.mccc) }} McCC</span>
+                </td>
+                <td class="td-c-gas"><span class="gas-c">{{ boost.track_title }}</span>
+                {% if boost.track_genre %}
+                    <br><a href="{{ url_for('tracks_by_genre', track_genre=boost.track_genre|urlencode, track_id=boost.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ boost.track_genre }}</a>
+                {% endif %}
+            </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p>No Boostings found for {{ user.username }}.</p>
+    {% endif %}
+{% endblock %}

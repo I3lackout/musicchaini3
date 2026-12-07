@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block mobile_page_css %}downloadings<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+
+{% endblock %}
+
+{% block content %}
+{% from "macros/i18n.html" import ti %}
+
+<script src="{{ url_for('static', filename='js/trackdownloadings.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tias.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}?v=20260706listen">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ix_id_premium.css') }}">
+<script src="{{ url_for('static', filename='js/musicchain_quicksearch.js') }}"></script>
+
+{% include 'partials/tia_interaction_nav.html' %}
+
+<h1 class="Headline-Profile-Sub">{{ title | default('MusicChain - Profile', true) }}</h1>
+<br>
+<form method="get" action="{{ url_for('downloadings', username=user.username) }}" class="MusicChainSearch" id="downloadingsSearchForm" onsubmit="return false;">
+    <div>
+      <label for="search_query"><span data-i18n="downloadings.search">{{ _('downloadings.search') }}</span></label>
+      <input type="text" id="search_query" name="search_query" placeholder="Search by username, genre, trackname, creator, etc..." value="{{ search_query }}" autocomplete="off" class="MusicChainSearch" />
+    </div>
+</form>
+<br>
+{% if downloadings_tracks %}
+<h3 class="mccc-c"><span data-i18n="downloadings.total_rewards_across_these_downloadings">{{ _('downloadings.total_rewards_across_these_downloadings') }}</span></h3>
+<ul id="b-wbt-c-download" class="style-d">
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽Activists⛽ <span id="listener-fuel">{{ '%.10f' | format(rewards.listener.fuel) }}</span><span data-i18n="downloadings.fuel">{{ _('downloadings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️Activists🛢️ <span id="listener-gas">{{ '%.10f' | format(rewards.listener.gas) }}</span><span data-i18n="downloadings.gas">{{ _('downloadings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎Activists💎 <span id="listener-mccc">{{ '%.10f' | format(rewards.listener.mccc) }}</span><span data-i18n="downloadings.mccc">{{ _('downloadings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽You⛽ <span id="creator-fuel">{{ '%.10f' | format(rewards.creator.fuel) }}</span><span data-i18n="downloadings.fuel">{{ _('downloadings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️You🛢️ <span id="creator-gas">{{ '%.10f' | format(rewards.creator.gas) }}</span><span data-i18n="downloadings.gas">{{ _('downloadings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎You💎 <span id="creator-mccc">{{ '%.10f' | format(rewards.creator.mccc) }}</span><span data-i18n="downloadings.mccc">{{ _('downloadings.mccc') }}</span></span></li>
+    <li class="b-r-c-fuel"><span class="fuel-c underlined">⛽MusicChain⛽ <span id="musicchain-fuel">{{ '%.10f' | format(rewards.musicchain.fuel) }}</span><span data-i18n="downloadings.fuel">{{ _('downloadings.fuel') }}</span></span></li>
+    <li class="b-r-c-gas"><span class="gas-c underlined">🛢️MusicChain🛢️ <span id="musicchain-gas">{{ '%.10f' | format(rewards.musicchain.gas) }}</span><span data-i18n="downloadings.gas">{{ _('downloadings.gas') }}</span></span></li>
+    <li class="b-r-c-mccc"><span class="mccc-c underlined">💎MusicChain💎 <span id="musicchain-mccc">{{ '%.10f' | format(rewards.musicchain.mccc) }}</span><span data-i18n="downloadings.mccc">{{ _('downloadings.mccc') }}</span></span></li>
+</ul>
+<br>
+{% endif %}
+
+<br>
+
+{% if downloadings_tracks %}
+<div class="musicchain-table-scroll">
+    <table border="2" cellspacing="5" cellpadding="5" class="table-container TrackListenedClass musicchain-listenings-table user-listenings-table">
+    <thead>
+        <tr>
+            <th class="b-c-white ix-id-header" style="display: none;"><span data-i18n="downloadings.ix_id">{{ _('downloadings.ix_id') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="downloadings.track_id">{{ _('downloadings.track_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="downloadings.download_id">{{ _('downloadings.download_id') }}</span></th>
+            <th class="td-c-fuel"><span data-i18n="downloadings.activist">{{ _('downloadings.activist') }}</span></th>
+            <th class="td-c-cyan breakdown-element listener-breakdown"><span data-i18n="downloadings.activist_balance">{{ _('downloadings.activist_balance') }}</span></th>
+            <th class="b-c-white"><span data-i18n="downloadings.download_count">{{ _('downloadings.download_count') }}</span></th>
+            <th class="b-c-white"><span data-i18n="downloadings.download_time">{{ _('downloadings.download_time') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="downloadings.creator">{{ _('downloadings.creator') }}</span></th>
+            <th class="td-c-cyan breakdown-element artist-breakdown"><span data-i18n="downloadings.creator_balance">{{ _('downloadings.creator_balance') }}</span></th>
+            <th class="td-c-gas"><span data-i18n="downloadings.track_title">{{ _('downloadings.track_title') }}</span></th>
+        </tr>
+    </thead>
+    <tbody class="centered">
+        {% for download in downloadings_tracks %}
+        <tr class="ix-id-row searchable-row" data-genre="{{ download.track_genre or '' }}" data-ts="{{ download.download_time|timestamp_to_unix if download.download_time else 0 }}"
+            data-listener-fuel="{{ download.rewards.listener.fuel }}"
+            data-listener-gas="{{ download.rewards.listener.gas }}"
+            data-listener-mccc="{{ download.rewards.listener.mccc }}"
+            data-creator-fuel="{{ download.rewards.creator.fuel }}"
+            data-creator-gas="{{ download.rewards.creator.gas }}"
+            data-creator-mccc="{{ download.rewards.creator.mccc }}"
+            data-musicchain-fuel="{{ download.rewards.musicchain.fuel }}"
+            data-musicchain-gas="{{ download.rewards.musicchain.gas }}"
+            data-musicchain-mccc="{{ download.rewards.musicchain.mccc }}">
+            <td class="td-c-cyan ix-id-cell" style="display: none;"><span class="ix-id-badge">{{ loop.index }}</span></td>
+            <td class="td-c-gas track-title"><span class="gas-c">{{ download.track_id }}</span></td>
+            <td class="td-c-fuel"><span class="fuel-c">{{ loop.index }}</span></td>
+            <td class="td-c-fuel">
+                {% if download.downloader_username %}
+                <a href="{{ url_for('user', username=download.downloader_username) }}" class="fuel-c underlined">
+                    {{ download.downloader_username }}
+                </a>{{ render_user_badges(download.downloader_username) }}
+                {% else %}
+                <span class="fuel-c"><span data-i18n="downloadings.unknown">{{ _('downloadings.unknown') }}</span></span>
+                {% endif %}
+            </td>
+            <td class="b-c-cyan breakdown-element listener-breakdown">
+                <span class="mccc-c underlined">💎{{ '%.10f' | format(download.rewards.listener.mccc) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️+{{ '%.10f' | format(download.rewards.listener.gas) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽{{ '%.10f' | format(download.rewards.listener.fuel) }} FUEL 🤑</span>
+            </td>
+            <td class="b-c-green">
+                <span class="p-c-green underlined">📥 {{ download.download_count }} / {{ download.track_total_downloads }} 📥</span>
+            </td>
+            <td class="b-c-green"><span class="p-c-green underlined">📆 {{ download.download_time }} 📆</span></td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('user', username=download.artist_username) }}" class="gas-c underlined">
+                    {{ download.artist_display }}
+                </a>{{ render_user_badges(download.artist_username) }}
+            </td>
+            <td class="b-c-cyan breakdown-element artist-breakdown">
+                <span class="mccc-c underlined">💎+{{ '%.10f' | format(download.rewards.creator.mccc) }} McCC</span><br>
+                <span class="gas-c underlined">🛢️{{ '%.10f' | format(download.rewards.creator.gas) }} GAS</span><br>
+                <span class="fuel-c underlined">⛽+{{ '%.10f' | format(download.rewards.creator.fuel) }} FUEL</span>
+            </td>
+            <td class="td-c-gas">
+                <a href="{{ url_for('track', track_id=download.track_id, track_title=download.encoded_title) }}" class="gas-c underlined">
+                    {{ download.track_title }}
+                </a>
+            
+                {% if download.track_genre %}
+                    <br><a href="{{ url_for('tracks_by_genre', track_genre=download.track_genre|urlencode, track_id=download.track_id) }}" class="a-c-yellow" style="font-size:0.78rem; color:#ffd700;" title="Genre">🎸 {{ download.track_genre }}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </div>
+{% else %}
+<p><span data-i18n="downloadings.no_tracks_have_been_downloaded_yet">{{ _('downloadings.no_tracks_have_been_downloaded_yet') }}</span></p>
+{% endif %}
+
+{% endblock %}

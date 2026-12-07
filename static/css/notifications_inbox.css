@@ -1,0 +1,66 @@
+.notif-inbox-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.notif-tab {
+  background: #111;
+  border: 1px solid #333;
+  color: #ccc;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.notif-tab.active {
+  background: rgba(255, 152, 0, 0.15);
+  border-color: #ff9800;
+  color: #ffb74d;
+  font-weight: 600;
+}
+
+.notif-inbox-hint {
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.notif-type-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7df9ff;
+}
+
+.notification.notif-system .notif-type-label {
+  color: #ffb74d;
+}
+
+.notif-empty {
+  color: #888;
+}
+
+.notification.notif-system {
+  border-left: 3px solid #ff9800;
+  padding-left: 0.65rem;
+}
+
+.notification.notif-message {
+  border-left: 3px solid #1db954;
+  padding-left: 0.65rem;
+}
+
+.notification.hidden-by-filter {
+  display: none;
+}
+
+.notification.hidden-by-filter + hr {
+  display: none;
+}

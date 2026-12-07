@@ -1,0 +1,179 @@
+<!-- MusicChain Persistent Mini Media Player (YouTube Premium / PiP style) -->
+<div id="mc-mini-player-container">
+  <!-- Minimized Floating Dock Pill (default visible or toggled) -->
+  <div id="mc-mini-player-dock" class="mc-mini-dock" style="display: flex;">
+    <button type="button" class="mc-dock-play-btn" id="mc-dock-play-btn" aria-label="Play / Pause">
+      <span id="mc-dock-play-icon">▶</span>
+    </button>
+    <img id="mc-dock-cover" class="mc-dock-cover" src="/static/img/default_cover.jpg" alt="" width="42" height="42">
+    <div class="mc-dock-info" id="mc-dock-info-toggle">
+      <span class="mc-dock-title" id="mc-dock-title">MusicChain Player</span>
+      <span class="mc-dock-artist" id="mc-dock-artist">Ready to play</span>
+    </div>
+    <button type="button" class="mc-dock-loop-btn" id="mc-dock-loop-btn" title="Loop Favourites">
+      <span id="mc-dock-loop-icon">🌟</span>
+    </button>
+    <button type="button" class="mc-dock-expand-btn" id="mc-dock-display-btn" aria-label="Open display" title="Display">▣</button>
+    <button type="button" class="mc-dock-expand-btn" id="mc-dock-expand-btn" aria-label="Expand player window" title="Expand Player">
+      ▲
+    </button>
+    <button type="button" class="mc-dock-close-btn" id="mc-dock-close-btn" aria-label="Hide player" title="Player komplett ausblenden / verstecken">
+      ✕
+    </button>
+  </div>
+
+  <!-- Expanded Mini Window (YouTube Premium / PiP style) -->
+  <div id="mc-mini-player-window" class="mc-mini-window" style="display: none;">
+    <div class="mc-mini-header">
+      <div class="mc-mini-header-left">
+        <span class="mc-mini-logo">🎛️ MusicChain</span>
+        <span class="mc-mini-badge" id="mc-mini-badge">Ready</span>
+      </div>
+      <div class="mc-mini-header-actions">
+        <button type="button" class="mc-mini-icon-btn" id="mc-mini-minimize-btn" title="Auf Mini-Dock minimieren">▼</button>
+        <button type="button" class="mc-mini-icon-btn mc-mini-close-btn" id="mc-mini-close-btn" title="Player komplett ausblenden / schließen">✕</button>
+      </div>
+    </div>
+
+    <div class="mc-mini-view-controls">
+      <label id="mc-mini-view-label" hidden>View
+        <select id="mc-mini-view" aria-controls="mc-mini-frame">
+          <option value="cover">Cover</option>
+          <option value="video">Video</option>
+        </select>
+      </label>
+      <button type="button" class="mc-mini-icon-btn" id="mc-mini-fullscreen" aria-controls="mc-mini-frame">Fullscreen</button>
+      <button type="button" class="mc-mini-icon-btn" id="mc-mini-display" aria-controls="mc-display-stage">Display</button>
+    </div>
+
+    <!-- Media Frame (Cover or Video Preview) -->
+    <div class="mc-mini-frame" id="mc-mini-frame">
+      <img id="mc-mini-cover" src="/static/img/default_cover.jpg" alt="Track Cover" class="mc-mini-cover-img" onerror="this.src='/static/img/default_cover.jpg';">
+      <video id="mc-mini-video" class="mc-mini-video-player" playsinline muted loop hidden></video>
+      <canvas id="mc-mini-viz-canvas" class="mc-mini-viz-canvas" aria-hidden="true"></canvas>
+      <div class="mc-mini-frame-overlay">
+        <span class="mc-mini-playback-indicator" id="mc-mini-playback-indicator"></span>
+        <button type="button" class="mc-mini-viz-toggle" id="mc-mini-viz-toggle" title="Toggle Visualizer" aria-label="Toggle Visualizer">📊</button>
+      </div>
+      <div class="mc-mini-rt-overlay" id="mc-mini-rt-overlay">
+        <span class="rt-item rt-fuel">⛽ <b>0</b></span>
+        <span class="rt-item rt-gas">🔥 <b>0</b></span>
+        <span class="rt-item rt-mccc">🪙 <b>0</b></span>
+        <span class="rt-item rt-session">🎧 <b>0s</b></span>
+      </div>
+    </div>
+
+    <!-- Track Information -->
+    <div class="mc-mini-meta">
+      <div class="mc-mini-title-wrap">
+        <h4 class="mc-mini-title" id="mc-mini-title">Select a track</h4>
+        <p class="mc-mini-artist" id="mc-mini-artist">MusicChain-iThree</p>
+      </div>
+      <div class="mc-mini-tags" id="mc-mini-tags">
+        <span class="mc-mini-pill" id="mc-mini-bpm-pill" style="display: none;">— BPM</span>
+        <span class="mc-mini-pill" id="mc-mini-mood-pill" style="display: none;">—</span>
+      </div>
+    </div>
+
+    <!-- Waveform Progress Bar & Time -->
+    <div class="mc-mini-timeline">
+      <div class="mc-mini-time-display">
+        <span id="mc-mini-current-time">00:00</span>
+        <span id="mc-mini-total-time">00:00</span>
+      </div>
+      <div class="mc-mini-progress-wrap" id="mc-mini-progress-wrap">
+        <div class="mc-mini-progress-bar" id="mc-mini-progress-bar" style="width: 0%;"></div>
+        <div class="mc-mini-waveform-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <input type="range" id="mc-mini-seek" class="mc-mini-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek playback" disabled>
+      </div>
+    </div>
+
+    <!-- Controls Row -->
+    <div class="mc-mini-controls">
+      <button type="button" class="mc-ctrl-btn mc-btn-loop" id="mc-mini-loop-favs" title="Toggle Loop Favourites">
+        <span class="mc-loop-icon">🌟</span>
+        <span class="mc-loop-text">Loop Favs</span>
+      </button>
+
+      <button type="button" class="mc-ctrl-btn" id="mc-mini-prev-btn" title="Previous Track">
+        ⏮️
+      </button>
+
+      <button type="button" class="mc-ctrl-btn mc-btn-play" id="mc-mini-play-btn" title="Play / Pause">
+        <span id="mc-mini-play-icon">▶</span>
+      </button>
+
+      <button type="button" class="mc-ctrl-btn" id="mc-mini-next-btn" title="Next Track">
+        ⏭️
+      </button>
+
+      <a id="mc-mini-open-link" href="#" class="mc-ctrl-btn mc-btn-open" title="Open Full Track Page">
+        🎯
+      </a>
+    </div>
+
+    <div class="mc-mini-track-actions">
+      <button type="button" class="mc-mini-icon-btn" id="mc-mini-viz-btn">Visualizer</button>
+    </div>
+
+    <!-- Volume & Quick Actions -->
+    <div class="mc-mini-footer">
+      <div class="mc-mini-volume-row">
+        <button type="button" class="mc-vol-btn" id="mc-mini-mute-btn" title="Mute/Unmute">🔊</button>
+        <input type="range" id="mc-mini-volume-slider" min="0" max="100" value="75" class="mc-vol-slider" title="Volume (Normalized)">
+      </div>
+      <div class="mc-mini-queue-info">
+        <span id="mc-mini-queue-text">1 of 1</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="mc-display-stage" class="mc-display-stage" hidden>
+    <div class="mc-display-bg" id="mc-display-bg"></div>
+    <header class="mc-display-top">
+      <div>
+        <div class="mc-display-clock" id="mc-display-clock">00:00</div>
+        <div class="mc-display-date" id="mc-display-date"></div>
+      </div>
+      <button type="button" class="mc-display-close" id="mc-display-close">Close</button>
+    </header>
+    <div class="mc-display-layout">
+      <section class="mc-display-lock" aria-label="Screen lock">
+        <img id="mc-display-cover" class="mc-display-cover" src="/static/img/default_cover.jpg" alt="Track cover">
+        <h2 id="mc-display-title">MusicChain</h2>
+        <p id="mc-display-artist">Select a track</p>
+        <div class="mc-display-times">
+          <span id="mc-display-current">00:00</span>
+          <span id="mc-display-total">00:00</span>
+        </div>
+        <div class="mc-display-progress" aria-hidden="true"><span id="mc-display-progress"></span></div>
+        <div class="mc-display-transport">
+          <button type="button" id="mc-display-prev" aria-label="Previous track">⏮</button>
+          <button type="button" id="mc-display-play" aria-label="Play or pause"><span id="mc-display-play-icon">▶</span></button>
+          <button type="button" id="mc-display-next" aria-label="Next track">⏭</button>
+        </div>
+      </section>
+      <aside class="mc-display-calendar" aria-label="Calendar">
+        <div class="mc-cal-head">
+          <button type="button" id="mc-cal-prev" aria-label="Previous month">‹</button>
+          <h3 id="mc-cal-label"></h3>
+          <button type="button" id="mc-cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="mc-cal-weekdays" aria-hidden="true">
+          <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+        </div>
+        <div class="mc-cal-grid" id="mc-cal-grid"></div>
+        <div class="mc-cal-now">
+          <img id="mc-cal-cover" src="/static/img/default_cover.jpg" alt="">
+          <div>
+            <strong id="mc-cal-title">MusicChain</strong>
+            <span id="mc-cal-artist">Now playing</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

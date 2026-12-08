@@ -216,11 +216,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 .catch(error => console.error('Error ending track:', error));
         }
 
+        function videoBrowserId() {
+            try {
+                let id = localStorage.getItem('mc_browser_id_v1');
+                if (!id) {
+                    id = 'mc_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+                    localStorage.setItem('mc_browser_id_v1', id);
+                }
+                return id;
+            } catch (e) {
+                return '';
+            }
+        }
+
         function sendPlaytimeUpdate(trackId, playtime) {
             fetch(`/track/${trackId}/playtime`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ current_playtime: playtime })
+                body: JSON.stringify({ current_playtime: playtime, browser_id: videoBrowserId() })
             })
             .then(response => response.json())
             .then(data => console.log("Playtime updated:", data))

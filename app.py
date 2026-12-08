@@ -1855,6 +1855,12 @@ app.config.update(
 app.config.setdefault("SESSION_TIMEOUT_MINUTES", 60)
 app.config.setdefault("DISABLE_SESSION_TIMEOUT", True)
 
+# TV listening playtime rewards are ON by default (owner decision). Operators can
+# disable explicitly via TV_PLAYTIME_REWARDS_ENABLED=0/false (env) while the
+# canonical policy flag and the playtime lease guard both honor the same value.
+if os.environ.get("TV_PLAYTIME_REWARDS_ENABLED") is None:
+    app.config.setdefault("TV_PLAYTIME_REWARDS_ENABLED", True)
+
 @app.before_request
 def keep_session_fresh():
     if request.path.startswith('/api/tv/'):

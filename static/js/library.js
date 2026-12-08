@@ -134,6 +134,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let lastCommittedPlaytime = {};
     let lastPlayedTrackId = null;
 
+    // Stable per-browser client id so playtime commits participate in the
+    // cross-device playback lease (same key as mc_global_player.js). Legacy
+    // clients without an id are grandfathered server-side as ephemeral listeners.
+    function playtimeBrowserId() {
+        try {
+            let id = localStorage.getItem('mc_browser_id_v1');
+            if (!id) {
+                id = 'mc_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+                localStorage.setItem('mc_browser_id_v1', id);
+            }
+            return id;
+        } catch (e) {
+            return '';
+        }
+    }
+
     let nextUpState = {
         overlayEl: null,
         countdownEl: null,
@@ -1167,6 +1183,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const forcePayload = {
                 current_playtime: delta,
                 end_track: true,
+                browser_id: playtimeBrowserId(),
                 active_playback: playbackModes.get(String(trackId)) || (player === videoPlayers[trackId] ? "video" : "audio")
             };
             if (activePlaylistId) {
@@ -1504,6 +1521,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const commitBody = {
             current_playtime: delta,
             end_track: endTrack,
+            browser_id: playtimeBrowserId(),
             active_playback: playbackModes.get(String(trackId)) || (player === videoPlayers[trackId] ? "video" : "audio")
         };
         if (activePlaylistId) {
@@ -1519,6 +1537,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!data || data.error) {
                 lastCommittedPlaytime[counterKey] -= delta;
                 if (data?.error) console.error(`[⛓️ ERROR] ${data.error}`);
+                return;
+            }
+            if (data.lease_rejected) {
+                // Another identified device holds the playback lease; roll back the
+                // optimistic advance so this chunk is retried, not silently lost.
+                lastCommittedPlaytime[counterKey] -= delta;
                 return;
             }
             if (data.committed) {

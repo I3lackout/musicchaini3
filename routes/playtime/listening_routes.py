@@ -6,6 +6,7 @@ listenings blocks to the I3 blockchain (pentapool + BlockModel).
 """
 
 import logging
+import os
 from datetime import datetime, timezone
 from decimal import Decimal
 from types import SimpleNamespace
@@ -255,13 +256,27 @@ def _durable_lease_store():
 
 
 def _tv_playtime_rewards_enabled() -> bool:
+    """TV listening rewards are enabled by default (owner decision).
+
+    Operators can disable them explicitly with ``TV_PLAYTIME_REWARDS_ENABLED`` in
+    app config or the environment (``0/false/no/off``). This mirrors the canonical
+    ``musicchain.core.tv_blockchain_bridge.tv_playtime_rewards_enabled`` policy so
+    the playtime guard and the TV lease bridge cannot disagree.
+    """
     try:
         from flask import current_app, has_app_context
-        if has_app_context() and current_app.config.get("TV_PLAYTIME_REWARDS_ENABLED") is True:
-            return True
+        if has_app_context():
+            raw = current_app.config.get("TV_PLAYTIME_REWARDS_ENABLED")
+            if raw is not None:
+                if isinstance(raw, bool):
+                    return raw
+                return str(raw).strip().lower() in ("1", "true", "yes", "on")
     except Exception:
         pass
-    return False
+    raw_env = os.environ.get("TV_PLAYTIME_REWARDS_ENABLED")
+    if raw_env is None:
+        return True
+    return str(raw_env).strip().lower() in ("1", "true", "yes", "on")
 
 
 def _lease_is_active(lease, now_ts: float) -> bool:
@@ -291,6 +306,15 @@ def _enforce_playback_lease(
     """
     if role == "remote_controller":
         return False
+
+    # Legacy clients that predate client-id leases (desktop ``library.js`` before
+    # the browser_id rollout and shipped Android builds) send no browser_id.
+    # Grandfather them so legitimate listening keeps earning, but never let them
+    # hold, renew or steal the exclusive lease: they are allowed as ephemeral
+    # listeners and cannot lock other devices out. Remote controllers are still
+    # rejected above, and identified clients keep exclusive-lease arbitration.
+    if not (client_browser_id or "").strip():
+        return True
 
     durable = _durable_lease_store()
     if durable is not None:
@@ -372,6 +396,11 @@ def enforce_playtime_request_guard(uid: int, data: dict):
     track_id = data.get("track_id")
     if tv_device_id:
         device_kind = "tv"
+    # The i3TV+ app commits through the TV write-bridge without a device_kind
+    # field, but always uses an ``i3tv-`` browser_id. Classify those commits as TV
+    # so the TV reward policy is honored on the actual playtime mutations too.
+    if device_kind == "web" and not data.get("device_kind") and client_browser_id.startswith("i3tv-"):
+        device_kind = "tv"
 
     if device_kind == "tv" and not _tv_playtime_rewards_enabled():
         return jsonify({
@@ -426,6 +455,8 @@ def update_playtime_route(track_id):
         role = (data.get("role") or "listener").strip().lower()
         tv_device_id = (data.get("tv_device_id") or request.headers.get("X-TV-Device-Id") or "").strip() or None
         if tv_device_id:
+            device_kind = "tv"
+        if device_kind == "web" and not data.get("device_kind") and client_browser_id.startswith("i3tv-"):
             device_kind = "tv"
 
         if device_kind == "tv" and not _tv_playtime_rewards_enabled():
@@ -1361,6 +1392,12 @@ def playback_browser_lease():
 
     if not browser_id:
         return jsonify({"ok": False, "error": "browser_id required"}), 400
+
+    if tv_device_id:
+        device_kind = "tv"
+    # i3TV+ claims use an ``i3tv-`` browser_id and no device_kind; classify them as TV.
+    if device_kind == "web" and not data.get("device_kind") and browser_id.startswith("i3tv-"):
+        device_kind = "tv"
 
     uid = current_user.id
     now = datetime.now(timezone.utc).timestamp()

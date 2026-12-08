@@ -1,5 +1,20 @@
 // Playlists JavaScript - Modern Clean Design
 
+// Stable per-browser playback client id (same key as the global player) so
+// playlist playtime commits participate in the cross-device playback lease.
+function playlistBrowserId() {
+    try {
+        let id = localStorage.getItem('mc_browser_id_v1');
+        if (!id) {
+            id = 'mc_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+            localStorage.setItem('mc_browser_id_v1', id);
+        }
+        return id;
+    } catch (e) {
+        return '';
+    }
+}
+
 class PlaylistManager {
     constructor() {
         this.currentPlaylist = null;
@@ -49,7 +64,8 @@ class PlaylistManager {
                         const blob = new Blob([JSON.stringify({
                             current_playtime: delta,
                             playlist_id: this.currentPlaylistId,
-                            end_track: true
+                            end_track: true,
+                            browser_id: playlistBrowserId()
                         })], { type: 'application/json' });
                         navigator.sendBeacon(`/track/${this.currentTrackId}/playtime`, blob);
                     } catch (e) {}
@@ -1066,11 +1082,18 @@ class PlaylistManager {
                 body: JSON.stringify({
                     current_playtime: delta,
                     playlist_id: this.currentPlaylistId,
-                    end_track: endTrack
+                    end_track: endTrack,
+                    browser_id: playlistBrowserId()
                 })
             });
             if (res.ok) {
                 const data = await res.json();
+                if (data && data.lease_rejected) {
+                    // Another identified device holds the playback lease; do not
+                    // advance past this chunk, retry it next tick instead.
+                    this.lastCommittedPlaytime = last;
+                    return;
+                }
                 if (data && data.rewards && data.rewards.playlist_owner) {
                     const po = data.rewards.playlist_owner;
                     console.log(`📻 Playlist curator fee (3%): shared with ${po.username}`);
@@ -1080,6 +1103,8 @@ class PlaylistManager {
                 }
             }
         } catch (e) {
+            // Roll back so the unsent chunk is retried rather than silently lost.
+            this.lastCommittedPlaytime = last;
             console.warn('Failed to commit playlist playtime:', e);
         }
     }

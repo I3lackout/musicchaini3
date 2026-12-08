@@ -1,7 +1,7 @@
 /* MusicChain PWA service worker — shell cache + offline fallback for /app */
 'use strict';
 
-var CACHE_VERSION = 'mc-pwa-v2';
+var CACHE_VERSION = 'mc-pwa-v3';
 var SHELL_URLS = [
   '/app',
   '/app/home',
@@ -48,6 +48,29 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.indexOf('/static/') === 0) {
+    var isCode =
+      url.pathname.indexOf('/static/js/') === 0 ||
+      url.pathname.indexOf('/static/css/') === 0;
+
+    if (isCode) {
+      event.respondWith(
+        fetch(req)
+          .then(function (res) {
+            if (res && res.status === 200) {
+              var copy = res.clone();
+              caches.open(CACHE_VERSION).then(function (c) {
+                c.put(req, copy);
+              });
+            }
+            return res;
+          })
+          .catch(function () {
+            return caches.match(req);
+          }),
+      );
+      return;
+    }
+
     event.respondWith(
       caches.match(req).then(function (cached) {
         return (
